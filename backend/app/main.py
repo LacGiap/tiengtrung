@@ -1,7 +1,7 @@
 from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-
+from app.routers.profile import router as profile_router
 from app.db.database import get_db
 from app.routers.auth import router as auth_router
 
@@ -12,6 +12,7 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(profile_router)
 
 @app.get("/")
 def home():
