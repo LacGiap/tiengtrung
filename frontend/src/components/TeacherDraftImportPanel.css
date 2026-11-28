@@ -1,0 +1,26 @@
+.teacher-import-panel {margin-top: 24px; padding: 22px; border:1px solid #b6cbea; border-radius:16px; background:#f8fbff; color:#15345c}
+.teacher-import-panel h3 {margin:0 0 10px;font-size:1.3rem}
+.teacher-import-panel p {line-height:1.65}
+.teacher-import-button,.teacher-import-confirm {display:inline-block; margin-top:12px;border:1px solid #1764bf;background:#edf5ff;color:#174879;padding:12px 16px;border-radius:9px;cursor:pointer;font-weight:700}
+.teacher-import-confirm {background:#184d91;color:#fff}
+.teacher-import-button:disabled,.teacher-import-confirm:disabled {opacity:.55;cursor:not-allowed}
+.teacher-import-preview {margin-top:16px;border-top:1px solid #d1dfef;padding-top:12px}
+.teacher-import-stats {display:flex;flex-wrap:wrap;gap:10px}
+.teacher-import-stats span {padding:8px 10px;border-radius:8px;background:#ebf2fb;font-size:.9rem}
+.teacher-import-list {max-height:340px;overflow:auto;margin-top:14px;border:1px solid #c7d8ed;border-radius:10px;background:#fff}
+.teacher-import-item {padding:12px 14px;border-bottom:1px solid #e7eef6}
+.teacher-import-item:last-child {border-bottom:none}
+.teacher-import-item-top {display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.teacher-import-item small {display:block;color:#5b6e87;margin-top:6px}
+.teacher-import-state {display:inline-block;flex-shrink:0;font-size:.8rem;font-weight:700;padding:4px 8px;border-radius:7px}
+.teacher-import-add {background:#e6f6ee;color:#11683c}
+.teacher-import-skip {background:#eef1f5;color:#53647b}
+.teacher-import-needs_review,.teacher-import-not_supported {background:#fff4da;color:#81520c}
+.teacher-import-consent {display:flex;align-items:start;gap:10px;margin:16px 0;font-weight:600}
+.teacher-import-consent input {flex-shrink:0; margin-top:5px;width:17px;height:17px}
+.teacher-import-warning,.teacher-import-error {border-radius:8px;padding:12px;background:#fff4de;color:#81510d}
+.teacher-import-error {background:#ffeded;color:#a62424}
+.teacher-import-info {background:#eaf2ff;color:#234977;padding:12px;border-radius:8px}
+.teacher-import-success {background:#e3f6ea;color:#16613b;padding:12px;border-radius:8px}
+
+.teacher-import-excluded {background:#f1f2fc;color:#555479}

@@ -1,0 +1,31 @@
+.si-writing h1 { margin: 0 0 18px; }
+.si-writing-tabs, .si-writing-modes { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
+.si-writing-modes { justify-content: center; flex-wrap: wrap; }
+.si-writing button {
+  border: 1px solid #ecdcd2;
+  border-radius: 10px;
+  background: #fff;
+  color: #623a35;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 650;
+}
+.si-writing-tabs button { font-size: 22px; }
+.si-writing button[aria-pressed="true"] { background: #c33e34; color: #fff; border-color: #c33e34; }
+.si-writing-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(135px, 28%); gap: 14px; }
+.si-writing-card { padding: 16px; background: #fff; border: 1px solid #e5e9f3; border-radius: 18px; text-align: center; }
+.si-writing-reference > strong { display: block; color: #1a2440; font-size: 64px; margin-bottom: 10px; }
+.si-stroke-grid {
+  width: min(300px, 100%);
+  aspect-ratio: 1;
+  margin: 10px auto;
+  border: 1px solid #ecdcd2;
+  border-radius: 14px;
+  background:
+    linear-gradient(transparent 49.75%, #edcfc3 49.75% 50.25%, transparent 50.25%),
+    linear-gradient(90deg, transparent 49.75%, #edcfc3 49.75% 50.25%, transparent 50.25%),
+    #fffbf6;
+  touch-action: none;
+}
+.si-stroke-grid > svg { width: 100%; height: 100%; }
+@media (max-width: 560px) { .si-writing-layout { grid-template-columns: 1fr; } }

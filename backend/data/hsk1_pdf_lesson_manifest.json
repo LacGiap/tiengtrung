@@ -1,0 +1,392 @@
+{
+  "source": "Giáo trình NEW HSK 1 (3.0), 148 trang PDF scan, Bài 1–15 PDF 17–137",
+  "pdf_page_count": 148,
+  "book_start_page": 17,
+  "book_end_page": 137,
+  "lesson_count": 15,
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title_hanzi": "AI小语，你好！",
+      "title_vi": "Xin chào AI Tiểu Ngữ!",
+      "pdf_page_start": 17,
+      "pdf_page_end": 20,
+      "printed_page_start": "001",
+      "printed_page_end": "004",
+      "grammar_outline": [
+        {
+          "title": "Chào hỏi: 你好 / 您好",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Lời cảm ơn: 谢谢",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Tạm biệt: 再见",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 2,
+      "title_hanzi": "我叫李文",
+      "title_vi": "Mình tên là Lý Văn",
+      "pdf_page_start": 21,
+      "pdf_page_end": 25,
+      "printed_page_start": "005",
+      "printed_page_end": "009",
+      "grammar_outline": [
+        {
+          "title": "Trật tự từ cơ bản của câu tiếng Trung",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 3,
+      "title_hanzi": "我是中国人",
+      "title_vi": "Mình là người Trung Quốc",
+      "pdf_page_start": 26,
+      "pdf_page_end": 33,
+      "printed_page_start": "010",
+      "printed_page_end": "017",
+      "grammar_outline": [
+        {
+          "title": "Câu chữ 是",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Trợ từ kết cấu 的 (quan hệ sở hữu)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Trợ từ nghi vấn 吗 / câu hỏi Có–không",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 4,
+      "title_hanzi": "我有两个孩子",
+      "title_vi": "Tôi có hai con",
+      "pdf_page_start": 34,
+      "pdf_page_end": 42,
+      "printed_page_start": "018",
+      "printed_page_end": "026",
+      "grammar_outline": [
+        {
+          "title": "Câu chữ 有 (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Cách diễn đạt số đếm",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Trợ từ nghi vấn 几",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Cấu trúc danh từ số lượng",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 5,
+      "title_hanzi": "今天我休息",
+      "title_vi": "Hôm nay tôi nghỉ",
+      "pdf_page_start": 43,
+      "pdf_page_end": 50,
+      "printed_page_start": "027",
+      "printed_page_end": "034",
+      "grammar_outline": [
+        {
+          "title": "Diễn đạt thời gian (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Câu vị ngữ danh từ",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Động từ năng nguyện 会",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 6,
+      "title_hanzi": "你的手机号是多少？",
+      "title_vi": "Số điện thoại của bạn là bao nhiêu?",
+      "pdf_page_start": 51,
+      "pdf_page_end": 60,
+      "printed_page_start": "035",
+      "printed_page_end": "044",
+      "grammar_outline": [
+        {
+          "title": "Động từ năng nguyện 想",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Câu liên động (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Đại từ nghi vấn 怎么",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 7,
+      "title_hanzi": "我晚上六点半下班",
+      "title_vi": "Tôi tan làm lúc sáu rưỡi tối",
+      "pdf_page_start": 61,
+      "pdf_page_end": 69,
+      "printed_page_start": "045",
+      "printed_page_end": "053",
+      "grammar_outline": [
+        {
+          "title": "Cách diễn đạt thời gian (2)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Trợ động từ 要 (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Vị trí trạng ngữ chỉ thời gian",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Trợ từ ngữ khí 呢 (2)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 8,
+      "title_hanzi": "我爸爸也在医院工作",
+      "title_vi": "Bố tôi cũng làm việc ở bệnh viện",
+      "pdf_page_start": 70,
+      "pdf_page_end": 76,
+      "printed_page_start": "054",
+      "printed_page_end": "060",
+      "grammar_outline": [
+        {
+          "title": "Phương vị từ",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Giới từ 在",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Động từ năng nguyện 能",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 9,
+      "title_hanzi": "我明天上午在学校学习",
+      "title_vi": "Sáng mai mình học ở trường",
+      "pdf_page_start": 77,
+      "pdf_page_end": 85,
+      "printed_page_start": "061",
+      "printed_page_end": "069",
+      "grammar_outline": [
+        {
+          "title": "Câu tồn hiện (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Vị trí trạng ngữ chỉ thời gian và nơi chốn",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Lượng từ chỉ thứ tự 第",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 10,
+      "title_hanzi": "这儿的苹果真便宜！",
+      "title_vi": "Táo ở đây rẻ thật!",
+      "pdf_page_start": 86,
+      "pdf_page_end": 93,
+      "printed_page_start": "070",
+      "printed_page_end": "077",
+      "grammar_outline": [
+        {
+          "title": "Cách diễn đạt số tiền",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Câu vị ngữ tính từ",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Đại từ nghi vấn 怎么样",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 11,
+      "title_hanzi": "我读大学呢",
+      "title_vi": "Em đang học đại học",
+      "pdf_page_start": 94,
+      "pdf_page_end": 101,
+      "printed_page_start": "078",
+      "printed_page_end": "085",
+      "grammar_outline": [
+        {
+          "title": "Câu hỏi chính phản",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Phó từ chỉ thời gian 在 / 正在",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Động từ năng nguyện 要",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 12,
+      "title_hanzi": "昨天下雪了",
+      "title_vi": "Hôm qua tuyết rơi rồi",
+      "pdf_page_start": 102,
+      "pdf_page_end": 110,
+      "printed_page_start": "086",
+      "printed_page_end": "094",
+      "grammar_outline": [
+        {
+          "title": "Câu phi chủ vị",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Trợ từ ngữ khí 了 (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Cấu trúc 太……了！",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 13,
+      "title_hanzi": "请给我一杯茶",
+      "title_vi": "Cho tôi một cốc trà",
+      "pdf_page_start": 111,
+      "pdf_page_end": 118,
+      "printed_page_start": "095",
+      "printed_page_end": "102",
+      "grammar_outline": [
+        {
+          "title": "Động từ năng nguyện 可以 (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Cấu trúc động từ + 一下",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Câu có hai tân ngữ (1)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 14,
+      "title_hanzi": "我看了一个电影",
+      "title_vi": "Mình đã xem một bộ phim",
+      "pdf_page_start": 119,
+      "pdf_page_end": 127,
+      "printed_page_start": "103",
+      "printed_page_end": "111",
+      "grammar_outline": [
+        {
+          "title": "Trợ từ động thái 了 (2)",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Phó từ chỉ phạm vi 都",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        },
+        {
+          "title": "Phó từ chỉ mức độ 挺",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    },
+    {
+      "lesson_number": 15,
+      "title_hanzi": "大兴机场见！",
+      "title_vi": "Hẹn gặp ở sân bay Đại Hưng!",
+      "pdf_page_start": 128,
+      "pdf_page_end": 137,
+      "printed_page_start": "112",
+      "printed_page_end": "121",
+      "grammar_outline": [
+        {
+          "title": "Câu ghép đẳng lập ……，还/也……",
+          "source": "Mục lục / phần Lớp học của Tiểu Ngữ — cần Teacher soát lại diễn giải"
+        }
+      ],
+      "review_status": "draft_not_verified",
+      "vocabulary_status": "pending_exact_page_by_page_pdf_extraction_and_teacher_verification",
+      "grammar_review_status": "toc_based_outline_only__full_text_requires_page_review"
+    }
+  ],
+  "source_sha256": "99ca3e635bbf99bcbbe003e32a0dbdf7ad0af2300b7380959d647e1028cf2764"
+}

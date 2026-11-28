@@ -1,0 +1,206 @@
+.pronunciation-section {
+    overflow: hidden;
+  }
+  
+  .pronunciation-list {
+    display: grid;
+    gap: 16px;
+  }
+  
+  .pronunciation-card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e3e5ed;
+    border-radius: 18px;
+  }
+  
+  .pronunciation-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  
+  .pronunciation-card-top > div {
+    min-width: 0;
+  }
+  
+  .pronunciation-card-top span {
+    color: #e07940;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .1em;
+  }
+  
+  .pronunciation-card-top h3 {
+    margin: 7px 0 0;
+    color: #20243a;
+    font-family:
+      "Microsoft YaHei",
+      "PingFang SC",
+      "Noto Sans SC",
+      sans-serif;
+    font-size: 23px;
+    line-height: 1.5;
+  }
+  
+  .pronunciation-pinyin {
+    margin: 5px 0 0;
+    color: #6d5df4;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  
+  .pronunciation-meaning {
+    margin: 4px 0 0;
+    color: #73788b;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  
+  .pronunciation-listen {
+    flex: 0 0 auto;
+    padding: 10px 13px;
+    color: #b85d2d;
+    background: #fff3eb;
+    border: 1px solid #f5d7c5;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  
+  .pronunciation-listen:hover {
+    background: #ffeadc;
+  }
+  
+  .pronunciation-actions {
+    margin-top: 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  
+  .pronunciation-actions > span {
+    color: #898d9e;
+    font-size: 12px;
+  }
+  
+  .pronunciation-speak {
+    padding: 11px 15px;
+    color: #ffffff;
+    background: #20243a;
+    border: 0;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  
+  .pronunciation-speak:hover {
+    background: #2c3249;
+  }
+  
+  .pronunciation-speak.active {
+    background: #d96c3d;
+  }
+  
+  .pronunciation-speak:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+  
+  .pronunciation-result {
+    margin-top: 16px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+    gap: 12px;
+    background: #f8f8fb;
+    border-radius: 14px;
+  }
+  
+  .pronunciation-detected,
+  .pronunciation-score {
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #ececf2;
+    border-radius: 11px;
+  }
+  
+  .pronunciation-detected small,
+  .pronunciation-score small {
+    display: block;
+    color: #969aaa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .05em;
+  }
+  
+  .pronunciation-detected strong {
+    display: block;
+    margin-top: 6px;
+    color: #20243a;
+    font-family:
+      "Microsoft YaHei",
+      "PingFang SC",
+      "Noto Sans SC",
+      sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  
+  .pronunciation-score strong {
+    display: block;
+    margin-top: 5px;
+    color: #d16836;
+    font-size: 25px;
+  }
+  
+  .pronunciation-note {
+    grid-column: 1 / -1;
+    color: #686d80;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  .pronunciation-error {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    color: #a33e4a;
+    background: #fff2f3;
+    border: 1px solid #f2c8cd;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  
+  .pronunciation-disclaimer {
+    margin-top: 16px;
+    padding: 11px 13px;
+    color: #7b7f90;
+    background: #f7f7fa;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  @media (max-width: 680px) {
+    .pronunciation-card-top,
+    .pronunciation-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .pronunciation-listen,
+    .pronunciation-speak {
+      width: 100%;
+    }
+  
+    .pronunciation-result {
+      grid-template-columns: 1fr;
+    }
+  
+    .pronunciation-note {
+      grid-column: auto;
+    }
+  }
+  

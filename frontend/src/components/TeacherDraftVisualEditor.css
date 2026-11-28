@@ -1,0 +1,57 @@
+.teacher-draft-root{margin-top:18px;color:#193955}
+.teacher-draft-root *{box-sizing:border-box}
+.teacher-draft-banner{display:flex;flex-direction:column;gap:4px;background:#edf5ff;border:1px solid #d4e5f7;border-radius:11px;padding:13px 15px;margin-bottom:14px;line-height:1.5}
+.teacher-draft-banner span{color:#446882;font-size:.92rem}
+.teacher-draft-page-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.teacher-draft-page-tabs button{border:1px solid #aac8e5;background:#fff;color:#1c5383;border-radius:9px;padding:8px 12px}
+.teacher-draft-page-tabs button.active{background:#165fa7;color:white;border-color:#165fa7}
+.teacher-draft-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:start;gap:18px}
+.teacher-draft-form{min-width:0}
+.teacher-draft-form h3{margin:8px 0 18px}
+.teacher-draft-section{padding:16px 0 20px;border-top:1px solid #d5e1ef}
+.teacher-draft-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.teacher-draft-section-head h4{margin:0;font-size:1.12rem}
+.teacher-draft-section-head button,.teacher-draft-add-line{background:#ecf5ff;color:#175897;border:1px solid #bcd7f0;border-radius:8px;padding:9px 12px;font-weight:650!important}
+.teacher-draft-empty{font-size:.91rem;color:#667f96;margin:8px 0}
+.teacher-draft-item{border:1px solid #e1e8f0;background:#fbfcff;border-radius:11px;padding:14px;margin-bottom:12px;overflow:hidden}
+.teacher-draft-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.teacher-draft-item-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.teacher-draft-item-tools button,.teacher-draft-item-head button.remove{border:1px solid #d4e1ee;background:white;color:#345b7b;padding:6px 9px;border-radius:7px;font-size:.84rem}
+.teacher-draft-item-tools button.remove,.teacher-draft-item-head button.remove{color:#a13036;border-color:#efcece}
+.teacher-draft-fields{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.teacher-draft-field{display:block;margin:8px 0!important;min-width:0}
+.teacher-draft-field span{display:block;font-weight:650;margin-bottom:5px;font-size:.92rem}
+.teacher-draft-field input,.teacher-draft-field textarea{width:100%;border:1px solid #bdcfe2;border-radius:8px;padding:9px 10px;background:#fff;color:#133855;font-size:.96rem;resize:vertical;line-height:1.45}
+.teacher-draft-field input:focus,.teacher-draft-field textarea:focus{outline:2px solid #b1d4ff;outline-offset:1px;border-color:#447bc0}
+.teacher-draft-field-warning{display:block;color:#a66b16;background:#fff8ec;border-radius:5px;margin-top:5px;padding:4px 6px}
+.teacher-draft-lines{border-left:3px solid #bdd8f3;padding-left:10px;margin:12px 0 10px}
+.teacher-draft-line{padding:12px 0;border-top:1px dashed #dce5f1}
+.teacher-draft-line:first-child{border-top:0}
+.teacher-draft-dialogue{background:#f7fbff}
+.teacher-draft-notes{padding:12px;background:#fff9e9;border:1px solid #f5dfac;border-radius:9px;font-size:.91rem;line-height:1.5;margin-bottom:16px}
+.teacher-draft-notes ul,.teacher-draft-other ul{padding-left:23px;margin:6px 0}
+.teacher-draft-other{margin:15px 0;background:#f4f7fa;padding:13px;border-radius:10px;overflow-wrap:anywhere}
+.teacher-draft-other summary{font-weight:650;cursor:pointer}
+.teacher-draft-source{position:sticky;top:12px;background:#fff;border:1px solid #dbe5ef;border-radius:12px;padding:12px;box-shadow:0 3px 14px #22446611;min-width:0}
+.teacher-draft-source-top{display:flex;gap:10px;align-items:start;justify-content:space-between;margin-bottom:10px}
+.teacher-draft-source-top small{display:block;font-size:.78rem;color:#607e96;margin-top:4px}
+.teacher-draft-source-top label{display:flex;flex-direction:column;gap:3px;font-size:.76rem;color:#48647a;font-weight:600;margin:0}
+.teacher-draft-source-top select{width:auto!important;padding:5px!important;font-size:.82rem!important}
+.teacher-draft-source-scroll{overflow:auto;max-height:68vh;min-height:180px;background:#edf1f5;border:1px solid #e1e7ed;border-radius:8px;text-align:center;padding:8px}
+.teacher-draft-source-scroll img{max-width:none;display:block;height:auto;box-shadow:0 1px 9px #0002}
+.teacher-draft-source>a{display:block;margin-top:10px;color:#155fae;font-weight:650}
+.teacher-draft-source>p{font-size:.79rem;line-height:1.5;color:#687d93;margin-bottom:0}
+.teacher-draft-invalid{padding:15px;color:#a12d3a;background:#fff0f0;border-radius:9px}
+.teacher-draft-savebar{position:sticky;bottom:0;z-index:3;background:#ffffffed;backdrop-filter:blur(6px);padding:13px 14px;border:1px solid #ccdff0;box-shadow:0 -4px 18px #325e8213;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+.teacher-draft-savebar span{font-size:.88rem;color:#5b7288}
+.teacher-draft-savebar .teacher-extract-primary{white-space:nowrap}
+.teacher-draft-unsaved{font-weight:750;color:#ae660c!important}
+@media(max-width:980px){.teacher-draft-workspace{grid-template-columns:1fr}.teacher-draft-source{position:static;order:-1}.teacher-draft-source-scroll{max-height:450px}.teacher-draft-savebar{flex-wrap:wrap}}
+@media(max-width:620px){.teacher-draft-fields{grid-template-columns:1fr}.teacher-draft-section-head{flex-wrap:wrap}}
+
+/* V4.1.1: Teacher-controlled textbook content classification. */
+.teacher-draft-category-label {display:flex;flex-direction:column;gap:7px;margin:10px 0 7px!important;font-weight:650;font-size:.92rem;max-width:100%}
+.teacher-draft-category-label select {width:100%;max-width:100%;border:1px solid #bdcfe2;border-radius:8px;padding:10px;background:#fff;color:#133855;font:inherit;font-weight:500}
+.teacher-draft-category-label select:focus {outline:2px solid #b1d4ff;outline-offset:1px}
+.teacher-draft-category-label select:disabled {opacity:.7}
+.teacher-draft-category-hint {font-size:.88rem;color:#765413;background:#fff7e4;border-radius:8px;padding:8px 10px;margin:6px 0!important}

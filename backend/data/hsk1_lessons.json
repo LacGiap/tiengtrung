@@ -1,0 +1,4490 @@
+{
+  "course": {
+    "code": "HSK1",
+    "title": "Tiếng Trung HSK 1",
+    "description": "Khóa học tiếng Trung cơ bản theo chương trình nội bộ 20 bài của website.",
+    "level": "HSK1"
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "你好！Xin chào!",
+      "objective": "Học cách chào hỏi, cảm ơn, xin lỗi và giao tiếp cơ bản.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "你",
+          "pinyin": "nǐ",
+          "meaning_vi": "bạn",
+          "word_type": "đại từ",
+          "example_hanzi": "你好！",
+          "example_pinyin": "Nǐ hǎo!",
+          "example_meaning_vi": "Xin chào!"
+        },
+        {
+          "hanzi": "好",
+          "pinyin": "hǎo",
+          "meaning_vi": "tốt, khỏe",
+          "word_type": "tính từ",
+          "example_hanzi": "我很好。",
+          "example_pinyin": "Wǒ hěn hǎo.",
+          "example_meaning_vi": "Tôi rất khỏe."
+        },
+        {
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "meaning_vi": "tôi, mình",
+          "word_type": "đại từ",
+          "example_hanzi": "我是学生。",
+          "example_pinyin": "Wǒ shì xuésheng.",
+          "example_meaning_vi": "Tôi là học sinh."
+        },
+        {
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "meaning_vi": "rất",
+          "word_type": "phó từ",
+          "example_hanzi": "她很好。",
+          "example_pinyin": "Tā hěn hǎo.",
+          "example_meaning_vi": "Cô ấy rất khỏe."
+        },
+        {
+          "hanzi": "吗",
+          "pinyin": "ma",
+          "meaning_vi": "trợ từ nghi vấn",
+          "word_type": "trợ từ",
+          "example_hanzi": "你好吗？",
+          "example_pinyin": "Nǐ hǎo ma?",
+          "example_meaning_vi": "Bạn khỏe không?"
+        },
+        {
+          "hanzi": "也",
+          "pinyin": "yě",
+          "meaning_vi": "cũng",
+          "word_type": "phó từ",
+          "example_hanzi": "我也很好。",
+          "example_pinyin": "Wǒ yě hěn hǎo.",
+          "example_meaning_vi": "Tôi cũng rất khỏe."
+        },
+        {
+          "hanzi": "呢",
+          "pinyin": "ne",
+          "meaning_vi": "trợ từ dùng để hỏi lại hoặc nhấn mạnh",
+          "word_type": "trợ từ",
+          "example_hanzi": "我很好，你呢？",
+          "example_pinyin": "Wǒ hěn hǎo, nǐ ne?",
+          "example_meaning_vi": "Tôi khỏe, còn bạn thì sao?"
+        },
+        {
+          "hanzi": "谢谢",
+          "pinyin": "xièxie",
+          "meaning_vi": "cảm ơn",
+          "word_type": "động từ",
+          "example_hanzi": "谢谢你。",
+          "example_pinyin": "Xièxie nǐ.",
+          "example_meaning_vi": "Cảm ơn bạn."
+        },
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning_vi": "không có gì",
+          "word_type": "cụm từ",
+          "example_hanzi": "不客气。",
+          "example_pinyin": "Bú kèqi.",
+          "example_meaning_vi": "Không có gì."
+        },
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning_vi": "tạm biệt",
+          "word_type": "cụm từ",
+          "example_hanzi": "老师，再见！",
+          "example_pinyin": "Lǎoshī, zàijiàn!",
+          "example_meaning_vi": "Thầy/cô, tạm biệt!"
+        },
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning_vi": "xin lỗi",
+          "word_type": "cụm từ",
+          "example_hanzi": "对不起，我来晚了。",
+          "example_pinyin": "Duìbuqǐ, wǒ lái wǎn le.",
+          "example_meaning_vi": "Xin lỗi, tôi đến muộn."
+        },
+        {
+          "hanzi": "没关系",
+          "pinyin": "méi guānxi",
+          "meaning_vi": "không sao",
+          "word_type": "cụm từ",
+          "example_hanzi": "没关系。",
+          "example_pinyin": "Méi guānxi.",
+          "example_meaning_vi": "Không sao."
+        },
+        {
+          "hanzi": "请",
+          "pinyin": "qǐng",
+          "meaning_vi": "mời, xin vui lòng",
+          "word_type": "động từ",
+          "example_hanzi": "请坐。",
+          "example_pinyin": "Qǐng zuò.",
+          "example_meaning_vi": "Mời ngồi."
+        },
+        {
+          "hanzi": "早上",
+          "pinyin": "zǎoshang",
+          "meaning_vi": "buổi sáng",
+          "word_type": "danh từ",
+          "example_hanzi": "我早上七点起床。",
+          "example_pinyin": "Wǒ zǎoshang qī diǎn qǐchuáng.",
+          "example_meaning_vi": "Tôi thức dậy lúc 7 giờ sáng."
+        },
+        {
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang",
+          "meaning_vi": "buổi tối",
+          "word_type": "danh từ",
+          "example_hanzi": "我晚上十点睡觉。",
+          "example_pinyin": "Wǒ wǎnshang shí diǎn shuìjiào.",
+          "example_meaning_vi": "Tôi đi ngủ lúc 10 giờ tối."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Câu hỏi với 吗",
+          "structure": "Câu trần thuật + 吗？",
+          "explanation_vi": "Thêm 吗 vào cuối câu trần thuật để tạo câu hỏi có/không.",
+          "example_hanzi": "你好吗？",
+          "example_pinyin": "Nǐ hǎo ma?",
+          "example_meaning_vi": "Bạn khỏe không?"
+        },
+        {
+          "title": "很 + tính từ",
+          "structure": "Chủ ngữ + 很 + Tính từ",
+          "explanation_vi": "很 thường đứng trước tính từ khi miêu tả trạng thái hoặc đặc điểm.",
+          "example_hanzi": "我很好。",
+          "example_pinyin": "Wǒ hěn hǎo.",
+          "example_meaning_vi": "Tôi rất khỏe."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“你好” có nghĩa là gì?",
+          "options": [
+            "Xin chào",
+            "Cảm ơn",
+            "Tạm biệt",
+            "Xin lỗi"
+          ],
+          "correct_answer": "Xin chào",
+          "explanation_vi": "你好 (Nǐ hǎo) có nghĩa là Xin chào."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Pinyin đúng của “你” là gì?",
+          "options": [
+            "nǐ",
+            "hǎo",
+            "wǒ",
+            "ma"
+          ],
+          "correct_answer": "nǐ",
+          "explanation_vi": "你 được đọc là nǐ, nghĩa là bạn."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“我” có nghĩa là gì?",
+          "options": [
+            "Bạn",
+            "Tôi",
+            "Rất",
+            "Tốt"
+          ],
+          "correct_answer": "Tôi",
+          "explanation_vi": "我 (wǒ) nghĩa là tôi hoặc mình."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Câu nào có nghĩa là “Bạn khỏe không?”",
+          "options": [
+            "你好！",
+            "我很好。",
+            "你好吗？",
+            "我不好。"
+          ],
+          "correct_answer": "你好吗？",
+          "explanation_vi": "你好吗？ (Nǐ hǎo ma?) nghĩa là Bạn khỏe không?"
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Trong câu “你好吗？”, “吗” dùng để làm gì?",
+          "options": [
+            "Chỉ người nói",
+            "Phủ định câu",
+            "Tạo câu hỏi Yes/No",
+            "Chỉ thời gian"
+          ],
+          "correct_answer": "Tạo câu hỏi Yes/No",
+          "explanation_vi": "吗 đặt cuối câu để tạo câu hỏi có/không."
+        }
+      ]
+    },
+    {
+      "lesson_number": 2,
+      "title": "你叫什么名字？Bạn tên là gì?",
+      "objective": "Biết hỏi và giới thiệu tên, nghề nghiệp và người quen.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "叫",
+          "pinyin": "jiào",
+          "meaning_vi": "gọi, tên là",
+          "word_type": "động từ",
+          "example_hanzi": "我叫小明。",
+          "example_pinyin": "Wǒ jiào Xiǎomíng.",
+          "example_meaning_vi": "Tôi tên là Tiểu Minh."
+        },
+        {
+          "hanzi": "什么",
+          "pinyin": "shénme",
+          "meaning_vi": "cái gì, gì",
+          "word_type": "đại từ nghi vấn",
+          "example_hanzi": "你叫什么名字？",
+          "example_pinyin": "Nǐ jiào shénme míngzi?",
+          "example_meaning_vi": "Bạn tên là gì?"
+        },
+        {
+          "hanzi": "名字",
+          "pinyin": "míngzi",
+          "meaning_vi": "tên",
+          "word_type": "danh từ",
+          "example_hanzi": "我的名字叫小雨。",
+          "example_pinyin": "Wǒ de míngzi jiào Xiǎoyǔ.",
+          "example_meaning_vi": "Tên tôi là Tiểu Vũ."
+        },
+        {
+          "hanzi": "是",
+          "pinyin": "shì",
+          "meaning_vi": "là",
+          "word_type": "động từ",
+          "example_hanzi": "我是老师。",
+          "example_pinyin": "Wǒ shì lǎoshī.",
+          "example_meaning_vi": "Tôi là giáo viên."
+        },
+        {
+          "hanzi": "的",
+          "pinyin": "de",
+          "meaning_vi": "của",
+          "word_type": "trợ từ",
+          "example_hanzi": "这是我的书。",
+          "example_pinyin": "Zhè shì wǒ de shū.",
+          "example_meaning_vi": "Đây là sách của tôi."
+        },
+        {
+          "hanzi": "先生",
+          "pinyin": "xiānsheng",
+          "meaning_vi": "ông, ngài",
+          "word_type": "danh từ",
+          "example_hanzi": "王先生是老师。",
+          "example_pinyin": "Wáng xiānsheng shì lǎoshī.",
+          "example_meaning_vi": "Ông Vương là giáo viên."
+        },
+        {
+          "hanzi": "小姐",
+          "pinyin": "xiǎojiě",
+          "meaning_vi": "cô, tiểu thư",
+          "word_type": "danh từ",
+          "example_hanzi": "李小姐是我的朋友。",
+          "example_pinyin": "Lǐ xiǎojiě shì wǒ de péngyou.",
+          "example_meaning_vi": "Cô Lý là bạn của tôi."
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaning_vi": "giáo viên",
+          "word_type": "danh từ",
+          "example_hanzi": "她是汉语老师。",
+          "example_pinyin": "Tā shì Hànyǔ lǎoshī.",
+          "example_meaning_vi": "Cô ấy là giáo viên tiếng Trung."
+        },
+        {
+          "hanzi": "学生",
+          "pinyin": "xuésheng",
+          "meaning_vi": "học sinh, sinh viên",
+          "word_type": "danh từ",
+          "example_hanzi": "我是学生。",
+          "example_pinyin": "Wǒ shì xuésheng.",
+          "example_meaning_vi": "Tôi là học sinh."
+        },
+        {
+          "hanzi": "朋友",
+          "pinyin": "péngyou",
+          "meaning_vi": "bạn bè",
+          "word_type": "danh từ",
+          "example_hanzi": "他是我的朋友。",
+          "example_pinyin": "Tā shì wǒ de péngyou.",
+          "example_meaning_vi": "Anh ấy là bạn của tôi."
+        },
+        {
+          "hanzi": "谁",
+          "pinyin": "shéi",
+          "meaning_vi": "ai",
+          "word_type": "đại từ nghi vấn",
+          "example_hanzi": "他是谁？",
+          "example_pinyin": "Tā shì shéi?",
+          "example_meaning_vi": "Anh ấy là ai?"
+        },
+        {
+          "hanzi": "认识",
+          "pinyin": "rènshi",
+          "meaning_vi": "quen, biết",
+          "word_type": "động từ",
+          "example_hanzi": "我认识他。",
+          "example_pinyin": "Wǒ rènshi tā.",
+          "example_meaning_vi": "Tôi quen anh ấy."
+        },
+        {
+          "hanzi": "高兴",
+          "pinyin": "gāoxìng",
+          "meaning_vi": "vui",
+          "word_type": "tính từ",
+          "example_hanzi": "认识你很高兴。",
+          "example_pinyin": "Rènshi nǐ hěn gāoxìng.",
+          "example_meaning_vi": "Rất vui được làm quen với bạn."
+        },
+        {
+          "hanzi": "姓",
+          "pinyin": "xìng",
+          "meaning_vi": "họ, mang họ",
+          "word_type": "động từ",
+          "example_hanzi": "我姓王。",
+          "example_pinyin": "Wǒ xìng Wáng.",
+          "example_meaning_vi": "Tôi họ Vương."
+        },
+        {
+          "hanzi": "介绍",
+          "pinyin": "jièshào",
+          "meaning_vi": "giới thiệu",
+          "word_type": "động từ",
+          "example_hanzi": "我来介绍一下。",
+          "example_pinyin": "Wǒ lái jièshào yíxià.",
+          "example_meaning_vi": "Để tôi giới thiệu một chút."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Hỏi với 什么",
+          "structure": "Chủ ngữ + Động từ + 什么？",
+          "explanation_vi": "什么 dùng để hỏi về sự vật hoặc thông tin chưa biết.",
+          "example_hanzi": "你叫什么名字？",
+          "example_pinyin": "Nǐ jiào shénme míngzi?",
+          "example_meaning_vi": "Bạn tên là gì?"
+        },
+        {
+          "title": "Cấu trúc sở hữu với 的",
+          "structure": "Người sở hữu + 的 + Danh từ",
+          "explanation_vi": "的 nối người hoặc vật sở hữu với danh từ phía sau.",
+          "example_hanzi": "我的名字。",
+          "example_pinyin": "Wǒ de míngzi.",
+          "example_meaning_vi": "Tên của tôi."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“你叫什么名字？” có nghĩa là gì?",
+          "options": [
+            "Bạn tên là gì?",
+            "Bạn khỏe không?",
+            "Bạn đi đâu?",
+            "Bạn bao nhiêu tuổi?"
+          ],
+          "correct_answer": "Bạn tên là gì?",
+          "explanation_vi": "你叫什么名字？ dùng để hỏi tên của một người."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“名字” có nghĩa là gì?",
+          "options": [
+            "Tuổi",
+            "Tên",
+            "Nhà",
+            "Bạn bè"
+          ],
+          "correct_answer": "Tên",
+          "explanation_vi": "名字 (míngzi) nghĩa là tên."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Pinyin đúng của “什么” là gì?",
+          "options": [
+            "shénme",
+            "míngzi",
+            "jiào",
+            "shì"
+          ],
+          "correct_answer": "shénme",
+          "explanation_vi": "什么 đọc là shénme."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Hoàn thành câu: 我___小明。",
+          "options": [
+            "叫",
+            "吗",
+            "什么",
+            "的"
+          ],
+          "correct_answer": "叫",
+          "explanation_vi": "我叫小明。 nghĩa là Tôi tên là Tiểu Minh."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Trong “我的名字”, 的 biểu thị điều gì?",
+          "options": [
+            "Sở hữu",
+            "Phủ định",
+            "Câu hỏi",
+            "Thời gian"
+          ],
+          "correct_answer": "Sở hữu",
+          "explanation_vi": "的 được dùng để thể hiện quan hệ sở hữu."
+        }
+      ]
+    },
+    {
+      "lesson_number": 3,
+      "title": "你是哪国人？Bạn là người nước nào?",
+      "objective": "Biết hỏi và giới thiệu quốc tịch, ngôn ngữ.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "哪",
+          "pinyin": "nǎ",
+          "meaning_vi": "nào",
+          "word_type": "đại từ nghi vấn",
+          "example_hanzi": "你是哪国人？",
+          "example_pinyin": "Nǐ shì nǎ guó rén?",
+          "example_meaning_vi": "Bạn là người nước nào?"
+        },
+        {
+          "hanzi": "国",
+          "pinyin": "guó",
+          "meaning_vi": "nước, quốc gia",
+          "word_type": "danh từ",
+          "example_hanzi": "中国是一个国家。",
+          "example_pinyin": "Zhōngguó shì yí ge guójiā.",
+          "example_meaning_vi": "Trung Quốc là một quốc gia."
+        },
+        {
+          "hanzi": "人",
+          "pinyin": "rén",
+          "meaning_vi": "người",
+          "word_type": "danh từ",
+          "example_hanzi": "他是中国人。",
+          "example_pinyin": "Tā shì Zhōngguó rén.",
+          "example_meaning_vi": "Anh ấy là người Trung Quốc."
+        },
+        {
+          "hanzi": "中国",
+          "pinyin": "Zhōngguó",
+          "meaning_vi": "Trung Quốc",
+          "word_type": "danh từ",
+          "example_hanzi": "我想去中国。",
+          "example_pinyin": "Wǒ xiǎng qù Zhōngguó.",
+          "example_meaning_vi": "Tôi muốn đi Trung Quốc."
+        },
+        {
+          "hanzi": "越南",
+          "pinyin": "Yuènán",
+          "meaning_vi": "Việt Nam",
+          "word_type": "danh từ",
+          "example_hanzi": "我来自越南。",
+          "example_pinyin": "Wǒ láizì Yuènán.",
+          "example_meaning_vi": "Tôi đến từ Việt Nam."
+        },
+        {
+          "hanzi": "美国",
+          "pinyin": "Měiguó",
+          "meaning_vi": "Mỹ",
+          "word_type": "danh từ",
+          "example_hanzi": "他是美国人。",
+          "example_pinyin": "Tā shì Měiguó rén.",
+          "example_meaning_vi": "Anh ấy là người Mỹ."
+        },
+        {
+          "hanzi": "英国",
+          "pinyin": "Yīngguó",
+          "meaning_vi": "Anh",
+          "word_type": "danh từ",
+          "example_hanzi": "她想去英国。",
+          "example_pinyin": "Tā xiǎng qù Yīngguó.",
+          "example_meaning_vi": "Cô ấy muốn đi Anh."
+        },
+        {
+          "hanzi": "日本",
+          "pinyin": "Rìběn",
+          "meaning_vi": "Nhật Bản",
+          "word_type": "danh từ",
+          "example_hanzi": "日本离中国不远。",
+          "example_pinyin": "Rìběn lí Zhōngguó bù yuǎn.",
+          "example_meaning_vi": "Nhật Bản không xa Trung Quốc."
+        },
+        {
+          "hanzi": "韩国",
+          "pinyin": "Hánguó",
+          "meaning_vi": "Hàn Quốc",
+          "word_type": "danh từ",
+          "example_hanzi": "她是韩国人。",
+          "example_pinyin": "Tā shì Hánguó rén.",
+          "example_meaning_vi": "Cô ấy là người Hàn Quốc."
+        },
+        {
+          "hanzi": "汉语",
+          "pinyin": "Hànyǔ",
+          "meaning_vi": "tiếng Trung",
+          "word_type": "danh từ",
+          "example_hanzi": "我学习汉语。",
+          "example_pinyin": "Wǒ xuéxí Hànyǔ.",
+          "example_meaning_vi": "Tôi học tiếng Trung."
+        },
+        {
+          "hanzi": "英语",
+          "pinyin": "Yīngyǔ",
+          "meaning_vi": "tiếng Anh",
+          "word_type": "danh từ",
+          "example_hanzi": "他会说英语。",
+          "example_pinyin": "Tā huì shuō Yīngyǔ.",
+          "example_meaning_vi": "Anh ấy biết nói tiếng Anh."
+        },
+        {
+          "hanzi": "越南语",
+          "pinyin": "Yuènányǔ",
+          "meaning_vi": "tiếng Việt",
+          "word_type": "danh từ",
+          "example_hanzi": "我会说越南语。",
+          "example_pinyin": "Wǒ huì shuō Yuènányǔ.",
+          "example_meaning_vi": "Tôi biết nói tiếng Việt."
+        },
+        {
+          "hanzi": "说",
+          "pinyin": "shuō",
+          "meaning_vi": "nói",
+          "word_type": "động từ",
+          "example_hanzi": "请慢慢说。",
+          "example_pinyin": "Qǐng mànmàn shuō.",
+          "example_meaning_vi": "Xin hãy nói chậm."
+        },
+        {
+          "hanzi": "会",
+          "pinyin": "huì",
+          "meaning_vi": "biết, có thể",
+          "word_type": "động từ năng nguyện",
+          "example_hanzi": "我会说一点儿汉语。",
+          "example_pinyin": "Wǒ huì shuō yìdiǎnr Hànyǔ.",
+          "example_meaning_vi": "Tôi biết nói một chút tiếng Trung."
+        },
+        {
+          "hanzi": "一点儿",
+          "pinyin": "yìdiǎnr",
+          "meaning_vi": "một chút",
+          "word_type": "số lượng",
+          "example_hanzi": "我会说一点儿汉语。",
+          "example_pinyin": "Wǒ huì shuō yìdiǎnr Hànyǔ.",
+          "example_meaning_vi": "Tôi biết nói một chút tiếng Trung."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Hỏi quốc tịch với 哪国人",
+          "structure": "Chủ ngữ + 是 + 哪国人？",
+          "explanation_vi": "哪国人 dùng để hỏi một người đến từ quốc gia nào.",
+          "example_hanzi": "你是哪国人？",
+          "example_pinyin": "Nǐ shì nǎ guó rén?",
+          "example_meaning_vi": "Bạn là người nước nào?"
+        },
+        {
+          "title": "Giới thiệu quốc tịch",
+          "structure": "Chủ ngữ + 是 + Quốc gia + 人",
+          "explanation_vi": "Tên quốc gia + 人 biểu thị người mang quốc tịch đó.",
+          "example_hanzi": "我是越南人。",
+          "example_pinyin": "Wǒ shì Yuènán rén.",
+          "example_meaning_vi": "Tôi là người Việt Nam."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“你是哪国人？” có nghĩa là gì?",
+          "options": [
+            "Bạn tên là gì?",
+            "Bạn là người nước nào?",
+            "Bạn bao nhiêu tuổi?",
+            "Bạn đi đâu?"
+          ],
+          "correct_answer": "Bạn là người nước nào?",
+          "explanation_vi": "哪国人 dùng để hỏi quốc tịch."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“越南” có nghĩa là gì?",
+          "options": [
+            "Trung Quốc",
+            "Việt Nam",
+            "Nhật Bản",
+            "Hàn Quốc"
+          ],
+          "correct_answer": "Việt Nam",
+          "explanation_vi": "越南 (Yuènán) nghĩa là Việt Nam."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“人” có nghĩa là gì?",
+          "options": [
+            "Người",
+            "Nước",
+            "Tên",
+            "Bạn"
+          ],
+          "correct_answer": "Người",
+          "explanation_vi": "人 (rén) nghĩa là người."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Câu nào nghĩa là “Tôi là người Việt Nam”?",
+          "options": [
+            "我是中国人。",
+            "我是越南人。",
+            "你是越南人。",
+            "我叫什么？"
+          ],
+          "correct_answer": "我是越南人。",
+          "explanation_vi": "我是越南人。 nghĩa là Tôi là người Việt Nam."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "Pinyin đúng của “哪” là gì?",
+          "options": [
+            "nǎ",
+            "rén",
+            "guó",
+            "shì"
+          ],
+          "correct_answer": "nǎ",
+          "explanation_vi": "哪 được đọc là nǎ."
+        }
+      ]
+    },
+    {
+      "lesson_number": 4,
+      "title": "你几岁？Bạn bao nhiêu tuổi?",
+      "objective": "Học số đếm, hỏi tuổi và nói ngày sinh.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "一",
+          "pinyin": "yī",
+          "meaning_vi": "một",
+          "word_type": "số từ",
+          "example_hanzi": "我有一本书。",
+          "example_pinyin": "Wǒ yǒu yì běn shū.",
+          "example_meaning_vi": "Tôi có một quyển sách."
+        },
+        {
+          "hanzi": "二",
+          "pinyin": "èr",
+          "meaning_vi": "hai",
+          "word_type": "số từ",
+          "example_hanzi": "我有两个朋友。",
+          "example_pinyin": "Wǒ yǒu liǎng ge péngyou.",
+          "example_meaning_vi": "Tôi có hai người bạn."
+        },
+        {
+          "hanzi": "三",
+          "pinyin": "sān",
+          "meaning_vi": "ba",
+          "word_type": "số từ",
+          "example_hanzi": "我家有三口人。",
+          "example_pinyin": "Wǒ jiā yǒu sān kǒu rén.",
+          "example_meaning_vi": "Nhà tôi có ba người."
+        },
+        {
+          "hanzi": "四",
+          "pinyin": "sì",
+          "meaning_vi": "bốn",
+          "word_type": "số từ",
+          "example_hanzi": "现在四点。",
+          "example_pinyin": "Xiànzài sì diǎn.",
+          "example_meaning_vi": "Bây giờ là 4 giờ."
+        },
+        {
+          "hanzi": "五",
+          "pinyin": "wǔ",
+          "meaning_vi": "năm",
+          "word_type": "số từ",
+          "example_hanzi": "我五点下班。",
+          "example_pinyin": "Wǒ wǔ diǎn xiàbān.",
+          "example_meaning_vi": "Tôi tan làm lúc 5 giờ."
+        },
+        {
+          "hanzi": "六",
+          "pinyin": "liù",
+          "meaning_vi": "sáu",
+          "word_type": "số từ",
+          "example_hanzi": "今天是六月六号。",
+          "example_pinyin": "Jīntiān shì liù yuè liù hào.",
+          "example_meaning_vi": "Hôm nay là ngày 6 tháng 6."
+        },
+        {
+          "hanzi": "七",
+          "pinyin": "qī",
+          "meaning_vi": "bảy",
+          "word_type": "số từ",
+          "example_hanzi": "我每天七点起床。",
+          "example_pinyin": "Wǒ měitiān qī diǎn qǐchuáng.",
+          "example_meaning_vi": "Tôi thức dậy lúc 7 giờ mỗi ngày."
+        },
+        {
+          "hanzi": "八",
+          "pinyin": "bā",
+          "meaning_vi": "tám",
+          "word_type": "số từ",
+          "example_hanzi": "我们八点上课。",
+          "example_pinyin": "Wǒmen bā diǎn shàngkè.",
+          "example_meaning_vi": "Chúng tôi vào học lúc 8 giờ."
+        },
+        {
+          "hanzi": "九",
+          "pinyin": "jiǔ",
+          "meaning_vi": "chín",
+          "word_type": "số từ",
+          "example_hanzi": "他九点上班。",
+          "example_pinyin": "Tā jiǔ diǎn shàngbān.",
+          "example_meaning_vi": "Anh ấy đi làm lúc 9 giờ."
+        },
+        {
+          "hanzi": "十",
+          "pinyin": "shí",
+          "meaning_vi": "mười",
+          "word_type": "số từ",
+          "example_hanzi": "我十点睡觉。",
+          "example_pinyin": "Wǒ shí diǎn shuìjiào.",
+          "example_meaning_vi": "Tôi đi ngủ lúc 10 giờ."
+        },
+        {
+          "hanzi": "岁",
+          "pinyin": "suì",
+          "meaning_vi": "tuổi",
+          "word_type": "lượng từ",
+          "example_hanzi": "我二十岁。",
+          "example_pinyin": "Wǒ èrshí suì.",
+          "example_meaning_vi": "Tôi 20 tuổi."
+        },
+        {
+          "hanzi": "几",
+          "pinyin": "jǐ",
+          "meaning_vi": "mấy, bao nhiêu",
+          "word_type": "đại từ nghi vấn",
+          "example_hanzi": "你几岁？",
+          "example_pinyin": "Nǐ jǐ suì?",
+          "example_meaning_vi": "Bạn bao nhiêu tuổi?"
+        },
+        {
+          "hanzi": "多少",
+          "pinyin": "duōshao",
+          "meaning_vi": "bao nhiêu",
+          "word_type": "đại từ nghi vấn",
+          "example_hanzi": "你今年多少岁？",
+          "example_pinyin": "Nǐ jīnnián duōshao suì?",
+          "example_meaning_vi": "Năm nay bạn bao nhiêu tuổi?"
+        },
+        {
+          "hanzi": "年纪",
+          "pinyin": "niánjì",
+          "meaning_vi": "tuổi tác",
+          "word_type": "danh từ",
+          "example_hanzi": "他年纪不大。",
+          "example_pinyin": "Tā niánjì bú dà.",
+          "example_meaning_vi": "Anh ấy không lớn tuổi."
+        },
+        {
+          "hanzi": "生日",
+          "pinyin": "shēngrì",
+          "meaning_vi": "sinh nhật",
+          "word_type": "danh từ",
+          "example_hanzi": "今天是我的生日。",
+          "example_pinyin": "Jīntiān shì wǒ de shēngrì.",
+          "example_meaning_vi": "Hôm nay là sinh nhật của tôi."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Hỏi tuổi với 几岁",
+          "structure": "Chủ ngữ + 几岁？",
+          "explanation_vi": "几岁 thường dùng để hỏi tuổi.",
+          "example_hanzi": "你几岁？",
+          "example_pinyin": "Nǐ jǐ suì?",
+          "example_meaning_vi": "Bạn bao nhiêu tuổi?"
+        },
+        {
+          "title": "Hỏi số lượng với 多少",
+          "structure": "多少 + Danh từ？",
+          "explanation_vi": "多少 dùng để hỏi số lượng.",
+          "example_hanzi": "你多少岁？",
+          "example_pinyin": "Nǐ duōshao suì?",
+          "example_meaning_vi": "Bạn bao nhiêu tuổi?"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“一” có nghĩa là gì?",
+          "options": [
+            "một",
+            "hai",
+            "ba",
+            "bốn"
+          ],
+          "correct_answer": "một",
+          "explanation_vi": "一 (yī) nghĩa là một."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“二” có nghĩa là gì?",
+          "options": [
+            "hai",
+            "ba",
+            "bốn",
+            "năm"
+          ],
+          "correct_answer": "hai",
+          "explanation_vi": "二 (èr) nghĩa là hai."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“三” có nghĩa là gì?",
+          "options": [
+            "ba",
+            "bốn",
+            "năm",
+            "sáu"
+          ],
+          "correct_answer": "ba",
+          "explanation_vi": "三 (sān) nghĩa là ba."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“四” có nghĩa là gì?",
+          "options": [
+            "bốn",
+            "năm",
+            "sáu",
+            "bảy"
+          ],
+          "correct_answer": "bốn",
+          "explanation_vi": "四 (sì) nghĩa là bốn."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“五” có nghĩa là gì?",
+          "options": [
+            "năm",
+            "sáu",
+            "bảy",
+            "tám"
+          ],
+          "correct_answer": "năm",
+          "explanation_vi": "五 (wǔ) nghĩa là năm."
+        }
+      ]
+    },
+    {
+      "lesson_number": 5,
+      "title": "我家有四口人。Nhà tôi có bốn người.",
+      "objective": "Giới thiệu các thành viên trong gia đình.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "家",
+          "pinyin": "jiā",
+          "meaning_vi": "nhà, gia đình",
+          "word_type": "danh từ",
+          "example_hanzi": "我家在河内。",
+          "example_pinyin": "Wǒ jiā zài Hénèi.",
+          "example_meaning_vi": "Nhà tôi ở Hà Nội."
+        },
+        {
+          "hanzi": "爸爸",
+          "pinyin": "bàba",
+          "meaning_vi": "bố",
+          "word_type": "danh từ",
+          "example_hanzi": "我爸爸是老师。",
+          "example_pinyin": "Wǒ bàba shì lǎoshī.",
+          "example_meaning_vi": "Bố tôi là giáo viên."
+        },
+        {
+          "hanzi": "妈妈",
+          "pinyin": "māma",
+          "meaning_vi": "mẹ",
+          "word_type": "danh từ",
+          "example_hanzi": "我妈妈很忙。",
+          "example_pinyin": "Wǒ māma hěn máng.",
+          "example_meaning_vi": "Mẹ tôi rất bận."
+        },
+        {
+          "hanzi": "哥哥",
+          "pinyin": "gēge",
+          "meaning_vi": "anh trai",
+          "word_type": "danh từ",
+          "example_hanzi": "我哥哥在公司工作。",
+          "example_pinyin": "Wǒ gēge zài gōngsī gōngzuò.",
+          "example_meaning_vi": "Anh trai tôi làm việc ở công ty."
+        },
+        {
+          "hanzi": "姐姐",
+          "pinyin": "jiějie",
+          "meaning_vi": "chị gái",
+          "word_type": "danh từ",
+          "example_hanzi": "我姐姐喜欢唱歌。",
+          "example_pinyin": "Wǒ jiějie xǐhuan chànggē.",
+          "example_meaning_vi": "Chị gái tôi thích hát."
+        },
+        {
+          "hanzi": "弟弟",
+          "pinyin": "dìdi",
+          "meaning_vi": "em trai",
+          "word_type": "danh từ",
+          "example_hanzi": "我弟弟是学生。",
+          "example_pinyin": "Wǒ dìdi shì xuésheng.",
+          "example_meaning_vi": "Em trai tôi là học sinh."
+        },
+        {
+          "hanzi": "妹妹",
+          "pinyin": "mèimei",
+          "meaning_vi": "em gái",
+          "word_type": "danh từ",
+          "example_hanzi": "我妹妹今年十岁。",
+          "example_pinyin": "Wǒ mèimei jīnnián shí suì.",
+          "example_meaning_vi": "Em gái tôi năm nay 10 tuổi."
+        },
+        {
+          "hanzi": "儿子",
+          "pinyin": "érzi",
+          "meaning_vi": "con trai",
+          "word_type": "danh từ",
+          "example_hanzi": "他有一个儿子。",
+          "example_pinyin": "Tā yǒu yí ge érzi.",
+          "example_meaning_vi": "Anh ấy có một con trai."
+        },
+        {
+          "hanzi": "女儿",
+          "pinyin": "nǚ'ér",
+          "meaning_vi": "con gái",
+          "word_type": "danh từ",
+          "example_hanzi": "她有一个女儿。",
+          "example_pinyin": "Tā yǒu yí ge nǚ'ér.",
+          "example_meaning_vi": "Cô ấy có một con gái."
+        },
+        {
+          "hanzi": "丈夫",
+          "pinyin": "zhàngfu",
+          "meaning_vi": "chồng",
+          "word_type": "danh từ",
+          "example_hanzi": "她丈夫是医生。",
+          "example_pinyin": "Tā zhàngfu shì yīshēng.",
+          "example_meaning_vi": "Chồng cô ấy là bác sĩ."
+        },
+        {
+          "hanzi": "妻子",
+          "pinyin": "qīzi",
+          "meaning_vi": "vợ",
+          "word_type": "danh từ",
+          "example_hanzi": "他妻子是老师。",
+          "example_pinyin": "Tā qīzi shì lǎoshī.",
+          "example_meaning_vi": "Vợ anh ấy là giáo viên."
+        },
+        {
+          "hanzi": "孩子",
+          "pinyin": "háizi",
+          "meaning_vi": "con, trẻ em",
+          "word_type": "danh từ",
+          "example_hanzi": "他们有两个孩子。",
+          "example_pinyin": "Tāmen yǒu liǎng ge háizi.",
+          "example_meaning_vi": "Họ có hai người con."
+        },
+        {
+          "hanzi": "口",
+          "pinyin": "kǒu",
+          "meaning_vi": "lượng từ dùng cho người trong gia đình",
+          "word_type": "lượng từ",
+          "example_hanzi": "我家有四口人。",
+          "example_pinyin": "Wǒ jiā yǒu sì kǒu rén.",
+          "example_meaning_vi": "Nhà tôi có bốn người."
+        },
+        {
+          "hanzi": "有",
+          "pinyin": "yǒu",
+          "meaning_vi": "có",
+          "word_type": "động từ",
+          "example_hanzi": "我有一个姐姐。",
+          "example_pinyin": "Wǒ yǒu yí ge jiějie.",
+          "example_meaning_vi": "Tôi có một chị gái."
+        },
+        {
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "meaning_vi": "không có",
+          "word_type": "động từ",
+          "example_hanzi": "我没有弟弟。",
+          "example_pinyin": "Wǒ méiyǒu dìdi.",
+          "example_meaning_vi": "Tôi không có em trai."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Câu với 有",
+          "structure": "Chủ ngữ + 有 + Tân ngữ",
+          "explanation_vi": "有 dùng để diễn tả sở hữu hoặc tồn tại.",
+          "example_hanzi": "我家有四口人。",
+          "example_pinyin": "Wǒ jiā yǒu sì kǒu rén.",
+          "example_meaning_vi": "Nhà tôi có bốn người."
+        },
+        {
+          "title": "Phủ định 有 bằng 没有",
+          "structure": "Chủ ngữ + 没有 + Tân ngữ",
+          "explanation_vi": "没有 là dạng phủ định của 有.",
+          "example_hanzi": "我没有弟弟。",
+          "example_pinyin": "Wǒ méiyǒu dìdi.",
+          "example_meaning_vi": "Tôi không có em trai."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“家” có nghĩa là gì?",
+          "options": [
+            "nhà, gia đình",
+            "bố",
+            "mẹ",
+            "anh trai"
+          ],
+          "correct_answer": "nhà, gia đình",
+          "explanation_vi": "家 (jiā) nghĩa là nhà, gia đình."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“爸爸” có nghĩa là gì?",
+          "options": [
+            "bố",
+            "mẹ",
+            "anh trai",
+            "chị gái"
+          ],
+          "correct_answer": "bố",
+          "explanation_vi": "爸爸 (bàba) nghĩa là bố."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“妈妈” có nghĩa là gì?",
+          "options": [
+            "mẹ",
+            "anh trai",
+            "chị gái",
+            "em trai"
+          ],
+          "correct_answer": "mẹ",
+          "explanation_vi": "妈妈 (māma) nghĩa là mẹ."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“哥哥” có nghĩa là gì?",
+          "options": [
+            "anh trai",
+            "chị gái",
+            "em trai",
+            "em gái"
+          ],
+          "correct_answer": "anh trai",
+          "explanation_vi": "哥哥 (gēge) nghĩa là anh trai."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“姐姐” có nghĩa là gì?",
+          "options": [
+            "chị gái",
+            "em trai",
+            "em gái",
+            "con trai"
+          ],
+          "correct_answer": "chị gái",
+          "explanation_vi": "姐姐 (jiějie) nghĩa là chị gái."
+        }
+      ]
+    },
+    {
+      "lesson_number": 6,
+      "title": "这是我的书。Đây là sách của tôi.",
+      "objective": "Học từ vựng trường lớp và các hành động học tập.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaning_vi": "trường học",
+          "word_type": "danh từ",
+          "example_hanzi": "我在学校学习汉语。",
+          "example_pinyin": "Wǒ zài xuéxiào xuéxí Hànyǔ.",
+          "example_meaning_vi": "Tôi học tiếng Trung ở trường."
+        },
+        {
+          "hanzi": "教室",
+          "pinyin": "jiàoshì",
+          "meaning_vi": "lớp học",
+          "word_type": "danh từ",
+          "example_hanzi": "老师在教室里。",
+          "example_pinyin": "Lǎoshī zài jiàoshì lǐ.",
+          "example_meaning_vi": "Giáo viên ở trong lớp học."
+        },
+        {
+          "hanzi": "书",
+          "pinyin": "shū",
+          "meaning_vi": "sách",
+          "word_type": "danh từ",
+          "example_hanzi": "这是我的书。",
+          "example_pinyin": "Zhè shì wǒ de shū.",
+          "example_meaning_vi": "Đây là sách của tôi."
+        },
+        {
+          "hanzi": "本",
+          "pinyin": "běn",
+          "meaning_vi": "lượng từ cho sách",
+          "word_type": "lượng từ",
+          "example_hanzi": "我有三本书。",
+          "example_pinyin": "Wǒ yǒu sān běn shū.",
+          "example_meaning_vi": "Tôi có ba quyển sách."
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaning_vi": "bút",
+          "word_type": "danh từ",
+          "example_hanzi": "这支笔是我的。",
+          "example_pinyin": "Zhè zhī bǐ shì wǒ de.",
+          "example_meaning_vi": "Cây bút này là của tôi."
+        },
+        {
+          "hanzi": "桌子",
+          "pinyin": "zhuōzi",
+          "meaning_vi": "bàn",
+          "word_type": "danh từ",
+          "example_hanzi": "书在桌子上。",
+          "example_pinyin": "Shū zài zhuōzi shàng.",
+          "example_meaning_vi": "Sách ở trên bàn."
+        },
+        {
+          "hanzi": "椅子",
+          "pinyin": "yǐzi",
+          "meaning_vi": "ghế",
+          "word_type": "danh từ",
+          "example_hanzi": "请坐在椅子上。",
+          "example_pinyin": "Qǐng zuò zài yǐzi shàng.",
+          "example_meaning_vi": "Mời ngồi trên ghế."
+        },
+        {
+          "hanzi": "电脑",
+          "pinyin": "diànnǎo",
+          "meaning_vi": "máy tính",
+          "word_type": "danh từ",
+          "example_hanzi": "我用电脑学习。",
+          "example_pinyin": "Wǒ yòng diànnǎo xuéxí.",
+          "example_meaning_vi": "Tôi dùng máy tính để học."
+        },
+        {
+          "hanzi": "字",
+          "pinyin": "zì",
+          "meaning_vi": "chữ",
+          "word_type": "danh từ",
+          "example_hanzi": "这个字怎么读？",
+          "example_pinyin": "Zhège zì zěnme dú?",
+          "example_meaning_vi": "Chữ này đọc thế nào?"
+        },
+        {
+          "hanzi": "写",
+          "pinyin": "xiě",
+          "meaning_vi": "viết",
+          "word_type": "động từ",
+          "example_hanzi": "请写你的名字。",
+          "example_pinyin": "Qǐng xiě nǐ de míngzi.",
+          "example_meaning_vi": "Hãy viết tên của bạn."
+        },
+        {
+          "hanzi": "读",
+          "pinyin": "dú",
+          "meaning_vi": "đọc",
+          "word_type": "động từ",
+          "example_hanzi": "我每天读书。",
+          "example_pinyin": "Wǒ měitiān dú shū.",
+          "example_meaning_vi": "Tôi đọc sách mỗi ngày."
+        },
+        {
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "meaning_vi": "xem, nhìn",
+          "word_type": "động từ",
+          "example_hanzi": "我喜欢看书。",
+          "example_pinyin": "Wǒ xǐhuan kàn shū.",
+          "example_meaning_vi": "Tôi thích đọc sách."
+        },
+        {
+          "hanzi": "听",
+          "pinyin": "tīng",
+          "meaning_vi": "nghe",
+          "word_type": "động từ",
+          "example_hanzi": "我喜欢听汉语。",
+          "example_pinyin": "Wǒ xǐhuan tīng Hànyǔ.",
+          "example_meaning_vi": "Tôi thích nghe tiếng Trung."
+        },
+        {
+          "hanzi": "问题",
+          "pinyin": "wèntí",
+          "meaning_vi": "câu hỏi, vấn đề",
+          "word_type": "danh từ",
+          "example_hanzi": "我有一个问题。",
+          "example_pinyin": "Wǒ yǒu yí ge wèntí.",
+          "example_meaning_vi": "Tôi có một câu hỏi."
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaning_vi": "trả lời",
+          "word_type": "động từ",
+          "example_hanzi": "请回答这个问题。",
+          "example_pinyin": "Qǐng huídá zhège wèntí.",
+          "example_meaning_vi": "Hãy trả lời câu hỏi này."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Đại từ chỉ định 这",
+          "structure": "这 + Lượng từ + Danh từ",
+          "explanation_vi": "这 dùng để chỉ người hoặc vật ở gần.",
+          "example_hanzi": "这是我的书。",
+          "example_pinyin": "Zhè shì wǒ de shū.",
+          "example_meaning_vi": "Đây là sách của tôi."
+        },
+        {
+          "title": "Lượng từ 本",
+          "structure": "Số từ + 本 + Danh từ",
+          "explanation_vi": "本 thường dùng với sách và vở.",
+          "example_hanzi": "一本书。",
+          "example_pinyin": "Yì běn shū.",
+          "example_meaning_vi": "Một quyển sách."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“学校” có nghĩa là gì?",
+          "options": [
+            "trường học",
+            "lớp học",
+            "sách",
+            "lượng từ cho sách"
+          ],
+          "correct_answer": "trường học",
+          "explanation_vi": "学校 (xuéxiào) nghĩa là trường học."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“教室” có nghĩa là gì?",
+          "options": [
+            "lớp học",
+            "sách",
+            "lượng từ cho sách",
+            "bút"
+          ],
+          "correct_answer": "lớp học",
+          "explanation_vi": "教室 (jiàoshì) nghĩa là lớp học."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“书” có nghĩa là gì?",
+          "options": [
+            "sách",
+            "lượng từ cho sách",
+            "bút",
+            "bàn"
+          ],
+          "correct_answer": "sách",
+          "explanation_vi": "书 (shū) nghĩa là sách."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“本” có nghĩa là gì?",
+          "options": [
+            "lượng từ cho sách",
+            "bút",
+            "bàn",
+            "ghế"
+          ],
+          "correct_answer": "lượng từ cho sách",
+          "explanation_vi": "本 (běn) nghĩa là lượng từ cho sách."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“笔” có nghĩa là gì?",
+          "options": [
+            "bút",
+            "bàn",
+            "ghế",
+            "máy tính"
+          ],
+          "correct_answer": "bút",
+          "explanation_vi": "笔 (bǐ) nghĩa là bút."
+        }
+      ]
+    },
+    {
+      "lesson_number": 7,
+      "title": "现在几点？Bây giờ là mấy giờ?",
+      "objective": "Biết hỏi giờ, ngày và các mốc thời gian.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaning_vi": "hôm nay",
+          "word_type": "danh từ",
+          "example_hanzi": "今天天气很好。",
+          "example_pinyin": "Jīntiān tiānqì hěn hǎo.",
+          "example_meaning_vi": "Thời tiết hôm nay rất đẹp."
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaning_vi": "ngày mai",
+          "word_type": "danh từ",
+          "example_hanzi": "明天我去学校。",
+          "example_pinyin": "Míngtiān wǒ qù xuéxiào.",
+          "example_meaning_vi": "Ngày mai tôi đi học."
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaning_vi": "hôm qua",
+          "word_type": "danh từ",
+          "example_hanzi": "昨天我很忙。",
+          "example_pinyin": "Zuótiān wǒ hěn máng.",
+          "example_meaning_vi": "Hôm qua tôi rất bận."
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaning_vi": "bây giờ",
+          "word_type": "danh từ thời gian",
+          "example_hanzi": "我现在在家。",
+          "example_pinyin": "Wǒ xiànzài zài jiā.",
+          "example_meaning_vi": "Bây giờ tôi đang ở nhà."
+        },
+        {
+          "hanzi": "点",
+          "pinyin": "diǎn",
+          "meaning_vi": "giờ",
+          "word_type": "lượng từ thời gian",
+          "example_hanzi": "现在三点。",
+          "example_pinyin": "Xiànzài sān diǎn.",
+          "example_meaning_vi": "Bây giờ là 3 giờ."
+        },
+        {
+          "hanzi": "分",
+          "pinyin": "fēn",
+          "meaning_vi": "phút",
+          "word_type": "lượng từ thời gian",
+          "example_hanzi": "现在三点十分。",
+          "example_pinyin": "Xiànzài sān diǎn shí fēn.",
+          "example_meaning_vi": "Bây giờ là 3 giờ 10 phút."
+        },
+        {
+          "hanzi": "星期",
+          "pinyin": "xīngqī",
+          "meaning_vi": "tuần, thứ",
+          "word_type": "danh từ",
+          "example_hanzi": "今天星期一。",
+          "example_pinyin": "Jīntiān xīngqī yī.",
+          "example_meaning_vi": "Hôm nay là thứ Hai."
+        },
+        {
+          "hanzi": "月",
+          "pinyin": "yuè",
+          "meaning_vi": "tháng",
+          "word_type": "danh từ",
+          "example_hanzi": "我的生日在五月。",
+          "example_pinyin": "Wǒ de shēngrì zài wǔ yuè.",
+          "example_meaning_vi": "Sinh nhật của tôi vào tháng Năm."
+        },
+        {
+          "hanzi": "号",
+          "pinyin": "hào",
+          "meaning_vi": "ngày trong tháng",
+          "word_type": "danh từ",
+          "example_hanzi": "今天是十月二十一号。",
+          "example_pinyin": "Jīntiān shì shí yuè èrshíyī hào.",
+          "example_meaning_vi": "Hôm nay là ngày 21 tháng 10."
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaning_vi": "buổi sáng",
+          "word_type": "danh từ",
+          "example_hanzi": "我上午八点上课。",
+          "example_pinyin": "Wǒ shàngwǔ bā diǎn shàngkè.",
+          "example_meaning_vi": "Tôi học lúc 8 giờ sáng."
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaning_vi": "buổi chiều",
+          "word_type": "danh từ",
+          "example_hanzi": "我下午五点下班。",
+          "example_pinyin": "Wǒ xiàwǔ wǔ diǎn xiàbān.",
+          "example_meaning_vi": "Tôi tan làm lúc 5 giờ chiều."
+        },
+        {
+          "hanzi": "中午",
+          "pinyin": "zhōngwǔ",
+          "meaning_vi": "buổi trưa",
+          "word_type": "danh từ",
+          "example_hanzi": "我们中午一起吃饭。",
+          "example_pinyin": "Wǒmen zhōngwǔ yìqǐ chīfàn.",
+          "example_meaning_vi": "Chúng tôi cùng ăn cơm vào buổi trưa."
+        },
+        {
+          "hanzi": "时候",
+          "pinyin": "shíhou",
+          "meaning_vi": "lúc, thời điểm",
+          "word_type": "danh từ",
+          "example_hanzi": "吃饭的时候不要看手机。",
+          "example_pinyin": "Chīfàn de shíhou bú yào kàn shǒujī.",
+          "example_meaning_vi": "Khi ăn cơm đừng xem điện thoại."
+        },
+        {
+          "hanzi": "时间",
+          "pinyin": "shíjiān",
+          "meaning_vi": "thời gian",
+          "word_type": "danh từ",
+          "example_hanzi": "你有时间吗？",
+          "example_pinyin": "Nǐ yǒu shíjiān ma?",
+          "example_meaning_vi": "Bạn có thời gian không?"
+        },
+        {
+          "hanzi": "半",
+          "pinyin": "bàn",
+          "meaning_vi": "nửa, rưỡi",
+          "word_type": "số từ",
+          "example_hanzi": "现在七点半。",
+          "example_pinyin": "Xiànzài qī diǎn bàn.",
+          "example_meaning_vi": "Bây giờ là 7 giờ rưỡi."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Hỏi giờ với 几点",
+          "structure": "现在几点？",
+          "explanation_vi": "几点 dùng để hỏi giờ.",
+          "example_hanzi": "现在几点？",
+          "example_pinyin": "Xiànzài jǐ diǎn?",
+          "example_meaning_vi": "Bây giờ là mấy giờ?"
+        },
+        {
+          "title": "Cách nói giờ rưỡi",
+          "structure": "Số giờ + 点 + 半",
+          "explanation_vi": "半 đứng sau 点 để nói giờ rưỡi.",
+          "example_hanzi": "三点半。",
+          "example_pinyin": "Sān diǎn bàn.",
+          "example_meaning_vi": "Ba giờ rưỡi."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“今天” có nghĩa là gì?",
+          "options": [
+            "hôm nay",
+            "ngày mai",
+            "hôm qua",
+            "bây giờ"
+          ],
+          "correct_answer": "hôm nay",
+          "explanation_vi": "今天 (jīntiān) nghĩa là hôm nay."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“明天” có nghĩa là gì?",
+          "options": [
+            "ngày mai",
+            "hôm qua",
+            "bây giờ",
+            "giờ"
+          ],
+          "correct_answer": "ngày mai",
+          "explanation_vi": "明天 (míngtiān) nghĩa là ngày mai."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“昨天” có nghĩa là gì?",
+          "options": [
+            "hôm qua",
+            "bây giờ",
+            "giờ",
+            "phút"
+          ],
+          "correct_answer": "hôm qua",
+          "explanation_vi": "昨天 (zuótiān) nghĩa là hôm qua."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“现在” có nghĩa là gì?",
+          "options": [
+            "bây giờ",
+            "giờ",
+            "phút",
+            "tuần, thứ"
+          ],
+          "correct_answer": "bây giờ",
+          "explanation_vi": "现在 (xiànzài) nghĩa là bây giờ."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“点” có nghĩa là gì?",
+          "options": [
+            "giờ",
+            "phút",
+            "tuần, thứ",
+            "tháng"
+          ],
+          "correct_answer": "giờ",
+          "explanation_vi": "点 (diǎn) nghĩa là giờ."
+        }
+      ]
+    },
+    {
+      "lesson_number": 8,
+      "title": "我每天七点起床。Tôi dậy lúc 7 giờ mỗi ngày.",
+      "objective": "Nói về thói quen và trình tự sinh hoạt hằng ngày.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "起床",
+          "pinyin": "qǐchuáng",
+          "meaning_vi": "thức dậy",
+          "word_type": "động từ",
+          "example_hanzi": "我每天七点起床。",
+          "example_pinyin": "Wǒ měitiān qī diǎn qǐchuáng.",
+          "example_meaning_vi": "Tôi thức dậy lúc 7 giờ mỗi ngày."
+        },
+        {
+          "hanzi": "睡觉",
+          "pinyin": "shuìjiào",
+          "meaning_vi": "đi ngủ",
+          "word_type": "động từ",
+          "example_hanzi": "我晚上十点睡觉。",
+          "example_pinyin": "Wǒ wǎnshang shí diǎn shuìjiào.",
+          "example_meaning_vi": "Tôi đi ngủ lúc 10 giờ tối."
+        },
+        {
+          "hanzi": "吃饭",
+          "pinyin": "chīfàn",
+          "meaning_vi": "ăn cơm",
+          "word_type": "động từ",
+          "example_hanzi": "我们十二点吃饭。",
+          "example_pinyin": "Wǒmen shí'èr diǎn chīfàn.",
+          "example_meaning_vi": "Chúng tôi ăn cơm lúc 12 giờ."
+        },
+        {
+          "hanzi": "上班",
+          "pinyin": "shàngbān",
+          "meaning_vi": "đi làm",
+          "word_type": "động từ",
+          "example_hanzi": "我爸爸八点上班。",
+          "example_pinyin": "Wǒ bàba bā diǎn shàngbān.",
+          "example_meaning_vi": "Bố tôi đi làm lúc 8 giờ."
+        },
+        {
+          "hanzi": "下班",
+          "pinyin": "xiàbān",
+          "meaning_vi": "tan làm",
+          "word_type": "động từ",
+          "example_hanzi": "我下午五点下班。",
+          "example_pinyin": "Wǒ xiàwǔ wǔ diǎn xiàbān.",
+          "example_meaning_vi": "Tôi tan làm lúc 5 giờ chiều."
+        },
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning_vi": "vào học",
+          "word_type": "động từ",
+          "example_hanzi": "我们八点上课。",
+          "example_pinyin": "Wǒmen bā diǎn shàngkè.",
+          "example_meaning_vi": "Chúng tôi vào học lúc 8 giờ."
+        },
+        {
+          "hanzi": "下课",
+          "pinyin": "xiàkè",
+          "meaning_vi": "tan học",
+          "word_type": "động từ",
+          "example_hanzi": "我们十二点下课。",
+          "example_pinyin": "Wǒmen shí'èr diǎn xiàkè.",
+          "example_meaning_vi": "Chúng tôi tan học lúc 12 giờ."
+        },
+        {
+          "hanzi": "回家",
+          "pinyin": "huíjiā",
+          "meaning_vi": "về nhà",
+          "word_type": "động từ",
+          "example_hanzi": "下班以后我回家。",
+          "example_pinyin": "Xiàbān yǐhòu wǒ huíjiā.",
+          "example_meaning_vi": "Sau khi tan làm tôi về nhà."
+        },
+        {
+          "hanzi": "洗澡",
+          "pinyin": "xǐzǎo",
+          "meaning_vi": "tắm",
+          "word_type": "động từ",
+          "example_hanzi": "我晚上洗澡。",
+          "example_pinyin": "Wǒ wǎnshang xǐzǎo.",
+          "example_meaning_vi": "Tôi tắm vào buổi tối."
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaning_vi": "nghỉ ngơi",
+          "word_type": "động từ",
+          "example_hanzi": "我想休息一下。",
+          "example_pinyin": "Wǒ xiǎng xiūxi yíxià.",
+          "example_meaning_vi": "Tôi muốn nghỉ một chút."
+        },
+        {
+          "hanzi": "每天",
+          "pinyin": "měitiān",
+          "meaning_vi": "mỗi ngày",
+          "word_type": "danh từ thời gian",
+          "example_hanzi": "我每天学习汉语。",
+          "example_pinyin": "Wǒ měitiān xuéxí Hànyǔ.",
+          "example_meaning_vi": "Tôi học tiếng Trung mỗi ngày."
+        },
+        {
+          "hanzi": "常常",
+          "pinyin": "chángcháng",
+          "meaning_vi": "thường xuyên",
+          "word_type": "phó từ",
+          "example_hanzi": "我常常看电影。",
+          "example_pinyin": "Wǒ chángcháng kàn diànyǐng.",
+          "example_meaning_vi": "Tôi thường xem phim."
+        },
+        {
+          "hanzi": "先",
+          "pinyin": "xiān",
+          "meaning_vi": "trước tiên",
+          "word_type": "phó từ",
+          "example_hanzi": "我先吃饭。",
+          "example_pinyin": "Wǒ xiān chīfàn.",
+          "example_meaning_vi": "Tôi ăn cơm trước."
+        },
+        {
+          "hanzi": "然后",
+          "pinyin": "ránhòu",
+          "meaning_vi": "sau đó",
+          "word_type": "liên từ",
+          "example_hanzi": "我先洗澡，然后睡觉。",
+          "example_pinyin": "Wǒ xiān xǐzǎo, ránhòu shuìjiào.",
+          "example_meaning_vi": "Tôi tắm trước, sau đó đi ngủ."
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaning_vi": "cùng nhau",
+          "word_type": "phó từ",
+          "example_hanzi": "我们一起学习吧。",
+          "example_pinyin": "Wǒmen yìqǐ xuéxí ba.",
+          "example_meaning_vi": "Chúng ta cùng học nhé."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Thời gian đứng trước động từ",
+          "structure": "Chủ ngữ + Thời gian + Động từ",
+          "explanation_vi": "Mốc thời gian thường đứng trước động từ chính.",
+          "example_hanzi": "我七点起床。",
+          "example_pinyin": "Wǒ qī diǎn qǐchuáng.",
+          "example_meaning_vi": "Tôi dậy lúc 7 giờ."
+        },
+        {
+          "title": "Trình tự với 先...然后...",
+          "structure": "先 + Hành động 1，然后 + Hành động 2",
+          "explanation_vi": "Dùng để diễn tả các hành động theo thứ tự.",
+          "example_hanzi": "我先吃饭，然后上班。",
+          "example_pinyin": "Wǒ xiān chīfàn, ránhòu shàngbān.",
+          "example_meaning_vi": "Tôi ăn trước rồi đi làm."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“起床” có nghĩa là gì?",
+          "options": [
+            "thức dậy",
+            "đi ngủ",
+            "ăn cơm",
+            "đi làm"
+          ],
+          "correct_answer": "thức dậy",
+          "explanation_vi": "起床 (qǐchuáng) nghĩa là thức dậy."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“睡觉” có nghĩa là gì?",
+          "options": [
+            "đi ngủ",
+            "ăn cơm",
+            "đi làm",
+            "tan làm"
+          ],
+          "correct_answer": "đi ngủ",
+          "explanation_vi": "睡觉 (shuìjiào) nghĩa là đi ngủ."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“吃饭” có nghĩa là gì?",
+          "options": [
+            "ăn cơm",
+            "đi làm",
+            "tan làm",
+            "vào học"
+          ],
+          "correct_answer": "ăn cơm",
+          "explanation_vi": "吃饭 (chīfàn) nghĩa là ăn cơm."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“上班” có nghĩa là gì?",
+          "options": [
+            "đi làm",
+            "tan làm",
+            "vào học",
+            "tan học"
+          ],
+          "correct_answer": "đi làm",
+          "explanation_vi": "上班 (shàngbān) nghĩa là đi làm."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“下班” có nghĩa là gì?",
+          "options": [
+            "tan làm",
+            "vào học",
+            "tan học",
+            "về nhà"
+          ],
+          "correct_answer": "tan làm",
+          "explanation_vi": "下班 (xiàbān) nghĩa là tan làm."
+        }
+      ]
+    },
+    {
+      "lesson_number": 9,
+      "title": "你想吃什么？Bạn muốn ăn gì?",
+      "objective": "Gọi món và nói về đồ ăn, thức uống yêu thích.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "吃",
+          "pinyin": "chī",
+          "meaning_vi": "ăn",
+          "word_type": "động từ",
+          "example_hanzi": "我喜欢吃米饭。",
+          "example_pinyin": "Wǒ xǐhuan chī mǐfàn.",
+          "example_meaning_vi": "Tôi thích ăn cơm."
+        },
+        {
+          "hanzi": "喝",
+          "pinyin": "hē",
+          "meaning_vi": "uống",
+          "word_type": "động từ",
+          "example_hanzi": "我想喝水。",
+          "example_pinyin": "Wǒ xiǎng hē shuǐ.",
+          "example_meaning_vi": "Tôi muốn uống nước."
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaning_vi": "nước",
+          "word_type": "danh từ",
+          "example_hanzi": "请给我一杯水。",
+          "example_pinyin": "Qǐng gěi wǒ yì bēi shuǐ.",
+          "example_meaning_vi": "Cho tôi một cốc nước."
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaning_vi": "trà",
+          "word_type": "danh từ",
+          "example_hanzi": "我爸爸喜欢喝茶。",
+          "example_pinyin": "Wǒ bàba xǐhuan hē chá.",
+          "example_meaning_vi": "Bố tôi thích uống trà."
+        },
+        {
+          "hanzi": "咖啡",
+          "pinyin": "kāfēi",
+          "meaning_vi": "cà phê",
+          "word_type": "danh từ",
+          "example_hanzi": "早上我喝咖啡。",
+          "example_pinyin": "Zǎoshang wǒ hē kāfēi.",
+          "example_meaning_vi": "Buổi sáng tôi uống cà phê."
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaning_vi": "cơm",
+          "word_type": "danh từ",
+          "example_hanzi": "中午我吃米饭。",
+          "example_pinyin": "Zhōngwǔ wǒ chī mǐfàn.",
+          "example_meaning_vi": "Buổi trưa tôi ăn cơm."
+        },
+        {
+          "hanzi": "面条",
+          "pinyin": "miàntiáo",
+          "meaning_vi": "mì",
+          "word_type": "danh từ",
+          "example_hanzi": "我想吃面条。",
+          "example_pinyin": "Wǒ xiǎng chī miàntiáo.",
+          "example_meaning_vi": "Tôi muốn ăn mì."
+        },
+        {
+          "hanzi": "菜",
+          "pinyin": "cài",
+          "meaning_vi": "món ăn, rau",
+          "word_type": "danh từ",
+          "example_hanzi": "这个菜很好吃。",
+          "example_pinyin": "Zhège cài hěn hǎochī.",
+          "example_meaning_vi": "Món này rất ngon."
+        },
+        {
+          "hanzi": "水果",
+          "pinyin": "shuǐguǒ",
+          "meaning_vi": "trái cây",
+          "word_type": "danh từ",
+          "example_hanzi": "我每天吃水果。",
+          "example_pinyin": "Wǒ měitiān chī shuǐguǒ.",
+          "example_meaning_vi": "Tôi ăn trái cây mỗi ngày."
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaning_vi": "táo",
+          "word_type": "danh từ",
+          "example_hanzi": "我喜欢吃苹果。",
+          "example_pinyin": "Wǒ xǐhuan chī píngguǒ.",
+          "example_meaning_vi": "Tôi thích ăn táo."
+        },
+        {
+          "hanzi": "香蕉",
+          "pinyin": "xiāngjiāo",
+          "meaning_vi": "chuối",
+          "word_type": "danh từ",
+          "example_hanzi": "桌子上有三根香蕉。",
+          "example_pinyin": "Zhuōzi shàng yǒu sān gēn xiāngjiāo.",
+          "example_meaning_vi": "Trên bàn có ba quả chuối."
+        },
+        {
+          "hanzi": "鸡蛋",
+          "pinyin": "jīdàn",
+          "meaning_vi": "trứng gà",
+          "word_type": "danh từ",
+          "example_hanzi": "早上我吃一个鸡蛋。",
+          "example_pinyin": "Zǎoshang wǒ chī yí ge jīdàn.",
+          "example_meaning_vi": "Buổi sáng tôi ăn một quả trứng."
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaning_vi": "sữa bò",
+          "word_type": "danh từ",
+          "example_hanzi": "孩子喜欢喝牛奶。",
+          "example_pinyin": "Háizi xǐhuan hē niúnǎi.",
+          "example_meaning_vi": "Trẻ em thích uống sữa."
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaning_vi": "thích",
+          "word_type": "động từ",
+          "example_hanzi": "我喜欢学习汉语。",
+          "example_pinyin": "Wǒ xǐhuan xuéxí Hànyǔ.",
+          "example_meaning_vi": "Tôi thích học tiếng Trung."
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaning_vi": "muốn",
+          "word_type": "động từ năng nguyện",
+          "example_hanzi": "我想吃水果。",
+          "example_pinyin": "Wǒ xiǎng chī shuǐguǒ.",
+          "example_meaning_vi": "Tôi muốn ăn trái cây."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Muốn làm gì với 想",
+          "structure": "Chủ ngữ + 想 + Động từ + Tân ngữ",
+          "explanation_vi": "想 đứng trước động từ để diễn tả mong muốn.",
+          "example_hanzi": "我想喝茶。",
+          "example_pinyin": "Wǒ xiǎng hē chá.",
+          "example_meaning_vi": "Tôi muốn uống trà."
+        },
+        {
+          "title": "Nói sở thích với 喜欢",
+          "structure": "Chủ ngữ + 喜欢 + Danh từ/Động từ",
+          "explanation_vi": "喜欢 dùng để nói điều mình thích.",
+          "example_hanzi": "我喜欢吃水果。",
+          "example_pinyin": "Wǒ xǐhuan chī shuǐguǒ.",
+          "example_meaning_vi": "Tôi thích ăn trái cây."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“吃” có nghĩa là gì?",
+          "options": [
+            "ăn",
+            "uống",
+            "nước",
+            "trà"
+          ],
+          "correct_answer": "ăn",
+          "explanation_vi": "吃 (chī) nghĩa là ăn."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“喝” có nghĩa là gì?",
+          "options": [
+            "uống",
+            "nước",
+            "trà",
+            "cà phê"
+          ],
+          "correct_answer": "uống",
+          "explanation_vi": "喝 (hē) nghĩa là uống."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“水” có nghĩa là gì?",
+          "options": [
+            "nước",
+            "trà",
+            "cà phê",
+            "cơm"
+          ],
+          "correct_answer": "nước",
+          "explanation_vi": "水 (shuǐ) nghĩa là nước."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“茶” có nghĩa là gì?",
+          "options": [
+            "trà",
+            "cà phê",
+            "cơm",
+            "mì"
+          ],
+          "correct_answer": "trà",
+          "explanation_vi": "茶 (chá) nghĩa là trà."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“咖啡” có nghĩa là gì?",
+          "options": [
+            "cà phê",
+            "cơm",
+            "mì",
+            "món ăn, rau"
+          ],
+          "correct_answer": "cà phê",
+          "explanation_vi": "咖啡 (kāfēi) nghĩa là cà phê."
+        }
+      ]
+    },
+    {
+      "lesson_number": 10,
+      "title": "这个多少钱？Cái này bao nhiêu tiền?",
+      "objective": "Hỏi giá và mua sắm những đồ dùng cơ bản.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaning_vi": "mua",
+          "word_type": "động từ",
+          "example_hanzi": "我想买这本书。",
+          "example_pinyin": "Wǒ xiǎng mǎi zhè běn shū.",
+          "example_meaning_vi": "Tôi muốn mua quyển sách này."
+        },
+        {
+          "hanzi": "卖",
+          "pinyin": "mài",
+          "meaning_vi": "bán",
+          "word_type": "động từ",
+          "example_hanzi": "这家商店卖衣服。",
+          "example_pinyin": "Zhè jiā shāngdiàn mài yīfu.",
+          "example_meaning_vi": "Cửa hàng này bán quần áo."
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaning_vi": "tiền",
+          "word_type": "danh từ",
+          "example_hanzi": "我没有很多钱。",
+          "example_pinyin": "Wǒ méiyǒu hěn duō qián.",
+          "example_meaning_vi": "Tôi không có nhiều tiền."
+        },
+        {
+          "hanzi": "块",
+          "pinyin": "kuài",
+          "meaning_vi": "đồng/tệ, khẩu ngữ",
+          "word_type": "lượng từ",
+          "example_hanzi": "这个苹果五块钱。",
+          "example_pinyin": "Zhège píngguǒ wǔ kuài qián.",
+          "example_meaning_vi": "Quả táo này giá 5 tệ."
+        },
+        {
+          "hanzi": "元",
+          "pinyin": "yuán",
+          "meaning_vi": "đồng/tệ",
+          "word_type": "lượng từ",
+          "example_hanzi": "这本书二十元。",
+          "example_pinyin": "Zhè běn shū èrshí yuán.",
+          "example_meaning_vi": "Quyển sách này giá 20 tệ."
+        },
+        {
+          "hanzi": "贵",
+          "pinyin": "guì",
+          "meaning_vi": "đắt",
+          "word_type": "tính từ",
+          "example_hanzi": "这件衣服很贵。",
+          "example_pinyin": "Zhè jiàn yīfu hěn guì.",
+          "example_meaning_vi": "Bộ quần áo này rất đắt."
+        },
+        {
+          "hanzi": "便宜",
+          "pinyin": "piányi",
+          "meaning_vi": "rẻ",
+          "word_type": "tính từ",
+          "example_hanzi": "这个很便宜。",
+          "example_pinyin": "Zhège hěn piányi.",
+          "example_meaning_vi": "Cái này rất rẻ."
+        },
+        {
+          "hanzi": "商店",
+          "pinyin": "shāngdiàn",
+          "meaning_vi": "cửa hàng",
+          "word_type": "danh từ",
+          "example_hanzi": "前面有一家商店。",
+          "example_pinyin": "Qiánmiàn yǒu yì jiā shāngdiàn.",
+          "example_meaning_vi": "Phía trước có một cửa hàng."
+        },
+        {
+          "hanzi": "衣服",
+          "pinyin": "yīfu",
+          "meaning_vi": "quần áo",
+          "word_type": "danh từ",
+          "example_hanzi": "我想买新衣服。",
+          "example_pinyin": "Wǒ xiǎng mǎi xīn yīfu.",
+          "example_meaning_vi": "Tôi muốn mua quần áo mới."
+        },
+        {
+          "hanzi": "裤子",
+          "pinyin": "kùzi",
+          "meaning_vi": "quần",
+          "word_type": "danh từ",
+          "example_hanzi": "这条裤子很好看。",
+          "example_pinyin": "Zhè tiáo kùzi hěn hǎokàn.",
+          "example_meaning_vi": "Chiếc quần này rất đẹp."
+        },
+        {
+          "hanzi": "鞋",
+          "pinyin": "xié",
+          "meaning_vi": "giày",
+          "word_type": "danh từ",
+          "example_hanzi": "这双鞋多少钱？",
+          "example_pinyin": "Zhè shuāng xié duōshao qián?",
+          "example_meaning_vi": "Đôi giày này bao nhiêu tiền?"
+        },
+        {
+          "hanzi": "颜色",
+          "pinyin": "yánsè",
+          "meaning_vi": "màu sắc",
+          "word_type": "danh từ",
+          "example_hanzi": "你喜欢什么颜色？",
+          "example_pinyin": "Nǐ xǐhuan shénme yánsè?",
+          "example_meaning_vi": "Bạn thích màu gì?"
+        },
+        {
+          "hanzi": "红",
+          "pinyin": "hóng",
+          "meaning_vi": "đỏ",
+          "word_type": "tính từ",
+          "example_hanzi": "我喜欢红色。",
+          "example_pinyin": "Wǒ xǐhuan hóngsè.",
+          "example_meaning_vi": "Tôi thích màu đỏ."
+        },
+        {
+          "hanzi": "白",
+          "pinyin": "bái",
+          "meaning_vi": "trắng",
+          "word_type": "tính từ",
+          "example_hanzi": "她穿白衣服。",
+          "example_pinyin": "Tā chuān bái yīfu.",
+          "example_meaning_vi": "Cô ấy mặc quần áo trắng."
+        },
+        {
+          "hanzi": "黑",
+          "pinyin": "hēi",
+          "meaning_vi": "đen",
+          "word_type": "tính từ",
+          "example_hanzi": "我的电脑是黑色的。",
+          "example_pinyin": "Wǒ de diànnǎo shì hēisè de.",
+          "example_meaning_vi": "Máy tính của tôi màu đen."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Hỏi giá với 多少钱",
+          "structure": "Danh từ + 多少钱？",
+          "explanation_vi": "多少钱 dùng để hỏi giá tiền.",
+          "example_hanzi": "这个多少钱？",
+          "example_pinyin": "Zhège duōshao qián?",
+          "example_meaning_vi": "Cái này bao nhiêu tiền?"
+        },
+        {
+          "title": "Miêu tả giá cả",
+          "structure": "Danh từ + 很 + 贵/便宜",
+          "explanation_vi": "Dùng tính từ để nhận xét giá cả.",
+          "example_hanzi": "这件衣服很便宜。",
+          "example_pinyin": "Zhè jiàn yīfu hěn piányi.",
+          "example_meaning_vi": "Bộ quần áo này rất rẻ."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“买” có nghĩa là gì?",
+          "options": [
+            "mua",
+            "bán",
+            "tiền",
+            "đồng/tệ, khẩu ngữ"
+          ],
+          "correct_answer": "mua",
+          "explanation_vi": "买 (mǎi) nghĩa là mua."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“卖” có nghĩa là gì?",
+          "options": [
+            "bán",
+            "tiền",
+            "đồng/tệ, khẩu ngữ",
+            "đồng/tệ"
+          ],
+          "correct_answer": "bán",
+          "explanation_vi": "卖 (mài) nghĩa là bán."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“钱” có nghĩa là gì?",
+          "options": [
+            "tiền",
+            "đồng/tệ, khẩu ngữ",
+            "đồng/tệ",
+            "đắt"
+          ],
+          "correct_answer": "tiền",
+          "explanation_vi": "钱 (qián) nghĩa là tiền."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“块” có nghĩa là gì?",
+          "options": [
+            "đồng/tệ, khẩu ngữ",
+            "đồng/tệ",
+            "đắt",
+            "rẻ"
+          ],
+          "correct_answer": "đồng/tệ, khẩu ngữ",
+          "explanation_vi": "块 (kuài) nghĩa là đồng/tệ, khẩu ngữ."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“元” có nghĩa là gì?",
+          "options": [
+            "đồng/tệ",
+            "đắt",
+            "rẻ",
+            "cửa hàng"
+          ],
+          "correct_answer": "đồng/tệ",
+          "explanation_vi": "元 (yuán) nghĩa là đồng/tệ."
+        }
+      ]
+    },
+    {
+      "lesson_number": 11,
+      "title": "你在哪里？Bạn ở đâu?",
+      "objective": "Hỏi vị trí, phương hướng và nơi chốn.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "这",
+          "pinyin": "zhè",
+          "meaning_vi": "đây, này",
+          "word_type": "đại từ chỉ định",
+          "example_hanzi": "这是我的书。",
+          "example_pinyin": "Zhè shì wǒ de shū.",
+          "example_meaning_vi": "Đây là sách của tôi."
+        },
+        {
+          "hanzi": "那",
+          "pinyin": "nà",
+          "meaning_vi": "kia, đó",
+          "word_type": "đại từ chỉ định",
+          "example_hanzi": "那是我的学校。",
+          "example_pinyin": "Nà shì wǒ de xuéxiào.",
+          "example_meaning_vi": "Kia là trường của tôi."
+        },
+        {
+          "hanzi": "这里",
+          "pinyin": "zhèlǐ",
+          "meaning_vi": "ở đây",
+          "word_type": "đại từ nơi chốn",
+          "example_hanzi": "我住在这里。",
+          "example_pinyin": "Wǒ zhù zài zhèlǐ.",
+          "example_meaning_vi": "Tôi sống ở đây."
+        },
+        {
+          "hanzi": "那里",
+          "pinyin": "nàlǐ",
+          "meaning_vi": "ở đó",
+          "word_type": "đại từ nơi chốn",
+          "example_hanzi": "我的朋友在那里。",
+          "example_pinyin": "Wǒ de péngyou zài nàlǐ.",
+          "example_meaning_vi": "Bạn của tôi ở đó."
+        },
+        {
+          "hanzi": "哪里",
+          "pinyin": "nǎlǐ",
+          "meaning_vi": "ở đâu",
+          "word_type": "đại từ nghi vấn",
+          "example_hanzi": "你在哪里？",
+          "example_pinyin": "Nǐ zài nǎlǐ?",
+          "example_meaning_vi": "Bạn ở đâu?"
+        },
+        {
+          "hanzi": "前面",
+          "pinyin": "qiánmiàn",
+          "meaning_vi": "phía trước",
+          "word_type": "danh từ phương vị",
+          "example_hanzi": "学校在前面。",
+          "example_pinyin": "Xuéxiào zài qiánmiàn.",
+          "example_meaning_vi": "Trường học ở phía trước."
+        },
+        {
+          "hanzi": "后面",
+          "pinyin": "hòumiàn",
+          "meaning_vi": "phía sau",
+          "word_type": "danh từ phương vị",
+          "example_hanzi": "商店在学校后面。",
+          "example_pinyin": "Shāngdiàn zài xuéxiào hòumiàn.",
+          "example_meaning_vi": "Cửa hàng ở phía sau trường học."
+        },
+        {
+          "hanzi": "左边",
+          "pinyin": "zuǒbian",
+          "meaning_vi": "bên trái",
+          "word_type": "danh từ phương vị",
+          "example_hanzi": "银行在左边。",
+          "example_pinyin": "Yínháng zài zuǒbian.",
+          "example_meaning_vi": "Ngân hàng ở bên trái."
+        },
+        {
+          "hanzi": "右边",
+          "pinyin": "yòubian",
+          "meaning_vi": "bên phải",
+          "word_type": "danh từ phương vị",
+          "example_hanzi": "医院在右边。",
+          "example_pinyin": "Yīyuàn zài yòubian.",
+          "example_meaning_vi": "Bệnh viện ở bên phải."
+        },
+        {
+          "hanzi": "里面",
+          "pinyin": "lǐmiàn",
+          "meaning_vi": "bên trong",
+          "word_type": "danh từ phương vị",
+          "example_hanzi": "书在书包里面。",
+          "example_pinyin": "Shū zài shūbāo lǐmiàn.",
+          "example_meaning_vi": "Sách ở trong cặp."
+        },
+        {
+          "hanzi": "外面",
+          "pinyin": "wàimiàn",
+          "meaning_vi": "bên ngoài",
+          "word_type": "danh từ phương vị",
+          "example_hanzi": "外面很冷。",
+          "example_pinyin": "Wàimiàn hěn lěng.",
+          "example_meaning_vi": "Bên ngoài rất lạnh."
+        },
+        {
+          "hanzi": "旁边",
+          "pinyin": "pángbiān",
+          "meaning_vi": "bên cạnh",
+          "word_type": "danh từ phương vị",
+          "example_hanzi": "我家旁边有一家商店。",
+          "example_pinyin": "Wǒ jiā pángbiān yǒu yì jiā shāngdiàn.",
+          "example_meaning_vi": "Bên cạnh nhà tôi có một cửa hàng."
+        },
+        {
+          "hanzi": "在",
+          "pinyin": "zài",
+          "meaning_vi": "ở, tại",
+          "word_type": "động từ",
+          "example_hanzi": "我在家。",
+          "example_pinyin": "Wǒ zài jiā.",
+          "example_meaning_vi": "Tôi ở nhà."
+        },
+        {
+          "hanzi": "去",
+          "pinyin": "qù",
+          "meaning_vi": "đi",
+          "word_type": "động từ",
+          "example_hanzi": "我明天去学校。",
+          "example_pinyin": "Wǒ míngtiān qù xuéxiào.",
+          "example_meaning_vi": "Ngày mai tôi đi học."
+        },
+        {
+          "hanzi": "来",
+          "pinyin": "lái",
+          "meaning_vi": "đến",
+          "word_type": "động từ",
+          "example_hanzi": "请来我家。",
+          "example_pinyin": "Qǐng lái wǒ jiā.",
+          "example_meaning_vi": "Mời bạn đến nhà tôi."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Vị trí với 在",
+          "structure": "Chủ ngữ + 在 + Nơi chốn",
+          "explanation_vi": "在 dùng để nói một người hoặc vật đang ở đâu.",
+          "example_hanzi": "我在学校。",
+          "example_pinyin": "Wǒ zài xuéxiào.",
+          "example_meaning_vi": "Tôi ở trường."
+        },
+        {
+          "title": "Hỏi nơi chốn với 哪里",
+          "structure": "Chủ ngữ + 在 + 哪里？",
+          "explanation_vi": "哪里 dùng để hỏi vị trí.",
+          "example_hanzi": "你在哪里？",
+          "example_pinyin": "Nǐ zài nǎlǐ?",
+          "example_meaning_vi": "Bạn ở đâu?"
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“这” có nghĩa là gì?",
+          "options": [
+            "đây, này",
+            "kia, đó",
+            "ở đây",
+            "ở đó"
+          ],
+          "correct_answer": "đây, này",
+          "explanation_vi": "这 (zhè) nghĩa là đây, này."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“那” có nghĩa là gì?",
+          "options": [
+            "kia, đó",
+            "ở đây",
+            "ở đó",
+            "ở đâu"
+          ],
+          "correct_answer": "kia, đó",
+          "explanation_vi": "那 (nà) nghĩa là kia, đó."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“这里” có nghĩa là gì?",
+          "options": [
+            "ở đây",
+            "ở đó",
+            "ở đâu",
+            "phía trước"
+          ],
+          "correct_answer": "ở đây",
+          "explanation_vi": "这里 (zhèlǐ) nghĩa là ở đây."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“那里” có nghĩa là gì?",
+          "options": [
+            "ở đó",
+            "ở đâu",
+            "phía trước",
+            "phía sau"
+          ],
+          "correct_answer": "ở đó",
+          "explanation_vi": "那里 (nàlǐ) nghĩa là ở đó."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“哪里” có nghĩa là gì?",
+          "options": [
+            "ở đâu",
+            "phía trước",
+            "phía sau",
+            "bên trái"
+          ],
+          "correct_answer": "ở đâu",
+          "explanation_vi": "哪里 (nǎlǐ) nghĩa là ở đâu."
+        }
+      ]
+    },
+    {
+      "lesson_number": 12,
+      "title": "你怎么去公司？Bạn đi công ty bằng cách nào?",
+      "objective": "Nói về phương tiện, khoảng cách và di chuyển.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaning_vi": "ngồi, đi bằng",
+          "word_type": "động từ",
+          "example_hanzi": "我坐地铁上班。",
+          "example_pinyin": "Wǒ zuò dìtiě shàngbān.",
+          "example_meaning_vi": "Tôi đi làm bằng tàu điện ngầm."
+        },
+        {
+          "hanzi": "车",
+          "pinyin": "chē",
+          "meaning_vi": "xe",
+          "word_type": "danh từ",
+          "example_hanzi": "那是我的车。",
+          "example_pinyin": "Nà shì wǒ de chē.",
+          "example_meaning_vi": "Đó là xe của tôi."
+        },
+        {
+          "hanzi": "公共汽车",
+          "pinyin": "gōnggòng qìchē",
+          "meaning_vi": "xe buýt",
+          "word_type": "danh từ",
+          "example_hanzi": "我每天坐公共汽车上班。",
+          "example_pinyin": "Wǒ měitiān zuò gōnggòng qìchē shàngbān.",
+          "example_meaning_vi": "Tôi đi làm bằng xe buýt mỗi ngày."
+        },
+        {
+          "hanzi": "地铁",
+          "pinyin": "dìtiě",
+          "meaning_vi": "tàu điện ngầm",
+          "word_type": "danh từ",
+          "example_hanzi": "地铁很方便。",
+          "example_pinyin": "Dìtiě hěn fāngbiàn.",
+          "example_meaning_vi": "Tàu điện ngầm rất tiện."
+        },
+        {
+          "hanzi": "出租车",
+          "pinyin": "chūzūchē",
+          "meaning_vi": "taxi",
+          "word_type": "danh từ",
+          "example_hanzi": "我们坐出租车去机场。",
+          "example_pinyin": "Wǒmen zuò chūzūchē qù jīchǎng.",
+          "example_meaning_vi": "Chúng tôi đi taxi đến sân bay."
+        },
+        {
+          "hanzi": "自行车",
+          "pinyin": "zìxíngchē",
+          "meaning_vi": "xe đạp",
+          "word_type": "danh từ",
+          "example_hanzi": "我骑自行车去学校。",
+          "example_pinyin": "Wǒ qí zìxíngchē qù xuéxiào.",
+          "example_meaning_vi": "Tôi đi xe đạp đến trường."
+        },
+        {
+          "hanzi": "飞机",
+          "pinyin": "fēijī",
+          "meaning_vi": "máy bay",
+          "word_type": "danh từ",
+          "example_hanzi": "我坐飞机去中国。",
+          "example_pinyin": "Wǒ zuò fēijī qù Zhōngguó.",
+          "example_meaning_vi": "Tôi đi máy bay đến Trung Quốc."
+        },
+        {
+          "hanzi": "火车",
+          "pinyin": "huǒchē",
+          "meaning_vi": "tàu hỏa",
+          "word_type": "danh từ",
+          "example_hanzi": "他坐火车去上海。",
+          "example_pinyin": "Tā zuò huǒchē qù Shànghǎi.",
+          "example_meaning_vi": "Anh ấy đi tàu hỏa đến Thượng Hải."
+        },
+        {
+          "hanzi": "站",
+          "pinyin": "zhàn",
+          "meaning_vi": "trạm, ga",
+          "word_type": "danh từ",
+          "example_hanzi": "地铁站在前面。",
+          "example_pinyin": "Dìtiě zhàn zài qiánmiàn.",
+          "example_meaning_vi": "Ga tàu điện ngầm ở phía trước."
+        },
+        {
+          "hanzi": "路",
+          "pinyin": "lù",
+          "meaning_vi": "đường",
+          "word_type": "danh từ",
+          "example_hanzi": "这条路很长。",
+          "example_pinyin": "Zhè tiáo lù hěn cháng.",
+          "example_meaning_vi": "Con đường này rất dài."
+        },
+        {
+          "hanzi": "开",
+          "pinyin": "kāi",
+          "meaning_vi": "lái, mở",
+          "word_type": "động từ",
+          "example_hanzi": "我爸爸会开车。",
+          "example_pinyin": "Wǒ bàba huì kāichē.",
+          "example_meaning_vi": "Bố tôi biết lái xe."
+        },
+        {
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaning_vi": "đi bộ, đi",
+          "word_type": "động từ",
+          "example_hanzi": "我们走路去学校。",
+          "example_pinyin": "Wǒmen zǒulù qù xuéxiào.",
+          "example_meaning_vi": "Chúng tôi đi bộ đến trường."
+        },
+        {
+          "hanzi": "到",
+          "pinyin": "dào",
+          "meaning_vi": "đến",
+          "word_type": "động từ",
+          "example_hanzi": "我八点到公司。",
+          "example_pinyin": "Wǒ bā diǎn dào gōngsī.",
+          "example_meaning_vi": "Tôi đến công ty lúc 8 giờ."
+        },
+        {
+          "hanzi": "离",
+          "pinyin": "lí",
+          "meaning_vi": "cách",
+          "word_type": "giới từ",
+          "example_hanzi": "我家离学校很近。",
+          "example_pinyin": "Wǒ jiā lí xuéxiào hěn jìn.",
+          "example_meaning_vi": "Nhà tôi rất gần trường."
+        },
+        {
+          "hanzi": "远",
+          "pinyin": "yuǎn",
+          "meaning_vi": "xa",
+          "word_type": "tính từ",
+          "example_hanzi": "机场离这里很远。",
+          "example_pinyin": "Jīchǎng lí zhèlǐ hěn yuǎn.",
+          "example_meaning_vi": "Sân bay cách đây rất xa."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Phương tiện với 坐",
+          "structure": "坐 + Phương tiện",
+          "explanation_vi": "坐 đứng trước phương tiện khi nói đi bằng xe/tàu.",
+          "example_hanzi": "我坐地铁上班。",
+          "example_pinyin": "Wǒ zuò dìtiě shàngbān.",
+          "example_meaning_vi": "Tôi đi làm bằng tàu điện ngầm."
+        },
+        {
+          "title": "Khoảng cách với 离",
+          "structure": "A + 离 + B + 远/近",
+          "explanation_vi": "离 dùng để nói khoảng cách giữa hai nơi.",
+          "example_hanzi": "我家离公司很远。",
+          "example_pinyin": "Wǒ jiā lí gōngsī hěn yuǎn.",
+          "example_meaning_vi": "Nhà tôi cách công ty rất xa."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“坐” có nghĩa là gì?",
+          "options": [
+            "ngồi, đi bằng",
+            "xe",
+            "xe buýt",
+            "tàu điện ngầm"
+          ],
+          "correct_answer": "ngồi, đi bằng",
+          "explanation_vi": "坐 (zuò) nghĩa là ngồi, đi bằng."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“车” có nghĩa là gì?",
+          "options": [
+            "xe",
+            "xe buýt",
+            "tàu điện ngầm",
+            "taxi"
+          ],
+          "correct_answer": "xe",
+          "explanation_vi": "车 (chē) nghĩa là xe."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“公共汽车” có nghĩa là gì?",
+          "options": [
+            "xe buýt",
+            "tàu điện ngầm",
+            "taxi",
+            "xe đạp"
+          ],
+          "correct_answer": "xe buýt",
+          "explanation_vi": "公共汽车 (gōnggòng qìchē) nghĩa là xe buýt."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“地铁” có nghĩa là gì?",
+          "options": [
+            "tàu điện ngầm",
+            "taxi",
+            "xe đạp",
+            "máy bay"
+          ],
+          "correct_answer": "tàu điện ngầm",
+          "explanation_vi": "地铁 (dìtiě) nghĩa là tàu điện ngầm."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“出租车” có nghĩa là gì?",
+          "options": [
+            "taxi",
+            "xe đạp",
+            "máy bay",
+            "tàu hỏa"
+          ],
+          "correct_answer": "taxi",
+          "explanation_vi": "出租车 (chūzūchē) nghĩa là taxi."
+        }
+      ]
+    },
+    {
+      "lesson_number": 13,
+      "title": "今天天气怎么样？Thời tiết hôm nay thế nào?",
+      "objective": "Miêu tả thời tiết và các mùa trong năm.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaning_vi": "thời tiết",
+          "word_type": "danh từ",
+          "example_hanzi": "今天天气很好。",
+          "example_pinyin": "Jīntiān tiānqì hěn hǎo.",
+          "example_meaning_vi": "Thời tiết hôm nay rất đẹp."
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaning_vi": "nóng",
+          "word_type": "tính từ",
+          "example_hanzi": "今天很热。",
+          "example_pinyin": "Jīntiān hěn rè.",
+          "example_meaning_vi": "Hôm nay rất nóng."
+        },
+        {
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "meaning_vi": "lạnh",
+          "word_type": "tính từ",
+          "example_hanzi": "冬天很冷。",
+          "example_pinyin": "Dōngtiān hěn lěng.",
+          "example_meaning_vi": "Mùa đông rất lạnh."
+        },
+        {
+          "hanzi": "晴",
+          "pinyin": "qíng",
+          "meaning_vi": "nắng, quang",
+          "word_type": "tính từ",
+          "example_hanzi": "今天是晴天。",
+          "example_pinyin": "Jīntiān shì qíngtiān.",
+          "example_meaning_vi": "Hôm nay trời nắng."
+        },
+        {
+          "hanzi": "阴",
+          "pinyin": "yīn",
+          "meaning_vi": "âm u",
+          "word_type": "tính từ",
+          "example_hanzi": "今天是阴天。",
+          "example_pinyin": "Jīntiān shì yīntiān.",
+          "example_meaning_vi": "Hôm nay trời âm u."
+        },
+        {
+          "hanzi": "下雨",
+          "pinyin": "xiàyǔ",
+          "meaning_vi": "mưa",
+          "word_type": "động từ",
+          "example_hanzi": "外面下雨了。",
+          "example_pinyin": "Wàimiàn xiàyǔ le.",
+          "example_meaning_vi": "Bên ngoài trời mưa rồi."
+        },
+        {
+          "hanzi": "下雪",
+          "pinyin": "xiàxuě",
+          "meaning_vi": "tuyết rơi",
+          "word_type": "động từ",
+          "example_hanzi": "冬天这里常常下雪。",
+          "example_pinyin": "Dōngtiān zhèlǐ chángcháng xiàxuě.",
+          "example_meaning_vi": "Mùa đông ở đây thường có tuyết."
+        },
+        {
+          "hanzi": "风",
+          "pinyin": "fēng",
+          "meaning_vi": "gió",
+          "word_type": "danh từ",
+          "example_hanzi": "今天风很大。",
+          "example_pinyin": "Jīntiān fēng hěn dà.",
+          "example_meaning_vi": "Hôm nay gió rất mạnh."
+        },
+        {
+          "hanzi": "春天",
+          "pinyin": "chūntiān",
+          "meaning_vi": "mùa xuân",
+          "word_type": "danh từ",
+          "example_hanzi": "春天天气很舒服。",
+          "example_pinyin": "Chūntiān tiānqì hěn shūfu.",
+          "example_meaning_vi": "Thời tiết mùa xuân rất dễ chịu."
+        },
+        {
+          "hanzi": "夏天",
+          "pinyin": "xiàtiān",
+          "meaning_vi": "mùa hè",
+          "word_type": "danh từ",
+          "example_hanzi": "夏天很热。",
+          "example_pinyin": "Xiàtiān hěn rè.",
+          "example_meaning_vi": "Mùa hè rất nóng."
+        },
+        {
+          "hanzi": "秋天",
+          "pinyin": "qiūtiān",
+          "meaning_vi": "mùa thu",
+          "word_type": "danh từ",
+          "example_hanzi": "我喜欢秋天。",
+          "example_pinyin": "Wǒ xǐhuan qiūtiān.",
+          "example_meaning_vi": "Tôi thích mùa thu."
+        },
+        {
+          "hanzi": "冬天",
+          "pinyin": "dōngtiān",
+          "meaning_vi": "mùa đông",
+          "word_type": "danh từ",
+          "example_hanzi": "冬天我喜欢喝热茶。",
+          "example_pinyin": "Dōngtiān wǒ xǐhuan hē rè chá.",
+          "example_meaning_vi": "Mùa đông tôi thích uống trà nóng."
+        },
+        {
+          "hanzi": "温度",
+          "pinyin": "wēndù",
+          "meaning_vi": "nhiệt độ",
+          "word_type": "danh từ",
+          "example_hanzi": "今天的温度很高。",
+          "example_pinyin": "Jīntiān de wēndù hěn gāo.",
+          "example_meaning_vi": "Nhiệt độ hôm nay rất cao."
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaning_vi": "thoải mái",
+          "word_type": "tính từ",
+          "example_hanzi": "今天不冷不热，很舒服。",
+          "example_pinyin": "Jīntiān bù lěng bú rè, hěn shūfu.",
+          "example_meaning_vi": "Hôm nay không lạnh không nóng, rất dễ chịu."
+        },
+        {
+          "hanzi": "觉得",
+          "pinyin": "juéde",
+          "meaning_vi": "cảm thấy, cho rằng",
+          "word_type": "động từ",
+          "example_hanzi": "我觉得今天有点儿冷。",
+          "example_pinyin": "Wǒ juéde jīntiān yǒudiǎnr lěng.",
+          "example_meaning_vi": "Tôi thấy hôm nay hơi lạnh."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Hỏi tình trạng với 怎么样",
+          "structure": "Danh từ + 怎么样？",
+          "explanation_vi": "怎么样 dùng để hỏi nhận xét hoặc tình trạng.",
+          "example_hanzi": "今天天气怎么样？",
+          "example_pinyin": "Jīntiān tiānqì zěnmeyàng?",
+          "example_meaning_vi": "Thời tiết hôm nay thế nào?"
+        },
+        {
+          "title": "Nêu cảm nhận với 觉得",
+          "structure": "Chủ ngữ + 觉得 + Mệnh đề",
+          "explanation_vi": "觉得 dùng để nêu cảm nhận hoặc ý kiến.",
+          "example_hanzi": "我觉得今天很冷。",
+          "example_pinyin": "Wǒ juéde jīntiān hěn lěng.",
+          "example_meaning_vi": "Tôi thấy hôm nay rất lạnh."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“天气” có nghĩa là gì?",
+          "options": [
+            "thời tiết",
+            "nóng",
+            "lạnh",
+            "nắng, quang"
+          ],
+          "correct_answer": "thời tiết",
+          "explanation_vi": "天气 (tiānqì) nghĩa là thời tiết."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“热” có nghĩa là gì?",
+          "options": [
+            "nóng",
+            "lạnh",
+            "nắng, quang",
+            "âm u"
+          ],
+          "correct_answer": "nóng",
+          "explanation_vi": "热 (rè) nghĩa là nóng."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“冷” có nghĩa là gì?",
+          "options": [
+            "lạnh",
+            "nắng, quang",
+            "âm u",
+            "mưa"
+          ],
+          "correct_answer": "lạnh",
+          "explanation_vi": "冷 (lěng) nghĩa là lạnh."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“晴” có nghĩa là gì?",
+          "options": [
+            "nắng, quang",
+            "âm u",
+            "mưa",
+            "tuyết rơi"
+          ],
+          "correct_answer": "nắng, quang",
+          "explanation_vi": "晴 (qíng) nghĩa là nắng, quang."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“阴” có nghĩa là gì?",
+          "options": [
+            "âm u",
+            "mưa",
+            "tuyết rơi",
+            "gió"
+          ],
+          "correct_answer": "âm u",
+          "explanation_vi": "阴 (yīn) nghĩa là âm u."
+        }
+      ]
+    },
+    {
+      "lesson_number": 14,
+      "title": "你身体怎么样？Sức khỏe bạn thế nào?",
+      "objective": "Nói về cơ thể, sức khỏe và đi khám bệnh.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "身体",
+          "pinyin": "shēntǐ",
+          "meaning_vi": "cơ thể, sức khỏe",
+          "word_type": "danh từ",
+          "example_hanzi": "我身体很好。",
+          "example_pinyin": "Wǒ shēntǐ hěn hǎo.",
+          "example_meaning_vi": "Sức khỏe của tôi rất tốt."
+        },
+        {
+          "hanzi": "头",
+          "pinyin": "tóu",
+          "meaning_vi": "đầu",
+          "word_type": "danh từ",
+          "example_hanzi": "我头有点儿疼。",
+          "example_pinyin": "Wǒ tóu yǒudiǎnr téng.",
+          "example_meaning_vi": "Đầu tôi hơi đau."
+        },
+        {
+          "hanzi": "眼睛",
+          "pinyin": "yǎnjing",
+          "meaning_vi": "mắt",
+          "word_type": "danh từ",
+          "example_hanzi": "我的眼睛很累。",
+          "example_pinyin": "Wǒ de yǎnjing hěn lèi.",
+          "example_meaning_vi": "Mắt tôi rất mỏi."
+        },
+        {
+          "hanzi": "鼻子",
+          "pinyin": "bízi",
+          "meaning_vi": "mũi",
+          "word_type": "danh từ",
+          "example_hanzi": "我的鼻子不舒服。",
+          "example_pinyin": "Wǒ de bízi bù shūfu.",
+          "example_meaning_vi": "Mũi tôi không thoải mái."
+        },
+        {
+          "hanzi": "嘴",
+          "pinyin": "zuǐ",
+          "meaning_vi": "miệng",
+          "word_type": "danh từ",
+          "example_hanzi": "请张开嘴。",
+          "example_pinyin": "Qǐng zhāngkāi zuǐ.",
+          "example_meaning_vi": "Xin hãy mở miệng."
+        },
+        {
+          "hanzi": "手",
+          "pinyin": "shǒu",
+          "meaning_vi": "tay",
+          "word_type": "danh từ",
+          "example_hanzi": "请洗手。",
+          "example_pinyin": "Qǐng xǐ shǒu.",
+          "example_meaning_vi": "Hãy rửa tay."
+        },
+        {
+          "hanzi": "脚",
+          "pinyin": "jiǎo",
+          "meaning_vi": "chân",
+          "word_type": "danh từ",
+          "example_hanzi": "我的脚有点儿疼。",
+          "example_pinyin": "Wǒ de jiǎo yǒudiǎnr téng.",
+          "example_meaning_vi": "Chân tôi hơi đau."
+        },
+        {
+          "hanzi": "疼",
+          "pinyin": "téng",
+          "meaning_vi": "đau",
+          "word_type": "tính từ",
+          "example_hanzi": "我今天头疼。",
+          "example_pinyin": "Wǒ jīntiān tóuténg.",
+          "example_meaning_vi": "Hôm nay tôi đau đầu."
+        },
+        {
+          "hanzi": "病",
+          "pinyin": "bìng",
+          "meaning_vi": "bệnh",
+          "word_type": "danh từ",
+          "example_hanzi": "他的病好多了。",
+          "example_pinyin": "Tā de bìng hǎo duō le.",
+          "example_meaning_vi": "Bệnh của anh ấy đã đỡ nhiều."
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaning_vi": "bệnh viện",
+          "word_type": "danh từ",
+          "example_hanzi": "我去医院看医生。",
+          "example_pinyin": "Wǒ qù yīyuàn kàn yīshēng.",
+          "example_meaning_vi": "Tôi đến bệnh viện khám bác sĩ."
+        },
+        {
+          "hanzi": "医生",
+          "pinyin": "yīshēng",
+          "meaning_vi": "bác sĩ",
+          "word_type": "danh từ",
+          "example_hanzi": "她是一名医生。",
+          "example_pinyin": "Tā shì yì míng yīshēng.",
+          "example_meaning_vi": "Cô ấy là một bác sĩ."
+        },
+        {
+          "hanzi": "药",
+          "pinyin": "yào",
+          "meaning_vi": "thuốc",
+          "word_type": "danh từ",
+          "example_hanzi": "我每天吃药。",
+          "example_pinyin": "Wǒ měitiān chī yào.",
+          "example_meaning_vi": "Tôi uống thuốc mỗi ngày."
+        },
+        {
+          "hanzi": "累",
+          "pinyin": "lèi",
+          "meaning_vi": "mệt",
+          "word_type": "tính từ",
+          "example_hanzi": "今天工作很多，我很累。",
+          "example_pinyin": "Jīntiān gōngzuò hěn duō, wǒ hěn lèi.",
+          "example_meaning_vi": "Hôm nay công việc nhiều, tôi rất mệt."
+        },
+        {
+          "hanzi": "生病",
+          "pinyin": "shēngbìng",
+          "meaning_vi": "bị bệnh",
+          "word_type": "động từ",
+          "example_hanzi": "他昨天生病了。",
+          "example_pinyin": "Tā zuótiān shēngbìng le.",
+          "example_meaning_vi": "Hôm qua anh ấy bị ốm."
+        },
+        {
+          "hanzi": "健康",
+          "pinyin": "jiànkāng",
+          "meaning_vi": "khỏe mạnh",
+          "word_type": "tính từ",
+          "example_hanzi": "运动对身体健康很好。",
+          "example_pinyin": "Yùndòng duì shēntǐ jiànkāng hěn hǎo.",
+          "example_meaning_vi": "Vận động rất tốt cho sức khỏe."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Nói bộ phận bị đau",
+          "structure": "Bộ phận cơ thể + 疼",
+          "explanation_vi": "Dùng 疼 sau bộ phận cơ thể để nói bị đau.",
+          "example_hanzi": "我头疼。",
+          "example_pinyin": "Wǒ tóu téng.",
+          "example_meaning_vi": "Tôi đau đầu."
+        },
+        {
+          "title": "Nói trạng thái sức khỏe",
+          "structure": "Chủ ngữ + 很 + Tính từ",
+          "explanation_vi": "Tính từ có thể miêu tả trạng thái sức khỏe.",
+          "example_hanzi": "我今天很累。",
+          "example_pinyin": "Wǒ jīntiān hěn lèi.",
+          "example_meaning_vi": "Hôm nay tôi rất mệt."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“身体” có nghĩa là gì?",
+          "options": [
+            "cơ thể, sức khỏe",
+            "đầu",
+            "mắt",
+            "mũi"
+          ],
+          "correct_answer": "cơ thể, sức khỏe",
+          "explanation_vi": "身体 (shēntǐ) nghĩa là cơ thể, sức khỏe."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“头” có nghĩa là gì?",
+          "options": [
+            "đầu",
+            "mắt",
+            "mũi",
+            "miệng"
+          ],
+          "correct_answer": "đầu",
+          "explanation_vi": "头 (tóu) nghĩa là đầu."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“眼睛” có nghĩa là gì?",
+          "options": [
+            "mắt",
+            "mũi",
+            "miệng",
+            "tay"
+          ],
+          "correct_answer": "mắt",
+          "explanation_vi": "眼睛 (yǎnjing) nghĩa là mắt."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“鼻子” có nghĩa là gì?",
+          "options": [
+            "mũi",
+            "miệng",
+            "tay",
+            "chân"
+          ],
+          "correct_answer": "mũi",
+          "explanation_vi": "鼻子 (bízi) nghĩa là mũi."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“嘴” có nghĩa là gì?",
+          "options": [
+            "miệng",
+            "tay",
+            "chân",
+            "đau"
+          ],
+          "correct_answer": "miệng",
+          "explanation_vi": "嘴 (zuǐ) nghĩa là miệng."
+        }
+      ]
+    },
+    {
+      "lesson_number": 15,
+      "title": "周末你喜欢做什么？Cuối tuần bạn thích làm gì?",
+      "objective": "Nói về sở thích, thể thao và hoạt động giải trí.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "运动",
+          "pinyin": "yùndòng",
+          "meaning_vi": "thể thao, vận động",
+          "word_type": "danh từ/động từ",
+          "example_hanzi": "我每天做运动。",
+          "example_pinyin": "Wǒ měitiān zuò yùndòng.",
+          "example_meaning_vi": "Tôi tập thể dục mỗi ngày."
+        },
+        {
+          "hanzi": "跑步",
+          "pinyin": "pǎobù",
+          "meaning_vi": "chạy bộ",
+          "word_type": "động từ",
+          "example_hanzi": "我早上喜欢跑步。",
+          "example_pinyin": "Wǒ zǎoshang xǐhuan pǎobù.",
+          "example_meaning_vi": "Tôi thích chạy bộ vào buổi sáng."
+        },
+        {
+          "hanzi": "游泳",
+          "pinyin": "yóuyǒng",
+          "meaning_vi": "bơi",
+          "word_type": "động từ",
+          "example_hanzi": "夏天我喜欢游泳。",
+          "example_pinyin": "Xiàtiān wǒ xǐhuan yóuyǒng.",
+          "example_meaning_vi": "Mùa hè tôi thích bơi."
+        },
+        {
+          "hanzi": "打球",
+          "pinyin": "dǎqiú",
+          "meaning_vi": "chơi bóng",
+          "word_type": "động từ",
+          "example_hanzi": "周末我们一起打球。",
+          "example_pinyin": "Zhōumò wǒmen yìqǐ dǎqiú.",
+          "example_meaning_vi": "Cuối tuần chúng tôi cùng chơi bóng."
+        },
+        {
+          "hanzi": "踢足球",
+          "pinyin": "tī zúqiú",
+          "meaning_vi": "đá bóng",
+          "word_type": "động từ",
+          "example_hanzi": "弟弟喜欢踢足球。",
+          "example_pinyin": "Dìdi xǐhuan tī zúqiú.",
+          "example_meaning_vi": "Em trai tôi thích đá bóng."
+        },
+        {
+          "hanzi": "唱歌",
+          "pinyin": "chànggē",
+          "meaning_vi": "hát",
+          "word_type": "động từ",
+          "example_hanzi": "她唱歌很好听。",
+          "example_pinyin": "Tā chànggē hěn hǎotīng.",
+          "example_meaning_vi": "Cô ấy hát rất hay."
+        },
+        {
+          "hanzi": "跳舞",
+          "pinyin": "tiàowǔ",
+          "meaning_vi": "nhảy, khiêu vũ",
+          "word_type": "động từ",
+          "example_hanzi": "我姐姐会跳舞。",
+          "example_pinyin": "Wǒ jiějie huì tiàowǔ.",
+          "example_meaning_vi": "Chị gái tôi biết nhảy."
+        },
+        {
+          "hanzi": "音乐",
+          "pinyin": "yīnyuè",
+          "meaning_vi": "âm nhạc",
+          "word_type": "danh từ",
+          "example_hanzi": "我喜欢听音乐。",
+          "example_pinyin": "Wǒ xǐhuan tīng yīnyuè.",
+          "example_meaning_vi": "Tôi thích nghe nhạc."
+        },
+        {
+          "hanzi": "电影",
+          "pinyin": "diànyǐng",
+          "meaning_vi": "phim",
+          "word_type": "danh từ",
+          "example_hanzi": "晚上我们看电影。",
+          "example_pinyin": "Wǎnshang wǒmen kàn diànyǐng.",
+          "example_meaning_vi": "Buổi tối chúng tôi xem phim."
+        },
+        {
+          "hanzi": "电视",
+          "pinyin": "diànshì",
+          "meaning_vi": "truyền hình",
+          "word_type": "danh từ",
+          "example_hanzi": "我爸爸晚上看电视。",
+          "example_pinyin": "Wǒ bàba wǎnshang kàn diànshì.",
+          "example_meaning_vi": "Bố tôi xem TV vào buổi tối."
+        },
+        {
+          "hanzi": "游戏",
+          "pinyin": "yóuxì",
+          "meaning_vi": "trò chơi",
+          "word_type": "danh từ",
+          "example_hanzi": "孩子们喜欢玩游戏。",
+          "example_pinyin": "Háizimen xǐhuan wán yóuxì.",
+          "example_meaning_vi": "Trẻ em thích chơi trò chơi."
+        },
+        {
+          "hanzi": "照片",
+          "pinyin": "zhàopiàn",
+          "meaning_vi": "ảnh",
+          "word_type": "danh từ",
+          "example_hanzi": "这是我的照片。",
+          "example_pinyin": "Zhè shì wǒ de zhàopiàn.",
+          "example_meaning_vi": "Đây là ảnh của tôi."
+        },
+        {
+          "hanzi": "旅游",
+          "pinyin": "lǚyóu",
+          "meaning_vi": "du lịch",
+          "word_type": "động từ",
+          "example_hanzi": "我喜欢去中国旅游。",
+          "example_pinyin": "Wǒ xǐhuan qù Zhōngguó lǚyóu.",
+          "example_meaning_vi": "Tôi thích đi du lịch Trung Quốc."
+        },
+        {
+          "hanzi": "爱好",
+          "pinyin": "àihào",
+          "meaning_vi": "sở thích",
+          "word_type": "danh từ",
+          "example_hanzi": "我的爱好是听音乐。",
+          "example_pinyin": "Wǒ de àihào shì tīng yīnyuè.",
+          "example_meaning_vi": "Sở thích của tôi là nghe nhạc."
+        },
+        {
+          "hanzi": "周末",
+          "pinyin": "zhōumò",
+          "meaning_vi": "cuối tuần",
+          "word_type": "danh từ",
+          "example_hanzi": "周末我常常和朋友见面。",
+          "example_pinyin": "Zhōumò wǒ chángcháng hé péngyou jiànmiàn.",
+          "example_meaning_vi": "Cuối tuần tôi thường gặp bạn bè."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Hỏi sở thích",
+          "structure": "喜欢 + 做什么？",
+          "explanation_vi": "做什么 dùng để hỏi người khác thích làm hoạt động gì.",
+          "example_hanzi": "周末你喜欢做什么？",
+          "example_pinyin": "Zhōumò nǐ xǐhuan zuò shénme?",
+          "example_meaning_vi": "Cuối tuần bạn thích làm gì?"
+        },
+        {
+          "title": "Nói sở thích",
+          "structure": "主语 + 喜欢 + 活动",
+          "explanation_vi": "喜欢 đứng trước hoạt động yêu thích.",
+          "example_hanzi": "我喜欢游泳。",
+          "example_pinyin": "Wǒ xǐhuan yóuyǒng.",
+          "example_meaning_vi": "Tôi thích bơi."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“运动” có nghĩa là gì?",
+          "options": [
+            "thể thao, vận động",
+            "chạy bộ",
+            "bơi",
+            "chơi bóng"
+          ],
+          "correct_answer": "thể thao, vận động",
+          "explanation_vi": "运动 (yùndòng) nghĩa là thể thao, vận động."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“跑步” có nghĩa là gì?",
+          "options": [
+            "chạy bộ",
+            "bơi",
+            "chơi bóng",
+            "đá bóng"
+          ],
+          "correct_answer": "chạy bộ",
+          "explanation_vi": "跑步 (pǎobù) nghĩa là chạy bộ."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“游泳” có nghĩa là gì?",
+          "options": [
+            "bơi",
+            "chơi bóng",
+            "đá bóng",
+            "hát"
+          ],
+          "correct_answer": "bơi",
+          "explanation_vi": "游泳 (yóuyǒng) nghĩa là bơi."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“打球” có nghĩa là gì?",
+          "options": [
+            "chơi bóng",
+            "đá bóng",
+            "hát",
+            "nhảy, khiêu vũ"
+          ],
+          "correct_answer": "chơi bóng",
+          "explanation_vi": "打球 (dǎqiú) nghĩa là chơi bóng."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“踢足球” có nghĩa là gì?",
+          "options": [
+            "đá bóng",
+            "hát",
+            "nhảy, khiêu vũ",
+            "âm nhạc"
+          ],
+          "correct_answer": "đá bóng",
+          "explanation_vi": "踢足球 (tī zúqiú) nghĩa là đá bóng."
+        }
+      ]
+    },
+    {
+      "lesson_number": 16,
+      "title": "我在公司工作。Tôi làm việc ở công ty.",
+      "objective": "Giao tiếp cơ bản trong môi trường công việc.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "工作",
+          "pinyin": "gōngzuò",
+          "meaning_vi": "làm việc, công việc",
+          "word_type": "động từ/danh từ",
+          "example_hanzi": "我在公司工作。",
+          "example_pinyin": "Wǒ zài gōngsī gōngzuò.",
+          "example_meaning_vi": "Tôi làm việc ở công ty."
+        },
+        {
+          "hanzi": "公司",
+          "pinyin": "gōngsī",
+          "meaning_vi": "công ty",
+          "word_type": "danh từ",
+          "example_hanzi": "我的公司在市中心。",
+          "example_pinyin": "Wǒ de gōngsī zài shì zhōngxīn.",
+          "example_meaning_vi": "Công ty của tôi ở trung tâm thành phố."
+        },
+        {
+          "hanzi": "办公室",
+          "pinyin": "bàngōngshì",
+          "meaning_vi": "văn phòng",
+          "word_type": "danh từ",
+          "example_hanzi": "经理在办公室。",
+          "example_pinyin": "Jīnglǐ zài bàngōngshì.",
+          "example_meaning_vi": "Quản lý ở trong văn phòng."
+        },
+        {
+          "hanzi": "同事",
+          "pinyin": "tóngshì",
+          "meaning_vi": "đồng nghiệp",
+          "word_type": "danh từ",
+          "example_hanzi": "他是我的同事。",
+          "example_pinyin": "Tā shì wǒ de tóngshì.",
+          "example_meaning_vi": "Anh ấy là đồng nghiệp của tôi."
+        },
+        {
+          "hanzi": "经理",
+          "pinyin": "jīnglǐ",
+          "meaning_vi": "quản lý",
+          "word_type": "danh từ",
+          "example_hanzi": "我们的经理很忙。",
+          "example_pinyin": "Wǒmen de jīnglǐ hěn máng.",
+          "example_meaning_vi": "Quản lý của chúng tôi rất bận."
+        },
+        {
+          "hanzi": "老板",
+          "pinyin": "lǎobǎn",
+          "meaning_vi": "ông chủ",
+          "word_type": "danh từ",
+          "example_hanzi": "老板今天不在公司。",
+          "example_pinyin": "Lǎobǎn jīntiān bú zài gōngsī.",
+          "example_meaning_vi": "Hôm nay ông chủ không ở công ty."
+        },
+        {
+          "hanzi": "客户",
+          "pinyin": "kèhù",
+          "meaning_vi": "khách hàng",
+          "word_type": "danh từ",
+          "example_hanzi": "我下午要见客户。",
+          "example_pinyin": "Wǒ xiàwǔ yào jiàn kèhù.",
+          "example_meaning_vi": "Chiều nay tôi phải gặp khách hàng."
+        },
+        {
+          "hanzi": "会议",
+          "pinyin": "huìyì",
+          "meaning_vi": "cuộc họp",
+          "word_type": "danh từ",
+          "example_hanzi": "我们上午有一个会议。",
+          "example_pinyin": "Wǒmen shàngwǔ yǒu yí ge huìyì.",
+          "example_meaning_vi": "Buổi sáng chúng tôi có một cuộc họp."
+        },
+        {
+          "hanzi": "文件",
+          "pinyin": "wénjiàn",
+          "meaning_vi": "tài liệu",
+          "word_type": "danh từ",
+          "example_hanzi": "请看这个文件。",
+          "example_pinyin": "Qǐng kàn zhège wénjiàn.",
+          "example_meaning_vi": "Hãy xem tài liệu này."
+        },
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning_vi": "điện thoại",
+          "word_type": "danh từ",
+          "example_hanzi": "我给客户打电话。",
+          "example_pinyin": "Wǒ gěi kèhù dǎ diànhuà.",
+          "example_meaning_vi": "Tôi gọi điện cho khách hàng."
+        },
+        {
+          "hanzi": "邮件",
+          "pinyin": "yóujiàn",
+          "meaning_vi": "email, thư",
+          "word_type": "danh từ",
+          "example_hanzi": "我给经理发邮件。",
+          "example_pinyin": "Wǒ gěi jīnglǐ fā yóujiàn.",
+          "example_meaning_vi": "Tôi gửi email cho quản lý."
+        },
+        {
+          "hanzi": "忙",
+          "pinyin": "máng",
+          "meaning_vi": "bận",
+          "word_type": "tính từ",
+          "example_hanzi": "我今天很忙。",
+          "example_pinyin": "Wǒ jīntiān hěn máng.",
+          "example_meaning_vi": "Hôm nay tôi rất bận."
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaning_vi": "bắt đầu",
+          "word_type": "động từ",
+          "example_hanzi": "会议九点开始。",
+          "example_pinyin": "Huìyì jiǔ diǎn kāishǐ.",
+          "example_meaning_vi": "Cuộc họp bắt đầu lúc 9 giờ."
+        },
+        {
+          "hanzi": "结束",
+          "pinyin": "jiéshù",
+          "meaning_vi": "kết thúc",
+          "word_type": "động từ",
+          "example_hanzi": "会议十一点结束。",
+          "example_pinyin": "Huìyì shíyī diǎn jiéshù.",
+          "example_meaning_vi": "Cuộc họp kết thúc lúc 11 giờ."
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaning_vi": "giúp đỡ",
+          "word_type": "động từ",
+          "example_hanzi": "谢谢你的帮助。",
+          "example_pinyin": "Xièxie nǐ de bāngzhù.",
+          "example_meaning_vi": "Cảm ơn sự giúp đỡ của bạn."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Nơi làm việc với 在",
+          "structure": "Chủ ngữ + 在 + Nơi chốn + 工作",
+          "explanation_vi": "在 có thể đứng trước nơi chốn để nói nơi làm việc.",
+          "example_hanzi": "我在公司工作。",
+          "example_pinyin": "Wǒ zài gōngsī gōngzuò.",
+          "example_meaning_vi": "Tôi làm việc ở công ty."
+        },
+        {
+          "title": "Bắt đầu/kết thúc",
+          "structure": "开始/结束 + Danh từ hoặc Động từ",
+          "explanation_vi": "开始 và 结束 diễn tả thời điểm hoạt động bắt đầu hoặc kết thúc.",
+          "example_hanzi": "会议开始了。",
+          "example_pinyin": "Huìyì kāishǐ le.",
+          "example_meaning_vi": "Cuộc họp bắt đầu rồi."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“工作” có nghĩa là gì?",
+          "options": [
+            "làm việc, công việc",
+            "công ty",
+            "văn phòng",
+            "đồng nghiệp"
+          ],
+          "correct_answer": "làm việc, công việc",
+          "explanation_vi": "工作 (gōngzuò) nghĩa là làm việc, công việc."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“公司” có nghĩa là gì?",
+          "options": [
+            "công ty",
+            "văn phòng",
+            "đồng nghiệp",
+            "quản lý"
+          ],
+          "correct_answer": "công ty",
+          "explanation_vi": "公司 (gōngsī) nghĩa là công ty."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“办公室” có nghĩa là gì?",
+          "options": [
+            "văn phòng",
+            "đồng nghiệp",
+            "quản lý",
+            "ông chủ"
+          ],
+          "correct_answer": "văn phòng",
+          "explanation_vi": "办公室 (bàngōngshì) nghĩa là văn phòng."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“同事” có nghĩa là gì?",
+          "options": [
+            "đồng nghiệp",
+            "quản lý",
+            "ông chủ",
+            "khách hàng"
+          ],
+          "correct_answer": "đồng nghiệp",
+          "explanation_vi": "同事 (tóngshì) nghĩa là đồng nghiệp."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“经理” có nghĩa là gì?",
+          "options": [
+            "quản lý",
+            "ông chủ",
+            "khách hàng",
+            "cuộc họp"
+          ],
+          "correct_answer": "quản lý",
+          "explanation_vi": "经理 (jīnglǐ) nghĩa là quản lý."
+        }
+      ]
+    },
+    {
+      "lesson_number": 17,
+      "title": "我住在这里。Tôi sống ở đây.",
+      "objective": "Mô tả nhà ở, phòng và đồ dùng trong nhà.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "房子",
+          "pinyin": "fángzi",
+          "meaning_vi": "nhà",
+          "word_type": "danh từ",
+          "example_hanzi": "这是我的房子。",
+          "example_pinyin": "Zhè shì wǒ de fángzi.",
+          "example_meaning_vi": "Đây là nhà của tôi."
+        },
+        {
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "meaning_vi": "phòng",
+          "word_type": "danh từ",
+          "example_hanzi": "我的房间很干净。",
+          "example_pinyin": "Wǒ de fángjiān hěn gānjìng.",
+          "example_meaning_vi": "Phòng của tôi rất sạch."
+        },
+        {
+          "hanzi": "客厅",
+          "pinyin": "kètīng",
+          "meaning_vi": "phòng khách",
+          "word_type": "danh từ",
+          "example_hanzi": "我们在客厅看电视。",
+          "example_pinyin": "Wǒmen zài kètīng kàn diànshì.",
+          "example_meaning_vi": "Chúng tôi xem TV ở phòng khách."
+        },
+        {
+          "hanzi": "厨房",
+          "pinyin": "chúfáng",
+          "meaning_vi": "nhà bếp",
+          "word_type": "danh từ",
+          "example_hanzi": "妈妈在厨房做饭。",
+          "example_pinyin": "Māma zài chúfáng zuòfàn.",
+          "example_meaning_vi": "Mẹ đang nấu cơm trong bếp."
+        },
+        {
+          "hanzi": "卫生间",
+          "pinyin": "wèishēngjiān",
+          "meaning_vi": "nhà vệ sinh",
+          "word_type": "danh từ",
+          "example_hanzi": "卫生间在右边。",
+          "example_pinyin": "Wèishēngjiān zài yòubian.",
+          "example_meaning_vi": "Nhà vệ sinh ở bên phải."
+        },
+        {
+          "hanzi": "床",
+          "pinyin": "chuáng",
+          "meaning_vi": "giường",
+          "word_type": "danh từ",
+          "example_hanzi": "我的书在床上。",
+          "example_pinyin": "Wǒ de shū zài chuáng shàng.",
+          "example_meaning_vi": "Sách của tôi ở trên giường."
+        },
+        {
+          "hanzi": "门",
+          "pinyin": "mén",
+          "meaning_vi": "cửa",
+          "word_type": "danh từ",
+          "example_hanzi": "请把门打开。",
+          "example_pinyin": "Qǐng bǎ mén dǎkāi.",
+          "example_meaning_vi": "Hãy mở cửa ra."
+        },
+        {
+          "hanzi": "窗户",
+          "pinyin": "chuānghu",
+          "meaning_vi": "cửa sổ",
+          "word_type": "danh từ",
+          "example_hanzi": "请打开窗户。",
+          "example_pinyin": "Qǐng dǎkāi chuānghu.",
+          "example_meaning_vi": "Hãy mở cửa sổ."
+        },
+        {
+          "hanzi": "冰箱",
+          "pinyin": "bīngxiāng",
+          "meaning_vi": "tủ lạnh",
+          "word_type": "danh từ",
+          "example_hanzi": "牛奶在冰箱里。",
+          "example_pinyin": "Niúnǎi zài bīngxiāng lǐ.",
+          "example_meaning_vi": "Sữa ở trong tủ lạnh."
+        },
+        {
+          "hanzi": "电视机",
+          "pinyin": "diànshìjī",
+          "meaning_vi": "tivi",
+          "word_type": "danh từ",
+          "example_hanzi": "客厅里有一台电视机。",
+          "example_pinyin": "Kètīng lǐ yǒu yì tái diànshìjī.",
+          "example_meaning_vi": "Trong phòng khách có một chiếc TV."
+        },
+        {
+          "hanzi": "空调",
+          "pinyin": "kōngtiáo",
+          "meaning_vi": "điều hòa",
+          "word_type": "danh từ",
+          "example_hanzi": "天气很热，请开空调。",
+          "example_pinyin": "Tiānqì hěn rè, qǐng kāi kōngtiáo.",
+          "example_meaning_vi": "Trời rất nóng, hãy bật điều hòa."
+        },
+        {
+          "hanzi": "住",
+          "pinyin": "zhù",
+          "meaning_vi": "sống, ở",
+          "word_type": "động từ",
+          "example_hanzi": "我住在河内。",
+          "example_pinyin": "Wǒ zhù zài Hénèi.",
+          "example_meaning_vi": "Tôi sống ở Hà Nội."
+        },
+        {
+          "hanzi": "打开",
+          "pinyin": "dǎkāi",
+          "meaning_vi": "mở",
+          "word_type": "động từ",
+          "example_hanzi": "请打开电脑。",
+          "example_pinyin": "Qǐng dǎkāi diànnǎo.",
+          "example_meaning_vi": "Hãy bật máy tính."
+        },
+        {
+          "hanzi": "关",
+          "pinyin": "guān",
+          "meaning_vi": "đóng, tắt",
+          "word_type": "động từ",
+          "example_hanzi": "离开以前请关灯。",
+          "example_pinyin": "Líkāi yǐqián qǐng guān dēng.",
+          "example_meaning_vi": "Trước khi rời đi hãy tắt đèn."
+        },
+        {
+          "hanzi": "干净",
+          "pinyin": "gānjìng",
+          "meaning_vi": "sạch sẽ",
+          "word_type": "tính từ",
+          "example_hanzi": "这个房间很干净。",
+          "example_pinyin": "Zhège fángjiān hěn gānjìng.",
+          "example_meaning_vi": "Căn phòng này rất sạch."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Nói nơi ở",
+          "structure": "住在 + Nơi chốn",
+          "explanation_vi": "住在 dùng để nói sống hoặc ở tại đâu.",
+          "example_hanzi": "我住在这里。",
+          "example_pinyin": "Wǒ zhù zài zhèlǐ.",
+          "example_meaning_vi": "Tôi sống ở đây."
+        },
+        {
+          "title": "Mệnh lệnh lịch sự",
+          "structure": "请 + Động từ + Tân ngữ",
+          "explanation_vi": "请 đặt trước động từ giúp câu yêu cầu lịch sự hơn.",
+          "example_hanzi": "请打开门。",
+          "example_pinyin": "Qǐng dǎkāi mén.",
+          "example_meaning_vi": "Xin hãy mở cửa."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“房子” có nghĩa là gì?",
+          "options": [
+            "nhà",
+            "phòng",
+            "phòng khách",
+            "nhà bếp"
+          ],
+          "correct_answer": "nhà",
+          "explanation_vi": "房子 (fángzi) nghĩa là nhà."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“房间” có nghĩa là gì?",
+          "options": [
+            "phòng",
+            "phòng khách",
+            "nhà bếp",
+            "nhà vệ sinh"
+          ],
+          "correct_answer": "phòng",
+          "explanation_vi": "房间 (fángjiān) nghĩa là phòng."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“客厅” có nghĩa là gì?",
+          "options": [
+            "phòng khách",
+            "nhà bếp",
+            "nhà vệ sinh",
+            "giường"
+          ],
+          "correct_answer": "phòng khách",
+          "explanation_vi": "客厅 (kètīng) nghĩa là phòng khách."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“厨房” có nghĩa là gì?",
+          "options": [
+            "nhà bếp",
+            "nhà vệ sinh",
+            "giường",
+            "cửa"
+          ],
+          "correct_answer": "nhà bếp",
+          "explanation_vi": "厨房 (chúfáng) nghĩa là nhà bếp."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“卫生间” có nghĩa là gì?",
+          "options": [
+            "nhà vệ sinh",
+            "giường",
+            "cửa",
+            "cửa sổ"
+          ],
+          "correct_answer": "nhà vệ sinh",
+          "explanation_vi": "卫生间 (wèishēngjiān) nghĩa là nhà vệ sinh."
+        }
+      ]
+    },
+    {
+      "lesson_number": 18,
+      "title": "我给你打电话。Tôi gọi điện cho bạn.",
+      "objective": "Gọi điện, nhắn tin và liên lạc hằng ngày.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "meaning_vi": "điện thoại di động",
+          "word_type": "danh từ",
+          "example_hanzi": "这是我的手机。",
+          "example_pinyin": "Zhè shì wǒ de shǒujī.",
+          "example_meaning_vi": "Đây là điện thoại của tôi."
+        },
+        {
+          "hanzi": "号码",
+          "pinyin": "hàomǎ",
+          "meaning_vi": "số, số điện thoại",
+          "word_type": "danh từ",
+          "example_hanzi": "你的手机号码是多少？",
+          "example_pinyin": "Nǐ de shǒujī hàomǎ shì duōshao?",
+          "example_meaning_vi": "Số điện thoại của bạn là bao nhiêu?"
+        },
+        {
+          "hanzi": "微信",
+          "pinyin": "Wēixìn",
+          "meaning_vi": "WeChat",
+          "word_type": "danh từ",
+          "example_hanzi": "我们加微信吧。",
+          "example_pinyin": "Wǒmen jiā Wēixìn ba.",
+          "example_meaning_vi": "Chúng ta kết bạn WeChat nhé."
+        },
+        {
+          "hanzi": "消息",
+          "pinyin": "xiāoxi",
+          "meaning_vi": "tin nhắn, tin tức",
+          "word_type": "danh từ",
+          "example_hanzi": "我收到你的消息了。",
+          "example_pinyin": "Wǒ shōudào nǐ de xiāoxi le.",
+          "example_meaning_vi": "Tôi đã nhận được tin nhắn của bạn."
+        },
+        {
+          "hanzi": "聊天",
+          "pinyin": "liáotiān",
+          "meaning_vi": "trò chuyện",
+          "word_type": "động từ",
+          "example_hanzi": "晚上我们一起聊天。",
+          "example_pinyin": "Wǎnshang wǒmen yìqǐ liáotiān.",
+          "example_meaning_vi": "Buổi tối chúng ta cùng trò chuyện."
+        },
+        {
+          "hanzi": "给",
+          "pinyin": "gěi",
+          "meaning_vi": "cho, với",
+          "word_type": "giới từ/động từ",
+          "example_hanzi": "我给你一本书。",
+          "example_pinyin": "Wǒ gěi nǐ yì běn shū.",
+          "example_meaning_vi": "Tôi đưa cho bạn một quyển sách."
+        },
+        {
+          "hanzi": "打电话",
+          "pinyin": "dǎ diànhuà",
+          "meaning_vi": "gọi điện",
+          "word_type": "động từ",
+          "example_hanzi": "我晚上给妈妈打电话。",
+          "example_pinyin": "Wǒ wǎnshang gěi māma dǎ diànhuà.",
+          "example_meaning_vi": "Buổi tối tôi gọi điện cho mẹ."
+        },
+        {
+          "hanzi": "接",
+          "pinyin": "jiē",
+          "meaning_vi": "nhận, nghe máy",
+          "word_type": "động từ",
+          "example_hanzi": "我现在不能接电话。",
+          "example_pinyin": "Wǒ xiànzài bù néng jiē diànhuà.",
+          "example_meaning_vi": "Bây giờ tôi không thể nghe điện thoại."
+        },
+        {
+          "hanzi": "等",
+          "pinyin": "děng",
+          "meaning_vi": "đợi",
+          "word_type": "động từ",
+          "example_hanzi": "请等我五分钟。",
+          "example_pinyin": "Qǐng děng wǒ wǔ fēnzhōng.",
+          "example_meaning_vi": "Hãy đợi tôi 5 phút."
+        },
+        {
+          "hanzi": "告诉",
+          "pinyin": "gàosu",
+          "meaning_vi": "nói cho biết",
+          "word_type": "động từ",
+          "example_hanzi": "请告诉我你的名字。",
+          "example_pinyin": "Qǐng gàosu wǒ nǐ de míngzi.",
+          "example_meaning_vi": "Hãy cho tôi biết tên của bạn."
+        },
+        {
+          "hanzi": "问",
+          "pinyin": "wèn",
+          "meaning_vi": "hỏi",
+          "word_type": "động từ",
+          "example_hanzi": "我想问一个问题。",
+          "example_pinyin": "Wǒ xiǎng wèn yí ge wèntí.",
+          "example_meaning_vi": "Tôi muốn hỏi một câu."
+        },
+        {
+          "hanzi": "发",
+          "pinyin": "fā",
+          "meaning_vi": "gửi, phát",
+          "word_type": "động từ",
+          "example_hanzi": "我给你发消息。",
+          "example_pinyin": "Wǒ gěi nǐ fā xiāoxi.",
+          "example_meaning_vi": "Tôi gửi tin nhắn cho bạn."
+        },
+        {
+          "hanzi": "收到",
+          "pinyin": "shōudào",
+          "meaning_vi": "nhận được",
+          "word_type": "động từ",
+          "example_hanzi": "我已经收到邮件了。",
+          "example_pinyin": "Wǒ yǐjīng shōudào yóujiàn le.",
+          "example_meaning_vi": "Tôi đã nhận được email rồi."
+        },
+        {
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaning_vi": "liên hệ",
+          "word_type": "động từ",
+          "example_hanzi": "有问题可以联系我。",
+          "example_pinyin": "Yǒu wèntí kěyǐ liánxì wǒ.",
+          "example_meaning_vi": "Có vấn đề thì có thể liên hệ tôi."
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaning_vi": "thuận tiện",
+          "word_type": "tính từ",
+          "example_hanzi": "坐地铁很方便。",
+          "example_pinyin": "Zuò dìtiě hěn fāngbiàn.",
+          "example_meaning_vi": "Đi tàu điện ngầm rất tiện."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "给 + người + hành động",
+          "structure": "给 + Người + Động từ/Tân ngữ",
+          "explanation_vi": "给 có thể giới thiệu đối tượng nhận hành động.",
+          "example_hanzi": "我给你打电话。",
+          "example_pinyin": "Wǒ gěi nǐ dǎ diànhuà.",
+          "example_meaning_vi": "Tôi gọi điện cho bạn."
+        },
+        {
+          "title": "Nói nhận được với 收到",
+          "structure": "收到 + Tân ngữ",
+          "explanation_vi": "收到 dùng khi đã nhận được tin nhắn, thư hoặc đồ vật.",
+          "example_hanzi": "我收到你的消息了。",
+          "example_pinyin": "Wǒ shōudào nǐ de xiāoxi le.",
+          "example_meaning_vi": "Tôi đã nhận được tin nhắn của bạn."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“手机” có nghĩa là gì?",
+          "options": [
+            "điện thoại di động",
+            "số, số điện thoại",
+            "WeChat",
+            "tin nhắn, tin tức"
+          ],
+          "correct_answer": "điện thoại di động",
+          "explanation_vi": "手机 (shǒujī) nghĩa là điện thoại di động."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“号码” có nghĩa là gì?",
+          "options": [
+            "số, số điện thoại",
+            "WeChat",
+            "tin nhắn, tin tức",
+            "trò chuyện"
+          ],
+          "correct_answer": "số, số điện thoại",
+          "explanation_vi": "号码 (hàomǎ) nghĩa là số, số điện thoại."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“微信” có nghĩa là gì?",
+          "options": [
+            "WeChat",
+            "tin nhắn, tin tức",
+            "trò chuyện",
+            "cho, với"
+          ],
+          "correct_answer": "WeChat",
+          "explanation_vi": "微信 (Wēixìn) nghĩa là WeChat."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“消息” có nghĩa là gì?",
+          "options": [
+            "tin nhắn, tin tức",
+            "trò chuyện",
+            "cho, với",
+            "gọi điện"
+          ],
+          "correct_answer": "tin nhắn, tin tức",
+          "explanation_vi": "消息 (xiāoxi) nghĩa là tin nhắn, tin tức."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“聊天” có nghĩa là gì?",
+          "options": [
+            "trò chuyện",
+            "cho, với",
+            "gọi điện",
+            "nhận, nghe máy"
+          ],
+          "correct_answer": "trò chuyện",
+          "explanation_vi": "聊天 (liáotiān) nghĩa là trò chuyện."
+        }
+      ]
+    },
+    {
+      "lesson_number": 19,
+      "title": "我想去旅行。Tôi muốn đi du lịch.",
+      "objective": "Từ vựng cần thiết khi đi du lịch và di chuyển xa.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "旅行",
+          "pinyin": "lǚxíng",
+          "meaning_vi": "du lịch, chuyến đi",
+          "word_type": "động từ/danh từ",
+          "example_hanzi": "我想去中国旅行。",
+          "example_pinyin": "Wǒ xiǎng qù Zhōngguó lǚxíng.",
+          "example_meaning_vi": "Tôi muốn đi du lịch Trung Quốc."
+        },
+        {
+          "hanzi": "酒店",
+          "pinyin": "jiǔdiàn",
+          "meaning_vi": "khách sạn",
+          "word_type": "danh từ",
+          "example_hanzi": "我们住在这个酒店。",
+          "example_pinyin": "Wǒmen zhù zài zhège jiǔdiàn.",
+          "example_meaning_vi": "Chúng tôi ở khách sạn này."
+        },
+        {
+          "hanzi": "机场",
+          "pinyin": "jīchǎng",
+          "meaning_vi": "sân bay",
+          "word_type": "danh từ",
+          "example_hanzi": "我明天去机场。",
+          "example_pinyin": "Wǒ míngtiān qù jīchǎng.",
+          "example_meaning_vi": "Ngày mai tôi đi sân bay."
+        },
+        {
+          "hanzi": "火车站",
+          "pinyin": "huǒchēzhàn",
+          "meaning_vi": "ga tàu",
+          "word_type": "danh từ",
+          "example_hanzi": "火车站离这里不远。",
+          "example_pinyin": "Huǒchēzhàn lí zhèlǐ bù yuǎn.",
+          "example_meaning_vi": "Ga tàu không xa đây."
+        },
+        {
+          "hanzi": "护照",
+          "pinyin": "hùzhào",
+          "meaning_vi": "hộ chiếu",
+          "word_type": "danh từ",
+          "example_hanzi": "出国要带护照。",
+          "example_pinyin": "Chūguó yào dài hùzhào.",
+          "example_meaning_vi": "Ra nước ngoài cần mang hộ chiếu."
+        },
+        {
+          "hanzi": "票",
+          "pinyin": "piào",
+          "meaning_vi": "vé",
+          "word_type": "danh từ",
+          "example_hanzi": "我买了两张火车票。",
+          "example_pinyin": "Wǒ mǎi le liǎng zhāng huǒchē piào.",
+          "example_meaning_vi": "Tôi đã mua hai vé tàu."
+        },
+        {
+          "hanzi": "行李",
+          "pinyin": "xíngli",
+          "meaning_vi": "hành lý",
+          "word_type": "danh từ",
+          "example_hanzi": "我的行李很重。",
+          "example_pinyin": "Wǒ de xíngli hěn zhòng.",
+          "example_meaning_vi": "Hành lý của tôi rất nặng."
+        },
+        {
+          "hanzi": "地图",
+          "pinyin": "dìtú",
+          "meaning_vi": "bản đồ",
+          "word_type": "danh từ",
+          "example_hanzi": "我在手机上看地图。",
+          "example_pinyin": "Wǒ zài shǒujī shàng kàn dìtú.",
+          "example_meaning_vi": "Tôi xem bản đồ trên điện thoại."
+        },
+        {
+          "hanzi": "景点",
+          "pinyin": "jǐngdiǎn",
+          "meaning_vi": "điểm tham quan",
+          "word_type": "danh từ",
+          "example_hanzi": "这个城市有很多景点。",
+          "example_pinyin": "Zhège chéngshì yǒu hěn duō jǐngdiǎn.",
+          "example_meaning_vi": "Thành phố này có nhiều điểm tham quan."
+        },
+        {
+          "hanzi": "城市",
+          "pinyin": "chéngshì",
+          "meaning_vi": "thành phố",
+          "word_type": "danh từ",
+          "example_hanzi": "北京是一个大城市。",
+          "example_pinyin": "Běijīng shì yí ge dà chéngshì.",
+          "example_meaning_vi": "Bắc Kinh là một thành phố lớn."
+        },
+        {
+          "hanzi": "海",
+          "pinyin": "hǎi",
+          "meaning_vi": "biển",
+          "word_type": "danh từ",
+          "example_hanzi": "夏天我想去看海。",
+          "example_pinyin": "Xiàtiān wǒ xiǎng qù kàn hǎi.",
+          "example_meaning_vi": "Mùa hè tôi muốn đi ngắm biển."
+        },
+        {
+          "hanzi": "山",
+          "pinyin": "shān",
+          "meaning_vi": "núi",
+          "word_type": "danh từ",
+          "example_hanzi": "周末我们去爬山。",
+          "example_pinyin": "Zhōumò wǒmen qù páshān.",
+          "example_meaning_vi": "Cuối tuần chúng tôi đi leo núi."
+        },
+        {
+          "hanzi": "玩",
+          "pinyin": "wán",
+          "meaning_vi": "chơi, tham quan",
+          "word_type": "động từ",
+          "example_hanzi": "孩子们在外面玩。",
+          "example_pinyin": "Háizimen zài wàimiàn wán.",
+          "example_meaning_vi": "Bọn trẻ đang chơi bên ngoài."
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaning_vi": "chuẩn bị",
+          "word_type": "động từ",
+          "example_hanzi": "我在准备明天的旅行。",
+          "example_pinyin": "Wǒ zài zhǔnbèi míngtiān de lǚxíng.",
+          "example_meaning_vi": "Tôi đang chuẩn bị cho chuyến đi ngày mai."
+        },
+        {
+          "hanzi": "回来",
+          "pinyin": "huílái",
+          "meaning_vi": "quay về",
+          "word_type": "động từ",
+          "example_hanzi": "我星期日回来。",
+          "example_pinyin": "Wǒ xīngqīrì huílái.",
+          "example_meaning_vi": "Tôi quay về vào Chủ nhật."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Nói dự định với 想",
+          "structure": "想 + 去 + Nơi chốn/Hoạt động",
+          "explanation_vi": "想 có thể dùng để nói dự định hoặc mong muốn.",
+          "example_hanzi": "我想去旅行。",
+          "example_pinyin": "Wǒ xiǎng qù lǚxíng.",
+          "example_meaning_vi": "Tôi muốn đi du lịch."
+        },
+        {
+          "title": "Chuẩn bị làm gì",
+          "structure": "准备 + Động từ",
+          "explanation_vi": "准备 đứng trước động từ để nói chuẩn bị làm việc gì.",
+          "example_hanzi": "我准备买票。",
+          "example_pinyin": "Wǒ zhǔnbèi mǎi piào.",
+          "example_meaning_vi": "Tôi chuẩn bị mua vé."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“旅行” có nghĩa là gì?",
+          "options": [
+            "du lịch, chuyến đi",
+            "khách sạn",
+            "sân bay",
+            "ga tàu"
+          ],
+          "correct_answer": "du lịch, chuyến đi",
+          "explanation_vi": "旅行 (lǚxíng) nghĩa là du lịch, chuyến đi."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“酒店” có nghĩa là gì?",
+          "options": [
+            "khách sạn",
+            "sân bay",
+            "ga tàu",
+            "hộ chiếu"
+          ],
+          "correct_answer": "khách sạn",
+          "explanation_vi": "酒店 (jiǔdiàn) nghĩa là khách sạn."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“机场” có nghĩa là gì?",
+          "options": [
+            "sân bay",
+            "ga tàu",
+            "hộ chiếu",
+            "vé"
+          ],
+          "correct_answer": "sân bay",
+          "explanation_vi": "机场 (jīchǎng) nghĩa là sân bay."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“火车站” có nghĩa là gì?",
+          "options": [
+            "ga tàu",
+            "hộ chiếu",
+            "vé",
+            "hành lý"
+          ],
+          "correct_answer": "ga tàu",
+          "explanation_vi": "火车站 (huǒchēzhàn) nghĩa là ga tàu."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“护照” có nghĩa là gì?",
+          "options": [
+            "hộ chiếu",
+            "vé",
+            "hành lý",
+            "bản đồ"
+          ],
+          "correct_answer": "hộ chiếu",
+          "explanation_vi": "护照 (hùzhào) nghĩa là hộ chiếu."
+        }
+      ]
+    },
+    {
+      "lesson_number": 20,
+      "title": "我们周末见面吧！Cuối tuần chúng ta gặp nhau nhé!",
+      "objective": "Lập kế hoạch, hẹn gặp và kết nối các mẫu câu đã học.",
+      "estimated_minutes": 30,
+      "is_published": true,
+      "vocabularies": [
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaning_vi": "kế hoạch, lên kế hoạch",
+          "word_type": "danh từ/động từ",
+          "example_hanzi": "我有一个周末计划。",
+          "example_pinyin": "Wǒ yǒu yí ge zhōumò jìhuà.",
+          "example_meaning_vi": "Tôi có một kế hoạch cuối tuần."
+        },
+        {
+          "hanzi": "约",
+          "pinyin": "yuē",
+          "meaning_vi": "hẹn",
+          "word_type": "động từ",
+          "example_hanzi": "我约朋友一起吃饭。",
+          "example_pinyin": "Wǒ yuē péngyou yìqǐ chīfàn.",
+          "example_meaning_vi": "Tôi hẹn bạn cùng đi ăn."
+        },
+        {
+          "hanzi": "见面",
+          "pinyin": "jiànmiàn",
+          "meaning_vi": "gặp mặt",
+          "word_type": "động từ",
+          "example_hanzi": "我们明天下午见面。",
+          "example_pinyin": "Wǒmen míngtiān xiàwǔ jiànmiàn.",
+          "example_meaning_vi": "Chiều mai chúng ta gặp nhau."
+        },
+        {
+          "hanzi": "聚会",
+          "pinyin": "jùhuì",
+          "meaning_vi": "tụ họp, buổi gặp",
+          "word_type": "danh từ/động từ",
+          "example_hanzi": "周末我们有一个聚会。",
+          "example_pinyin": "Zhōumò wǒmen yǒu yí ge jùhuì.",
+          "example_meaning_vi": "Cuối tuần chúng tôi có một buổi gặp mặt."
+        },
+        {
+          "hanzi": "有空",
+          "pinyin": "yǒukòng",
+          "meaning_vi": "rảnh",
+          "word_type": "tính từ",
+          "example_hanzi": "你周末有空吗？",
+          "example_pinyin": "Nǐ zhōumò yǒukòng ma?",
+          "example_meaning_vi": "Cuối tuần bạn có rảnh không?"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaning_vi": "đương nhiên",
+          "word_type": "phó từ",
+          "example_hanzi": "当然可以。",
+          "example_pinyin": "Dāngrán kěyǐ.",
+          "example_meaning_vi": "Đương nhiên là được."
+        },
+        {
+          "hanzi": "可以",
+          "pinyin": "kěyǐ",
+          "meaning_vi": "có thể, được phép",
+          "word_type": "động từ năng nguyện",
+          "example_hanzi": "我可以坐这里吗？",
+          "example_pinyin": "Wǒ kěyǐ zuò zhèlǐ ma?",
+          "example_meaning_vi": "Tôi có thể ngồi đây không?"
+        },
+        {
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaning_vi": "hy vọng",
+          "word_type": "động từ",
+          "example_hanzi": "我希望明天天气好。",
+          "example_pinyin": "Wǒ xīwàng míngtiān tiānqì hǎo.",
+          "example_meaning_vi": "Tôi hy vọng ngày mai thời tiết đẹp."
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaning_vi": "sau này, sau đó",
+          "word_type": "danh từ thời gian",
+          "example_hanzi": "下班以后我们一起吃饭。",
+          "example_pinyin": "Xiàbān yǐhòu wǒmen yìqǐ chīfàn.",
+          "example_meaning_vi": "Sau giờ làm chúng ta cùng ăn cơm."
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaning_vi": "trước đây",
+          "word_type": "danh từ thời gian",
+          "example_hanzi": "我以前住在这里。",
+          "example_pinyin": "Wǒ yǐqián zhù zài zhèlǐ.",
+          "example_meaning_vi": "Trước đây tôi sống ở đây."
+        },
+        {
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "meaning_vi": "bởi vì",
+          "word_type": "liên từ",
+          "example_hanzi": "因为今天下雨，我不去跑步。",
+          "example_pinyin": "Yīnwèi jīntiān xiàyǔ, wǒ bú qù pǎobù.",
+          "example_meaning_vi": "Vì hôm nay trời mưa nên tôi không đi chạy bộ."
+        },
+        {
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "meaning_vi": "cho nên",
+          "word_type": "liên từ",
+          "example_hanzi": "今天很忙，所以我不能去。",
+          "example_pinyin": "Jīntiān hěn máng, suǒyǐ wǒ bù néng qù.",
+          "example_meaning_vi": "Hôm nay rất bận nên tôi không thể đi."
+        },
+        {
+          "hanzi": "但是",
+          "pinyin": "dànshì",
+          "meaning_vi": "nhưng",
+          "word_type": "liên từ",
+          "example_hanzi": "我很想去，但是今天没时间。",
+          "example_pinyin": "Wǒ hěn xiǎng qù, dànshì jīntiān méi shíjiān.",
+          "example_meaning_vi": "Tôi rất muốn đi nhưng hôm nay không có thời gian."
+        },
+        {
+          "hanzi": "如果",
+          "pinyin": "rúguǒ",
+          "meaning_vi": "nếu",
+          "word_type": "liên từ",
+          "example_hanzi": "如果你有空，我们一起去吧。",
+          "example_pinyin": "Rúguǒ nǐ yǒukòng, wǒmen yìqǐ qù ba.",
+          "example_meaning_vi": "Nếu bạn rảnh, chúng ta cùng đi nhé."
+        },
+        {
+          "hanzi": "一定",
+          "pinyin": "yídìng",
+          "meaning_vi": "nhất định",
+          "word_type": "phó từ",
+          "example_hanzi": "我明天一定来。",
+          "example_pinyin": "Wǒ míngtiān yídìng lái.",
+          "example_meaning_vi": "Ngày mai tôi nhất định sẽ đến."
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Nguyên nhân - kết quả",
+          "structure": "因为 + Nguyên nhân，所以 + Kết quả",
+          "explanation_vi": "因为...所以... nối nguyên nhân và kết quả.",
+          "example_hanzi": "因为我有空，所以可以见面。",
+          "example_pinyin": "Yīnwèi wǒ yǒukòng, suǒyǐ kěyǐ jiànmiàn.",
+          "example_meaning_vi": "Vì tôi rảnh nên có thể gặp nhau."
+        },
+        {
+          "title": "Điều kiện với 如果",
+          "structure": "如果 + Điều kiện，...",
+          "explanation_vi": "如果 dùng để đưa ra điều kiện.",
+          "example_hanzi": "如果你有空，我们见面吧。",
+          "example_pinyin": "Rúguǒ nǐ yǒukòng, wǒmen jiànmiàn ba.",
+          "example_meaning_vi": "Nếu bạn rảnh, chúng ta gặp nhau nhé."
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“计划” có nghĩa là gì?",
+          "options": [
+            "kế hoạch, lên kế hoạch",
+            "hẹn",
+            "gặp mặt",
+            "tụ họp, buổi gặp"
+          ],
+          "correct_answer": "kế hoạch, lên kế hoạch",
+          "explanation_vi": "计划 (jìhuà) nghĩa là kế hoạch, lên kế hoạch."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“约” có nghĩa là gì?",
+          "options": [
+            "hẹn",
+            "gặp mặt",
+            "tụ họp, buổi gặp",
+            "rảnh"
+          ],
+          "correct_answer": "hẹn",
+          "explanation_vi": "约 (yuē) nghĩa là hẹn."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“见面” có nghĩa là gì?",
+          "options": [
+            "gặp mặt",
+            "tụ họp, buổi gặp",
+            "rảnh",
+            "đương nhiên"
+          ],
+          "correct_answer": "gặp mặt",
+          "explanation_vi": "见面 (jiànmiàn) nghĩa là gặp mặt."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“聚会” có nghĩa là gì?",
+          "options": [
+            "tụ họp, buổi gặp",
+            "rảnh",
+            "đương nhiên",
+            "có thể, được phép"
+          ],
+          "correct_answer": "tụ họp, buổi gặp",
+          "explanation_vi": "聚会 (jùhuì) nghĩa là tụ họp, buổi gặp."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "“有空” có nghĩa là gì?",
+          "options": [
+            "rảnh",
+            "đương nhiên",
+            "có thể, được phép",
+            "hy vọng"
+          ],
+          "correct_answer": "rảnh",
+          "explanation_vi": "有空 (yǒukòng) nghĩa là rảnh."
+        }
+      ]
+    }
+  ]
+}

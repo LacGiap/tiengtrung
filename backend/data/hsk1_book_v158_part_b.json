@@ -1,0 +1,1856 @@
+{
+  "metadata": {
+    "dataset_id": "NEW_HSK1_SCAN_2026_V15_8_PART_B",
+    "source_title": "Giáo trình NEW HSK 1 – 新HSK教程1",
+    "source_pdf_sha256": "99ca3e635bbf99bcbbe003e32a0dbdf7ad0af2300b7380959d647e1028cf2764",
+    "source_pdf_pages": 148,
+    "course_code": "HSK1_ED_2026",
+    "scope": "Bài 4–7: 92 mục từ, 12 bài khóa, 14 điểm ngữ pháp và ví dụ in trong sách (Pinyin ví dụ chưa có trong bản in)",
+    "policy": "teacher_review_required; no_scored_exercises_without_official_answer; legacy_data_untouched",
+    "review_status": "TEACHER_REVIEW_REQUIRED",
+    "not_imported": [
+      "source audio/video",
+      "unverified exercise answer keys",
+      "illustrations",
+      "recitation/activities as interactive content",
+      "grammar example pinyin absent from scan"
+    ],
+    "requires_human_check": [
+      "chữ Hán",
+      "phiên âm và thanh điệu",
+      "nghĩa Việt",
+      "cách đọc số điện thoại trong hội thoại Bài 6",
+      "ngữ pháp và các ví dụ in sách"
+    ]
+  },
+  "lessons": [
+    {
+      "lesson_number": 4,
+      "title": "我有两个孩子",
+      "title_vi": "Chị có hai con",
+      "pdf_page_range": [
+        34,
+        42
+      ],
+      "objective": "Có thể nghe hiểu và sử dụng được câu chữ “有” (1) để diễn đạt sự sở hữu đối với người hoặc vật. Nắm vững cách sử dụng cấu trúc “A……，B呢?”, số từ và lượng từ trong bài. Hiểu về cách người Trung Quốc hỏi và trả lời về tuổi tác.",
+      "objective_source_pdf_page": 34,
+      "vocabularies": [
+        {
+          "hanzi": "有",
+          "pinyin": "yǒu",
+          "meaning_vi": "có",
+          "word_type": "đgt.",
+          "source_pdf_page": 35,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "多少",
+          "pinyin": "duōshao",
+          "meaning_vi": "bao nhiêu",
+          "word_type": "đt.",
+          "source_pdf_page": 35,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "个",
+          "pinyin": "gè",
+          "meaning_vi": "dùng chung cho nhiều danh từ",
+          "word_type": "lượng.",
+          "source_pdf_page": 35,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "哥哥",
+          "pinyin": "gēge",
+          "meaning_vi": "anh trai",
+          "word_type": "dt.",
+          "source_pdf_page": 38,
+          "book_item_no": 4
+        },
+        {
+          "hanzi": "呢",
+          "pinyin": "ne",
+          "meaning_vi": "thì sao (dùng ở cuối câu hỏi)",
+          "word_type": "trợ.",
+          "source_pdf_page": 38,
+          "book_item_no": 5
+        },
+        {
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "meaning_vi": "không có",
+          "word_type": "đgt.",
+          "source_pdf_page": 38,
+          "book_item_no": 6
+        },
+        {
+          "hanzi": "家",
+          "pinyin": "jiā",
+          "meaning_vi": "gia đình, nhà",
+          "word_type": "dt.",
+          "source_pdf_page": 38,
+          "book_item_no": 7
+        },
+        {
+          "hanzi": "几",
+          "pinyin": "jǐ",
+          "meaning_vi": "mấy",
+          "word_type": "đt.",
+          "source_pdf_page": 38,
+          "book_item_no": 8
+        },
+        {
+          "hanzi": "口",
+          "pinyin": "kǒu",
+          "meaning_vi": "chỉ người trong gia đình",
+          "word_type": "lượng.",
+          "source_pdf_page": 38,
+          "book_item_no": 9
+        },
+        {
+          "hanzi": "爸爸",
+          "pinyin": "bàba",
+          "meaning_vi": "bố, ba",
+          "word_type": "dt.",
+          "source_pdf_page": 38,
+          "book_item_no": 10
+        },
+        {
+          "hanzi": "妈妈",
+          "pinyin": "māma",
+          "meaning_vi": "mẹ",
+          "word_type": "dt.",
+          "source_pdf_page": 38,
+          "book_item_no": 11
+        },
+        {
+          "hanzi": "妹妹",
+          "pinyin": "mèimei",
+          "meaning_vi": "em gái",
+          "word_type": "dt.",
+          "source_pdf_page": 38,
+          "book_item_no": 12
+        },
+        {
+          "hanzi": "和",
+          "pinyin": "hé",
+          "meaning_vi": "và",
+          "word_type": "liên.",
+          "source_pdf_page": 38,
+          "book_item_no": 13
+        },
+        {
+          "hanzi": "儿子",
+          "pinyin": "érzi",
+          "meaning_vi": "con trai",
+          "word_type": "dt.",
+          "source_pdf_page": 41,
+          "book_item_no": 14
+        },
+        {
+          "hanzi": "孩子",
+          "pinyin": "háizi",
+          "meaning_vi": "con, trẻ con, trẻ em",
+          "word_type": "dt.",
+          "source_pdf_page": 41,
+          "book_item_no": 15
+        },
+        {
+          "hanzi": "女儿",
+          "pinyin": "nǚ'ér",
+          "meaning_vi": "con gái",
+          "word_type": "dt.",
+          "source_pdf_page": 41,
+          "book_item_no": 16
+        },
+        {
+          "hanzi": "岁",
+          "pinyin": "suì",
+          "meaning_vi": "tuổi",
+          "word_type": "lượng.",
+          "source_pdf_page": 41,
+          "book_item_no": 17
+        },
+        {
+          "hanzi": "他",
+          "pinyin": "tā",
+          "meaning_vi": "anh ấy, cậu ấy, ông ấy…",
+          "word_type": "đt.",
+          "source_pdf_page": 41,
+          "book_item_no": 18
+        },
+        {
+          "hanzi": "今年",
+          "pinyin": "jīnnián",
+          "meaning_vi": "năm nay",
+          "word_type": "dt.",
+          "source_pdf_page": 41,
+          "book_item_no": 19
+        },
+        {
+          "hanzi": "多",
+          "pinyin": "duō",
+          "meaning_vi": "bao nhiêu (phó từ chỉ mức độ)",
+          "word_type": "đt.",
+          "source_pdf_page": 41,
+          "book_item_no": 20
+        },
+        {
+          "hanzi": "大",
+          "pinyin": "dà",
+          "meaning_vi": "lớn (chỉ tuổi tác)",
+          "word_type": "tt.",
+          "source_pdf_page": 41,
+          "book_item_no": 21
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "book_dialogue_1",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "order_index": 1,
+          "source_type": "textbook",
+          "source_pdf_page": 35,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "一飞忙吗？",
+              "pinyin": "Yìfēi máng ma?",
+              "meaning_vi": "Nhất Phi có bận không?",
+              "source_pdf_page": 35
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "她很忙。",
+              "pinyin": "Tā hěn máng.",
+              "meaning_vi": "Dì ấy rất bận.",
+              "source_pdf_page": 35
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "她有多少个学生？",
+              "pinyin": "Tā yǒu duōshao ge xuéshēng?",
+              "meaning_vi": "Dì ấy có bao nhiêu học sinh?",
+              "source_pdf_page": 35
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "她有二十个学生。",
+              "pinyin": "Tā yǒu èrshí ge xuéshēng.",
+              "meaning_vi": "Dì ấy có hai mươi học sinh.",
+              "source_pdf_page": 35
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 2",
+          "order_index": 2,
+          "source_type": "textbook",
+          "source_pdf_page": 38,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "我有两个哥哥，你呢？",
+              "pinyin": "Wǒ yǒu liǎng ge gēge, nǐ ne?",
+              "meaning_vi": "Chị có hai anh trai. Em thì sao?",
+              "source_pdf_page": 38
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "我没有哥哥。",
+              "pinyin": "Wǒ méiyǒu gēge.",
+              "meaning_vi": "Em không có anh trai.",
+              "source_pdf_page": 38
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你家有几口人？",
+              "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+              "meaning_vi": "Nhà em có mấy người?",
+              "source_pdf_page": 38
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "我家有四口人，爸爸、妈妈、妹妹和我。",
+              "pinyin": "Wǒ jiā yǒu sì kǒu rén, bàba, māma, mèimei hé wǒ.",
+              "meaning_vi": "Nhà em có bốn người: bố, mẹ, em gái và em.",
+              "source_pdf_page": 38
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_3",
+          "section_type": "dialogue",
+          "title": "Bài khóa 3",
+          "order_index": 3,
+          "source_type": "textbook",
+          "source_pdf_page": 40,
+          "lines": [
+            {
+              "speaker": "杨同乐",
+              "hanzi": "这是您儿子吗？",
+              "pinyin": "Zhè shì nín érzi ma?",
+              "meaning_vi": "Đây là con trai chị phải không?",
+              "source_pdf_page": 40
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "是的。我有两个孩子，一个儿子，一个女儿。",
+              "pinyin": "Shì de. Wǒ yǒu liǎng ge háizi, yí ge érzi, yí ge nǚ'ér.",
+              "meaning_vi": "Đúng vậy. Chị có hai con, một con trai và một con gái.",
+              "source_pdf_page": 40
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "您儿子几岁？",
+              "pinyin": "Nín érzi jǐ suì?",
+              "meaning_vi": "Con trai chị mấy tuổi rồi?",
+              "source_pdf_page": 40
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "他今年五岁。",
+              "pinyin": "Tā jīnnián wǔ suì.",
+              "meaning_vi": "Cháu năm nay năm tuổi.",
+              "source_pdf_page": 40
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "您女儿多大？",
+              "pinyin": "Nín nǚ'ér duō dà?",
+              "meaning_vi": "Con gái chị bao nhiêu tuổi?",
+              "source_pdf_page": 40
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "她今年十二。",
+              "pinyin": "Tā jīnnián shí'èr.",
+              "meaning_vi": "Cháu năm nay mười hai tuổi.",
+              "source_pdf_page": 40
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Câu chữ “有” (1)",
+          "structure": "有 / 没有",
+          "explanation_vi": "Từ “有” trong bài này biểu thị sự sở hữu. Phủ định của “有” là “没/没有”.",
+          "example_hanzi": "她有二十个学生。",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 35,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "她有二十个学生。",
+              "source_pdf_page": 35,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "她有一个姐姐。",
+              "source_pdf_page": 35,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我没/没有姐姐。",
+              "source_pdf_page": 35,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Cách diễn đạt các con số",
+          "structure": "零–九; 十; 百; 千; 二/两",
+          "explanation_vi": "Trong tiếng Trung Quốc, các con số có thể được viết dưới hai dạng: số Ả Rập và chữ Hán. Thông thường “二” được dùng chỉ số thứ tự; “两” được dùng trước lượng từ.",
+          "example_hanzi": "十一",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 36,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "十一",
+              "source_pdf_page": 36,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "二十二",
+              "source_pdf_page": 36,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "一百二十二",
+              "source_pdf_page": 36,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "两个人",
+              "source_pdf_page": 36,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "两口人",
+              "source_pdf_page": 36,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "两本书",
+              "source_pdf_page": 36,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Trợ từ ngữ khí “呢” (1)",
+          "structure": "A……，B呢？",
+          "explanation_vi": "Từ “呢” trong bài này được dùng ở cuối câu để biểu thị nghi vấn, dùng để hỏi về tình huống đã được đề cập trước đó. Cấu trúc cơ bản: A……，B呢？",
+          "example_hanzi": "我有两个哥哥，你呢？",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 39,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "我有两个哥哥，你呢？",
+              "source_pdf_page": 39,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我叫白家月，你呢？",
+              "source_pdf_page": 39,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我是中国人，你呢？",
+              "source_pdf_page": 39,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Danh lượng từ và cấu trúc danh lượng",
+          "structure": "Số từ + lượng từ + (danh từ)",
+          "explanation_vi": "Khi diễn đạt số lượng, trong tiếng Trung Quốc sau số từ thường phải có lượng từ. Các lượng từ trong bài gồm “口”, “个”.",
+          "example_hanzi": "四口",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 39,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "四口",
+              "source_pdf_page": 39,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "四口人",
+              "source_pdf_page": 39,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "两个",
+              "source_pdf_page": 39,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "两个学生",
+              "source_pdf_page": 39,
+              "pinyin_in_source": false
+            }
+          ]
+        }
+      ],
+      "source_only_supplements": [
+        {
+          "title": "Bài tập tổng hợp và miêu tả hình ảnh (chưa có đáp án xác minh)",
+          "source_pdf_page": 41,
+          "status": "not_imported_as_scored_exercises"
+        },
+        {
+          "title": "Hoạt động trên lớp / Món quà của Tiểu Ngữ",
+          "source_pdf_page": 42,
+          "status": "source_only"
+        }
+      ],
+      "source_exercises": {
+        "status": "in_print_but_answer_key_not_verified",
+        "source_pdf_pages": [
+          41,
+          42
+        ],
+        "note": "Không có đáp án chính thức có thể xác thực ngay từ PDF. Bài tập nguyên sách không đưa vào hệ thống chấm."
+      }
+    },
+    {
+      "lesson_number": 5,
+      "title": "今天我休息",
+      "title_vi": "Hôm nay anh được nghỉ",
+      "pdf_page_range": [
+        43,
+        50
+      ],
+      "objective": "Có thể nghe hiểu, đọc hiểu và miêu tả được ngày tháng xảy ra sự việc hoặc hành động theo cách diễn đạt thông thường trong tiếng Trung Quốc. Có thể nghe hiểu và sử dụng được động từ năng nguyện “会”. Nắm vững cách sử dụng của câu vị ngữ danh từ.",
+      "objective_source_pdf_page": 43,
+      "vocabularies": [
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaning_vi": "hôm nay",
+          "word_type": "dt.",
+          "source_pdf_page": 44,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "号",
+          "pinyin": "hào",
+          "meaning_vi": "ngày, mùng",
+          "word_type": "lượng.",
+          "source_pdf_page": 44,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "月",
+          "pinyin": "yuè",
+          "meaning_vi": "tháng",
+          "word_type": "dt.",
+          "source_pdf_page": 44,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "日",
+          "pinyin": "rì",
+          "meaning_vi": "ngày",
+          "word_type": "lượng.",
+          "source_pdf_page": 44,
+          "book_item_no": 4
+        },
+        {
+          "hanzi": "星期",
+          "pinyin": "xīngqī",
+          "meaning_vi": "thứ, tuần",
+          "word_type": "dt.",
+          "source_pdf_page": 44,
+          "book_item_no": 5
+        },
+        {
+          "hanzi": "星期日",
+          "pinyin": "Xīngqīrì",
+          "meaning_vi": "Chủ nhật",
+          "word_type": "dt.",
+          "source_pdf_page": 44,
+          "book_item_no": 6
+        },
+        {
+          "hanzi": "星期天",
+          "pinyin": "Xīngqītiān",
+          "meaning_vi": "Chủ nhật",
+          "word_type": "dt.",
+          "source_pdf_page": 44,
+          "book_item_no": 7
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaning_vi": "nghỉ, nghỉ ngơi",
+          "word_type": "đgt.",
+          "source_pdf_page": 44,
+          "book_item_no": 8
+        },
+        {
+          "hanzi": "会",
+          "pinyin": "huì",
+          "meaning_vi": "biết, có thể",
+          "word_type": "đtnn.",
+          "source_pdf_page": 47,
+          "book_item_no": 9
+        },
+        {
+          "hanzi": "做饭",
+          "pinyin": "zuò fàn",
+          "meaning_vi": "nấu ăn",
+          "word_type": "",
+          "source_pdf_page": 47,
+          "book_item_no": 10
+        },
+        {
+          "hanzi": "做",
+          "pinyin": "zuò",
+          "meaning_vi": "làm, nấu",
+          "word_type": "đgt.",
+          "source_pdf_page": 47,
+          "book_item_no": 11
+        },
+        {
+          "hanzi": "面条儿",
+          "pinyin": "miàntiáor",
+          "meaning_vi": "mì, mì sợi",
+          "word_type": "dt.",
+          "source_pdf_page": 47,
+          "book_item_no": 12
+        },
+        {
+          "hanzi": "饺子",
+          "pinyin": "jiǎozi",
+          "meaning_vi": "sủi cảo",
+          "word_type": "dt.",
+          "source_pdf_page": 47,
+          "book_item_no": 13
+        },
+        {
+          "hanzi": "一些",
+          "pinyin": "yìxiē",
+          "meaning_vi": "một số, một vài",
+          "word_type": "sl.",
+          "source_pdf_page": 47,
+          "book_item_no": 14
+        },
+        {
+          "hanzi": "菜",
+          "pinyin": "cài",
+          "meaning_vi": "món ăn, rau",
+          "word_type": "dt.",
+          "source_pdf_page": 47,
+          "book_item_no": 15
+        },
+        {
+          "hanzi": "下班",
+          "pinyin": "xiàbān",
+          "meaning_vi": "tan làm, tan ca",
+          "word_type": "đgt.",
+          "source_pdf_page": 48,
+          "book_item_no": 16
+        },
+        {
+          "hanzi": "新",
+          "pinyin": "xīn",
+          "meaning_vi": "mới",
+          "word_type": "tt.",
+          "source_pdf_page": 48,
+          "book_item_no": 17
+        },
+        {
+          "hanzi": "电脑",
+          "pinyin": "diànnǎo",
+          "meaning_vi": "máy tính, máy vi tính",
+          "word_type": "dt.",
+          "source_pdf_page": 48,
+          "book_item_no": 18
+        },
+        {
+          "hanzi": "真",
+          "pinyin": "zhēn",
+          "meaning_vi": "thật, thực sự",
+          "word_type": "phó.",
+          "source_pdf_page": 48,
+          "book_item_no": 19
+        },
+        {
+          "hanzi": "好看",
+          "pinyin": "hǎokàn",
+          "meaning_vi": "đẹp",
+          "word_type": "tt.",
+          "source_pdf_page": 48,
+          "book_item_no": 20
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaning_vi": "thích",
+          "word_type": "đgt.",
+          "source_pdf_page": 48,
+          "book_item_no": 21
+        },
+        {
+          "hanzi": "它",
+          "pinyin": "tā",
+          "meaning_vi": "nó",
+          "word_type": "đt.",
+          "source_pdf_page": 48,
+          "book_item_no": 22
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "book_dialogue_1",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "order_index": 1,
+          "source_type": "textbook",
+          "source_pdf_page": 44,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "今天几号？",
+              "pinyin": "Jīntiān jǐ hào?",
+              "meaning_vi": "Hôm nay ngày mấy anh nhỉ?",
+              "source_pdf_page": 44
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "今天9月8号。",
+              "pinyin": "Jīntiān jiǔ yuè bā hào.",
+              "meaning_vi": "Hôm nay là ngày 8 tháng 9.",
+              "source_pdf_page": 44
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "星期几？",
+              "pinyin": "Xīngqī jǐ?",
+              "meaning_vi": "Thứ mấy vậy?",
+              "source_pdf_page": 44
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "星期日。今天我休息。",
+              "pinyin": "Xīngqīrì. Jīntiān wǒ xiūxi.",
+              "meaning_vi": "Chủ nhật. Hôm nay anh được nghỉ.",
+              "source_pdf_page": 44
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 2",
+          "order_index": 2,
+          "source_type": "textbook",
+          "source_pdf_page": 46,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "你会做饭吗？",
+              "pinyin": "Nǐ huì zuò fàn ma?",
+              "meaning_vi": "Em có biết nấu ăn không?",
+              "source_pdf_page": 46
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "我会做。",
+              "pinyin": "Wǒ huì zuò.",
+              "meaning_vi": "Em biết.",
+              "source_pdf_page": 46
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你会做什么？",
+              "pinyin": "Nǐ huì zuò shénme?",
+              "meaning_vi": "Em biết nấu món gì?",
+              "source_pdf_page": 46
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "我会做面条儿、饺子，也会做一些菜。星期天我也做饭。",
+              "pinyin": "Wǒ huì zuò miàntiáor, jiǎozi, yě huì zuò yìxiē cài. Xīngqītiān wǒ yě zuò fàn.",
+              "meaning_vi": "Em biết nấu mì, sủi cảo và biết chế biến một số món ăn khác. Chủ nhật em cũng nấu ăn.",
+              "source_pdf_page": 46
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_3",
+          "section_type": "dialogue",
+          "title": "Bài khóa 3",
+          "order_index": 3,
+          "source_type": "textbook",
+          "source_pdf_page": 48,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "同乐，下班吗？",
+              "pinyin": "Tónglè, xiàbān ma?",
+              "meaning_vi": "Đồng Lạc, em tan làm chưa?",
+              "source_pdf_page": 48
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "下班。",
+              "pinyin": "Xiàbān.",
+              "meaning_vi": "Em tan làm rồi.",
+              "source_pdf_page": 48
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "这是你的新电脑吗？",
+              "pinyin": "Zhè shì nǐ de xīn diànnǎo ma?",
+              "meaning_vi": "Đây là máy tính mới của em à?",
+              "source_pdf_page": 48
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "是的，是我的新电脑。",
+              "pinyin": "Shì de, shì wǒ de xīn diànnǎo.",
+              "meaning_vi": "Đúng vậy, đây là máy tính mới của em.",
+              "source_pdf_page": 48
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "真好看！",
+              "pinyin": "Zhēn hǎokàn!",
+              "meaning_vi": "Đẹp thật đấy!",
+              "source_pdf_page": 48
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "我也很喜欢它。",
+              "pinyin": "Wǒ yě hěn xǐhuan tā.",
+              "meaning_vi": "Em cũng rất thích nó.",
+              "source_pdf_page": 48
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách diễn đạt thời gian (1)",
+          "structure": "Năm → tháng → ngày/号 → thứ",
+          "explanation_vi": "Trong bài này học cách diễn đạt ngày tháng và các thứ trong tuần. Trật tự diễn đạt ngày tháng và thứ trong tiếng Trung Quốc là: năm → tháng → ngày/号 → 星期.",
+          "example_hanzi": "1992年5月16日/号，星期六",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 45,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "1992年5月16日/号，星期六",
+              "source_pdf_page": 45,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "2024年10月22日/号，星期二",
+              "source_pdf_page": 45,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "今天9月8号。",
+              "source_pdf_page": 45,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Câu có vị ngữ danh từ",
+          "structure": "Danh từ/cụm danh từ làm vị ngữ",
+          "explanation_vi": "Trong câu vị ngữ danh từ, thành phần vị ngữ chỉ có danh từ hoặc thành phần có tính chất như một danh từ, thường là các từ ngữ chỉ thời gian, ngày tháng, tuổi tác.",
+          "example_hanzi": "今天几号？",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 45,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "今天几号？",
+              "source_pdf_page": 45,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "今天5月1号。",
+              "source_pdf_page": 45,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我妹妹12岁。",
+              "source_pdf_page": 45,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Động từ năng nguyện “会”",
+          "structure": "会 + động từ",
+          "explanation_vi": "“会” đặt trước động từ, biểu thị việc biết hoặc có khả năng thực hiện một hành động nào đó thông qua học tập.",
+          "example_hanzi": "你会做饭吗？",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 47,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "你会做饭吗？",
+              "source_pdf_page": 47,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我会做面条儿。",
+              "source_pdf_page": 47,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我不会做菜。",
+              "source_pdf_page": 47,
+              "pinyin_in_source": false
+            }
+          ]
+        }
+      ],
+      "source_only_supplements": [
+        {
+          "title": "Bài tập tổng hợp và mô tả hình ảnh",
+          "source_pdf_page": 49,
+          "status": "not_imported_as_scored_exercises"
+        },
+        {
+          "title": "Hoạt động trên lớp và Món quà của Tiểu Ngữ",
+          "source_pdf_page": 50,
+          "status": "source_only"
+        }
+      ],
+      "source_exercises": {
+        "status": "in_print_but_answer_key_not_verified",
+        "source_pdf_pages": [
+          49,
+          50
+        ],
+        "note": "Không có đáp án chính thức có thể xác thực ngay từ PDF. Bài tập nguyên sách không đưa vào hệ thống chấm."
+      }
+    },
+    {
+      "lesson_number": 6,
+      "title": "你的手机号是多少？",
+      "title_vi": "Số điện thoại di động của bạn là bao nhiêu?",
+      "pdf_page_range": [
+        51,
+        60
+      ],
+      "objective": "Có thể nghe hiểu số điện thoại di động và sử dụng chúng để gọi điện. Có thể nghe hiểu và sử dụng được hai hoặc nhiều cụm động từ để diễn đạt mục đích hoặc cách thức của hành động. Nắm vững cách dùng của động từ năng nguyện “想” và đại từ nghi vấn “怎么”.",
+      "objective_source_pdf_page": 51,
+      "vocabularies": [
+        {
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "meaning_vi": "điện thoại di động",
+          "word_type": "dt.",
+          "source_pdf_page": 52,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning_vi": "điện thoại (máy cố định)",
+          "word_type": "dt.",
+          "source_pdf_page": 52,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "号",
+          "pinyin": "hào",
+          "meaning_vi": "số",
+          "word_type": "dt.",
+          "source_pdf_page": 52,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaning_vi": "ngày mai",
+          "word_type": "dt.",
+          "source_pdf_page": 54,
+          "book_item_no": 4
+        },
+        {
+          "hanzi": "去",
+          "pinyin": "qù",
+          "meaning_vi": "đi",
+          "word_type": "đgt.",
+          "source_pdf_page": 54,
+          "book_item_no": 5
+        },
+        {
+          "hanzi": "哪儿",
+          "pinyin": "nǎr",
+          "meaning_vi": "đâu, chỗ nào, nơi nào",
+          "word_type": "đt.",
+          "source_pdf_page": 54,
+          "book_item_no": 6
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaning_vi": "muốn",
+          "word_type": "đtnn.",
+          "source_pdf_page": 54,
+          "book_item_no": 7
+        },
+        {
+          "hanzi": "超市",
+          "pinyin": "chāoshì",
+          "meaning_vi": "siêu thị",
+          "word_type": "dt.",
+          "source_pdf_page": 54,
+          "book_item_no": 8
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaning_vi": "mua",
+          "word_type": "đgt.",
+          "source_pdf_page": 54,
+          "book_item_no": 9
+        },
+        {
+          "hanzi": "东西",
+          "pinyin": "dōngxi",
+          "meaning_vi": "đồ, đồ đạc",
+          "word_type": "dt.",
+          "source_pdf_page": 54,
+          "book_item_no": 10
+        },
+        {
+          "hanzi": "些",
+          "pinyin": "xiē",
+          "meaning_vi": "một ít, một vài",
+          "word_type": "lượng.",
+          "source_pdf_page": 54,
+          "book_item_no": 11
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaning_vi": "sữa (bò)",
+          "word_type": "dt.",
+          "source_pdf_page": 54,
+          "book_item_no": 12
+        },
+        {
+          "hanzi": "吃",
+          "pinyin": "chī",
+          "meaning_vi": "ăn",
+          "word_type": "đgt.",
+          "source_pdf_page": 56,
+          "book_item_no": 13
+        },
+        {
+          "hanzi": "晚饭",
+          "pinyin": "wǎnfàn",
+          "meaning_vi": "bữa tối",
+          "word_type": "dt.",
+          "source_pdf_page": 56,
+          "book_item_no": 14
+        },
+        {
+          "hanzi": "那边",
+          "pinyin": "nàbiān",
+          "meaning_vi": "bên kia, chỗ đó",
+          "word_type": "dt.",
+          "source_pdf_page": 56,
+          "book_item_no": 15
+        },
+        {
+          "hanzi": "包子",
+          "pinyin": "bāozi",
+          "meaning_vi": "bánh bao (có nhân)",
+          "word_type": "dt.",
+          "source_pdf_page": 56,
+          "book_item_no": 16
+        },
+        {
+          "hanzi": "非常",
+          "pinyin": "fēicháng",
+          "meaning_vi": "rất, vô cùng, cực kỳ",
+          "word_type": "phó.",
+          "source_pdf_page": 56,
+          "book_item_no": 17
+        },
+        {
+          "hanzi": "好吃",
+          "pinyin": "hǎochī",
+          "meaning_vi": "ngon",
+          "word_type": "tt.",
+          "source_pdf_page": 56,
+          "book_item_no": 18
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaning_vi": "cơm (cơm trắng)",
+          "word_type": "dt.",
+          "source_pdf_page": 56,
+          "book_item_no": 19
+        },
+        {
+          "hanzi": "怎么",
+          "pinyin": "zěnme",
+          "meaning_vi": "thế nào, bằng cách nào, như thế nào",
+          "word_type": "đt.",
+          "source_pdf_page": 56,
+          "book_item_no": 20
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaning_vi": "ngồi, đi (xe, tàu...)",
+          "word_type": "đgt.",
+          "source_pdf_page": 56,
+          "book_item_no": 21
+        },
+        {
+          "hanzi": "出租车",
+          "pinyin": "chūzūchē",
+          "meaning_vi": "xe taxi",
+          "word_type": "dt.",
+          "source_pdf_page": 56,
+          "book_item_no": 22
+        }
+      ],
+      "proper_nouns": [
+        {
+          "hanzi": "西安饭店",
+          "pinyin": "Xī'ān Fàndiàn",
+          "meaning_vi": "nhà hàng Tây An",
+          "word_type": "",
+          "source_pdf_page": 56,
+          "book_item_no": 1
+        }
+      ],
+      "sections": [
+        {
+          "section_key": "book_dialogue_1",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "order_index": 1,
+          "source_type": "textbook",
+          "source_pdf_page": 52,
+          "lines": [
+            {
+              "speaker": "李文",
+              "hanzi": "家月，你的手机号是多少？",
+              "pinyin": "Jiāyuè, nǐ de shǒujī hào shì duōshao?",
+              "meaning_vi": "Gia Nguyệt, số điện thoại di động của bạn là bao nhiêu?",
+              "source_pdf_page": 52
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我的手机号是+33 601493190。",
+              "pinyin": "Wǒ de shǒujī hào shì sān sān liù líng yāo sì jiǔ sān yāo jiǔ líng.",
+              "meaning_vi": "Số điện thoại di động của mình là +33 601493190.",
+              "source_pdf_page": 52
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "我的手机号是+86 13552721160。",
+              "pinyin": "Wǒ de shǒujī hào shì bā liù yāo sān wǔ wǔ èr qī èr yāo yāo liù líng.",
+              "meaning_vi": "Số của mình là +86 13552721160.",
+              "source_pdf_page": 52
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "好的。",
+              "pinyin": "Hǎo de.",
+              "meaning_vi": "Ừ.",
+              "source_pdf_page": 52
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 2",
+          "order_index": 2,
+          "source_type": "textbook",
+          "source_pdf_page": 53,
+          "lines": [
+            {
+              "speaker": "陈天中",
+              "hanzi": "家月，明天你去哪儿？",
+              "pinyin": "Jiāyuè, míngtiān nǐ qù nǎr?",
+              "meaning_vi": "Gia Nguyệt, ngày mai bạn đi đâu?",
+              "source_pdf_page": 53
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我想去超市买东西。",
+              "pinyin": "Wǒ xiǎng qù chāoshì mǎi dōngxi.",
+              "meaning_vi": "Mình muốn đi siêu thị mua đồ.",
+              "source_pdf_page": 53
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "你去超市买什么？",
+              "pinyin": "Nǐ qù chāoshì mǎi shénme?",
+              "meaning_vi": "Bạn đi siêu thị mua gì vậy?",
+              "source_pdf_page": 53
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我想买些牛奶。",
+              "pinyin": "Wǒ xiǎng mǎi xiē niúnǎi.",
+              "meaning_vi": "Mình muốn mua ít sữa.",
+              "source_pdf_page": 53
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_3",
+          "section_type": "dialogue",
+          "title": "Bài khóa 3",
+          "order_index": 3,
+          "source_type": "textbook",
+          "source_pdf_page": 55,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "星期天我们去哪儿吃晚饭？",
+              "pinyin": "Xīngqītiān wǒmen qù nǎr chī wǎnfàn?",
+              "meaning_vi": "Chủ nhật này nhà mình đi đâu ăn tối nhỉ?",
+              "source_pdf_page": 55
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "我还想去西安饭店。",
+              "pinyin": "Wǒ hái xiǎng qù Xī'ān Fàndiàn.",
+              "meaning_vi": "Bố vẫn muốn đến nhà hàng Tây An.",
+              "source_pdf_page": 55
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "那边的包子非常好吃，我想吃包子。",
+              "pinyin": "Nàbiān de bāozi fēicháng hǎochī, wǒ xiǎng chī bāozi.",
+              "meaning_vi": "Bánh bao ở đó rất ngon, con muốn ăn bánh bao.",
+              "source_pdf_page": 55
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "妈妈，我想吃米饭，不想吃包子。",
+              "pinyin": "Māma, wǒ xiǎng chī mǐfàn, bù xiǎng chī bāozi.",
+              "meaning_vi": "Mẹ ơi, con muốn ăn cơm, không muốn ăn bánh bao đâu.",
+              "source_pdf_page": 55
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好的。我们怎么去？",
+              "pinyin": "Hǎo de. Wǒmen zěnme qù?",
+              "meaning_vi": "Được thôi. Chúng ta đi thế nào nhỉ?",
+              "source_pdf_page": 55
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "坐出租车去。",
+              "pinyin": "Zuò chūzūchē qù.",
+              "meaning_vi": "Đi taxi nhé.",
+              "source_pdf_page": 55
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Động từ năng nguyện “想”",
+          "structure": "想 + động từ",
+          "explanation_vi": "Động từ năng nguyện “想” đặt trước động từ, dùng để biểu thị mong muốn hoặc dự định.",
+          "example_hanzi": "我想去超市。",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 54,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "我想去超市。",
+              "source_pdf_page": 54,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我哥哥不想休息。",
+              "source_pdf_page": 54,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Câu liên động (1)",
+          "structure": "Động từ 1 + ... + Động từ 2",
+          "explanation_vi": "Câu liên động là câu mà vị ngữ do hai hoặc nhiều hơn hai cụm động từ tạo nên. Trong bài học, câu liên động chỉ mục đích hoặc phương thức của hành động.",
+          "example_hanzi": "我想去超市买东西。",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 56,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "我想去超市买东西。",
+              "source_pdf_page": 56,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我们去西安饭店吃晚饭。",
+              "source_pdf_page": 56,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我们坐出租车去西安饭店。",
+              "source_pdf_page": 56,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "她坐出租车去超市。",
+              "source_pdf_page": 56,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Đại từ nghi vấn “怎么”",
+          "structure": "怎么 + động từ",
+          "explanation_vi": "Đại từ nghi vấn “怎么” đặt trước động từ, để hỏi về phương thức thực hiện hành động.",
+          "example_hanzi": "我们怎么去？",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 57,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "我们怎么去？",
+              "source_pdf_page": 57,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "她怎么去超市？",
+              "source_pdf_page": 57,
+              "pinyin_in_source": false
+            }
+          ]
+        }
+      ],
+      "source_only_supplements": [
+        {
+          "title": "Pinyin cách đọc các số điện thoại cần Teacher đối chiếu từng chữ số",
+          "source_pdf_page": 52,
+          "status": "transcribed_from_enlarged_image_teacher_check",
+          "note": "Cách đọc chữ số điện thoại đã được chép từ dòng Pinyin trong PDF trang 52 ở mức phóng to; vẫn cần Teacher đối chiếu nguồn."
+        },
+        {
+          "title": "Bài tập tổng hợp và bài tập miêu tả tranh",
+          "source_pdf_page": 57,
+          "status": "not_imported_as_scored_exercises"
+        },
+        {
+          "title": "Tổng kết học tập sau Bài 4–6",
+          "source_pdf_page": 59,
+          "status": "source_only"
+        },
+        {
+          "title": "Tổng kết học tập sau Bài 4–6 (tiếp)",
+          "source_pdf_page": 60,
+          "status": "source_only"
+        }
+      ],
+      "source_exercises": {
+        "status": "in_print_but_answer_key_not_verified",
+        "source_pdf_pages": [
+          57,
+          58
+        ],
+        "note": "Không có đáp án chính thức có thể xác thực ngay từ PDF. Bài tập nguyên sách không đưa vào hệ thống chấm."
+      }
+    },
+    {
+      "lesson_number": 7,
+      "title": "我晚上六点半下班",
+      "title_vi": "Em tan làm lúc 6 rưỡi tối",
+      "pdf_page_range": [
+        61,
+        69
+      ],
+      "objective": "Có thể nghe hiểu và miêu tả được thời gian xảy ra sự việc. Nắm vững cách dùng của trợ từ ngữ khí “吧” (1) khi đưa ra lời đề nghị, thương lượng; trợ từ ngữ khí “呢” (2) để xác nhận sự việc; và vị trí của phó từ, từ ngữ chỉ thời gian khi làm trạng ngữ.",
+      "objective_source_pdf_page": 61,
+      "vocabularies": [
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaning_vi": "bây giờ, hiện tại",
+          "word_type": "dt.",
+          "source_pdf_page": 62,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "点",
+          "pinyin": "diǎn",
+          "meaning_vi": "giờ",
+          "word_type": "lượng.",
+          "source_pdf_page": 62,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "早上",
+          "pinyin": "zǎoshang",
+          "meaning_vi": "buổi sáng, sáng sớm",
+          "word_type": "dt.",
+          "source_pdf_page": 62,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaning_vi": "buổi sáng",
+          "word_type": "dt.",
+          "source_pdf_page": 62,
+          "book_item_no": 4
+        },
+        {
+          "hanzi": "分",
+          "pinyin": "fēn",
+          "meaning_vi": "phút",
+          "word_type": "lượng.",
+          "source_pdf_page": 62,
+          "book_item_no": 5
+        },
+        {
+          "hanzi": "课",
+          "pinyin": "kè",
+          "meaning_vi": "tiết học, giờ học",
+          "word_type": "dt.",
+          "source_pdf_page": 62,
+          "book_item_no": 6
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaning_vi": "buổi chiều",
+          "word_type": "dt.",
+          "source_pdf_page": 62,
+          "book_item_no": 7
+        },
+        {
+          "hanzi": "见",
+          "pinyin": "jiàn",
+          "meaning_vi": "gặp, gặp mặt",
+          "word_type": "đgt.",
+          "source_pdf_page": 62,
+          "book_item_no": 8
+        },
+        {
+          "hanzi": "吧",
+          "pinyin": "ba",
+          "meaning_vi": "nhé (dùng ở cuối câu để đưa ra đề nghị, gợi ý, thương lượng hoặc yêu cầu)",
+          "word_type": "trợ.",
+          "source_pdf_page": 62,
+          "book_item_no": 9
+        },
+        {
+          "hanzi": "电影院",
+          "pinyin": "diànyǐngyuàn",
+          "meaning_vi": "rạp chiếu phim, rạp chiếu bóng",
+          "word_type": "dt.",
+          "source_pdf_page": 65,
+          "book_item_no": 10
+        },
+        {
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "meaning_vi": "xem, nhìn, đọc",
+          "word_type": "đgt.",
+          "source_pdf_page": 65,
+          "book_item_no": 11
+        },
+        {
+          "hanzi": "电影",
+          "pinyin": "diànyǐng",
+          "meaning_vi": "phim, điện ảnh",
+          "word_type": "dt.",
+          "source_pdf_page": 65,
+          "book_item_no": 12
+        },
+        {
+          "hanzi": "事",
+          "pinyin": "shì",
+          "meaning_vi": "việc, sự việc",
+          "word_type": "dt.",
+          "source_pdf_page": 65,
+          "book_item_no": 13
+        },
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning_vi": "lên lớp, đi học",
+          "word_type": "đgt.",
+          "source_pdf_page": 65,
+          "book_item_no": 14
+        },
+        {
+          "hanzi": "呢",
+          "pinyin": "ne",
+          "meaning_vi": "đặt ở cuối câu, dùng để nhấn mạnh hoặc duy trì ngữ khí trong câu trần thuật và câu hỏi",
+          "word_type": "trợ.",
+          "source_pdf_page": 65,
+          "book_item_no": 15
+        },
+        {
+          "hanzi": "半",
+          "pinyin": "bàn",
+          "meaning_vi": "một nửa, rưỡi",
+          "word_type": "số.",
+          "source_pdf_page": 65,
+          "book_item_no": 16
+        },
+        {
+          "hanzi": "下课",
+          "pinyin": "xiàkè",
+          "meaning_vi": "tan học",
+          "word_type": "đgt.",
+          "source_pdf_page": 65,
+          "book_item_no": 17
+        },
+        {
+          "hanzi": "在",
+          "pinyin": "zài",
+          "meaning_vi": "ở, tại",
+          "word_type": "đgt.",
+          "source_pdf_page": 67,
+          "book_item_no": 18
+        },
+        {
+          "hanzi": "家",
+          "pinyin": "jiā",
+          "meaning_vi": "nhà",
+          "word_type": "dt.",
+          "source_pdf_page": 67,
+          "book_item_no": 19
+        },
+        {
+          "hanzi": "里",
+          "pinyin": "li/lǐ",
+          "meaning_vi": "trong, bên trong",
+          "word_type": "dt.",
+          "source_pdf_page": 67,
+          "book_item_no": 20
+        },
+        {
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang",
+          "meaning_vi": "buổi tối",
+          "word_type": "dt.",
+          "source_pdf_page": 67,
+          "book_item_no": 21
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaning_vi": "bệnh viện",
+          "word_type": "dt.",
+          "source_pdf_page": 67,
+          "book_item_no": 22
+        },
+        {
+          "hanzi": "上班",
+          "pinyin": "shàngbān",
+          "meaning_vi": "đi làm, vào ca",
+          "word_type": "đgt.",
+          "source_pdf_page": 67,
+          "book_item_no": 23
+        },
+        {
+          "hanzi": "店",
+          "pinyin": "diàn",
+          "meaning_vi": "cửa hàng, cửa tiệm",
+          "word_type": "dt.",
+          "source_pdf_page": 67,
+          "book_item_no": 24
+        },
+        {
+          "hanzi": "菜",
+          "pinyin": "cài",
+          "meaning_vi": "thức ăn, món ăn, rau",
+          "word_type": "dt.",
+          "source_pdf_page": 67,
+          "book_item_no": 25
+        },
+        {
+          "hanzi": "分钟",
+          "pinyin": "fēnzhōng",
+          "meaning_vi": "phút",
+          "word_type": "lượng.",
+          "source_pdf_page": 67,
+          "book_item_no": 26
+        },
+        {
+          "hanzi": "后",
+          "pinyin": "hòu",
+          "meaning_vi": "sau, sau đó",
+          "word_type": "dt.",
+          "source_pdf_page": 67,
+          "book_item_no": 27
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "book_dialogue_1",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "order_index": 1,
+          "source_type": "textbook",
+          "source_pdf_page": 62,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "现在几点？",
+              "pinyin": "Xiànzài jǐ diǎn?",
+              "meaning_vi": "Bây giờ là mấy giờ rồi?",
+              "source_pdf_page": 62
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "早上八点四十。",
+              "pinyin": "Zǎoshang bā diǎn sìshí.",
+              "meaning_vi": "8 giờ 40 sáng.",
+              "source_pdf_page": 62
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我上午十点十分有课。",
+              "pinyin": "Wǒ shàngwǔ shí diǎn shí fēn yǒu kè.",
+              "meaning_vi": "Mình có tiết học lúc 10 giờ 10 phút sáng.",
+              "source_pdf_page": 62
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "好的，我们下午两点见吧。",
+              "pinyin": "Hǎo de, wǒmen xiàwǔ liǎng diǎn jiàn ba.",
+              "meaning_vi": "Ừ, vậy chúng ta gặp nhau lúc 2 giờ chiều nhé.",
+              "source_pdf_page": 62
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 2",
+          "order_index": 2,
+          "source_type": "textbook",
+          "source_pdf_page": 65,
+          "lines": [
+            {
+              "speaker": "李文",
+              "hanzi": "下午我想去电影院看电影，你去吗？",
+              "pinyin": "Xiàwǔ wǒ xiǎng qù diànyǐngyuàn kàn diànyǐng, nǐ qù ma?",
+              "meaning_vi": "Chiều nay mình muốn đi xem phim ở rạp chiếu phim. Bạn có đi không?",
+              "source_pdf_page": 65
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我不想去，下午还有事。",
+              "pinyin": "Wǒ bù xiǎng qù, xiàwǔ hái yǒu shì.",
+              "meaning_vi": "Mình không muốn đi. Chiều nay mình còn có việc.",
+              "source_pdf_page": 65
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "好的。明天呢？",
+              "pinyin": "Hǎo de. Míngtiān ne?",
+              "meaning_vi": "Ừ. Vậy ngày mai thì sao?",
+              "source_pdf_page": 65
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我明天下午两点还上课呢，四点半下课。",
+              "pinyin": "Wǒ míngtiān xiàwǔ liǎng diǎn hái shàngkè ne, sì diǎn bàn xiàkè.",
+              "meaning_vi": "2 giờ chiều mai mình phải lên lớp, 4 giờ rưỡi tan học.",
+              "source_pdf_page": 65
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_3",
+          "section_type": "dialogue",
+          "title": "Bài khóa 3",
+          "order_index": 3,
+          "source_type": "textbook",
+          "source_pdf_page": 67,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "喂，你在哪儿呢？",
+              "pinyin": "Wèi, nǐ zài nǎr ne?",
+              "meaning_vi": "A lô, anh đang ở đâu thế?",
+              "source_pdf_page": 67
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "我在家里呢。",
+              "pinyin": "Wǒ zài jiā li ne.",
+              "meaning_vi": "Anh đang ở nhà.",
+              "source_pdf_page": 67
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我晚上六点半下班。",
+              "pinyin": "Wǒ wǎnshang liù diǎn bàn xiàbān.",
+              "meaning_vi": "Em tan làm lúc 6 rưỡi tối.",
+              "source_pdf_page": 67
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "我八点去医院上班。",
+              "pinyin": "Wǒ bā diǎn qù yīyuàn shàngbān.",
+              "meaning_vi": "8 giờ anh đến bệnh viện làm việc.",
+              "source_pdf_page": 67
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好的，你去店里买些菜吧。",
+              "pinyin": "Hǎo de, nǐ qù diàn li mǎi xiē cài ba.",
+              "meaning_vi": "Vâng, anh ra cửa hàng mua ít thức ăn nhé.",
+              "source_pdf_page": 67
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "好，我十分钟后去。",
+              "pinyin": "Hǎo, wǒ shí fēnzhōng hòu qù.",
+              "meaning_vi": "Ừ, 10 phút nữa anh đi.",
+              "source_pdf_page": 67
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách diễn đạt thời gian (2)",
+          "structure": "点 / 分 / 上午 / 中午 / 下午 / 晚上",
+          "explanation_vi": "“点” và “分” dùng để biểu thị thời điểm cụ thể. Giờ chẵn dùng “点”; giờ không chẵn có lẻ là đơn vị phút thì dùng “分”. Khi số phút dưới mười, cần đọc thêm “零” trước số phút. Các danh từ chỉ thời gian như “上午”, “中午”, “下午”, “晚上” dùng để diễn đạt khoảng thời gian.",
+          "example_hanzi": "九点",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 63,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "九点",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "十五点四十分",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "二十一点十分",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "二十二点零五分",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "下午两点半",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "晚上九点十分",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Trợ từ ngữ khí “吧” (1)",
+          "structure": "...吧。",
+          "explanation_vi": "Trợ từ ngữ khí “吧” trong bài được đọc thanh nhẹ (ba), đứng cuối câu, biểu thị đề nghị, bàn bạc, khuyên nhủ hoặc yêu cầu.",
+          "example_hanzi": "我们下午三点见吧。",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 63,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "我们下午三点见吧。",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "你去超市买吧。",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "我们去西安饭店吃晚饭吧。",
+              "source_pdf_page": 63,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Vị trí của phó từ, từ ngữ chỉ thời gian khi làm trạng ngữ",
+          "structure": "Phó từ / trạng ngữ thời gian + động từ hoặc tính từ",
+          "explanation_vi": "Trong tiếng Trung Quốc, phó từ và từ ngữ chỉ thời gian khi làm trạng ngữ trong câu thường được đặt trước động từ hoặc tính từ.",
+          "example_hanzi": "我不想去。",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 65,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "我不想去。",
+              "source_pdf_page": 65,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "妹妹很高兴。",
+              "source_pdf_page": 65,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "她上午十点半上课。",
+              "source_pdf_page": 65,
+              "pinyin_in_source": false
+            }
+          ]
+        },
+        {
+          "title": "Trợ từ ngữ khí “呢” (2)",
+          "structure": "...呢。",
+          "explanation_vi": "Trợ từ ngữ khí “呢” trong bài đứng cuối câu để biểu thị một sự thực được xác nhận. Cấu trúc cơ bản: ……呢。",
+          "example_hanzi": "我明天下午两点还上课呢。",
+          "example_pinyin": null,
+          "example_meaning_vi": null,
+          "source_pdf_page": 66,
+          "examples_require_pinyin_review": true,
+          "source_examples": [
+            {
+              "hanzi": "我明天下午两点还上课呢。",
+              "source_pdf_page": 66,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "妹妹会做两个菜呢。",
+              "source_pdf_page": 66,
+              "pinyin_in_source": false
+            },
+            {
+              "hanzi": "李文晚上还有事呢。",
+              "source_pdf_page": 66,
+              "pinyin_in_source": false
+            }
+          ]
+        }
+      ],
+      "source_only_supplements": [
+        {
+          "title": "Bài tập tổng hợp / miêu tả hình",
+          "source_pdf_page": 68,
+          "status": "not_imported_as_scored_exercises"
+        },
+        {
+          "title": "Hoạt động trên lớp và Món quà của Tiểu Ngữ",
+          "source_pdf_page": 69,
+          "status": "source_only"
+        }
+      ],
+      "source_exercises": {
+        "status": "in_print_but_answer_key_not_verified",
+        "source_pdf_pages": [
+          68,
+          69
+        ],
+        "note": "Không có đáp án chính thức có thể xác thực ngay từ PDF. Bài tập nguyên sách không đưa vào hệ thống chấm."
+      }
+    }
+  ]
+}

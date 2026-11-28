@@ -1,0 +1,1098 @@
+/* Video Learning Page — styled after the interactive Himi video transcript layout */
+.vl-page {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 24px 30px 64px;
+  color: #1c1917;
+}
+
+.vl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.vl-video-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vl-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  border: 1px solid #e7ddd3;
+  background: #fff;
+  color: #44403c;
+  font-size: 13px;
+  font-weight: 750;
+  transition: all 0.15s ease;
+}
+
+.vl-switch-pill:hover {
+  border-color: #e8553e;
+  color: #d9382c;
+}
+
+.vl-switch-pill.active {
+  background: #fff3ee;
+  border-color: #f05a43;
+  color: #d9382c;
+  box-shadow: 0 3px 10px rgba(232, 85, 62, 0.14);
+}
+
+.vl-pill-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: #a89f96;
+}
+
+.vl-switch-pill.active .vl-pill-num {
+  color: #e8553e;
+}
+
+.vl-pill-tag {
+  font-size: 10px;
+  background: #e8553e;
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.vl-upload-trigger {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 0;
+  background: #e8553e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(232, 85, 62, 0.25);
+}
+
+.vl-upload-trigger:hover {
+  background: #d1432d;
+}
+
+.vl-notice,
+.vl-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vl-notice {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.vl-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.vl-notice button,
+.vl-error button {
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  color: inherit;
+}
+
+/* Upload Panel */
+.vl-upload-panel {
+  background: #fff;
+  border: 1px solid #f2d5ca;
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 28px rgba(28, 25, 23, 0.07);
+}
+
+.vl-upload-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vl-upload-header strong {
+  font-size: 16px;
+  color: #1c1917;
+}
+
+.vl-upload-header p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #57534e;
+}
+
+.vl-close-btn {
+  border: 0;
+  background: #faf5f0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #57534e;
+}
+
+.vl-upload-fields {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+}
+
+.vl-file-drop {
+  border: 2px dashed #eebfb0;
+  border-radius: 14px;
+  background: #fffaf7;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.vl-file-drop input {
+  display: none;
+}
+
+.vl-file-drop strong {
+  font-size: 13.5px;
+  color: #c83e31;
+}
+
+.vl-file-drop small {
+  font-size: 11.5px;
+  color: #78716c;
+}
+
+.vl-upload-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vl-upload-inputs input {
+  border: 1px solid #e5dcd2;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 13px;
+}
+
+.vl-upload-progress {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c83e31;
+}
+
+.vl-upload-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.vl-btn-primary {
+  border: 0;
+  border-radius: 10px;
+  background: #e8553e;
+  color: #fff;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Header section */
+.vl-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: linear-gradient(95deg, #fffdfb 0%, #fff3ea 100%);
+  border: 1px solid #f3e5da;
+  margin-bottom: 20px;
+}
+
+.vl-header-title h1 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.7px;
+  margin: 0 0 6px;
+  color: #1c1917;
+}
+
+.vl-header-title p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #78716c;
+}
+
+.vl-header-tags {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vl-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: #d94836;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fff5f0;
+}
+
+/* Workspace Grid: Left Player + Right Transcript */
+.vl-workspace {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.vl-workspace-single {
+  grid-template-columns: 1fr;
+}
+
+.vl-player-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid #292524;
+  background: linear-gradient(180deg, #fffdf9 0%, #fef9ec 100%);
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.09);
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.vl-frame-topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px 0;
+}
+
+.vl-frame-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #292524;
+}
+
+.vl-frame-seal {
+  background: #e8553e;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.vl-frame-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #78716c;
+}
+
+/* Scene Stage & Subtitle Card */
+.vl-scene-stage {
+  position: relative;
+  flex: 1;
+  min-height: 315px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px 60px;
+}
+
+.vl-center-card,
+.vl-video-subtitle-card {
+  background: #fff;
+  border: 1px solid #f3eee8;
+  border-radius: 18px;
+  padding: 24px 32px;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 12px 34px rgba(180, 130, 90, 0.12);
+  z-index: 3;
+}
+
+.vl-real-video-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 380px;
+  background: #0f0e0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vl-real-video {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.vl-speaker-chip {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #d94836;
+  background: #fff3ed;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+
+.vl-card-hanzi {
+  font-family: "Noto Serif SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.vl-hanzi-highlight {
+  color: #ea580c;
+  font-style: normal;
+}
+
+.vl-card-pinyin {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0d9488;
+  margin-bottom: 6px;
+}
+
+.vl-card-meaning {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.vl-sample-audio-btn {
+  border: 0;
+  background: #fff5f0;
+  color: #e8553e;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 6px 13px;
+  border-radius: 99px;
+}
+
+.vl-corner-avatar {
+  position: absolute;
+  bottom: 14px;
+  width: 82px;
+  height: 82px;
+  border-radius: 20px;
+  background: #fff;
+  border: 2px solid #f1e6dc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.vl-corner-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vl-avatar-left {
+  left: 24px;
+  opacity: 0.72;
+}
+
+.vl-avatar-right {
+  right: 24px;
+  width: 94px;
+  height: 94px;
+  border-color: #e8553e;
+}
+
+.vl-avatar-right small {
+  position: absolute;
+  bottom: -22px;
+  background: #292524;
+  color: #fff;
+  font-size: 9.5px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.is-blurred {
+  filter: blur(18px);
+}
+
+.vl-blind-overlay {
+  position: absolute;
+  inset: 52px 0 64px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(28, 25, 23, 0.55);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.vl-blind-overlay button {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  background: #fff;
+  color: #1c1917;
+  font-weight: 800;
+}
+
+/* Live Running Subtitle Bar right below video frame (does NOT cover video) */
+.vl-live-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  background: #fffaf5;
+  border-top: 1px solid #f2e4d8;
+}
+
+.vl-live-caption-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 105px;
+}
+
+.vl-live-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #e8553e;
+  background: #fff0e8;
+  padding: 2px 8px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.vl-live-speaker {
+  font-size: 11px;
+  color: #78716c;
+  font-weight: 650;
+}
+
+.vl-live-caption-main {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.vl-live-hanzi {
+  font-family: "Noto Serif SC", "Microsoft YaHei", sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  color: #1c1917;
+  line-height: 1.3;
+}
+
+.vl-live-pinyin {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #e8553e;
+  margin-top: 2px;
+}
+
+.vl-live-meaning {
+  font-size: 12.5px;
+  color: #57534e;
+  margin-top: 2px;
+}
+
+.vl-live-speak-btn {
+  border: 1px solid #f3d5c8;
+  background: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.vl-transcript-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.vl-transcript-time {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a8a29e;
+  background: #f3efe9;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.vl-transcript-card.is-active .vl-transcript-time {
+  background: #fbd5c5;
+  color: #c83e31;
+}
+
+/* Bottom Dark Control Bar inside Player Frame */
+.vl-player-controls {
+  position: relative;
+  z-index: 6;
+  background: linear-gradient(180deg, rgba(20, 18, 17, 0.72) 0%, rgba(15, 14, 13, 0.95) 100%);
+  color: #fff;
+  padding: 10px 18px 13px;
+}
+
+.vl-player-controls-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.vl-play-btn,
+.vl-speak-btn {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  padding: 4px 6px;
+}
+
+.vl-time-display {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.vl-controls-spacer {
+  flex: 1;
+}
+
+.vl-segmented-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.vl-bar-segment {
+  flex: 1;
+  height: 5px;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 0;
+  transition: background 0.2s;
+}
+
+.vl-bar-segment.is-filled {
+  background: #fff;
+}
+
+/* Toolbar below video player */
+.vl-action-toolbar {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vl-action-pills {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.vl-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #e7e0d8;
+  background: #f5f2ee;
+  color: #44403c;
+  font-size: 13px;
+  font-weight: 750;
+  transition: all 0.15s;
+}
+
+.vl-action-pill.active {
+  background: #f0533e;
+  border-color: #f0533e;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(240, 83, 62, 0.25);
+}
+
+.vl-switches-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.vl-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #57534e;
+  cursor: pointer;
+}
+
+.vl-toggle-label input {
+  display: none;
+}
+
+.vl-toggle-slider {
+  width: 38px;
+  height: 21px;
+  border-radius: 99px;
+  background: #e2dcd5;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.vl-toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.vl-toggle-label input:checked + .vl-toggle-slider {
+  background: #f0533e;
+}
+
+.vl-toggle-label input:checked + .vl-toggle-slider::after {
+  transform: translateX(16px);
+}
+
+/* Typing practice box */
+.vl-typing-box {
+  margin-top: 14px;
+  background: #fff;
+  border: 1px solid #ebd9ce;
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.vl-typing-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.vl-typing-row {
+  display: flex;
+  gap: 10px;
+}
+
+.vl-typing-row input {
+  flex: 1;
+  border: 1px solid #dfd5cb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.vl-typing-row button {
+  border: 1px solid #f0533e;
+  background: #fff5f2;
+  color: #d9382c;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 800;
+}
+
+.vl-typing-ok {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.vl-typing-pending {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #78716c;
+}
+
+/* Right Transcript Column ("BẢN CHÉP") */
+.vl-transcript-panel {
+  background: #fff;
+  border: 1px solid #efe7df;
+  border-radius: 20px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.04);
+}
+
+.vl-transcript-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vl-transcript-header strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  color: #292524;
+}
+
+.vl-transcript-count {
+  font-size: 12px;
+  color: #78716c;
+  font-weight: 700;
+}
+
+.vl-transcript-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vl-mini-toggle {
+  border: 1px solid #f2d5ca;
+  background: #fff5f0;
+  color: #d94836;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.vl-mini-toggle:not(.active) {
+  background: #f5f3f0;
+  border-color: #e5e0d8;
+  color: #78716c;
+}
+
+.vl-transcript-progress {
+  height: 3px;
+  border-radius: 99px;
+  background: #f1ebe4;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.vl-transcript-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f0533e, #fb923c);
+  transition: width 0.25s;
+}
+
+.vl-transcript-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.vl-transcript-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #f0ece6;
+  background: #faf8f5;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+
+.vl-transcript-card:hover {
+  border-color: #f3c6b6;
+  background: #fff8f4;
+}
+
+.vl-transcript-card.is-active {
+  background: #fff0e5;
+  border-color: #f6bfa8;
+  box-shadow: 0 4px 14px rgba(232, 85, 62, 0.09);
+}
+
+.vl-transcript-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: #a8a29e;
+}
+
+.vl-transcript-card.is-active .vl-transcript-num {
+  color: #ea580c;
+}
+
+.vl-transcript-hanzi {
+  font-family: "Noto Serif SC", "Microsoft YaHei", sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #1c1917;
+}
+
+.vl-transcript-pinyin {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #e8553e;
+}
+
+.vl-transcript-meaning {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #78716c;
+}
+
+/* Inline vocab note chips inside each short sentence card */
+.vl-seg-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #ebd9ce;
+}
+
+.vl-seg-note-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  background: #fff;
+  border: 1px solid #f2d5c9;
+  color: #57534e;
+  padding: 3px 9px;
+  border-radius: 8px;
+}
+
+.vl-seg-note-chip b {
+  color: #c83e31;
+  font-weight: 850;
+}
+
+.vl-seg-note-chip:hover {
+  background: #fff3ed;
+  border-color: #e8553e;
+}
+
+/* Vocabulary Notes Notebook Box below video player */
+.vl-notes-box {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid #ece2d8;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
+}
+
+.vl-notes-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.vl-notes-header strong {
+  font-size: 14px;
+  color: #1c1917;
+  letter-spacing: 0.3px;
+}
+
+.vl-notes-header p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #78716c;
+}
+
+.vl-add-note-btn {
+  border: 1px solid #e8553e;
+  background: #fff5f0;
+  color: #d9382c;
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.vl-add-note-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  background: #faf6f0;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.vl-add-note-form input {
+  border: 1px solid #e2d8ce;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+}
+
+.vl-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 11px;
+}
+
+.vl-note-card {
+  background: #faf8f5;
+  border: 1px solid #ede5dc;
+  border-radius: 13px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.16s ease;
+}
+
+.vl-note-card.is-current-word {
+  background: #fff0e5;
+  border-color: #f0533e;
+  box-shadow: 0 4px 12px rgba(240, 83, 62, 0.14);
+}
+
+.vl-note-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vl-note-card-top strong {
+  font-family: "Noto Serif SC", "Microsoft YaHei", sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  color: #1c1917;
+  margin-right: 7px;
+}
+
+.vl-note-pinyin {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: #e8553e;
+}
+
+.vl-note-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vl-note-actions button {
+  border: 0;
+  background: #fff;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #78716c;
+}
+
+.vl-note-actions button:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.vl-note-meaning {
+  font-size: 13px;
+  font-weight: 700;
+  color: #292524;
+}
+
+.vl-note-hint {
+  font-size: 11px;
+  color: #78716c;
+  line-height: 1.4;
+}
+
+.vl-transcript-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vl-edit-card {
+  background: #faf7f2;
+  border: 1px solid #e7dfd5;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vl-edit-card input {
+  border: 1px solid #dfd7cd;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 1024px) {
+  .vl-workspace {
+    grid-template-columns: 1fr;
+  }
+  .vl-upload-fields {
+    grid-template-columns: 1fr;
+  }
+}

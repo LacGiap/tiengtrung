@@ -1,0 +1,18 @@
+.hskbook{max-width:1500px;margin:auto;padding:28px 32px 72px;background:#f8fafc;color:#10244a}
+.hskbook-header{margin-bottom:20px}.hskbook-header p:first-child{font-weight:800;letter-spacing:.08em;color:#f25648;font-size:13px}
+.hskbook h1{font-size:32px;margin:10px 0}.hskbook h2{font-size:20px;margin:0 0 18px}
+.hskbook-grid{display:grid;grid-template-columns:minmax(350px,1fr) minmax(380px,1fr);gap:20px;align-items:start}
+.hskbook-card{border:1px solid #d8e1f0;border-radius:18px;padding:24px;margin-bottom:20px;background:white;min-width:0}
+.hskbook-warning{background:#fff7e5;border:1px solid #f4dbab;padding:16px 20px;margin:20px 0;border-radius:12px}
+.hskbook-error{background:#fff0ee;color:#ac2424;padding:12px;border-radius:9px;margin:12px 0}.hskbook-ok{background:#ebfbf2;color:#176435;padding:12px;border-radius:9px;margin:12px 0}
+.hskbook label{display:block;font-weight:600;margin:9px 0}.hskbook select,.hskbook input:not([type=checkbox]){width:100%;border:1px solid #cbd7e6;border-radius:10px;padding:12px;background:white;color:#172a44;margin:8px 0}
+.hskbook button{border:1px solid #ccd6e6;border-radius:10px;background:#fff;color:#142b54;cursor:pointer;padding:10px 13px;font-weight:600}.hskbook button:disabled{opacity:.55;cursor:not-allowed}
+.hskbook .hskbook-primary{background:#fa594b;color:white;border:none;margin-top:18px}
+.hskbook .hskbook-danger{background:#ad2525;color:#fff;border:0;margin-top:12px}
+.hskbook-chunks{border:1px solid #e0e6f0;border-radius:12px;max-height:290px;overflow:auto}
+.hskbook-chunks>div{border-bottom:1px solid #e9edf5;padding:9px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between;font-size:13px}
+.hskbook-chunks>div:last-child{border-bottom:0}.hskbook-chunks button{font-size:12px;padding:6px 8px}
+.hskbook-pager{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.hskbook-image{background:#f4f6fa;max-height:650px;overflow:auto;text-align:center;border-radius:12px}.hskbook-image img{width:100%;max-width:650px;height:auto}.hskbook-image p{padding:40px}
+.hskbook-actions{display:flex;gap:12px;align-items:center}.hskbook-confirm{display:grid;gap:8px;padding:16px;background:#fff6ee;border-radius:10px}.hskbook-confirm label{display:block;font-weight:400}
+.hskbook-confirm input[type=checkbox]{margin-right:8px}.hskbook-preview{border:1px solid #f5d1c7;border-radius:12px;padding:16px;margin-top:20px}.hskbook-editor{overflow:auto}
+@media(max-width:900px){.hskbook{padding:20px 14px}.hskbook-grid{grid-template-columns:1fr}}

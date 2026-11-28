@@ -1,0 +1,14 @@
+/* Snow is a decorative overlay and NEVER blocks clicks or keyboard navigation. */
+.clai-snow-layer{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;contain:layout paint;user-select:none}
+.clai-snowflake{position:absolute;top:-8vh;color:#88c3ed;text-shadow:0 1px 2px #ffffffca;line-height:1;will-change:transform;animation-name:clai-snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none}
+@keyframes clai-snow-fall {from{transform:translate3d(0,-10vh,0) rotate(0deg)}to{transform:translate3d(var(--snow-drift, 0px),120vh,0) rotate(240deg)}}
+.clai-snow-toggle{position:fixed;z-index:950;left:15px;bottom:17px;display:flex;align-items:center;gap:9px;border:1px solid #f3dcd6;background:#fffdfa;color:#713e3c;box-shadow:0 7px 24px #47231d26;border-radius:999px;padding:10px 13px;font:750 12px/1.2 Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.clai-snow-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 24px #47231d2e}
+.clai-snow-toggle:focus-visible{outline:3px solid #ff8f7d;outline-offset:3px}
+.clai-snow-icon{font-size:17px;color:#5dace4}
+.clai-snow-switch{width:31px;height:18px;border-radius:25px;background:#cfd2d8;padding:2px;display:flex;align-items:center;transition:background .2s}
+.clai-snow-switch.is-on{background:#ff6b58}
+.clai-snow-switch i{display:block;border-radius:50%;height:14px;width:14px;background:white;box-shadow:0 1px 2px #0002;transition:transform .2s}
+.clai-snow-switch.is-on i{transform:translateX(13px)}
+@media(max-width:600px){.clai-snow-toggle{left:9px;bottom:10px;padding:9px 11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.clai-snowflake{animation:none;display:none}}

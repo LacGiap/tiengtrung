@@ -1,0 +1,93 @@
+/* Login / Register — bright, modern, matches the Koala student theme (coral + warm white). */
+.cla-auth{
+  --a-coral:#ff5348; --a-red:#ed453c; --a-orange:#ff9655; --a-ink:#20243c; --a-muted:#7e889e;
+  --a-border:#f1e3de; --a-bg:#fffcfa; --a-soft:#fff2ed; --a-bad:#d93a2c;
+  min-height:100vh; display:grid; grid-template-columns:minmax(380px,1.05fr) minmax(420px,1fr);
+  background:var(--a-bg); color:var(--a-ink); font-family:Inter,"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+}
+.cla-auth *{box-sizing:border-box}
+
+/* ---------- Brand side ---------- */
+.cla-auth-side{
+  position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; gap:28px;
+  padding:34px 44px; color:#fff;
+  background:linear-gradient(145deg,#ff5348 0%,#ff6a52 55%,#ff9655 120%);
+}
+.cla-auth-blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.cla-auth-blob-1{width:420px;height:420px;right:-140px;top:-120px}
+.cla-auth-blob-2{width:360px;height:360px;left:-130px;bottom:-140px;background:rgba(255,255,255,.09)}
+.cla-auth-brand{position:relative;display:flex;align-items:center;gap:11px;font-size:20px;letter-spacing:-.3px}
+.cla-auth-brand img{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px;object-fit:cover;box-shadow:0 6px 16px rgba(120,20,10,.2)}
+.cla-auth-brand strong span,.cla-auth-mobile-brand strong span{color:#ffe9a8}
+.cla-auth-hero{position:relative;display:grid;gap:14px;align-content:center;flex:1}
+.cla-auth-pill{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:99px}
+.cla-auth-hero h2{margin:0;font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-1px;font-weight:800}
+.cla-auth-hero h2 em{font-style:normal;color:#fff3c4}
+.cla-auth-hero p{margin:0;max-width:430px;line-height:1.7;font-size:15px;color:rgba(255,255,255,.92)}
+.cla-auth-koala{position:relative;justify-self:start;margin-top:6px}
+.cla-auth-koala img{display:block;height:min(300px,32vh);width:auto;filter:drop-shadow(0 18px 18px rgba(110,18,8,.28));animation:cla-auth-float 4.5s ease-in-out infinite}
+.cla-auth-bubble{position:absolute;top:8px;right:-62px;background:#fff;color:var(--a-red);font-weight:800;font-size:14px;padding:8px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 8px 20px rgba(110,18,8,.18)}
+.cla-auth-features{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cla-auth-features li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:11px 14px;backdrop-filter:blur(6px)}
+.cla-auth-features li>span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.9);font-size:18px;flex-shrink:0}
+.cla-auth-features strong{display:block;font-size:13.5px}
+.cla-auth-features small{display:block;font-size:12px;line-height:1.5;color:rgba(255,255,255,.88);margin-top:1px}
+
+/* ---------- Form side ---------- */
+.cla-auth-main{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px;background:radial-gradient(circle at 80% 0,#fff2ed 0,transparent 45%),var(--a-bg)}
+.cla-auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--a-border);border-radius:26px;padding:36px 34px 30px;box-shadow:0 24px 60px rgba(237,69,60,.09),0 2px 8px rgba(32,36,60,.04);animation:cla-auth-in .45s ease both}
+.cla-auth-mobile-brand{display:none;align-items:center;gap:9px;font-size:18px;margin-bottom:18px}
+.cla-auth-mobile-brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--a-soft)}
+.cla-auth-eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--a-red);background:var(--a-soft);padding:5px 11px;border-radius:99px}
+.cla-auth-card h1{margin:12px 0 6px;font-size:30px;letter-spacing:-.8px;line-height:1.2;color:var(--a-ink)}
+.cla-auth-sub{margin:0 0 24px;color:var(--a-muted);font-size:14px;line-height:1.65}
+.cla-auth-form{display:grid;gap:16px}
+.cla-auth-field{display:grid;gap:7px}
+.cla-auth-field>label{font-size:13px;font-weight:700;color:#3a4058}
+.cla-auth-input{position:relative;display:flex;align-items:center}
+.cla-auth-input>svg{position:absolute;left:14px;width:18px;height:18px;color:#a9b1c3;pointer-events:none;transition:color .18s}
+.cla-auth-input input{width:100%;height:50px;padding:0 46px 0 44px;border-radius:14px;border:1.5px solid #ebe3df;background:#fffdfc;color:var(--a-ink);font:inherit;font-size:15px;transition:border-color .18s,box-shadow .18s,background .18s}
+.cla-auth-input input::placeholder{color:#b4bccb}
+.cla-auth-input input:hover{border-color:#e0d3cd}
+.cla-auth-input input:focus{outline:none;border-color:var(--a-coral);background:#fff;box-shadow:0 0 0 4px rgba(255,83,72,.13)}
+.cla-auth-input:focus-within>svg{color:var(--a-coral)}
+.cla-auth-eye{position:absolute;right:6px;width:38px;height:38px;border:none;background:transparent;border-radius:10px;cursor:pointer;color:#98a1b5;display:grid;place-items:center;padding:0}
+.cla-auth-eye:hover{background:var(--a-soft);color:var(--a-red)}
+.cla-auth-eye:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,83,72,.25)}
+.cla-auth-eye svg{width:19px;height:19px}
+.cla-auth-hint{font-size:12px;color:var(--a-muted);margin:0}
+.cla-auth-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:2px}
+.cla-auth-meter i{height:5px;border-radius:99px;background:#f0e8e4;transition:background .2s}
+.cla-auth-meter.s1 i:nth-child(-n+1){background:#ff6b5e}
+.cla-auth-meter.s2 i:nth-child(-n+2){background:#ffa24a}
+.cla-auth-meter.s3 i:nth-child(-n+3){background:#7bcf7a}
+.cla-auth-meter.s4 i{background:#1fb27f}
+.cla-auth-error{display:flex;gap:9px;align-items:flex-start;background:#fff0ee;border:1px solid #ffc7be;color:#ac3d2f;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;animation:cla-auth-in .25s ease both}
+.cla-auth-error::before{content:"!";flex-shrink:0;display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--a-bad);color:#fff;font-size:11px;font-weight:800}
+.cla-auth-submit{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border:none;border-radius:15px;cursor:pointer;font:inherit;font-size:15.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff5348,#ff7448);box-shadow:0 10px 24px rgba(255,83,72,.32);transition:transform .16s,box-shadow .16s,filter .16s;margin-top:2px}
+.cla-auth-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 28px rgba(255,83,72,.38);filter:brightness(1.03)}
+.cla-auth-submit:active:not(:disabled){transform:translateY(1px)}
+.cla-auth-submit:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(255,83,72,.3)}
+.cla-auth-submit:disabled{opacity:.7;cursor:not-allowed;box-shadow:none}
+.cla-auth-spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);border-top-color:#fff;animation:cla-auth-spin .7s linear infinite}
+.cla-auth-switch{margin:22px 0 0;text-align:center;font-size:14px;color:var(--a-muted)}
+.cla-auth-switch a{color:var(--a-red);font-weight:800;text-decoration:none;margin-left:3px}
+.cla-auth-switch a:hover{text-decoration:underline}
+.cla-auth-foot{margin:0;font-size:12px;color:#a9b1c3}
+
+@keyframes cla-auth-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes cla-auth-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cla-auth-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cla-auth *{animation:none!important;transition:none!important}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1100px){.cla-auth{grid-template-columns:minmax(320px,.9fr) minmax(400px,1fr)}.cla-auth-side{padding:28px}.cla-auth-bubble{right:-40px}}
+@media(max-width:860px){
+  .cla-auth{grid-template-columns:1fr;background:linear-gradient(180deg,#fff2ed 0,#fffcfa 260px)}
+  .cla-auth-side{display:none}
+  .cla-auth-main{justify-content:flex-start;padding:28px 16px 24px;background:none;min-height:100vh}
+  .cla-auth-mobile-brand{display:flex}
+  .cla-auth-card{padding:28px 22px 24px;border-radius:22px;margin-top:6px}
+  .cla-auth-card h1{font-size:26px}
+}
+@media(max-width:380px){.cla-auth-card{padding:24px 16px 20px}.cla-auth-input input{font-size:16px}}

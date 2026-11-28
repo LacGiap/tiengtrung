@@ -1,0 +1,26 @@
+kind: pipeline
+spec:
+  stages:
+    - name: Tutor data checks
+      type: ci
+      spec:
+        steps:
+          - name: Backend regression tests
+            type: run
+            spec:
+              container: python:3.11-slim
+              script: |-
+                set -eu
+                cd backend
+                python -m pip install 'SQLAlchemy==2.1.4' 'psycopg[binary]==3.3.6' 'pydantic-settings==2.15.0'
+                DB_HOST=localhost DB_NAME=tutor_test DB_USER=tutor_test DB_PASSWORD=tutor_test JWT_SECRET_KEY=ci-test-only \
+                  python -m unittest discover -s tests -v
+          - name: Frontend production build
+            type: run
+            spec:
+              container: node:24
+              script: |-
+                set -eu
+                cd frontend
+                npm ci
+                npm run build

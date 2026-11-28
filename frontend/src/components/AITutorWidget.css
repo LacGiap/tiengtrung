@@ -1,0 +1,198 @@
+/* ChineseLearningAI V16.3 - Koala Companion. Scoped styles, no globals. */
+.koala-companion { --koala-coral: #c83e31; --koala-ink: #1c1917; position: fixed; right: 16px; bottom: 14px; z-index: 1200; width: 108px; pointer-events: none; font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif; }
+.koala-companion * { box-sizing: border-box; }
+.koala-companion button { font-family: inherit; cursor: pointer; }
+.koala-character { position: relative; display: flex; flex-direction: column; align-items: center; --koala-travel: -14px; transform: translateX(calc(var(--koala-step, 0) * var(--koala-travel))); pointer-events: none; }
+
+.koala-character-button { position: relative; display: grid; place-items: center; height: 96px; width: 92px; border: 0; background: transparent; padding: 0; pointer-events: auto; filter: drop-shadow(0 6px 6px rgba(66,45,43,.16)); }
+.koala-character-button:focus-visible, .koala-companion button:focus-visible { outline: 3px solid #c83e31; outline-offset: 3px; }
+.koala-character-button img { max-width: 100%; height: 100%; width: 100%; object-fit: contain; object-position: center bottom; user-select: none; animation: koala-breathe 4.3s ease-in-out infinite; }
+.koala-character-button:hover img { animation: koala-wiggle .55s ease-out; }
+.koala-mood-greeting img { animation: koala-wave 1.2s ease-in-out 2; }
+.koala-mood-thinking img { animation: koala-think 1.5s ease-in-out infinite; }
+.koala-mood-celebrating img { animation: koala-jump .9s ease-in-out 2; }
+.koala-mood-sleeping img { animation: koala-sleep 4.6s ease-in-out infinite; }
+.koala-mood-angry .koala-character-button {
+  animation: koala-angry-tantrum 0.42s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(220, 38, 38, 0.55));
+}
+.koala-anger-mark {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  z-index: 6;
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+  animation: koala-anger-pop 0.48s ease-in-out infinite alternate;
+}
+.koala-bubble.koala-bubble-angry {
+  background: #fff1f0;
+  border: 2px solid #dc2626;
+  color: #7f1d1d;
+  box-shadow: 0 14px 36px rgba(220, 38, 38, 0.28);
+  animation: koala-angry-shake 0.38s ease-in-out 2;
+}
+.koala-bubble.koala-bubble-angry strong {
+  color: #b91c1c;
+  font-size: 13.5px;
+}
+.koala-bubble.koala-bubble-angry .koala-bubble-actions button {
+  background: #dc2626;
+  border-color: #b91c1c;
+  color: #fff;
+  width: 100%;
+  text-align: center;
+}
+@keyframes koala-angry-tantrum {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-4px, -6px) rotate(-5deg); }
+  40% { transform: translate(4px, 0) rotate(5deg); }
+  60% { transform: translate(-3px, -4px) rotate(-4deg); }
+  80% { transform: translate(3px, 0) rotate(4deg); }
+}
+@keyframes koala-anger-pop {
+  from { transform: scale(0.9) rotate(-10deg); }
+  to { transform: scale(1.25) rotate(12deg); }
+}
+@keyframes koala-angry-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.koala-name-tag { margin-top: -4px; padding: 3px 10px; border: 1px solid #f0c4bb; border-radius: 99px; background: #fffaf7; color: #8c382b; white-space: nowrap; font-size: 11px; font-weight: 800; box-shadow: 0 3px 10px rgba(122,65,46,.1); pointer-events: none; }
+.koala-settings-toggle { position: absolute; top: 4px; right: 0; display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid #ecd0c5; border-radius: 50%; color: #8c382b; background: #fff; font-size: 15px; box-shadow: 0 2px 6px #e4cfc4; pointer-events: auto; }
+.koala-bubble { z-index: 2; position: absolute; right: 0; bottom: calc(100% + 10px); width: min(268px, calc(100vw - 32px)); padding: 14px 15px 13px; border-radius: 16px 16px 4px 16px; border: 1px solid #f3cfc3; background: #fffaf7; color: #292524; box-shadow: 0 12px 32px #43281822; pointer-events: auto; animation: koala-bubble-in .28s ease-out; }
+.koala-bubble strong { display: block; padding-right: 16px; font-size: 13px; color: #bc4735; }
+.koala-bubble p { margin: 8px 0 12px; line-height: 1.5; font-size: 13px; }
+.koala-bubble-close { position: absolute; top: 8px; right: 10px; width: 25px; height: 25px; border: 0; background: transparent; color: #8e7b76; font-size: 22px; }
+.koala-bubble-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.koala-bubble-actions button { border: 1px solid #ffaaa0; border-radius: 11px; padding: 7px 11px; background: var(--koala-coral); color: #fff; font-size: 12px; font-weight: 700; }
+.koala-bubble-actions button + button { background: #fff; color: #a84c3f; }
+.koala-chat { position: fixed; right: 20px; bottom: 143px; width: min(402px, calc(100vw - 24px)); height: min(620px, calc(100dvh - 158px)); min-height: min(340px, calc(100dvh - 158px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #f3d7cd; border-radius: 23px; background: #fff; box-shadow: 0 24px 70px #5b424233; color: var(--koala-ink); pointer-events: auto; animation: koala-bubble-in .26s ease-out; }
+.koala-chat-header { display: flex; align-items: center; gap: 9px; flex-shrink: 0; padding: 12px; background: linear-gradient(130deg, #ffede3, #fffaf6); border-bottom: 1px solid #f6dbd2; }
+.koala-chat-avatar { width: 48px; height: 51px; object-fit: contain; flex-shrink: 0; }
+.koala-chat-heading { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.koala-chat-heading strong { font-size: 15px; color: #3b3032; }
+.koala-chat-heading strong span { font-size: 11px; }
+.koala-chat-heading small { font-size: 10px; line-height: 1.3; color: #9b6e60; }
+.koala-icon-button { width: 30px; height: 30px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 9px; background: #ffffffae; font-size: 20px; color: #91473a; }
+.koala-icon-button:hover { background: #ffe0d7; }
+.koala-chat-context { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; padding: 8px 13px; background: #fffdfb; border-bottom: 1px solid #f6e8e1; color: #9b655a; font-size: 10px; }
+.koala-chat-messages { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 13px; display: flex; flex-direction: column; gap: 12px; background: #fff9f6; overscroll-behavior: contain; }
+.koala-chat-message { max-width: 89%; display: grid; gap: 4px; }
+.koala-chat-message.assistant { align-self: flex-start; }
+.koala-chat-message.user { align-self: flex-end; }
+.koala-message-role { font-size: 10px; font-weight: 750; color: #a77c6d; }
+.koala-chat-message.user .koala-message-role { text-align: right; }
+.koala-message-text { border-radius: 15px; padding: 11px 13px; background: #fff; border: 1px solid #f6e7de; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 2px 9px #ba8b7820; }
+.koala-chat-message.user .koala-message-text { background: #ff695b; color: #fff; border-color: #ff695b; }
+.koala-chat-thinking { display: flex; gap: 4px; padding: 14px; border-radius: 12px; background: #fff; }
+.koala-chat-thinking i { width: 7px; height: 7px; background: #e7a599; border-radius: 50%; animation: koala-thinking .8s infinite alternate; }
+.koala-chat-thinking i:nth-child(2) { animation-delay: .16s; }.koala-chat-thinking i:nth-child(3) { animation-delay: .32s; }
+.koala-quick-prompts { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: 6px; max-height: 82px; overflow-y: auto; padding: 10px 12px; border-top: 1px solid #f5e7e1; }
+.koala-quick-prompts button { border: 1px solid #ffc6b7; background: #fff6f0; color: #a95140; border-radius: 20px; padding: 6px 9px; font-size: 10px; font-weight: 700; }
+.koala-chat-form { display: flex; align-items: end; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid #f6e4dc; flex-shrink: 0; }
+.koala-chat-form textarea { resize: vertical; min-height: 52px; max-height: 125px; flex: 1; border: 1px solid #edd1c5; border-radius: 12px; background: #fff; padding: 10px 12px; font-family: inherit; font-size: 12px; color: #463a3c; line-height: 1.5; outline: none; }
+.koala-chat-form textarea:focus { border-color: #ff8d78; box-shadow: 0 0 0 3px #ffb7a733; }
+.koala-chat-form button { width: 45px; height: 45px; background: var(--koala-coral); color: white; border: 0; border-radius: 12px; font-size: 18px; }
+.koala-chat-form button:disabled { opacity: .45; cursor: not-allowed; }
+.koala-chat-disclaimer { flex-shrink: 0; padding: 0 12px 8px; margin: 0; color: #ab8f82; font-size: 9px; text-align: center; }
+.koala-chat-error { margin: 7px 12px 0; border: 1px solid #f4b4a4; border-radius: 9px; background: #fff4ef; padding: 8px; color: #a3422f; font-size: 11px; }
+.koala-settings { position: absolute; right: 4px; bottom: 147px; z-index: 4; width: 259px; border: 1px solid #ecd1c7; border-radius: 15px; background: #fffefa; padding: 14px; display: grid; gap: 10px; pointer-events: auto; box-shadow: 0 12px 32px #76514a30; }
+.koala-settings strong { font-size: 13px; color: #7f4438; }.koala-settings label { display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }.koala-settings input { accent-color: #f45c4f; width: 16px; height: 16px; }.koala-settings small { font-size: 10px; color: #90766c; }
+.koala-chat > .koala-settings { top: 74px; bottom: auto; right: 9px; }
+.koala-focus .koala-character-button img { animation: none; }.koala-focus .koala-name-tag { display: none; }
+.koala-reduced .koala-character, .koala-reduced .koala-character-button img, .koala-reduced .koala-bubble, .koala-reduced .koala-chat { animation: none !important; transition: none !important; }
+.koala-reduced .koala-character-approach { transform: none; }
+@keyframes koala-breathe { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
+@keyframes koala-wave { 0%,100% { transform: rotate(0deg); } 40% { transform: rotate(-7deg) translateY(-6px); } 65% { transform: rotate(6deg); } }
+@keyframes koala-wiggle { 0%,100% { transform: rotate(0); } 40% { transform: rotate(-8deg); } 80% { transform: rotate(6deg); } }
+@keyframes koala-think { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+@keyframes koala-jump { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-17px); } }
+@keyframes koala-sleep { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(2px) scale(.985); } }
+@keyframes koala-thinking { from { opacity: .3; transform: translateY(0); } to { opacity: 1; transform: translateY(-5px); } }
+@keyframes koala-bubble-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* Keep the lesson's fixed bottom navigation visible and clickable. */
+.koala-companion.koala-in-lesson { right: 13px; bottom: 91px; width: 85px; }
+.koala-in-lesson .koala-character-button { width: 83px; height: 92px; }
+.koala-in-lesson .koala-chat { right: 14px; bottom: 204px; height: min(590px, calc(100dvh - 218px)); min-height: min(250px, calc(100dvh - 218px)); }
+.koala-in-lesson .koala-settings { bottom: 112px; }
+@media (max-width: 600px) {
+ .koala-companion { right: 9px; bottom: 12px; width: 79px; }.koala-character-button { height: 83px; width: 77px; }.koala-name-tag { font-size: 9px; padding: 3px 7px; }
+ .koala-settings-toggle { width: 24px; height: 24px; right: -1px; }.koala-bubble { position: fixed; bottom: 109px; right: 9px; width: min(280px, calc(100vw - 18px)); }
+ .koala-character { --koala-travel: -12px; }
+ .koala-chat { right: 8px; left: 8px; bottom: 106px; width: auto; height: min(590px, calc(100dvh - 117px)); min-height: 250px; border-radius: 18px; }
+ .koala-settings { right: 0; bottom: 106px; width: min(260px, calc(100vw - 25px)); }
+ .koala-in-lesson .koala-chat { right: 8px; left: 8px; bottom: 187px; width: auto; height: min(590px, calc(100dvh - 196px)); min-height: min(210px, calc(100dvh - 196px)); }
+ .koala-companion.koala-in-lesson { right: 8px; bottom: 87px; width: 68px; }
+ .koala-in-lesson .koala-character-button { width: 68px; height: 74px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .koala-companion .koala-character, .koala-companion .koala-character-button img, .koala-companion .koala-bubble, .koala-companion .koala-chat, .koala-companion .koala-chat-thinking i { animation: none !important; transition: none !important; }
+ .koala-companion .koala-character-approach { transform: none; }
+}
+
+/* V16.3-3D: cancel 2D-only motion; the three-dimensional model animates itself. */
+.koala-character-button .koala-3d-stage, .koala-character-button .koala-3d-fallback, .koala-character-button .koala-3d-loading { animation: none !important; }
+.koala-character-button { overflow: visible; }
+
+/* V16.3-3D.1 — Keep compact so it never overlaps sidebar or lesson buttons. */
+.koala-companion { width: 132px; }
+.koala-character-button { width: 124px; height: 140px; }
+.koala-wave-button {
+  position: absolute; left: -6px; bottom: 32px; z-index: 3;
+  display: grid; place-items: center; width: 32px; height: 32px;
+  padding: 0; border: 1px solid #f3b8a5; border-radius: 50%;
+  background: #fff9f4; box-shadow: 0 4px 10px #874e3926;
+  font-size: 16px; pointer-events: auto;
+}
+.koala-wave-button:hover { background: #ffebe1; transform: translateY(-2px); }
+.koala-bubble { bottom: calc(100% + 8px); right: 0; }
+.koala-chat { bottom: 165px; height: min(580px, calc(100dvh - 180px)); }
+.koala-settings { bottom: calc(100% + 8px); right: 0; }
+.koala-in-lesson .koala-character-button { width: 96px; height: 112px; }
+.koala-in-lesson .koala-bubble { bottom: calc(100% + 8px); right: 0; }
+.koala-in-lesson .koala-chat { bottom: 205px; }
+.koala-in-lesson .koala-settings { bottom: calc(100% + 8px); }
+@media (max-width: 600px) {
+  .koala-companion { width: 92px; }
+  .koala-character-button { width: 88px; height: 102px; }
+  .koala-wave-button { width: 28px; height: 28px; left: -6px; bottom: 28px; font-size: 14px; }
+  .koala-bubble { bottom: 122px; right: 9px; }
+  .koala-chat { bottom: 122px; height: min(560px, calc(100dvh - 135px)); }
+  .koala-settings { bottom: 122px; }
+  .koala-in-lesson .koala-character-button { width: 78px; height: 90px; }
+  .koala-in-lesson .koala-wave-button { left: -4px; bottom: 26px; }
+  .koala-in-lesson .koala-bubble { bottom: 180px; right: 9px; }
+  .koala-in-lesson .koala-chat { bottom: 195px; height: min(560px, calc(100dvh - 206px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .koala-companion .koala-wave-button { transition: none; transform: none; }
+}
+
+.koala-model-error { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); background: #fff8ee; color: #66371c; border-radius: 5px; padding: 2px 4px; font: 600 10px/1.2 sans-serif; white-space: nowrap; }
+@media (min-width: 761px) {
+  .koala-character { --koala-travel: -16px; }
+  .koala-companion:not(.koala-in-lesson) .koala-character-button { width: 138px; height: 154px; }
+  .koala-companion:not(.koala-in-lesson) .koala-bubble { bottom: calc(100% + 10px); right: 0; }
+  .koala-companion:not(.koala-in-lesson) .koala-chat { bottom: 182px; height: min(590px, calc(100dvh - 196px)); }
+}
+
+.koala-read { align-self: flex-start; margin-top: 4px; padding: 4px 10px; color: #804331; background: #fff6ef; border: 1px solid #e3c9b9; border-radius: 12px; cursor: pointer; }
+.koala-study-note, .koala-practice { display: grid; gap: 6px; padding: 12px 14px; border-radius: 15px; color: #493b3c; font-size: 13px; line-height: 1.5; }
+.koala-study-note { background: #fffdf7; border: 1px solid #eedbc8; }
+.koala-practice { background: #f1f7f1; border: 1px solid #d1dfcd; }
+.koala-practice p { margin: 0; }
+.koala-companion:has(.koala-chat) { margin: 0 !important; }
+.koala-study-note button, .koala-practice button { justify-self: start; padding: 6px 10px; border: 1px solid #dccabb; border-radius: 8px; background: white; color: #764836; font-weight: 650; }
+.koala-reminder-dot {position:absolute;top:12%;right:8%;z-index:2;width:13px;height:13px;border:2px solid white;border-radius:50%;background:#d4472b;box-shadow:0 0 0 2px #933b27;pointer-events:none}
+.koala-result-note {padding:16px 20px;margin:14px 0;border:1px solid #e7b792;border-radius:16px;background:#fff5e9;color:#442c22;text-align:left}
+.koala-result-note p {margin:6px 0 12px}
+.koala-result-note button {margin:3px;padding:8px 13px;border:1px solid #cfa690;border-radius:10px;background:white;color:#653522;cursor:pointer}
+.koala-result-note button:first-of-type {background:#823b29;color:white}
+.koala-in-lesson .koala-result-bubble {position:absolute;right:0;bottom:calc(100% + 9px);max-height:calc(100dvh - 240px);overflow-y:auto}
+.koala-praise-heart {position:absolute;z-index:3;right:12%;top:18%;color:#d73a65;font-size:26px;text-shadow:0 1px 3px white;pointer-events:none;animation:koala-heart-rise 1.6s ease-out forwards}
+@keyframes koala-heart-rise {from {opacity:0;transform:translateY(8px) scale(.65)} 20% {opacity:1} to {opacity:0;transform:translateY(-32px) scale(1.15)}}
+.koala-reduced .koala-praise-heart {animation:none}
+@media (prefers-reduced-motion: reduce) {.koala-praise-heart {animation:none}}

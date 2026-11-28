@@ -1,0 +1,516 @@
+/* =========================================
+   ACTIVE RECALL REVIEW
+   ========================================= */
+
+   .active-review-page {
+    min-height: 100vh;
+    padding: 34px 24px 60px;
+    background:
+      linear-gradient(
+        180deg,
+        #f5f8ff 0%,
+        #f8fafc 50%,
+        #ffffff 100%
+      );
+    color: #172033;
+  }
+  
+  .active-review-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 24px;
+    width: min(900px, 100%);
+    margin: 0 auto 24px;
+  }
+  
+  .active-review-header > button {
+    padding: 9px 13px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #fff;
+    color: #475569;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  
+  .active-review-header > div > span {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: .1em;
+  }
+  
+  .active-review-header h1 {
+    margin: 6px 0 4px;
+    font-size: 32px;
+  }
+  
+  .active-review-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+  }
+  
+  .active-review-header > strong {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #2563eb;
+  }
+  
+  .active-review-container {
+    width: min(720px, 100%);
+    margin: 0 auto;
+  }
+  
+  .active-review-progress {
+    overflow: hidden;
+    height: 7px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: #e5e7eb;
+  }
+  
+  .active-review-progress > div {
+    height: 100%;
+    border-radius: inherit;
+    background: #2563eb;
+    transition: width .2s ease;
+  }
+  
+  .active-review-error {
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 13px;
+  }
+  
+  .active-review-card {
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow:
+      0 18px 48px rgba(15, 23, 42, .07);
+  }
+  
+  .active-review-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 26px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 750;
+  }
+  
+  .active-review-task {
+    display: grid;
+    justify-items: center;
+  }
+  
+  .active-review-task-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  
+  .active-review-hanzi {
+    margin: 28px 0 16px;
+    font-size: clamp(64px, 13vw, 92px);
+    font-weight: 850;
+    line-height: 1;
+  }
+  
+  .active-review-meaning {
+    margin: 30px 0 16px;
+    color: #111827;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 850;
+    text-align: center;
+  }
+  
+  .active-review-instruction {
+    max-width: 520px;
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  .active-review-task input {
+    width: min(420px, 100%);
+    min-height: 52px;
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    outline: none;
+    color: #111827;
+    font: inherit;
+    font-size: 22px;
+    text-align: center;
+  }
+  
+  .active-review-task input:focus {
+    border-color: #60a5fa;
+    box-shadow:
+      0 0 0 4px rgba(59, 130, 246, .08);
+  }
+  
+  .active-review-check,
+  .active-review-mic {
+    margin-top: 12px;
+    min-height: 46px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  
+  .active-review-mic.listening {
+    background: #dc2626;
+  }
+  
+  .active-review-check:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+  
+  .active-review-forgot {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .active-review-detected,
+  .active-review-user-answer {
+    margin-top: 13px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+  }
+  
+  .active-review-result {
+    width: 100%;
+    margin-top: 18px;
+  }
+  
+  .active-review-result-status {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    text-align: center;
+    font-weight: 850;
+  }
+  
+  .active-review-result-status.correct {
+    background: #ecfdf5;
+    color: #15803d;
+  }
+  
+  .active-review-result-status.wrong {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+  
+  .active-review-answer,
+  .active-review-example {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+  }
+  
+  .active-review-example {
+    margin-top: 10px;
+  }
+  
+  .active-review-answer > button,
+  .active-review-example > button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+  }
+  
+  .active-review-answer > div,
+  .active-review-example > div {
+    display: grid;
+    gap: 3px;
+  }
+  
+  .active-review-answer strong {
+    font-size: 25px;
+  }
+  
+  .active-review-answer span,
+  .active-review-example span {
+    color: #2563eb;
+    font-size: 13px;
+  }
+  
+  .active-review-answer small,
+  .active-review-example small {
+    color: #64748b;
+    font-size: 13px;
+  }
+  
+  .active-review-rating {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+  }
+  
+  .active-review-rating > p {
+    margin: 0 0 11px;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+  }
+  
+  .active-review-rating-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  
+  .active-review-rating-grid button {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    min-height: 78px;
+    padding: 9px 7px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+  
+  .active-review-rating-grid button.recommended {
+    border-color: #60a5fa;
+    background: #eff6ff;
+  }
+  
+  .active-review-rating-grid button > span {
+    font-size: 20px;
+  }
+  
+  .active-review-rating-grid button strong {
+    font-size: 12px;
+  }
+  
+  .active-review-rating-grid button small {
+    color: #94a3b8;
+    font-size: 9px;
+    text-align: center;
+  }
+  
+  .active-review-finished {
+    width: min(620px, 100%);
+    margin: 55px auto 0;
+    padding: 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+  }
+  
+  .active-review-finished > div {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 25px;
+    font-weight: 900;
+  }
+  
+  .active-review-finished p {
+    color: #64748b;
+  }
+  
+  .active-review-finished button {
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 11px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  
+  .active-review-state {
+    display: grid;
+    min-height: 70vh;
+    place-items: center;
+    color: #64748b;
+  }
+  
+  @media (max-width: 700px) {
+    .active-review-page {
+      padding: 22px 14px 40px;
+    }
+  
+    .active-review-header {
+      grid-template-columns: 1fr auto;
+    }
+  
+    .active-review-header > button {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  
+    .active-review-rating-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  /* =========================================
+     HANDWRITING REVIEW
+     ========================================= */
+  
+  .handwriting-wrap {
+    width: min(390px, 100%);
+    margin-top: 2px;
+  }
+  
+  .handwriting-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .handwriting-toolbar span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  
+  .handwriting-toolbar button {
+    padding: 6px 10px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #64748b;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  
+  .handwriting-board {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    background: #ffffff;
+    touch-action: none;
+  }
+  
+  .handwriting-board canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  
+  .handwriting-guide {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.42;
+  }
+  
+  .handwriting-guide.vertical {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px dashed #cbd5e1;
+  }
+  
+  .handwriting-guide.horizontal {
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px dashed #cbd5e1;
+  }
+  
+  .handwriting-guide.diagonal-one {
+    top: 50%;
+    left: -20%;
+    width: 140%;
+    border-top: 1px dashed #e2e8f0;
+    transform: rotate(45deg);
+  }
+  
+  .handwriting-guide.diagonal-two {
+    top: 50%;
+    left: -20%;
+    width: 140%;
+    border-top: 1px dashed #e2e8f0;
+    transform: rotate(-45deg);
+  }
+  
+  .handwriting-wrap > small {
+    display: block;
+    margin-top: 7px;
+    color: #94a3b8;
+    font-size: 10px;
+    text-align: center;
+  }
+  
+  .active-review-handwrite-actions {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    margin-top: 10px;
+  }
+  
+  .active-review-compare-note {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+  }
+  

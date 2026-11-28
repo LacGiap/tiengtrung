@@ -1,0 +1,190 @@
+.vocab-ai-area {
+    margin-top: 22px;
+    padding: 18px;
+  
+    background: #f7f6ff;
+    border: 1px solid #ddd8ff;
+    border-radius: 16px;
+  }
+  
+  .vocab-ai-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .vocab-ai-heading > div span,
+  .vocab-ai-heading > div strong {
+    display: block;
+  }
+  
+  .vocab-ai-heading > div span {
+    color: #6d5df4;
+  
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .08em;
+  }
+  
+  .vocab-ai-heading > div strong {
+    margin-top: 3px;
+  
+    color: #292d43;
+  
+    font-size: 16px;
+  }
+  
+  .vocab-ai-heading > button {
+    flex: 0 0 auto;
+  
+    padding: 8px 10px;
+  
+    color: #6153d6;
+    background: #ffffff;
+  
+    border: 1px solid #d8d2ff;
+    border-radius: 9px;
+  
+    font-size: 11px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  .vocab-ai-area textarea {
+    width: 100%;
+    box-sizing: border-box;
+  
+    margin-top: 14px;
+    padding: 12px 13px;
+  
+    resize: vertical;
+  
+    color: #303448;
+    background: #ffffff;
+  
+    border: 1px solid #dfe1ea;
+    border-radius: 11px;
+  
+    font-family:
+      "Segoe UI",
+      Arial,
+      sans-serif;
+  
+    font-size: 13px;
+    line-height: 1.55;
+  
+    outline: none;
+  }
+  
+  .vocab-ai-area textarea:focus {
+    border-color: #8f83f5;
+    box-shadow:
+      0 0 0 3px
+      rgba(109, 93, 244, .1);
+  }
+  
+  .vocab-ai-ask {
+    width: 100%;
+  
+    margin-top: 10px;
+    padding: 11px 14px;
+  
+    color: #ffffff;
+    background: #6555df;
+  
+    border: 0;
+    border-radius: 11px;
+  
+    font-weight: 850;
+  
+    cursor: pointer;
+  }
+  
+  .vocab-ai-ask:hover {
+    background: #5748cc;
+  }
+  
+  .vocab-ai-ask:disabled {
+    color: #a6a4b8;
+    background: #e8e6f3;
+  
+    cursor: not-allowed;
+  }
+  
+  .vocab-ai-error {
+    margin-top: 11px;
+    padding: 10px 12px;
+  
+    color: #a33e4a;
+    background: #fff1f2;
+  
+    border: 1px solid #f2c5cb;
+    border-radius: 10px;
+  
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  
+  .vocab-ai-answer {
+    margin-top: 13px;
+    padding: 14px;
+  
+    color: #363a50;
+    background: #ffffff;
+  
+    border: 1px solid #e2e0ee;
+    border-radius: 12px;
+  }
+  
+  .vocab-ai-answer-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  
+    padding-bottom: 10px;
+  
+    border-bottom: 1px solid #ecebf2;
+  }
+  
+  .vocab-ai-answer-title span {
+    padding: 5px 7px;
+  
+    color: #ffffff;
+    background: #6555df;
+  
+    border-radius: 7px;
+  
+    font-size: 11px;
+    font-weight: 900;
+  }
+  
+  .vocab-ai-answer-title strong {
+    color: #4d5266;
+  
+    font-size: 12px;
+  }
+  
+  .vocab-ai-answer p {
+    margin: 12px 0 0;
+  
+    color: #474c60;
+  
+    font-size: 13px;
+    line-height: 1.75;
+  
+    white-space: pre-wrap;
+  }
+  
+  @media (max-width: 600px) {
+    .vocab-ai-heading {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .vocab-ai-heading > button {
+      width: 100%;
+    }
+  }
+  

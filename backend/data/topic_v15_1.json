@@ -1,0 +1,4843 @@
+{
+  "metadata": {
+    "version": "15.1.0",
+    "editorial_status": "draft_review_required",
+    "official_hsk_claim": false,
+    "topic_courses": 6,
+    "lessons_per_course": 10,
+    "target_words_per_lesson": 9,
+    "note": "Nội dung tự biên soạn theo tình huống, không phải tài liệu HSK chính thức; Teacher rà soát trước xuất bản. Không tự động sửa bài đã xuất bản."
+  },
+  "lessons": [
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 1,
+      "source_title": "Chào hỏi đồng nghiệp",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "部门",
+          "pinyin": "bùmén",
+          "meaning_vi": "phòng ban"
+        },
+        {
+          "hanzi": "主任",
+          "pinyin": "zhǔrèn",
+          "meaning_vi": "trưởng phòng"
+        },
+        {
+          "hanzi": "新人",
+          "pinyin": "xīnrén",
+          "meaning_vi": "nhân viên mới"
+        },
+        {
+          "hanzi": "认识",
+          "pinyin": "rènshi",
+          "meaning_vi": "làm quen"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 2,
+      "source_title": "Sắp xếp cuộc họp",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "议程",
+          "pinyin": "yìchéng",
+          "meaning_vi": "chương trình họp"
+        },
+        {
+          "hanzi": "会议室",
+          "pinyin": "huìyìshì",
+          "meaning_vi": "phòng họp"
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaning_vi": "bắt đầu"
+        },
+        {
+          "hanzi": "推迟",
+          "pinyin": "tuīchí",
+          "meaning_vi": "hoãn lại"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 3,
+      "source_title": "Tài liệu và máy tính",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "复印",
+          "pinyin": "fùyìn",
+          "meaning_vi": "sao chép"
+        },
+        {
+          "hanzi": "附件",
+          "pinyin": "fùjiàn",
+          "meaning_vi": "tệp đính kèm"
+        },
+        {
+          "hanzi": "保存",
+          "pinyin": "bǎocún",
+          "meaning_vi": "lưu"
+        },
+        {
+          "hanzi": "下载",
+          "pinyin": "xiàzài",
+          "meaning_vi": "tải xuống"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 4,
+      "source_title": "Xin nghỉ và báo lịch",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "病假",
+          "pinyin": "bìngjià",
+          "meaning_vi": "nghỉ ốm"
+        },
+        {
+          "hanzi": "申请",
+          "pinyin": "shēnqǐng",
+          "meaning_vi": "xin, đề nghị"
+        },
+        {
+          "hanzi": "批准",
+          "pinyin": "pīzhǔn",
+          "meaning_vi": "phê duyệt"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaning_vi": "điều chỉnh"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 5,
+      "source_title": "Báo cáo công việc",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "项目",
+          "pinyin": "xiàngmù",
+          "meaning_vi": "dự án"
+        },
+        {
+          "hanzi": "任务",
+          "pinyin": "rènwu",
+          "meaning_vi": "nhiệm vụ"
+        },
+        {
+          "hanzi": "截止日期",
+          "pinyin": "jiézhǐ rìqī",
+          "meaning_vi": "hạn chót"
+        },
+        {
+          "hanzi": "总结",
+          "pinyin": "zǒngjié",
+          "meaning_vi": "tổng kết"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 6,
+      "kind": "new_lesson",
+      "title": "Trao đổi qua email",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: trao đổi qua email.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "邮件",
+          "pinyin": "yóujiàn",
+          "meaning_vi": "thư điện tử"
+        },
+        {
+          "hanzi": "回复",
+          "pinyin": "huífù",
+          "meaning_vi": "trả lời"
+        },
+        {
+          "hanzi": "主题",
+          "pinyin": "zhǔtí",
+          "meaning_vi": "chủ đề thư"
+        },
+        {
+          "hanzi": "抄送",
+          "pinyin": "chāosòng",
+          "meaning_vi": "gửi bản sao"
+        },
+        {
+          "hanzi": "收件人",
+          "pinyin": "shōujiànrén",
+          "meaning_vi": "người nhận"
+        },
+        {
+          "hanzi": "发件人",
+          "pinyin": "fājiànrén",
+          "meaning_vi": "người gửi"
+        },
+        {
+          "hanzi": "确认",
+          "pinyin": "quèrèn",
+          "meaning_vi": "xác nhận"
+        },
+        {
+          "hanzi": "重要",
+          "pinyin": "zhòngyào",
+          "meaning_vi": "quan trọng"
+        },
+        {
+          "hanzi": "草稿",
+          "pinyin": "cǎogǎo",
+          "meaning_vi": "bản nháp"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你收到邮件了吗？",
+          "pinyin": "Nǐ shōudào yóujiàn le ma?",
+          "meaning_vi": "Bạn nhận được email chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "收到了，我马上回复。",
+          "pinyin": "Shōudào le, wǒ mǎshàng huífù.",
+          "meaning_vi": "Tôi nhận rồi, sẽ trả lời ngay."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请确认收件人。",
+          "pinyin": "Qǐng quèrèn shōujiànrén.",
+          "meaning_vi": "Hãy xác nhận người nhận."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“邮件” có nghĩa là gì?",
+          "options": [
+            "trả lời",
+            "gửi bản sao",
+            "người gửi",
+            "thư điện tử"
+          ],
+          "correct_answer": "thư điện tử",
+          "explanation_vi": "邮件 (yóujiàn): thư điện tử."
+        },
+        {
+          "question": "“回复” có nghĩa là gì?",
+          "options": [
+            "chủ đề thư",
+            "người nhận",
+            "xác nhận",
+            "trả lời"
+          ],
+          "correct_answer": "trả lời",
+          "explanation_vi": "回复 (huífù): trả lời."
+        },
+        {
+          "question": "“主题” có nghĩa là gì?",
+          "options": [
+            "gửi bản sao",
+            "người gửi",
+            "quan trọng",
+            "chủ đề thư"
+          ],
+          "correct_answer": "chủ đề thư",
+          "explanation_vi": "主题 (zhǔtí): chủ đề thư."
+        },
+        {
+          "question": "“抄送” có nghĩa là gì?",
+          "options": [
+            "người nhận",
+            "xác nhận",
+            "bản nháp",
+            "gửi bản sao"
+          ],
+          "correct_answer": "gửi bản sao",
+          "explanation_vi": "抄送 (chāosòng): gửi bản sao."
+        },
+        {
+          "question": "“收件人” có nghĩa là gì?",
+          "options": [
+            "người gửi",
+            "quan trọng",
+            "thư điện tử",
+            "người nhận"
+          ],
+          "correct_answer": "người nhận",
+          "explanation_vi": "收件人 (shōujiànrén): người nhận."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 7,
+      "kind": "new_lesson",
+      "title": "Giao việc và theo dõi",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: giao việc và theo dõi.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "任务",
+          "pinyin": "rènwu",
+          "meaning_vi": "nhiệm vụ"
+        },
+        {
+          "hanzi": "分配",
+          "pinyin": "fēnpèi",
+          "meaning_vi": "phân công"
+        },
+        {
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaning_vi": "phụ trách"
+        },
+        {
+          "hanzi": "截止",
+          "pinyin": "jiézhǐ",
+          "meaning_vi": "đến hạn"
+        },
+        {
+          "hanzi": "优先",
+          "pinyin": "yōuxiān",
+          "meaning_vi": "ưu tiên"
+        },
+        {
+          "hanzi": "进展",
+          "pinyin": "jìnzhǎn",
+          "meaning_vi": "tiến triển"
+        },
+        {
+          "hanzi": "困难",
+          "pinyin": "kùnnan",
+          "meaning_vi": "khó khăn"
+        },
+        {
+          "hanzi": "协助",
+          "pinyin": "xiézhù",
+          "meaning_vi": "hỗ trợ"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaning_vi": "hoàn thành"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这个任务谁负责？",
+          "pinyin": "Zhège rènwu shéi fùzé?",
+          "meaning_vi": "Ai phụ trách nhiệm vụ này?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我负责，请告诉我截止时间。",
+          "pinyin": "Wǒ fùzé, qǐng gàosu wǒ jiézhǐ shíjiān.",
+          "meaning_vi": "Tôi phụ trách, hãy cho tôi biết hạn chót."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "有困难可以找我协助。",
+          "pinyin": "Yǒu kùnnan kěyǐ zhǎo wǒ xiézhù.",
+          "meaning_vi": "Nếu có khó khăn, bạn có thể nhờ tôi hỗ trợ."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“任务” có nghĩa là gì?",
+          "options": [
+            "phân công",
+            "đến hạn",
+            "tiến triển",
+            "nhiệm vụ"
+          ],
+          "correct_answer": "nhiệm vụ",
+          "explanation_vi": "任务 (rènwu): nhiệm vụ."
+        },
+        {
+          "question": "“分配” có nghĩa là gì?",
+          "options": [
+            "phụ trách",
+            "ưu tiên",
+            "khó khăn",
+            "phân công"
+          ],
+          "correct_answer": "phân công",
+          "explanation_vi": "分配 (fēnpèi): phân công."
+        },
+        {
+          "question": "“负责” có nghĩa là gì?",
+          "options": [
+            "đến hạn",
+            "tiến triển",
+            "hỗ trợ",
+            "phụ trách"
+          ],
+          "correct_answer": "phụ trách",
+          "explanation_vi": "负责 (fùzé): phụ trách."
+        },
+        {
+          "question": "“截止” có nghĩa là gì?",
+          "options": [
+            "ưu tiên",
+            "khó khăn",
+            "hoàn thành",
+            "đến hạn"
+          ],
+          "correct_answer": "đến hạn",
+          "explanation_vi": "截止 (jiézhǐ): đến hạn."
+        },
+        {
+          "question": "“优先” có nghĩa là gì?",
+          "options": [
+            "tiến triển",
+            "hỗ trợ",
+            "nhiệm vụ",
+            "ưu tiên"
+          ],
+          "correct_answer": "ưu tiên",
+          "explanation_vi": "优先 (yōuxiān): ưu tiên."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 8,
+      "kind": "new_lesson",
+      "title": "Liên lạc qua điện thoại",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: liên lạc qua điện thoại.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning_vi": "điện thoại"
+        },
+        {
+          "hanzi": "分机",
+          "pinyin": "fēnjī",
+          "meaning_vi": "số máy lẻ"
+        },
+        {
+          "hanzi": "接听",
+          "pinyin": "jiētīng",
+          "meaning_vi": "nghe máy"
+        },
+        {
+          "hanzi": "转接",
+          "pinyin": "zhuǎnjiē",
+          "meaning_vi": "chuyển máy"
+        },
+        {
+          "hanzi": "留言",
+          "pinyin": "liúyán",
+          "meaning_vi": "lời nhắn"
+        },
+        {
+          "hanzi": "稍等",
+          "pinyin": "shāoděng",
+          "meaning_vi": "chờ một chút"
+        },
+        {
+          "hanzi": "占线",
+          "pinyin": "zhànxiàn",
+          "meaning_vi": "máy bận"
+        },
+        {
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaning_vi": "liên hệ"
+        },
+        {
+          "hanzi": "回电",
+          "pinyin": "huídiàn",
+          "meaning_vi": "gọi lại"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你好，请帮我转接经理。",
+          "pinyin": "Nǐ hǎo, qǐng bāng wǒ zhuǎnjiē jīnglǐ.",
+          "meaning_vi": "Xin chào, vui lòng chuyển máy cho quản lý."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请稍等，经理正在接电话。",
+          "pinyin": "Qǐng shāoděng, jīnglǐ zhèngzài jiē diànhuà.",
+          "meaning_vi": "Xin chờ chút, quản lý đang nghe điện thoại."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好的，我稍后回电。",
+          "pinyin": "Hǎo de, wǒ shāohòu huídiàn.",
+          "meaning_vi": "Vâng, tôi sẽ gọi lại sau."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“电话” có nghĩa là gì?",
+          "options": [
+            "số máy lẻ",
+            "chuyển máy",
+            "chờ một chút",
+            "điện thoại"
+          ],
+          "correct_answer": "điện thoại",
+          "explanation_vi": "电话 (diànhuà): điện thoại."
+        },
+        {
+          "question": "“分机” có nghĩa là gì?",
+          "options": [
+            "nghe máy",
+            "lời nhắn",
+            "máy bận",
+            "số máy lẻ"
+          ],
+          "correct_answer": "số máy lẻ",
+          "explanation_vi": "分机 (fēnjī): số máy lẻ."
+        },
+        {
+          "question": "“接听” có nghĩa là gì?",
+          "options": [
+            "chuyển máy",
+            "chờ một chút",
+            "liên hệ",
+            "nghe máy"
+          ],
+          "correct_answer": "nghe máy",
+          "explanation_vi": "接听 (jiētīng): nghe máy."
+        },
+        {
+          "question": "“转接” có nghĩa là gì?",
+          "options": [
+            "lời nhắn",
+            "máy bận",
+            "gọi lại",
+            "chuyển máy"
+          ],
+          "correct_answer": "chuyển máy",
+          "explanation_vi": "转接 (zhuǎnjiē): chuyển máy."
+        },
+        {
+          "question": "“留言” có nghĩa là gì?",
+          "options": [
+            "chờ một chút",
+            "liên hệ",
+            "điện thoại",
+            "lời nhắn"
+          ],
+          "correct_answer": "lời nhắn",
+          "explanation_vi": "留言 (liúyán): lời nhắn."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 9,
+      "kind": "new_lesson",
+      "title": "Xin nghỉ và bàn giao",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: xin nghỉ và bàn giao.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "交接",
+          "pinyin": "jiāojiē",
+          "meaning_vi": "bàn giao"
+        },
+        {
+          "hanzi": "请假",
+          "pinyin": "qǐngjià",
+          "meaning_vi": "xin nghỉ"
+        },
+        {
+          "hanzi": "代理",
+          "pinyin": "dàilǐ",
+          "meaning_vi": "thay mặt"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaning_vi": "sắp xếp"
+        },
+        {
+          "hanzi": "同意",
+          "pinyin": "tóngyì",
+          "meaning_vi": "đồng ý"
+        },
+        {
+          "hanzi": "期限",
+          "pinyin": "qīxiàn",
+          "meaning_vi": "thời hạn"
+        },
+        {
+          "hanzi": "急事",
+          "pinyin": "jíshì",
+          "meaning_vi": "việc gấp"
+        },
+        {
+          "hanzi": "假期",
+          "pinyin": "jiàqī",
+          "meaning_vi": "kỳ nghỉ"
+        },
+        {
+          "hanzi": "返回",
+          "pinyin": "fǎnhuí",
+          "meaning_vi": "trở lại"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "我明天想请假。",
+          "pinyin": "Wǒ míngtiān xiǎng qǐngjià.",
+          "meaning_vi": "Ngày mai tôi muốn xin nghỉ."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请先安排好工作交接。",
+          "pinyin": "Qǐng xiān ānpái hǎo gōngzuò jiāojiē.",
+          "meaning_vi": "Hãy sắp xếp bàn giao công việc trước."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好的，假期结束后我会返回。",
+          "pinyin": "Hǎo de, jiàqī jiéshù hòu wǒ huì fǎnhuí.",
+          "meaning_vi": "Vâng, hết kỳ nghỉ tôi sẽ trở lại."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“交接” có nghĩa là gì?",
+          "options": [
+            "xin nghỉ",
+            "sắp xếp",
+            "thời hạn",
+            "bàn giao"
+          ],
+          "correct_answer": "bàn giao",
+          "explanation_vi": "交接 (jiāojiē): bàn giao."
+        },
+        {
+          "question": "“请假” có nghĩa là gì?",
+          "options": [
+            "thay mặt",
+            "đồng ý",
+            "việc gấp",
+            "xin nghỉ"
+          ],
+          "correct_answer": "xin nghỉ",
+          "explanation_vi": "请假 (qǐngjià): xin nghỉ."
+        },
+        {
+          "question": "“代理” có nghĩa là gì?",
+          "options": [
+            "sắp xếp",
+            "thời hạn",
+            "kỳ nghỉ",
+            "thay mặt"
+          ],
+          "correct_answer": "thay mặt",
+          "explanation_vi": "代理 (dàilǐ): thay mặt."
+        },
+        {
+          "question": "“安排” có nghĩa là gì?",
+          "options": [
+            "đồng ý",
+            "việc gấp",
+            "trở lại",
+            "sắp xếp"
+          ],
+          "correct_answer": "sắp xếp",
+          "explanation_vi": "安排 (ānpái): sắp xếp."
+        },
+        {
+          "question": "“同意” có nghĩa là gì?",
+          "options": [
+            "thời hạn",
+            "kỳ nghỉ",
+            "bàn giao",
+            "đồng ý"
+          ],
+          "correct_answer": "đồng ý",
+          "explanation_vi": "同意 (tóngyì): đồng ý."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_VANPHONG_26",
+      "lesson_number": 10,
+      "kind": "new_lesson",
+      "title": "Họp tổng kết công việc",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: họp tổng kết công việc.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "总结",
+          "pinyin": "zǒngjié",
+          "meaning_vi": "tổng kết"
+        },
+        {
+          "hanzi": "成果",
+          "pinyin": "chéngguǒ",
+          "meaning_vi": "thành quả"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaning_vi": "đề xuất"
+        },
+        {
+          "hanzi": "改进",
+          "pinyin": "gǎijìn",
+          "meaning_vi": "cải tiến"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaning_vi": "thảo luận"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaning_vi": "quyết định"
+        },
+        {
+          "hanzi": "下一步",
+          "pinyin": "xià yí bù",
+          "meaning_vi": "bước tiếp theo"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaning_vi": "mục tiêu"
+        },
+        {
+          "hanzi": "记录",
+          "pinyin": "jìlù",
+          "meaning_vi": "ghi chép"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "今天我们总结一下工作。",
+          "pinyin": "Jīntiān wǒmen zǒngjié yíxià gōngzuò.",
+          "meaning_vi": "Hôm nay chúng ta tổng kết công việc."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我有一个改进建议。",
+          "pinyin": "Wǒ yǒu yí ge gǎijìn jiànyì.",
+          "meaning_vi": "Tôi có một đề xuất cải tiến."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "很好，我们讨论下一步目标。",
+          "pinyin": "Hěn hǎo, wǒmen tǎolùn xiàyíbù mùbiāo.",
+          "meaning_vi": "Tốt, chúng ta thảo luận mục tiêu bước tiếp theo."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“总结” có nghĩa là gì?",
+          "options": [
+            "thành quả",
+            "cải tiến",
+            "quyết định",
+            "tổng kết"
+          ],
+          "correct_answer": "tổng kết",
+          "explanation_vi": "总结 (zǒngjié): tổng kết."
+        },
+        {
+          "question": "“成果” có nghĩa là gì?",
+          "options": [
+            "đề xuất",
+            "thảo luận",
+            "bước tiếp theo",
+            "thành quả"
+          ],
+          "correct_answer": "thành quả",
+          "explanation_vi": "成果 (chéngguǒ): thành quả."
+        },
+        {
+          "question": "“建议” có nghĩa là gì?",
+          "options": [
+            "cải tiến",
+            "quyết định",
+            "mục tiêu",
+            "đề xuất"
+          ],
+          "correct_answer": "đề xuất",
+          "explanation_vi": "建议 (jiànyì): đề xuất."
+        },
+        {
+          "question": "“改进” có nghĩa là gì?",
+          "options": [
+            "thảo luận",
+            "bước tiếp theo",
+            "ghi chép",
+            "cải tiến"
+          ],
+          "correct_answer": "cải tiến",
+          "explanation_vi": "改进 (gǎijìn): cải tiến."
+        },
+        {
+          "question": "“讨论” có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "mục tiêu",
+            "tổng kết",
+            "thảo luận"
+          ],
+          "correct_answer": "thảo luận",
+          "explanation_vi": "讨论 (tǎolùn): thảo luận."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 1,
+      "source_title": "An toàn khi vào xưởng",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "入口",
+          "pinyin": "rùkǒu",
+          "meaning_vi": "lối vào"
+        },
+        {
+          "hanzi": "出口",
+          "pinyin": "chūkǒu",
+          "meaning_vi": "lối ra"
+        },
+        {
+          "hanzi": "禁止",
+          "pinyin": "jìnzhǐ",
+          "meaning_vi": "cấm"
+        },
+        {
+          "hanzi": "标志",
+          "pinyin": "biāozhì",
+          "meaning_vi": "biển báo"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 2,
+      "source_title": "Trang bị bảo hộ",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "护目镜",
+          "pinyin": "hùmùjìng",
+          "meaning_vi": "kính bảo hộ"
+        },
+        {
+          "hanzi": "工作服",
+          "pinyin": "gōngzuòfú",
+          "meaning_vi": "đồ bảo hộ"
+        },
+        {
+          "hanzi": "防护",
+          "pinyin": "fánghù",
+          "meaning_vi": "bảo vệ"
+        },
+        {
+          "hanzi": "佩戴",
+          "pinyin": "pèidài",
+          "meaning_vi": "đeo đồ bảo hộ"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 3,
+      "source_title": "Khởi động máy đúng cách",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "说明书",
+          "pinyin": "shuōmíngshū",
+          "meaning_vi": "sách hướng dẫn"
+        },
+        {
+          "hanzi": "电源",
+          "pinyin": "diànyuán",
+          "meaning_vi": "nguồn điện"
+        },
+        {
+          "hanzi": "检测",
+          "pinyin": "jiǎncè",
+          "meaning_vi": "kiểm tra kỹ thuật"
+        },
+        {
+          "hanzi": "运行",
+          "pinyin": "yùnxíng",
+          "meaning_vi": "vận hành"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 4,
+      "source_title": "Kiểm tra chất lượng sản phẩm",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "标准",
+          "pinyin": "biāozhǔn",
+          "meaning_vi": "tiêu chuẩn"
+        },
+        {
+          "hanzi": "抽检",
+          "pinyin": "chōujiǎn",
+          "meaning_vi": "kiểm tra lấy mẫu"
+        },
+        {
+          "hanzi": "缺陷",
+          "pinyin": "quēxiàn",
+          "meaning_vi": "khiếm khuyết"
+        },
+        {
+          "hanzi": "合格证",
+          "pinyin": "hégézhèng",
+          "meaning_vi": "giấy chứng nhận đạt chuẩn"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 5,
+      "source_title": "Báo lỗi và dừng máy",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "报警",
+          "pinyin": "bàojǐng",
+          "meaning_vi": "báo động"
+        },
+        {
+          "hanzi": "紧急",
+          "pinyin": "jǐnjí",
+          "meaning_vi": "khẩn cấp"
+        },
+        {
+          "hanzi": "停止",
+          "pinyin": "tíngzhǐ",
+          "meaning_vi": "dừng"
+        },
+        {
+          "hanzi": "技术员",
+          "pinyin": "jìshùyuán",
+          "meaning_vi": "kỹ thuật viên"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 6,
+      "kind": "new_lesson",
+      "title": "Dụng cụ và thiết bị",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: dụng cụ và thiết bị.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "工具",
+          "pinyin": "gōngjù",
+          "meaning_vi": "dụng cụ"
+        },
+        {
+          "hanzi": "扳手",
+          "pinyin": "bānshǒu",
+          "meaning_vi": "cờ lê"
+        },
+        {
+          "hanzi": "螺丝",
+          "pinyin": "luósī",
+          "meaning_vi": "ốc vít"
+        },
+        {
+          "hanzi": "电钻",
+          "pinyin": "diànzuàn",
+          "meaning_vi": "khoan điện"
+        },
+        {
+          "hanzi": "设备",
+          "pinyin": "shèbèi",
+          "meaning_vi": "thiết bị"
+        },
+        {
+          "hanzi": "更换",
+          "pinyin": "gēnghuàn",
+          "meaning_vi": "thay thế"
+        },
+        {
+          "hanzi": "检修",
+          "pinyin": "jiǎnxiū",
+          "meaning_vi": "kiểm tra bảo trì"
+        },
+        {
+          "hanzi": "零件",
+          "pinyin": "língjiàn",
+          "meaning_vi": "linh kiện"
+        },
+        {
+          "hanzi": "损坏",
+          "pinyin": "sǔnhuài",
+          "meaning_vi": "hư hỏng"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这个工具怎么用？",
+          "pinyin": "Zhège gōngjù zěnme yòng?",
+          "meaning_vi": "Dụng cụ này dùng thế nào?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请先看设备说明。",
+          "pinyin": "Qǐng xiān kàn shèbèi shuōmíng.",
+          "meaning_vi": "Hãy xem hướng dẫn thiết bị trước."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "螺丝损坏了，需要更换。",
+          "pinyin": "Luósī sǔnhuài le, xūyào gēnghuàn.",
+          "meaning_vi": "Ốc vít bị hỏng, cần thay thế."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“工具” có nghĩa là gì?",
+          "options": [
+            "cờ lê",
+            "khoan điện",
+            "thay thế",
+            "dụng cụ"
+          ],
+          "correct_answer": "dụng cụ",
+          "explanation_vi": "工具 (gōngjù): dụng cụ."
+        },
+        {
+          "question": "“扳手” có nghĩa là gì?",
+          "options": [
+            "ốc vít",
+            "thiết bị",
+            "kiểm tra bảo trì",
+            "cờ lê"
+          ],
+          "correct_answer": "cờ lê",
+          "explanation_vi": "扳手 (bānshǒu): cờ lê."
+        },
+        {
+          "question": "“螺丝” có nghĩa là gì?",
+          "options": [
+            "khoan điện",
+            "thay thế",
+            "linh kiện",
+            "ốc vít"
+          ],
+          "correct_answer": "ốc vít",
+          "explanation_vi": "螺丝 (luósī): ốc vít."
+        },
+        {
+          "question": "“电钻” có nghĩa là gì?",
+          "options": [
+            "thiết bị",
+            "kiểm tra bảo trì",
+            "hư hỏng",
+            "khoan điện"
+          ],
+          "correct_answer": "khoan điện",
+          "explanation_vi": "电钻 (diànzuàn): khoan điện."
+        },
+        {
+          "question": "“设备” có nghĩa là gì?",
+          "options": [
+            "thay thế",
+            "linh kiện",
+            "dụng cụ",
+            "thiết bị"
+          ],
+          "correct_answer": "thiết bị",
+          "explanation_vi": "设备 (shèbèi): thiết bị."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 7,
+      "kind": "new_lesson",
+      "title": "Nguyên vật liệu sản xuất",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: nguyên vật liệu sản xuất.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "原料",
+          "pinyin": "yuánliào",
+          "meaning_vi": "nguyên liệu"
+        },
+        {
+          "hanzi": "材料",
+          "pinyin": "cáiliào",
+          "meaning_vi": "vật liệu"
+        },
+        {
+          "hanzi": "批次",
+          "pinyin": "pīcì",
+          "meaning_vi": "lô hàng"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaning_vi": "cung ứng"
+        },
+        {
+          "hanzi": "用量",
+          "pinyin": "yòngliàng",
+          "meaning_vi": "lượng sử dụng"
+        },
+        {
+          "hanzi": "领取",
+          "pinyin": "lǐngqǔ",
+          "meaning_vi": "nhận lấy"
+        },
+        {
+          "hanzi": "清点",
+          "pinyin": "qīngdiǎn",
+          "meaning_vi": "kiểm đếm"
+        },
+        {
+          "hanzi": "不足",
+          "pinyin": "bùzú",
+          "meaning_vi": "không đủ"
+        },
+        {
+          "hanzi": "储存",
+          "pinyin": "chǔcún",
+          "meaning_vi": "lưu kho"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这批原料够吗？",
+          "pinyin": "Zhè pī yuánliào gòu ma?",
+          "meaning_vi": "Lô nguyên liệu này đủ không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "还不够，需要再领取一些。",
+          "pinyin": "Hái bú gòu, xūyào zài lǐngqǔ yìxiē.",
+          "meaning_vi": "Chưa đủ, cần nhận thêm một ít."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请先清点材料。",
+          "pinyin": "Qǐng xiān qīngdiǎn cáiliào.",
+          "meaning_vi": "Hãy kiểm đếm vật liệu trước."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“原料” có nghĩa là gì?",
+          "options": [
+            "vật liệu",
+            "cung ứng",
+            "nhận lấy",
+            "nguyên liệu"
+          ],
+          "correct_answer": "nguyên liệu",
+          "explanation_vi": "原料 (yuánliào): nguyên liệu."
+        },
+        {
+          "question": "“材料” có nghĩa là gì?",
+          "options": [
+            "lô hàng",
+            "lượng sử dụng",
+            "kiểm đếm",
+            "vật liệu"
+          ],
+          "correct_answer": "vật liệu",
+          "explanation_vi": "材料 (cáiliào): vật liệu."
+        },
+        {
+          "question": "“批次” có nghĩa là gì?",
+          "options": [
+            "cung ứng",
+            "nhận lấy",
+            "không đủ",
+            "lô hàng"
+          ],
+          "correct_answer": "lô hàng",
+          "explanation_vi": "批次 (pīcì): lô hàng."
+        },
+        {
+          "question": "“供应” có nghĩa là gì?",
+          "options": [
+            "lượng sử dụng",
+            "kiểm đếm",
+            "lưu kho",
+            "cung ứng"
+          ],
+          "correct_answer": "cung ứng",
+          "explanation_vi": "供应 (gōngyìng): cung ứng."
+        },
+        {
+          "question": "“用量” có nghĩa là gì?",
+          "options": [
+            "nhận lấy",
+            "không đủ",
+            "nguyên liệu",
+            "lượng sử dụng"
+          ],
+          "correct_answer": "lượng sử dụng",
+          "explanation_vi": "用量 (yòngliàng): lượng sử dụng."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 8,
+      "kind": "new_lesson",
+      "title": "Dây chuyền sản xuất",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: dây chuyền sản xuất.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "生产线",
+          "pinyin": "shēngchǎnxiàn",
+          "meaning_vi": "dây chuyền"
+        },
+        {
+          "hanzi": "工序",
+          "pinyin": "gōngxù",
+          "meaning_vi": "công đoạn"
+        },
+        {
+          "hanzi": "速度",
+          "pinyin": "sùdù",
+          "meaning_vi": "tốc độ"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaning_vi": "điều chỉnh"
+        },
+        {
+          "hanzi": "自动",
+          "pinyin": "zìdòng",
+          "meaning_vi": "tự động"
+        },
+        {
+          "hanzi": "手动",
+          "pinyin": "shǒudòng",
+          "meaning_vi": "thủ công"
+        },
+        {
+          "hanzi": "操作员",
+          "pinyin": "cāozuòyuán",
+          "meaning_vi": "người vận hành"
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaning_vi": "bắt đầu"
+        },
+        {
+          "hanzi": "停止",
+          "pinyin": "tíngzhǐ",
+          "meaning_vi": "dừng"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "生产线的速度太快了。",
+          "pinyin": "Shēngchǎnxiàn de sùdù tài kuài le.",
+          "meaning_vi": "Tốc độ dây chuyền quá nhanh."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我们可以调整速度。",
+          "pinyin": "Wǒmen kěyǐ tiáozhěng sùdù.",
+          "meaning_vi": "Chúng ta có thể điều chỉnh tốc độ."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请让操作员先停止机器。",
+          "pinyin": "Qǐng ràng cāozuòyuán xiān tíngzhǐ jīqì.",
+          "meaning_vi": "Hãy để người vận hành dừng máy trước."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“生产线” có nghĩa là gì?",
+          "options": [
+            "công đoạn",
+            "điều chỉnh",
+            "thủ công",
+            "dây chuyền"
+          ],
+          "correct_answer": "dây chuyền",
+          "explanation_vi": "生产线 (shēngchǎnxiàn): dây chuyền."
+        },
+        {
+          "question": "“工序” có nghĩa là gì?",
+          "options": [
+            "tốc độ",
+            "tự động",
+            "người vận hành",
+            "công đoạn"
+          ],
+          "correct_answer": "công đoạn",
+          "explanation_vi": "工序 (gōngxù): công đoạn."
+        },
+        {
+          "question": "“速度” có nghĩa là gì?",
+          "options": [
+            "điều chỉnh",
+            "thủ công",
+            "bắt đầu",
+            "tốc độ"
+          ],
+          "correct_answer": "tốc độ",
+          "explanation_vi": "速度 (sùdù): tốc độ."
+        },
+        {
+          "question": "“调整” có nghĩa là gì?",
+          "options": [
+            "tự động",
+            "người vận hành",
+            "dừng",
+            "điều chỉnh"
+          ],
+          "correct_answer": "điều chỉnh",
+          "explanation_vi": "调整 (tiáozhěng): điều chỉnh."
+        },
+        {
+          "question": "“自动” có nghĩa là gì?",
+          "options": [
+            "thủ công",
+            "bắt đầu",
+            "dây chuyền",
+            "tự động"
+          ],
+          "correct_answer": "tự động",
+          "explanation_vi": "自动 (zìdòng): tự động."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 9,
+      "kind": "new_lesson",
+      "title": "Báo cáo chất lượng",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: báo cáo chất lượng.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaning_vi": "chất lượng"
+        },
+        {
+          "hanzi": "检验",
+          "pinyin": "jiǎnyàn",
+          "meaning_vi": "kiểm nghiệm"
+        },
+        {
+          "hanzi": "缺陷",
+          "pinyin": "quēxiàn",
+          "meaning_vi": "khiếm khuyết"
+        },
+        {
+          "hanzi": "记录",
+          "pinyin": "jìlù",
+          "meaning_vi": "ghi chép"
+        },
+        {
+          "hanzi": "返工",
+          "pinyin": "fǎngōng",
+          "meaning_vi": "làm lại"
+        },
+        {
+          "hanzi": "抽样",
+          "pinyin": "chōuyàng",
+          "meaning_vi": "lấy mẫu"
+        },
+        {
+          "hanzi": "合格",
+          "pinyin": "hégé",
+          "meaning_vi": "đạt chuẩn"
+        },
+        {
+          "hanzi": "报表",
+          "pinyin": "bàobiǎo",
+          "meaning_vi": "bảng báo cáo"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaning_vi": "cải thiện"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这批产品合格吗？",
+          "pinyin": "Zhè pī chǎnpǐn hégé ma?",
+          "meaning_vi": "Lô sản phẩm này đạt chuẩn không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "还有一些缺陷，需要返工。",
+          "pinyin": "Hái yǒu yìxiē quēxiàn, xūyào fǎngōng.",
+          "meaning_vi": "Vẫn có vài lỗi, cần làm lại."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请把检验结果记录下来。",
+          "pinyin": "Qǐng bǎ jiǎnyàn jiéguǒ jìlù xiàlái.",
+          "meaning_vi": "Hãy ghi kết quả kiểm nghiệm lại."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“质量” có nghĩa là gì?",
+          "options": [
+            "kiểm nghiệm",
+            "ghi chép",
+            "lấy mẫu",
+            "chất lượng"
+          ],
+          "correct_answer": "chất lượng",
+          "explanation_vi": "质量 (zhìliàng): chất lượng."
+        },
+        {
+          "question": "“检验” có nghĩa là gì?",
+          "options": [
+            "khiếm khuyết",
+            "làm lại",
+            "đạt chuẩn",
+            "kiểm nghiệm"
+          ],
+          "correct_answer": "kiểm nghiệm",
+          "explanation_vi": "检验 (jiǎnyàn): kiểm nghiệm."
+        },
+        {
+          "question": "“缺陷” có nghĩa là gì?",
+          "options": [
+            "ghi chép",
+            "lấy mẫu",
+            "bảng báo cáo",
+            "khiếm khuyết"
+          ],
+          "correct_answer": "khiếm khuyết",
+          "explanation_vi": "缺陷 (quēxiàn): khiếm khuyết."
+        },
+        {
+          "question": "“记录” có nghĩa là gì?",
+          "options": [
+            "làm lại",
+            "đạt chuẩn",
+            "cải thiện",
+            "ghi chép"
+          ],
+          "correct_answer": "ghi chép",
+          "explanation_vi": "记录 (jìlù): ghi chép."
+        },
+        {
+          "question": "“返工” có nghĩa là gì?",
+          "options": [
+            "lấy mẫu",
+            "bảng báo cáo",
+            "chất lượng",
+            "làm lại"
+          ],
+          "correct_answer": "làm lại",
+          "explanation_vi": "返工 (fǎngōng): làm lại."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAMAY_26",
+      "lesson_number": 10,
+      "kind": "new_lesson",
+      "title": "Bàn giao ca làm việc",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: bàn giao ca làm việc.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "交班",
+          "pinyin": "jiāobān",
+          "meaning_vi": "bàn giao ca"
+        },
+        {
+          "hanzi": "接班",
+          "pinyin": "jiēbān",
+          "meaning_vi": "nhận ca"
+        },
+        {
+          "hanzi": "夜班",
+          "pinyin": "yèbān",
+          "meaning_vi": "ca đêm"
+        },
+        {
+          "hanzi": "白班",
+          "pinyin": "báibān",
+          "meaning_vi": "ca ngày"
+        },
+        {
+          "hanzi": "设备",
+          "pinyin": "shèbèi",
+          "meaning_vi": "thiết bị"
+        },
+        {
+          "hanzi": "状态",
+          "pinyin": "zhuàngtài",
+          "meaning_vi": "trạng thái"
+        },
+        {
+          "hanzi": "异常",
+          "pinyin": "yìcháng",
+          "meaning_vi": "bất thường"
+        },
+        {
+          "hanzi": "确认",
+          "pinyin": "quèrèn",
+          "meaning_vi": "xác nhận"
+        },
+        {
+          "hanzi": "签字",
+          "pinyin": "qiānzì",
+          "meaning_vi": "ký tên"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "现在要交班了。",
+          "pinyin": "Xiànzài yào jiāobān le.",
+          "meaning_vi": "Bây giờ đến lúc bàn giao ca."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "设备状态正常吗？",
+          "pinyin": "Shèbèi zhuàngtài zhèngcháng ma?",
+          "meaning_vi": "Trạng thái thiết bị bình thường không?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "有一个异常，请确认后签字。",
+          "pinyin": "Yǒu yí ge yìcháng, qǐng quèrèn hòu qiānzì.",
+          "meaning_vi": "Có một bất thường, hãy xác nhận rồi ký tên."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“交班” có nghĩa là gì?",
+          "options": [
+            "nhận ca",
+            "ca ngày",
+            "trạng thái",
+            "bàn giao ca"
+          ],
+          "correct_answer": "bàn giao ca",
+          "explanation_vi": "交班 (jiāobān): bàn giao ca."
+        },
+        {
+          "question": "“接班” có nghĩa là gì?",
+          "options": [
+            "ca đêm",
+            "thiết bị",
+            "bất thường",
+            "nhận ca"
+          ],
+          "correct_answer": "nhận ca",
+          "explanation_vi": "接班 (jiēbān): nhận ca."
+        },
+        {
+          "question": "“夜班” có nghĩa là gì?",
+          "options": [
+            "ca ngày",
+            "trạng thái",
+            "xác nhận",
+            "ca đêm"
+          ],
+          "correct_answer": "ca đêm",
+          "explanation_vi": "夜班 (yèbān): ca đêm."
+        },
+        {
+          "question": "“白班” có nghĩa là gì?",
+          "options": [
+            "thiết bị",
+            "bất thường",
+            "ký tên",
+            "ca ngày"
+          ],
+          "correct_answer": "ca ngày",
+          "explanation_vi": "白班 (báibān): ca ngày."
+        },
+        {
+          "question": "“设备” có nghĩa là gì?",
+          "options": [
+            "trạng thái",
+            "xác nhận",
+            "bàn giao ca",
+            "thiết bị"
+          ],
+          "correct_answer": "thiết bị",
+          "explanation_vi": "设备 (shèbèi): thiết bị."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 1,
+      "source_title": "Làm quen với kho hàng",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "通道",
+          "pinyin": "tōngdào",
+          "meaning_vi": "lối đi"
+        },
+        {
+          "hanzi": "区域",
+          "pinyin": "qūyù",
+          "meaning_vi": "khu vực"
+        },
+        {
+          "hanzi": "货位",
+          "pinyin": "huòwèi",
+          "meaning_vi": "vị trí hàng"
+        },
+        {
+          "hanzi": "地图",
+          "pinyin": "dìtú",
+          "meaning_vi": "sơ đồ"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 2,
+      "source_title": "Nhập kho và xuất kho",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "单据",
+          "pinyin": "dānjù",
+          "meaning_vi": "chứng từ"
+        },
+        {
+          "hanzi": "扫码",
+          "pinyin": "sǎomǎ",
+          "meaning_vi": "quét mã"
+        },
+        {
+          "hanzi": "验收",
+          "pinyin": "yànshōu",
+          "meaning_vi": "nghiệm thu"
+        },
+        {
+          "hanzi": "系统",
+          "pinyin": "xìtǒng",
+          "meaning_vi": "hệ thống"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 3,
+      "source_title": "Kiểm kê hàng tồn",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "盘亏",
+          "pinyin": "pánkuī",
+          "meaning_vi": "thiếu hụt kiểm kê"
+        },
+        {
+          "hanzi": "盘盈",
+          "pinyin": "pányíng",
+          "meaning_vi": "thừa kiểm kê"
+        },
+        {
+          "hanzi": "报表",
+          "pinyin": "bàobiǎo",
+          "meaning_vi": "bảng báo cáo"
+        },
+        {
+          "hanzi": "核实",
+          "pinyin": "héshí",
+          "meaning_vi": "xác minh"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 4,
+      "source_title": "Đóng gói và dán nhãn",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "封箱",
+          "pinyin": "fēngxiāng",
+          "meaning_vi": "niêm phong thùng"
+        },
+        {
+          "hanzi": "胶带",
+          "pinyin": "jiāodài",
+          "meaning_vi": "băng dính"
+        },
+        {
+          "hanzi": "条码",
+          "pinyin": "tiáomǎ",
+          "meaning_vi": "mã vạch"
+        },
+        {
+          "hanzi": "扫描",
+          "pinyin": "sǎomiáo",
+          "meaning_vi": "quét"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 5,
+      "source_title": "Giao hàng và xác nhận",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "运单",
+          "pinyin": "yùndān",
+          "meaning_vi": "vận đơn"
+        },
+        {
+          "hanzi": "到货",
+          "pinyin": "dàohuò",
+          "meaning_vi": "hàng đến"
+        },
+        {
+          "hanzi": "延误",
+          "pinyin": "yánwù",
+          "meaning_vi": "chậm trễ"
+        },
+        {
+          "hanzi": "收据",
+          "pinyin": "shōujù",
+          "meaning_vi": "biên nhận"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 6,
+      "kind": "new_lesson",
+      "title": "Vận chuyển và điều phối",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: vận chuyển và điều phối.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "运输",
+          "pinyin": "yùnshū",
+          "meaning_vi": "vận chuyển"
+        },
+        {
+          "hanzi": "调度",
+          "pinyin": "diàodù",
+          "meaning_vi": "điều phối"
+        },
+        {
+          "hanzi": "车辆",
+          "pinyin": "chēliàng",
+          "meaning_vi": "xe cộ"
+        },
+        {
+          "hanzi": "路线",
+          "pinyin": "lùxiàn",
+          "meaning_vi": "tuyến đường"
+        },
+        {
+          "hanzi": "装车",
+          "pinyin": "zhuāngchē",
+          "meaning_vi": "xếp lên xe"
+        },
+        {
+          "hanzi": "卸货",
+          "pinyin": "xièhuò",
+          "meaning_vi": "dỡ hàng"
+        },
+        {
+          "hanzi": "司机",
+          "pinyin": "sījī",
+          "meaning_vi": "tài xế"
+        },
+        {
+          "hanzi": "发车",
+          "pinyin": "fāchē",
+          "meaning_vi": "xe xuất phát"
+        },
+        {
+          "hanzi": "到达",
+          "pinyin": "dàodá",
+          "meaning_vi": "đến nơi"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "今天有哪些车辆发车？",
+          "pinyin": "Jīntiān yǒu nǎxiē chēliàng fāchē?",
+          "meaning_vi": "Hôm nay những xe nào xuất phát?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请先确认运输路线。",
+          "pinyin": "Qǐng xiān quèrèn yùnshū lùxiàn.",
+          "meaning_vi": "Hãy xác nhận tuyến đường vận chuyển trước."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "司机已经开始装车了。",
+          "pinyin": "Sījī yǐjīng kāishǐ zhuāngchē le.",
+          "meaning_vi": "Tài xế đã bắt đầu xếp hàng lên xe."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“运输” có nghĩa là gì?",
+          "options": [
+            "điều phối",
+            "tuyến đường",
+            "dỡ hàng",
+            "vận chuyển"
+          ],
+          "correct_answer": "vận chuyển",
+          "explanation_vi": "运输 (yùnshū): vận chuyển."
+        },
+        {
+          "question": "“调度” có nghĩa là gì?",
+          "options": [
+            "xe cộ",
+            "xếp lên xe",
+            "tài xế",
+            "điều phối"
+          ],
+          "correct_answer": "điều phối",
+          "explanation_vi": "调度 (diàodù): điều phối."
+        },
+        {
+          "question": "“车辆” có nghĩa là gì?",
+          "options": [
+            "tuyến đường",
+            "dỡ hàng",
+            "xe xuất phát",
+            "xe cộ"
+          ],
+          "correct_answer": "xe cộ",
+          "explanation_vi": "车辆 (chēliàng): xe cộ."
+        },
+        {
+          "question": "“路线” có nghĩa là gì?",
+          "options": [
+            "xếp lên xe",
+            "tài xế",
+            "đến nơi",
+            "tuyến đường"
+          ],
+          "correct_answer": "tuyến đường",
+          "explanation_vi": "路线 (lùxiàn): tuyến đường."
+        },
+        {
+          "question": "“装车” có nghĩa là gì?",
+          "options": [
+            "dỡ hàng",
+            "xe xuất phát",
+            "vận chuyển",
+            "xếp lên xe"
+          ],
+          "correct_answer": "xếp lên xe",
+          "explanation_vi": "装车 (zhuāngchē): xếp lên xe."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 7,
+      "kind": "new_lesson",
+      "title": "Theo dõi đơn hàng",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: theo dõi đơn hàng.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "跟踪",
+          "pinyin": "gēnzōng",
+          "meaning_vi": "theo dõi"
+        },
+        {
+          "hanzi": "单号",
+          "pinyin": "dānhào",
+          "meaning_vi": "mã đơn"
+        },
+        {
+          "hanzi": "状态",
+          "pinyin": "zhuàngtài",
+          "meaning_vi": "trạng thái"
+        },
+        {
+          "hanzi": "更新",
+          "pinyin": "gēngxīn",
+          "meaning_vi": "cập nhật"
+        },
+        {
+          "hanzi": "查询",
+          "pinyin": "cháxún",
+          "meaning_vi": "tra cứu"
+        },
+        {
+          "hanzi": "系统",
+          "pinyin": "xìtǒng",
+          "meaning_vi": "hệ thống"
+        },
+        {
+          "hanzi": "延迟",
+          "pinyin": "yánchí",
+          "meaning_vi": "chậm trễ"
+        },
+        {
+          "hanzi": "客户",
+          "pinyin": "kèhù",
+          "meaning_vi": "khách hàng"
+        },
+        {
+          "hanzi": "通知",
+          "pinyin": "tōngzhī",
+          "meaning_vi": "thông báo"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这张订单现在是什么状态？",
+          "pinyin": "Zhè zhāng dìngdān xiànzài shì shénme zhuàngtài?",
+          "meaning_vi": "Đơn hàng này hiện trạng thái thế nào?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我正在系统里查询。",
+          "pinyin": "Wǒ zhèngzài xìtǒng lǐ cháxún.",
+          "meaning_vi": "Tôi đang tra cứu trong hệ thống."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请更新后通知客户。",
+          "pinyin": "Qǐng gēngxīn hòu tōngzhī kèhù.",
+          "meaning_vi": "Hãy cập nhật rồi thông báo cho khách."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“跟踪” có nghĩa là gì?",
+          "options": [
+            "mã đơn",
+            "cập nhật",
+            "hệ thống",
+            "theo dõi"
+          ],
+          "correct_answer": "theo dõi",
+          "explanation_vi": "跟踪 (gēnzōng): theo dõi."
+        },
+        {
+          "question": "“单号” có nghĩa là gì?",
+          "options": [
+            "trạng thái",
+            "tra cứu",
+            "chậm trễ",
+            "mã đơn"
+          ],
+          "correct_answer": "mã đơn",
+          "explanation_vi": "单号 (dānhào): mã đơn."
+        },
+        {
+          "question": "“状态” có nghĩa là gì?",
+          "options": [
+            "cập nhật",
+            "hệ thống",
+            "khách hàng",
+            "trạng thái"
+          ],
+          "correct_answer": "trạng thái",
+          "explanation_vi": "状态 (zhuàngtài): trạng thái."
+        },
+        {
+          "question": "“更新” có nghĩa là gì?",
+          "options": [
+            "tra cứu",
+            "chậm trễ",
+            "thông báo",
+            "cập nhật"
+          ],
+          "correct_answer": "cập nhật",
+          "explanation_vi": "更新 (gēngxīn): cập nhật."
+        },
+        {
+          "question": "“查询” có nghĩa là gì?",
+          "options": [
+            "hệ thống",
+            "khách hàng",
+            "theo dõi",
+            "tra cứu"
+          ],
+          "correct_answer": "tra cứu",
+          "explanation_vi": "查询 (cháxún): tra cứu."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 8,
+      "kind": "new_lesson",
+      "title": "Hàng lỗi và trả hàng",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: hàng lỗi và trả hàng.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "退货",
+          "pinyin": "tuìhuò",
+          "meaning_vi": "trả hàng"
+        },
+        {
+          "hanzi": "破损",
+          "pinyin": "pòsǔn",
+          "meaning_vi": "hư hỏng"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaning_vi": "lý do"
+        },
+        {
+          "hanzi": "拍照",
+          "pinyin": "pāizhào",
+          "meaning_vi": "chụp ảnh"
+        },
+        {
+          "hanzi": "记录",
+          "pinyin": "jìlù",
+          "meaning_vi": "ghi chép"
+        },
+        {
+          "hanzi": "处理",
+          "pinyin": "chǔlǐ",
+          "meaning_vi": "xử lý"
+        },
+        {
+          "hanzi": "换货",
+          "pinyin": "huànhuò",
+          "meaning_vi": "đổi hàng"
+        },
+        {
+          "hanzi": "申请",
+          "pinyin": "shēnqǐng",
+          "meaning_vi": "đề nghị"
+        },
+        {
+          "hanzi": "赔偿",
+          "pinyin": "péicháng",
+          "meaning_vi": "bồi thường"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这箱货物有破损。",
+          "pinyin": "Zhè xiāng huòwù yǒu pòsǔn.",
+          "meaning_vi": "Thùng hàng này bị hư hỏng."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请拍照记录原因。",
+          "pinyin": "Qǐng pāizhào jìlù yuányīn.",
+          "meaning_vi": "Hãy chụp ảnh và ghi lý do."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我们需要申请换货。",
+          "pinyin": "Wǒmen xūyào shēnqǐng huànhuò.",
+          "meaning_vi": "Chúng ta cần yêu cầu đổi hàng."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“退货” có nghĩa là gì?",
+          "options": [
+            "hư hỏng",
+            "chụp ảnh",
+            "xử lý",
+            "trả hàng"
+          ],
+          "correct_answer": "trả hàng",
+          "explanation_vi": "退货 (tuìhuò): trả hàng."
+        },
+        {
+          "question": "“破损” có nghĩa là gì?",
+          "options": [
+            "lý do",
+            "ghi chép",
+            "đổi hàng",
+            "hư hỏng"
+          ],
+          "correct_answer": "hư hỏng",
+          "explanation_vi": "破损 (pòsǔn): hư hỏng."
+        },
+        {
+          "question": "“原因” có nghĩa là gì?",
+          "options": [
+            "chụp ảnh",
+            "xử lý",
+            "đề nghị",
+            "lý do"
+          ],
+          "correct_answer": "lý do",
+          "explanation_vi": "原因 (yuányīn): lý do."
+        },
+        {
+          "question": "“拍照” có nghĩa là gì?",
+          "options": [
+            "ghi chép",
+            "đổi hàng",
+            "bồi thường",
+            "chụp ảnh"
+          ],
+          "correct_answer": "chụp ảnh",
+          "explanation_vi": "拍照 (pāizhào): chụp ảnh."
+        },
+        {
+          "question": "“记录” có nghĩa là gì?",
+          "options": [
+            "xử lý",
+            "đề nghị",
+            "trả hàng",
+            "ghi chép"
+          ],
+          "correct_answer": "ghi chép",
+          "explanation_vi": "记录 (jìlù): ghi chép."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 9,
+      "kind": "new_lesson",
+      "title": "Tối ưu kho hàng",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: tối ưu kho hàng.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaning_vi": "hiệu suất"
+        },
+        {
+          "hanzi": "空间",
+          "pinyin": "kōngjiān",
+          "meaning_vi": "không gian"
+        },
+        {
+          "hanzi": "分类",
+          "pinyin": "fēnlèi",
+          "meaning_vi": "phân loại"
+        },
+        {
+          "hanzi": "整理",
+          "pinyin": "zhěnglǐ",
+          "meaning_vi": "sắp xếp"
+        },
+        {
+          "hanzi": "标识",
+          "pinyin": "biāoshí",
+          "meaning_vi": "đánh dấu"
+        },
+        {
+          "hanzi": "库位",
+          "pinyin": "kùwèi",
+          "meaning_vi": "vị trí kho"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaning_vi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "距离",
+          "pinyin": "jùlí",
+          "meaning_vi": "khoảng cách"
+        },
+        {
+          "hanzi": "规划",
+          "pinyin": "guīhuà",
+          "meaning_vi": "quy hoạch"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "仓库空间不够了。",
+          "pinyin": "Cāngkù kōngjiān bú gòu le.",
+          "meaning_vi": "Kho không còn đủ chỗ."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我们先整理货架。",
+          "pinyin": "Wǒmen xiān zhěnglǐ huòjià.",
+          "meaning_vi": "Chúng ta sắp xếp lại kệ trước."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "这样可以提高效率。",
+          "pinyin": "Zhèyàng kěyǐ tígāo xiàolǜ.",
+          "meaning_vi": "Như vậy có thể tăng hiệu suất."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“效率” có nghĩa là gì?",
+          "options": [
+            "không gian",
+            "sắp xếp",
+            "vị trí kho",
+            "hiệu suất"
+          ],
+          "correct_answer": "hiệu suất",
+          "explanation_vi": "效率 (xiàolǜ): hiệu suất."
+        },
+        {
+          "question": "“空间” có nghĩa là gì?",
+          "options": [
+            "phân loại",
+            "đánh dấu",
+            "tối ưu hóa",
+            "không gian"
+          ],
+          "correct_answer": "không gian",
+          "explanation_vi": "空间 (kōngjiān): không gian."
+        },
+        {
+          "question": "“分类” có nghĩa là gì?",
+          "options": [
+            "sắp xếp",
+            "vị trí kho",
+            "khoảng cách",
+            "phân loại"
+          ],
+          "correct_answer": "phân loại",
+          "explanation_vi": "分类 (fēnlèi): phân loại."
+        },
+        {
+          "question": "“整理” có nghĩa là gì?",
+          "options": [
+            "đánh dấu",
+            "tối ưu hóa",
+            "quy hoạch",
+            "sắp xếp"
+          ],
+          "correct_answer": "sắp xếp",
+          "explanation_vi": "整理 (zhěnglǐ): sắp xếp."
+        },
+        {
+          "question": "“标识” có nghĩa là gì?",
+          "options": [
+            "vị trí kho",
+            "khoảng cách",
+            "hiệu suất",
+            "đánh dấu"
+          ],
+          "correct_answer": "đánh dấu",
+          "explanation_vi": "标识 (biāoshí): đánh dấu."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KHOVAN_26",
+      "lesson_number": 10,
+      "kind": "new_lesson",
+      "title": "Báo cáo và bàn giao kho",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: báo cáo và bàn giao kho.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "报告",
+          "pinyin": "bàogào",
+          "meaning_vi": "báo cáo"
+        },
+        {
+          "hanzi": "统计",
+          "pinyin": "tǒngjì",
+          "meaning_vi": "thống kê"
+        },
+        {
+          "hanzi": "出入库",
+          "pinyin": "chūrùkù",
+          "meaning_vi": "xuất nhập kho"
+        },
+        {
+          "hanzi": "差异",
+          "pinyin": "chāyì",
+          "meaning_vi": "chênh lệch"
+        },
+        {
+          "hanzi": "库存",
+          "pinyin": "kùcún",
+          "meaning_vi": "tồn kho"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaning_vi": "dữ liệu"
+        },
+        {
+          "hanzi": "核对",
+          "pinyin": "héduì",
+          "meaning_vi": "đối chiếu"
+        },
+        {
+          "hanzi": "提交",
+          "pinyin": "tíjiāo",
+          "meaning_vi": "nộp"
+        },
+        {
+          "hanzi": "主管",
+          "pinyin": "zhǔguǎn",
+          "meaning_vi": "quản lý"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "今天的库存数据出来了吗？",
+          "pinyin": "Jīntiān de kùcún shùjù chūlái le ma?",
+          "meaning_vi": "Đã có dữ liệu tồn kho hôm nay chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我正在核对出入库记录。",
+          "pinyin": "Wǒ zhèngzài héduì chūrùkù jìlù.",
+          "meaning_vi": "Tôi đang đối chiếu ghi chép xuất nhập kho."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "核对完就提交报告。",
+          "pinyin": "Héduì wán jiù tíjiāo bàogào.",
+          "meaning_vi": "Đối chiếu xong sẽ nộp báo cáo."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“报告” có nghĩa là gì?",
+          "options": [
+            "thống kê",
+            "chênh lệch",
+            "dữ liệu",
+            "báo cáo"
+          ],
+          "correct_answer": "báo cáo",
+          "explanation_vi": "报告 (bàogào): báo cáo."
+        },
+        {
+          "question": "“统计” có nghĩa là gì?",
+          "options": [
+            "xuất nhập kho",
+            "tồn kho",
+            "đối chiếu",
+            "thống kê"
+          ],
+          "correct_answer": "thống kê",
+          "explanation_vi": "统计 (tǒngjì): thống kê."
+        },
+        {
+          "question": "“出入库” có nghĩa là gì?",
+          "options": [
+            "chênh lệch",
+            "dữ liệu",
+            "nộp",
+            "xuất nhập kho"
+          ],
+          "correct_answer": "xuất nhập kho",
+          "explanation_vi": "出入库 (chūrùkù): xuất nhập kho."
+        },
+        {
+          "question": "“差异” có nghĩa là gì?",
+          "options": [
+            "tồn kho",
+            "đối chiếu",
+            "quản lý",
+            "chênh lệch"
+          ],
+          "correct_answer": "chênh lệch",
+          "explanation_vi": "差异 (chāyì): chênh lệch."
+        },
+        {
+          "question": "“库存” có nghĩa là gì?",
+          "options": [
+            "dữ liệu",
+            "nộp",
+            "báo cáo",
+            "tồn kho"
+          ],
+          "correct_answer": "tồn kho",
+          "explanation_vi": "库存 (kùcún): tồn kho."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 1,
+      "source_title": "Tiếp đón khách hàng",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "接待",
+          "pinyin": "jiēdài",
+          "meaning_vi": "tiếp đón"
+        },
+        {
+          "hanzi": "名片",
+          "pinyin": "míngpiàn",
+          "meaning_vi": "danh thiếp"
+        },
+        {
+          "hanzi": "礼貌",
+          "pinyin": "lǐmào",
+          "meaning_vi": "lịch sự"
+        },
+        {
+          "hanzi": "咨询",
+          "pinyin": "zīxún",
+          "meaning_vi": "tư vấn"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 2,
+      "source_title": "Giới thiệu sản phẩm",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "功能",
+          "pinyin": "gōngnéng",
+          "meaning_vi": "chức năng"
+        },
+        {
+          "hanzi": "规格",
+          "pinyin": "guīgé",
+          "meaning_vi": "quy cách"
+        },
+        {
+          "hanzi": "材料",
+          "pinyin": "cáiliào",
+          "meaning_vi": "vật liệu"
+        },
+        {
+          "hanzi": "优点",
+          "pinyin": "yōudiǎn",
+          "meaning_vi": "ưu điểm"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 3,
+      "source_title": "Hỏi giá và báo giá",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "成本",
+          "pinyin": "chéngběn",
+          "meaning_vi": "chi phí"
+        },
+        {
+          "hanzi": "折扣",
+          "pinyin": "zhékòu",
+          "meaning_vi": "chiết khấu"
+        },
+        {
+          "hanzi": "总价",
+          "pinyin": "zǒngjià",
+          "meaning_vi": "tổng giá"
+        },
+        {
+          "hanzi": "运费",
+          "pinyin": "yùnfèi",
+          "meaning_vi": "phí vận chuyển"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 4,
+      "source_title": "Xác nhận đơn hàng",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "合同",
+          "pinyin": "hétong",
+          "meaning_vi": "hợp đồng"
+        },
+        {
+          "hanzi": "收货",
+          "pinyin": "shōuhuò",
+          "meaning_vi": "nhận hàng"
+        },
+        {
+          "hanzi": "付款",
+          "pinyin": "fùkuǎn",
+          "meaning_vi": "thanh toán"
+        },
+        {
+          "hanzi": "订单号",
+          "pinyin": "dìngdānhào",
+          "meaning_vi": "mã đơn hàng"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 5,
+      "source_title": "Chăm sóc sau bán",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "退换",
+          "pinyin": "tuìhuàn",
+          "meaning_vi": "trả đổi"
+        },
+        {
+          "hanzi": "保修",
+          "pinyin": "bǎoxiū",
+          "meaning_vi": "bảo hành"
+        },
+        {
+          "hanzi": "售后服务",
+          "pinyin": "shòuhòu fúwù",
+          "meaning_vi": "dịch vụ sau bán"
+        },
+        {
+          "hanzi": "评价",
+          "pinyin": "píngjià",
+          "meaning_vi": "đánh giá"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 6,
+      "kind": "new_lesson",
+      "title": "Thương lượng giá cả",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: thương lượng giá cả.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "谈判",
+          "pinyin": "tánpàn",
+          "meaning_vi": "đàm phán"
+        },
+        {
+          "hanzi": "折扣",
+          "pinyin": "zhékòu",
+          "meaning_vi": "giảm giá"
+        },
+        {
+          "hanzi": "预算",
+          "pinyin": "yùsuàn",
+          "meaning_vi": "ngân sách"
+        },
+        {
+          "hanzi": "成本",
+          "pinyin": "chéngběn",
+          "meaning_vi": "chi phí"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaning_vi": "điều kiện"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaning_vi": "hợp tác"
+        },
+        {
+          "hanzi": "同意",
+          "pinyin": "tóngyì",
+          "meaning_vi": "đồng ý"
+        },
+        {
+          "hanzi": "最低价",
+          "pinyin": "zuìdījià",
+          "meaning_vi": "giá thấp nhất"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaning_vi": "điều chỉnh"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这个价格还能调整吗？",
+          "pinyin": "Zhège jiàgé hái néng tiáozhěng ma?",
+          "meaning_vi": "Giá này còn điều chỉnh được không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "要看您的采购预算。",
+          "pinyin": "Yào kàn nín de cǎigòu yùsuàn.",
+          "meaning_vi": "Cần xem ngân sách mua hàng của quý khách."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我们可以再谈谈合作条件。",
+          "pinyin": "Wǒmen kěyǐ zài tántan hézuò tiáojiàn.",
+          "meaning_vi": "Chúng ta có thể bàn thêm điều kiện hợp tác."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“谈判” có nghĩa là gì?",
+          "options": [
+            "giảm giá",
+            "chi phí",
+            "hợp tác",
+            "đàm phán"
+          ],
+          "correct_answer": "đàm phán",
+          "explanation_vi": "谈判 (tánpàn): đàm phán."
+        },
+        {
+          "question": "“折扣” có nghĩa là gì?",
+          "options": [
+            "ngân sách",
+            "điều kiện",
+            "đồng ý",
+            "giảm giá"
+          ],
+          "correct_answer": "giảm giá",
+          "explanation_vi": "折扣 (zhékòu): giảm giá."
+        },
+        {
+          "question": "“预算” có nghĩa là gì?",
+          "options": [
+            "chi phí",
+            "hợp tác",
+            "giá thấp nhất",
+            "ngân sách"
+          ],
+          "correct_answer": "ngân sách",
+          "explanation_vi": "预算 (yùsuàn): ngân sách."
+        },
+        {
+          "question": "“成本” có nghĩa là gì?",
+          "options": [
+            "điều kiện",
+            "đồng ý",
+            "điều chỉnh",
+            "chi phí"
+          ],
+          "correct_answer": "chi phí",
+          "explanation_vi": "成本 (chéngběn): chi phí."
+        },
+        {
+          "question": "“条件” có nghĩa là gì?",
+          "options": [
+            "hợp tác",
+            "giá thấp nhất",
+            "đàm phán",
+            "điều kiện"
+          ],
+          "correct_answer": "điều kiện",
+          "explanation_vi": "条件 (tiáojiàn): điều kiện."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 7,
+      "kind": "new_lesson",
+      "title": "Hợp đồng và điều khoản",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: hợp đồng và điều khoản.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "合同",
+          "pinyin": "hétong",
+          "meaning_vi": "hợp đồng"
+        },
+        {
+          "hanzi": "条款",
+          "pinyin": "tiáokuǎn",
+          "meaning_vi": "điều khoản"
+        },
+        {
+          "hanzi": "签署",
+          "pinyin": "qiānshǔ",
+          "meaning_vi": "ký kết"
+        },
+        {
+          "hanzi": "有效期",
+          "pinyin": "yǒuxiàoqī",
+          "meaning_vi": "thời hạn hiệu lực"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaning_vi": "trách nhiệm"
+        },
+        {
+          "hanzi": "双方",
+          "pinyin": "shuāngfāng",
+          "meaning_vi": "hai bên"
+        },
+        {
+          "hanzi": "修改",
+          "pinyin": "xiūgǎi",
+          "meaning_vi": "sửa đổi"
+        },
+        {
+          "hanzi": "确认",
+          "pinyin": "quèrèn",
+          "meaning_vi": "xác nhận"
+        },
+        {
+          "hanzi": "盖章",
+          "pinyin": "gàizhāng",
+          "meaning_vi": "đóng dấu"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "合同条款确认了吗？",
+          "pinyin": "Hétong tiáokuǎn quèrèn le ma?",
+          "meaning_vi": "Đã xác nhận các điều khoản hợp đồng chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "双方还需要修改一处。",
+          "pinyin": "Shuāngfāng hái xūyào xiūgǎi yí chù.",
+          "meaning_vi": "Hai bên còn cần sửa một chỗ."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "修改后就可以签署。",
+          "pinyin": "Xiūgǎi hòu jiù kěyǐ qiānshǔ.",
+          "meaning_vi": "Sửa xong là có thể ký."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“合同” có nghĩa là gì?",
+          "options": [
+            "điều khoản",
+            "thời hạn hiệu lực",
+            "hai bên",
+            "hợp đồng"
+          ],
+          "correct_answer": "hợp đồng",
+          "explanation_vi": "合同 (hétong): hợp đồng."
+        },
+        {
+          "question": "“条款” có nghĩa là gì?",
+          "options": [
+            "ký kết",
+            "trách nhiệm",
+            "sửa đổi",
+            "điều khoản"
+          ],
+          "correct_answer": "điều khoản",
+          "explanation_vi": "条款 (tiáokuǎn): điều khoản."
+        },
+        {
+          "question": "“签署” có nghĩa là gì?",
+          "options": [
+            "thời hạn hiệu lực",
+            "hai bên",
+            "xác nhận",
+            "ký kết"
+          ],
+          "correct_answer": "ký kết",
+          "explanation_vi": "签署 (qiānshǔ): ký kết."
+        },
+        {
+          "question": "“有效期” có nghĩa là gì?",
+          "options": [
+            "trách nhiệm",
+            "sửa đổi",
+            "đóng dấu",
+            "thời hạn hiệu lực"
+          ],
+          "correct_answer": "thời hạn hiệu lực",
+          "explanation_vi": "有效期 (yǒuxiàoqī): thời hạn hiệu lực."
+        },
+        {
+          "question": "“责任” có nghĩa là gì?",
+          "options": [
+            "hai bên",
+            "xác nhận",
+            "hợp đồng",
+            "trách nhiệm"
+          ],
+          "correct_answer": "trách nhiệm",
+          "explanation_vi": "责任 (zérèn): trách nhiệm."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 8,
+      "kind": "new_lesson",
+      "title": "Thanh toán và hóa đơn",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: thanh toán và hóa đơn.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "发票",
+          "pinyin": "fāpiào",
+          "meaning_vi": "hóa đơn"
+        },
+        {
+          "hanzi": "金额",
+          "pinyin": "jīn’é",
+          "meaning_vi": "số tiền"
+        },
+        {
+          "hanzi": "转账",
+          "pinyin": "zhuǎnzhàng",
+          "meaning_vi": "chuyển khoản"
+        },
+        {
+          "hanzi": "银行",
+          "pinyin": "yínháng",
+          "meaning_vi": "ngân hàng"
+        },
+        {
+          "hanzi": "收款",
+          "pinyin": "shōukuǎn",
+          "meaning_vi": "nhận tiền"
+        },
+        {
+          "hanzi": "付款",
+          "pinyin": "fùkuǎn",
+          "meaning_vi": "thanh toán"
+        },
+        {
+          "hanzi": "到账",
+          "pinyin": "dàozhàng",
+          "meaning_vi": "tiền về tài khoản"
+        },
+        {
+          "hanzi": "税费",
+          "pinyin": "shuìfèi",
+          "meaning_vi": "thuế phí"
+        },
+        {
+          "hanzi": "凭证",
+          "pinyin": "píngzhèng",
+          "meaning_vi": "chứng từ"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "请问发票开好了吗？",
+          "pinyin": "Qǐngwèn fāpiào kāi hǎo le ma?",
+          "meaning_vi": "Xin hỏi đã xuất hóa đơn chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "已经开好了，请确认金额。",
+          "pinyin": "Yǐjīng kāi hǎo le, qǐng quèrèn jīn’é.",
+          "meaning_vi": "Đã xuất rồi, hãy xác nhận số tiền."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我们今天安排银行转账。",
+          "pinyin": "Wǒmen jīntiān ānpái yínháng zhuǎnzhàng.",
+          "meaning_vi": "Hôm nay chúng tôi sẽ chuyển khoản ngân hàng."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“发票” có nghĩa là gì?",
+          "options": [
+            "số tiền",
+            "ngân hàng",
+            "thanh toán",
+            "hóa đơn"
+          ],
+          "correct_answer": "hóa đơn",
+          "explanation_vi": "发票 (fāpiào): hóa đơn."
+        },
+        {
+          "question": "“金额” có nghĩa là gì?",
+          "options": [
+            "chuyển khoản",
+            "nhận tiền",
+            "tiền về tài khoản",
+            "số tiền"
+          ],
+          "correct_answer": "số tiền",
+          "explanation_vi": "金额 (jīn’é): số tiền."
+        },
+        {
+          "question": "“转账” có nghĩa là gì?",
+          "options": [
+            "ngân hàng",
+            "thanh toán",
+            "thuế phí",
+            "chuyển khoản"
+          ],
+          "correct_answer": "chuyển khoản",
+          "explanation_vi": "转账 (zhuǎnzhàng): chuyển khoản."
+        },
+        {
+          "question": "“银行” có nghĩa là gì?",
+          "options": [
+            "nhận tiền",
+            "tiền về tài khoản",
+            "chứng từ",
+            "ngân hàng"
+          ],
+          "correct_answer": "ngân hàng",
+          "explanation_vi": "银行 (yínháng): ngân hàng."
+        },
+        {
+          "question": "“收款” có nghĩa là gì?",
+          "options": [
+            "thanh toán",
+            "thuế phí",
+            "hóa đơn",
+            "nhận tiền"
+          ],
+          "correct_answer": "nhận tiền",
+          "explanation_vi": "收款 (shōukuǎn): nhận tiền."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 9,
+      "kind": "new_lesson",
+      "title": "Giao hàng và bảo hành",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: giao hàng và bảo hành.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "交货",
+          "pinyin": "jiāohuò",
+          "meaning_vi": "giao hàng"
+        },
+        {
+          "hanzi": "发货",
+          "pinyin": "fāhuò",
+          "meaning_vi": "gửi hàng"
+        },
+        {
+          "hanzi": "保修",
+          "pinyin": "bǎoxiū",
+          "meaning_vi": "bảo hành"
+        },
+        {
+          "hanzi": "期限",
+          "pinyin": "qīxiàn",
+          "meaning_vi": "thời hạn"
+        },
+        {
+          "hanzi": "故障",
+          "pinyin": "gùzhàng",
+          "meaning_vi": "lỗi"
+        },
+        {
+          "hanzi": "维修",
+          "pinyin": "wéixiū",
+          "meaning_vi": "sửa chữa"
+        },
+        {
+          "hanzi": "物流",
+          "pinyin": "wùliú",
+          "meaning_vi": "logistics"
+        },
+        {
+          "hanzi": "收货",
+          "pinyin": "shōuhuò",
+          "meaning_vi": "nhận hàng"
+        },
+        {
+          "hanzi": "保证",
+          "pinyin": "bǎozhèng",
+          "meaning_vi": "bảo đảm"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "产品什么时候发货？",
+          "pinyin": "Chǎnpǐn shénme shíhou fāhuò?",
+          "meaning_vi": "Khi nào sản phẩm được gửi đi?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "明天交货，保修一年。",
+          "pinyin": "Míngtiān jiāohuò, bǎoxiū yì nián.",
+          "meaning_vi": "Ngày mai giao, bảo hành một năm."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "如果有故障，请联系我们。",
+          "pinyin": "Rúguǒ yǒu gùzhàng, qǐng liánxì wǒmen.",
+          "meaning_vi": "Nếu có lỗi, hãy liên hệ chúng tôi."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“交货” có nghĩa là gì?",
+          "options": [
+            "gửi hàng",
+            "thời hạn",
+            "sửa chữa",
+            "giao hàng"
+          ],
+          "correct_answer": "giao hàng",
+          "explanation_vi": "交货 (jiāohuò): giao hàng."
+        },
+        {
+          "question": "“发货” có nghĩa là gì?",
+          "options": [
+            "bảo hành",
+            "lỗi",
+            "logistics",
+            "gửi hàng"
+          ],
+          "correct_answer": "gửi hàng",
+          "explanation_vi": "发货 (fāhuò): gửi hàng."
+        },
+        {
+          "question": "“保修” có nghĩa là gì?",
+          "options": [
+            "thời hạn",
+            "sửa chữa",
+            "nhận hàng",
+            "bảo hành"
+          ],
+          "correct_answer": "bảo hành",
+          "explanation_vi": "保修 (bǎoxiū): bảo hành."
+        },
+        {
+          "question": "“期限” có nghĩa là gì?",
+          "options": [
+            "lỗi",
+            "logistics",
+            "bảo đảm",
+            "thời hạn"
+          ],
+          "correct_answer": "thời hạn",
+          "explanation_vi": "期限 (qīxiàn): thời hạn."
+        },
+        {
+          "question": "“故障” có nghĩa là gì?",
+          "options": [
+            "sửa chữa",
+            "nhận hàng",
+            "giao hàng",
+            "lỗi"
+          ],
+          "correct_answer": "lỗi",
+          "explanation_vi": "故障 (gùzhàng): lỗi."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_KINHDOANH_26",
+      "lesson_number": 10,
+      "kind": "new_lesson",
+      "title": "Chăm sóc khách hàng nâng cao",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: chăm sóc khách hàng nâng cao.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "回访",
+          "pinyin": "huífǎng",
+          "meaning_vi": "liên hệ lại"
+        },
+        {
+          "hanzi": "满意度",
+          "pinyin": "mǎnyìdù",
+          "meaning_vi": "mức độ hài lòng"
+        },
+        {
+          "hanzi": "投诉",
+          "pinyin": "tóusù",
+          "meaning_vi": "khiếu nại"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaning_vi": "góp ý"
+        },
+        {
+          "hanzi": "处理",
+          "pinyin": "chǔlǐ",
+          "meaning_vi": "xử lý"
+        },
+        {
+          "hanzi": "跟进",
+          "pinyin": "gēnjìn",
+          "meaning_vi": "theo sát"
+        },
+        {
+          "hanzi": "问卷",
+          "pinyin": "wènjuàn",
+          "meaning_vi": "bảng hỏi"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaning_vi": "cải thiện"
+        },
+        {
+          "hanzi": "评价",
+          "pinyin": "píngjià",
+          "meaning_vi": "đánh giá"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "客户对服务满意吗？",
+          "pinyin": "Kèhù duì fúwù mǎnyì ma?",
+          "meaning_vi": "Khách hàng có hài lòng với dịch vụ không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我们正在做满意度回访。",
+          "pinyin": "Wǒmen zhèngzài zuò mǎnyìdù huífǎng.",
+          "meaning_vi": "Chúng tôi đang liên hệ khảo sát hài lòng."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "有投诉要及时处理。",
+          "pinyin": "Yǒu tóusù yào jíshí chǔlǐ.",
+          "meaning_vi": "Có khiếu nại cần xử lý kịp thời."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“回访” có nghĩa là gì?",
+          "options": [
+            "mức độ hài lòng",
+            "góp ý",
+            "theo sát",
+            "liên hệ lại"
+          ],
+          "correct_answer": "liên hệ lại",
+          "explanation_vi": "回访 (huífǎng): liên hệ lại."
+        },
+        {
+          "question": "“满意度” có nghĩa là gì?",
+          "options": [
+            "khiếu nại",
+            "xử lý",
+            "bảng hỏi",
+            "mức độ hài lòng"
+          ],
+          "correct_answer": "mức độ hài lòng",
+          "explanation_vi": "满意度 (mǎnyìdù): mức độ hài lòng."
+        },
+        {
+          "question": "“投诉” có nghĩa là gì?",
+          "options": [
+            "góp ý",
+            "theo sát",
+            "cải thiện",
+            "khiếu nại"
+          ],
+          "correct_answer": "khiếu nại",
+          "explanation_vi": "投诉 (tóusù): khiếu nại."
+        },
+        {
+          "question": "“建议” có nghĩa là gì?",
+          "options": [
+            "xử lý",
+            "bảng hỏi",
+            "đánh giá",
+            "góp ý"
+          ],
+          "correct_answer": "góp ý",
+          "explanation_vi": "建议 (jiànyì): góp ý."
+        },
+        {
+          "question": "“处理” có nghĩa là gì?",
+          "options": [
+            "theo sát",
+            "cải thiện",
+            "liên hệ lại",
+            "xử lý"
+          ],
+          "correct_answer": "xử lý",
+          "explanation_vi": "处理 (chǔlǐ): xử lý."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 1,
+      "source_title": "Chào đón khách",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "预约",
+          "pinyin": "yùyuē",
+          "meaning_vi": "đặt trước"
+        },
+        {
+          "hanzi": "包间",
+          "pinyin": "bāojiān",
+          "meaning_vi": "phòng riêng"
+        },
+        {
+          "hanzi": "空位",
+          "pinyin": "kōngwèi",
+          "meaning_vi": "chỗ trống"
+        },
+        {
+          "hanzi": "带位",
+          "pinyin": "dàiwèi",
+          "meaning_vi": "dẫn khách vào bàn"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 2,
+      "source_title": "Giới thiệu thực đơn",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "招牌菜",
+          "pinyin": "zhāopáicài",
+          "meaning_vi": "món đặc trưng"
+        },
+        {
+          "hanzi": "清淡",
+          "pinyin": "qīngdàn",
+          "meaning_vi": "thanh đạm"
+        },
+        {
+          "hanzi": "甜",
+          "pinyin": "tián",
+          "meaning_vi": "ngọt"
+        },
+        {
+          "hanzi": "口味",
+          "pinyin": "kǒuwèi",
+          "meaning_vi": "khẩu vị"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 3,
+      "source_title": "Gọi món và đồ uống",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "汤",
+          "pinyin": "tāng",
+          "meaning_vi": "canh"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaning_vi": "trà"
+        },
+        {
+          "hanzi": "筷子",
+          "pinyin": "kuàizi",
+          "meaning_vi": "đũa"
+        },
+        {
+          "hanzi": "加菜",
+          "pinyin": "jiācài",
+          "meaning_vi": "gọi thêm món"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 4,
+      "source_title": "Xử lý yêu cầu của khách",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "过敏",
+          "pinyin": "guòmǐn",
+          "meaning_vi": "dị ứng"
+        },
+        {
+          "hanzi": "少盐",
+          "pinyin": "shǎoyán",
+          "meaning_vi": "ít muối"
+        },
+        {
+          "hanzi": "取消",
+          "pinyin": "qǔxiāo",
+          "meaning_vi": "hủy"
+        },
+        {
+          "hanzi": "道歉",
+          "pinyin": "dàoqiàn",
+          "meaning_vi": "xin lỗi"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 5,
+      "source_title": "Thanh toán và tiễn khách",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "支付",
+          "pinyin": "zhīfù",
+          "meaning_vi": "thanh toán"
+        },
+        {
+          "hanzi": "找零",
+          "pinyin": "zhǎolíng",
+          "meaning_vi": "tiền thừa"
+        },
+        {
+          "hanzi": "小票",
+          "pinyin": "xiǎopiào",
+          "meaning_vi": "biên lai"
+        },
+        {
+          "hanzi": "评价",
+          "pinyin": "píngjià",
+          "meaning_vi": "đánh giá"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 6,
+      "kind": "new_lesson",
+      "title": "Phục vụ đồ ăn tại bàn",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: phục vụ đồ ăn tại bàn.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "上菜",
+          "pinyin": "shàngcài",
+          "meaning_vi": "mang món lên"
+        },
+        {
+          "hanzi": "餐具",
+          "pinyin": "cānjù",
+          "meaning_vi": "dụng cụ ăn"
+        },
+        {
+          "hanzi": "盘子",
+          "pinyin": "pánzi",
+          "meaning_vi": "đĩa"
+        },
+        {
+          "hanzi": "勺子",
+          "pinyin": "sháozi",
+          "meaning_vi": "thìa"
+        },
+        {
+          "hanzi": "筷子",
+          "pinyin": "kuàizi",
+          "meaning_vi": "đũa"
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaning_vi": "nóng"
+        },
+        {
+          "hanzi": "凉",
+          "pinyin": "liáng",
+          "meaning_vi": "nguội"
+        },
+        {
+          "hanzi": "小心",
+          "pinyin": "xiǎoxīn",
+          "meaning_vi": "cẩn thận"
+        },
+        {
+          "hanzi": "请慢用",
+          "pinyin": "qǐng mànyòng",
+          "meaning_vi": "mời dùng ngon miệng"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "您好，现在可以上菜了吗？",
+          "pinyin": "Nín hǎo, xiànzài kěyǐ shàngcài le ma?",
+          "meaning_vi": "Xin chào, giờ có thể lên món chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "可以，请先拿餐具。",
+          "pinyin": "Kěyǐ, qǐng xiān ná cānjù.",
+          "meaning_vi": "Được, xin lấy dụng cụ ăn trước."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "这道菜很热，请小心。",
+          "pinyin": "Zhè dào cài hěn rè, qǐng xiǎoxīn.",
+          "meaning_vi": "Món này nóng, xin cẩn thận."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“上菜” có nghĩa là gì?",
+          "options": [
+            "dụng cụ ăn",
+            "thìa",
+            "nóng",
+            "mang món lên"
+          ],
+          "correct_answer": "mang món lên",
+          "explanation_vi": "上菜 (shàngcài): mang món lên."
+        },
+        {
+          "question": "“餐具” có nghĩa là gì?",
+          "options": [
+            "đĩa",
+            "đũa",
+            "nguội",
+            "dụng cụ ăn"
+          ],
+          "correct_answer": "dụng cụ ăn",
+          "explanation_vi": "餐具 (cānjù): dụng cụ ăn."
+        },
+        {
+          "question": "“盘子” có nghĩa là gì?",
+          "options": [
+            "thìa",
+            "nóng",
+            "cẩn thận",
+            "đĩa"
+          ],
+          "correct_answer": "đĩa",
+          "explanation_vi": "盘子 (pánzi): đĩa."
+        },
+        {
+          "question": "“勺子” có nghĩa là gì?",
+          "options": [
+            "đũa",
+            "nguội",
+            "mời dùng ngon miệng",
+            "thìa"
+          ],
+          "correct_answer": "thìa",
+          "explanation_vi": "勺子 (sháozi): thìa."
+        },
+        {
+          "question": "“筷子” có nghĩa là gì?",
+          "options": [
+            "nóng",
+            "cẩn thận",
+            "mang món lên",
+            "đũa"
+          ],
+          "correct_answer": "đũa",
+          "explanation_vi": "筷子 (kuàizi): đũa."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 7,
+      "kind": "new_lesson",
+      "title": "Xử lý phản hồi của khách",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: xử lý phản hồi của khách.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "投诉",
+          "pinyin": "tóusù",
+          "meaning_vi": "khiếu nại"
+        },
+        {
+          "hanzi": "味道",
+          "pinyin": "wèidào",
+          "meaning_vi": "hương vị"
+        },
+        {
+          "hanzi": "太咸",
+          "pinyin": "tài xián",
+          "meaning_vi": "quá mặn"
+        },
+        {
+          "hanzi": "不满意",
+          "pinyin": "bù mǎnyì",
+          "meaning_vi": "không hài lòng"
+        },
+        {
+          "hanzi": "道歉",
+          "pinyin": "dàoqiàn",
+          "meaning_vi": "xin lỗi"
+        },
+        {
+          "hanzi": "更换",
+          "pinyin": "gēnghuàn",
+          "meaning_vi": "thay mới"
+        },
+        {
+          "hanzi": "经理",
+          "pinyin": "jīnglǐ",
+          "meaning_vi": "quản lý"
+        },
+        {
+          "hanzi": "解决",
+          "pinyin": "jiějué",
+          "meaning_vi": "giải quyết"
+        },
+        {
+          "hanzi": "反馈",
+          "pinyin": "fǎnkuì",
+          "meaning_vi": "phản hồi"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "不好意思，这道菜太咸了。",
+          "pinyin": "Bù hǎoyìsi, zhè dào cài tài xián le.",
+          "meaning_vi": "Xin lỗi, món này quá mặn."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "非常抱歉，我们马上更换。",
+          "pinyin": "Fēicháng bàoqiàn, wǒmen mǎshàng gēnghuàn.",
+          "meaning_vi": "Rất xin lỗi, chúng tôi sẽ đổi ngay."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谢谢，请告诉经理。",
+          "pinyin": "Xièxie, qǐng gàosu jīnglǐ.",
+          "meaning_vi": "Cảm ơn, hãy báo quản lý."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“投诉” có nghĩa là gì?",
+          "options": [
+            "hương vị",
+            "không hài lòng",
+            "thay mới",
+            "khiếu nại"
+          ],
+          "correct_answer": "khiếu nại",
+          "explanation_vi": "投诉 (tóusù): khiếu nại."
+        },
+        {
+          "question": "“味道” có nghĩa là gì?",
+          "options": [
+            "quá mặn",
+            "xin lỗi",
+            "quản lý",
+            "hương vị"
+          ],
+          "correct_answer": "hương vị",
+          "explanation_vi": "味道 (wèidào): hương vị."
+        },
+        {
+          "question": "“太咸” có nghĩa là gì?",
+          "options": [
+            "không hài lòng",
+            "thay mới",
+            "giải quyết",
+            "quá mặn"
+          ],
+          "correct_answer": "quá mặn",
+          "explanation_vi": "太咸 (tài xián): quá mặn."
+        },
+        {
+          "question": "“不满意” có nghĩa là gì?",
+          "options": [
+            "xin lỗi",
+            "quản lý",
+            "phản hồi",
+            "không hài lòng"
+          ],
+          "correct_answer": "không hài lòng",
+          "explanation_vi": "不满意 (bù mǎnyì): không hài lòng."
+        },
+        {
+          "question": "“道歉” có nghĩa là gì?",
+          "options": [
+            "thay mới",
+            "giải quyết",
+            "khiếu nại",
+            "xin lỗi"
+          ],
+          "correct_answer": "xin lỗi",
+          "explanation_vi": "道歉 (dàoqiàn): xin lỗi."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 8,
+      "kind": "new_lesson",
+      "title": "Đồ ăn chay và dị ứng",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: đồ ăn chay và dị ứng.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "素食",
+          "pinyin": "sùshí",
+          "meaning_vi": "ăn chay"
+        },
+        {
+          "hanzi": "过敏",
+          "pinyin": "guòmǐn",
+          "meaning_vi": "dị ứng"
+        },
+        {
+          "hanzi": "花生",
+          "pinyin": "huāshēng",
+          "meaning_vi": "đậu phộng"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaning_vi": "sữa bò"
+        },
+        {
+          "hanzi": "鸡蛋",
+          "pinyin": "jīdàn",
+          "meaning_vi": "trứng gà"
+        },
+        {
+          "hanzi": "不含",
+          "pinyin": "bù hán",
+          "meaning_vi": "không chứa"
+        },
+        {
+          "hanzi": "配料",
+          "pinyin": "pèiliào",
+          "meaning_vi": "thành phần"
+        },
+        {
+          "hanzi": "确认",
+          "pinyin": "quèrèn",
+          "meaning_vi": "xác nhận"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaning_vi": "đặc biệt"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "请问您对花生过敏吗？",
+          "pinyin": "Qǐngwèn nín duì huāshēng guòmǐn ma?",
+          "meaning_vi": "Xin hỏi quý khách có dị ứng đậu phộng không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "对，我不能吃花生。",
+          "pinyin": "Duì, wǒ bù néng chī huāshēng.",
+          "meaning_vi": "Đúng, tôi không thể ăn đậu phộng."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我去确认这道菜的配料。",
+          "pinyin": "Wǒ qù quèrèn zhè dào cài de pèiliào.",
+          "meaning_vi": "Tôi sẽ xác nhận thành phần món này."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“素食” có nghĩa là gì?",
+          "options": [
+            "dị ứng",
+            "sữa bò",
+            "không chứa",
+            "ăn chay"
+          ],
+          "correct_answer": "ăn chay",
+          "explanation_vi": "素食 (sùshí): ăn chay."
+        },
+        {
+          "question": "“过敏” có nghĩa là gì?",
+          "options": [
+            "đậu phộng",
+            "trứng gà",
+            "thành phần",
+            "dị ứng"
+          ],
+          "correct_answer": "dị ứng",
+          "explanation_vi": "过敏 (guòmǐn): dị ứng."
+        },
+        {
+          "question": "“花生” có nghĩa là gì?",
+          "options": [
+            "sữa bò",
+            "không chứa",
+            "xác nhận",
+            "đậu phộng"
+          ],
+          "correct_answer": "đậu phộng",
+          "explanation_vi": "花生 (huāshēng): đậu phộng."
+        },
+        {
+          "question": "“牛奶” có nghĩa là gì?",
+          "options": [
+            "trứng gà",
+            "thành phần",
+            "đặc biệt",
+            "sữa bò"
+          ],
+          "correct_answer": "sữa bò",
+          "explanation_vi": "牛奶 (niúnǎi): sữa bò."
+        },
+        {
+          "question": "“鸡蛋” có nghĩa là gì?",
+          "options": [
+            "không chứa",
+            "xác nhận",
+            "ăn chay",
+            "trứng gà"
+          ],
+          "correct_answer": "trứng gà",
+          "explanation_vi": "鸡蛋 (jīdàn): trứng gà."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 9,
+      "kind": "new_lesson",
+      "title": "Đặt bàn qua điện thoại",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: đặt bàn qua điện thoại.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "订位",
+          "pinyin": "dìngwèi",
+          "meaning_vi": "đặt chỗ"
+        },
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning_vi": "điện thoại"
+        },
+        {
+          "hanzi": "姓名",
+          "pinyin": "xìngmíng",
+          "meaning_vi": "họ tên"
+        },
+        {
+          "hanzi": "人数",
+          "pinyin": "rénshù",
+          "meaning_vi": "số người"
+        },
+        {
+          "hanzi": "日期",
+          "pinyin": "rìqī",
+          "meaning_vi": "ngày"
+        },
+        {
+          "hanzi": "时间",
+          "pinyin": "shíjiān",
+          "meaning_vi": "giờ"
+        },
+        {
+          "hanzi": "确认",
+          "pinyin": "quèrèn",
+          "meaning_vi": "xác nhận"
+        },
+        {
+          "hanzi": "取消",
+          "pinyin": "qǔxiāo",
+          "meaning_vi": "hủy"
+        },
+        {
+          "hanzi": "留位",
+          "pinyin": "liúwèi",
+          "meaning_vi": "giữ chỗ"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "您好，我想订位。",
+          "pinyin": "Nín hǎo, wǒ xiǎng dìngwèi.",
+          "meaning_vi": "Xin chào, tôi muốn đặt bàn."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请问日期、时间和人数？",
+          "pinyin": "Qǐngwèn rìqī, shíjiān hé rénshù?",
+          "meaning_vi": "Xin hỏi ngày, giờ và số người?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "明天晚上六点，四位。",
+          "pinyin": "Míngtiān wǎnshang liù diǎn, sì wèi.",
+          "meaning_vi": "Sáu giờ tối mai, bốn người."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“订位” có nghĩa là gì?",
+          "options": [
+            "điện thoại",
+            "số người",
+            "giờ",
+            "đặt chỗ"
+          ],
+          "correct_answer": "đặt chỗ",
+          "explanation_vi": "订位 (dìngwèi): đặt chỗ."
+        },
+        {
+          "question": "“电话” có nghĩa là gì?",
+          "options": [
+            "họ tên",
+            "ngày",
+            "xác nhận",
+            "điện thoại"
+          ],
+          "correct_answer": "điện thoại",
+          "explanation_vi": "电话 (diànhuà): điện thoại."
+        },
+        {
+          "question": "“姓名” có nghĩa là gì?",
+          "options": [
+            "số người",
+            "giờ",
+            "hủy",
+            "họ tên"
+          ],
+          "correct_answer": "họ tên",
+          "explanation_vi": "姓名 (xìngmíng): họ tên."
+        },
+        {
+          "question": "“人数” có nghĩa là gì?",
+          "options": [
+            "ngày",
+            "xác nhận",
+            "giữ chỗ",
+            "số người"
+          ],
+          "correct_answer": "số người",
+          "explanation_vi": "人数 (rénshù): số người."
+        },
+        {
+          "question": "“日期” có nghĩa là gì?",
+          "options": [
+            "giờ",
+            "hủy",
+            "đặt chỗ",
+            "ngày"
+          ],
+          "correct_answer": "ngày",
+          "explanation_vi": "日期 (rìqī): ngày."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_NHAHANG_26",
+      "lesson_number": 10,
+      "kind": "new_lesson",
+      "title": "Kết thúc ca phục vụ",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: kết thúc ca phục vụ.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "打烊",
+          "pinyin": "dǎyàng",
+          "meaning_vi": "đóng cửa"
+        },
+        {
+          "hanzi": "清洁",
+          "pinyin": "qīngjié",
+          "meaning_vi": "vệ sinh"
+        },
+        {
+          "hanzi": "收拾",
+          "pinyin": "shōushi",
+          "meaning_vi": "dọn dẹp"
+        },
+        {
+          "hanzi": "桌子",
+          "pinyin": "zhuōzi",
+          "meaning_vi": "bàn"
+        },
+        {
+          "hanzi": "库存",
+          "pinyin": "kùcún",
+          "meaning_vi": "tồn kho"
+        },
+        {
+          "hanzi": "交班",
+          "pinyin": "jiāobān",
+          "meaning_vi": "giao ca"
+        },
+        {
+          "hanzi": "记录",
+          "pinyin": "jìlù",
+          "meaning_vi": "ghi lại"
+        },
+        {
+          "hanzi": "检查",
+          "pinyin": "jiǎnchá",
+          "meaning_vi": "kiểm tra"
+        },
+        {
+          "hanzi": "关灯",
+          "pinyin": "guāndēng",
+          "meaning_vi": "tắt đèn"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "快打烊了，我们收拾桌子吧。",
+          "pinyin": "Kuài dǎyàng le, wǒmen shōushi zhuōzi ba.",
+          "meaning_vi": "Sắp đóng cửa rồi, chúng ta dọn bàn nhé."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请先检查库存。",
+          "pinyin": "Qǐng xiān jiǎnchá kùcún.",
+          "meaning_vi": "Hãy kiểm tra hàng tồn trước."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好的，我记录以后交班。",
+          "pinyin": "Hǎo de, wǒ jìlù yǐhòu jiāobān.",
+          "meaning_vi": "Vâng, tôi ghi lại rồi bàn giao ca."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“打烊” có nghĩa là gì?",
+          "options": [
+            "vệ sinh",
+            "bàn",
+            "giao ca",
+            "đóng cửa"
+          ],
+          "correct_answer": "đóng cửa",
+          "explanation_vi": "打烊 (dǎyàng): đóng cửa."
+        },
+        {
+          "question": "“清洁” có nghĩa là gì?",
+          "options": [
+            "dọn dẹp",
+            "tồn kho",
+            "ghi lại",
+            "vệ sinh"
+          ],
+          "correct_answer": "vệ sinh",
+          "explanation_vi": "清洁 (qīngjié): vệ sinh."
+        },
+        {
+          "question": "“收拾” có nghĩa là gì?",
+          "options": [
+            "bàn",
+            "giao ca",
+            "kiểm tra",
+            "dọn dẹp"
+          ],
+          "correct_answer": "dọn dẹp",
+          "explanation_vi": "收拾 (shōushi): dọn dẹp."
+        },
+        {
+          "question": "“桌子” có nghĩa là gì?",
+          "options": [
+            "tồn kho",
+            "ghi lại",
+            "tắt đèn",
+            "bàn"
+          ],
+          "correct_answer": "bàn",
+          "explanation_vi": "桌子 (zhuōzi): bàn."
+        },
+        {
+          "question": "“库存” có nghĩa là gì?",
+          "options": [
+            "giao ca",
+            "kiểm tra",
+            "đóng cửa",
+            "tồn kho"
+          ],
+          "correct_answer": "tồn kho",
+          "explanation_vi": "库存 (kùcún): tồn kho."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 1,
+      "source_title": "Ở sân bay",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "登机牌",
+          "pinyin": "dēngjīpái",
+          "meaning_vi": "thẻ lên máy bay"
+        },
+        {
+          "hanzi": "安检",
+          "pinyin": "ānjiǎn",
+          "meaning_vi": "kiểm tra an ninh"
+        },
+        {
+          "hanzi": "候机",
+          "pinyin": "hòujī",
+          "meaning_vi": "chờ lên máy bay"
+        },
+        {
+          "hanzi": "行李箱",
+          "pinyin": "xínglixiāng",
+          "meaning_vi": "vali"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 2,
+      "source_title": "Nhận phòng khách sạn",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "房卡",
+          "pinyin": "fángkǎ",
+          "meaning_vi": "thẻ phòng"
+        },
+        {
+          "hanzi": "押金",
+          "pinyin": "yājīn",
+          "meaning_vi": "tiền đặt cọc"
+        },
+        {
+          "hanzi": "退房",
+          "pinyin": "tuìfáng",
+          "meaning_vi": "trả phòng"
+        },
+        {
+          "hanzi": "早餐",
+          "pinyin": "zǎocān",
+          "meaning_vi": "bữa sáng"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 3,
+      "source_title": "Hỏi đường và phương tiện",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "公交车",
+          "pinyin": "gōngjiāochē",
+          "meaning_vi": "xe buýt"
+        },
+        {
+          "hanzi": "换乘",
+          "pinyin": "huànchéng",
+          "meaning_vi": "chuyển tuyến"
+        },
+        {
+          "hanzi": "路口",
+          "pinyin": "lùkǒu",
+          "meaning_vi": "ngã tư"
+        },
+        {
+          "hanzi": "票价",
+          "pinyin": "piàojià",
+          "meaning_vi": "giá vé"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 4,
+      "source_title": "Mua vé tham quan",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "预约",
+          "pinyin": "yùyuē",
+          "meaning_vi": "đặt chỗ"
+        },
+        {
+          "hanzi": "排队",
+          "pinyin": "páiduì",
+          "meaning_vi": "xếp hàng"
+        },
+        {
+          "hanzi": "讲解",
+          "pinyin": "jiǎngjiě",
+          "meaning_vi": "thuyết minh"
+        },
+        {
+          "hanzi": "入口",
+          "pinyin": "rùkǒu",
+          "meaning_vi": "lối vào"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 5,
+      "source_title": "Mua quà và hỏi giá",
+      "kind": "supplement",
+      "vocabulary": [
+        {
+          "hanzi": "打折",
+          "pinyin": "dǎzhé",
+          "meaning_vi": "giảm giá"
+        },
+        {
+          "hanzi": "价格",
+          "pinyin": "jiàgé",
+          "meaning_vi": "giá"
+        },
+        {
+          "hanzi": "现金",
+          "pinyin": "xiànjīn",
+          "meaning_vi": "tiền mặt"
+        },
+        {
+          "hanzi": "收据",
+          "pinyin": "shōujù",
+          "meaning_vi": "biên lai"
+        }
+      ],
+      "note": "4 từ mới bổ sung; không ghi đè 5 từ gốc hoặc phần Teacher đã sửa."
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 6,
+      "kind": "new_lesson",
+      "title": "Hỏi đường trong thành phố",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: hỏi đường trong thành phố.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "地图",
+          "pinyin": "dìtú",
+          "meaning_vi": "bản đồ"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaning_vi": "gần đây"
+        },
+        {
+          "hanzi": "路口",
+          "pinyin": "lùkǒu",
+          "meaning_vi": "ngã tư"
+        },
+        {
+          "hanzi": "直走",
+          "pinyin": "zhí zǒu",
+          "meaning_vi": "đi thẳng"
+        },
+        {
+          "hanzi": "左转",
+          "pinyin": "zuǒ zhuǎn",
+          "meaning_vi": "rẽ trái"
+        },
+        {
+          "hanzi": "右转",
+          "pinyin": "yòu zhuǎn",
+          "meaning_vi": "rẽ phải"
+        },
+        {
+          "hanzi": "过马路",
+          "pinyin": "guò mǎlù",
+          "meaning_vi": "qua đường"
+        },
+        {
+          "hanzi": "车站",
+          "pinyin": "chēzhàn",
+          "meaning_vi": "bến xe"
+        },
+        {
+          "hanzi": "到达",
+          "pinyin": "dàodá",
+          "meaning_vi": "đến nơi"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "请问，地铁站在哪里？",
+          "pinyin": "Qǐngwèn, dìtiězhàn zài nǎlǐ?",
+          "meaning_vi": "Xin hỏi ga tàu điện ngầm ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "一直走，到路口左转。",
+          "pinyin": "Yìzhí zǒu, dào lùkǒu zuǒ zhuǎn.",
+          "meaning_vi": "Đi thẳng, đến ngã tư rẽ trái."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谢谢，离这里远吗？",
+          "pinyin": "Xièxie, lí zhèlǐ yuǎn ma?",
+          "meaning_vi": "Cảm ơn, có xa đây không?"
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“地图” có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "đi thẳng",
+            "rẽ phải",
+            "bản đồ"
+          ],
+          "correct_answer": "bản đồ",
+          "explanation_vi": "地图 (dìtú): bản đồ."
+        },
+        {
+          "question": "“附近” có nghĩa là gì?",
+          "options": [
+            "ngã tư",
+            "rẽ trái",
+            "qua đường",
+            "gần đây"
+          ],
+          "correct_answer": "gần đây",
+          "explanation_vi": "附近 (fùjìn): gần đây."
+        },
+        {
+          "question": "“路口” có nghĩa là gì?",
+          "options": [
+            "đi thẳng",
+            "rẽ phải",
+            "bến xe",
+            "ngã tư"
+          ],
+          "correct_answer": "ngã tư",
+          "explanation_vi": "路口 (lùkǒu): ngã tư."
+        },
+        {
+          "question": "“直走” có nghĩa là gì?",
+          "options": [
+            "rẽ trái",
+            "qua đường",
+            "đến nơi",
+            "đi thẳng"
+          ],
+          "correct_answer": "đi thẳng",
+          "explanation_vi": "直走 (zhí zǒu): đi thẳng."
+        },
+        {
+          "question": "“左转” có nghĩa là gì?",
+          "options": [
+            "rẽ phải",
+            "bến xe",
+            "bản đồ",
+            "rẽ trái"
+          ],
+          "correct_answer": "rẽ trái",
+          "explanation_vi": "左转 (zuǒ zhuǎn): rẽ trái."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 7,
+      "kind": "new_lesson",
+      "title": "Đi tàu và xe buýt",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: đi tàu và xe buýt.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "车票",
+          "pinyin": "chēpiào",
+          "meaning_vi": "vé"
+        },
+        {
+          "hanzi": "地铁",
+          "pinyin": "dìtiě",
+          "meaning_vi": "tàu điện ngầm"
+        },
+        {
+          "hanzi": "公交车",
+          "pinyin": "gōngjiāochē",
+          "meaning_vi": "xe buýt"
+        },
+        {
+          "hanzi": "站台",
+          "pinyin": "zhàntái",
+          "meaning_vi": "sân ga"
+        },
+        {
+          "hanzi": "上车",
+          "pinyin": "shàngchē",
+          "meaning_vi": "lên xe"
+        },
+        {
+          "hanzi": "下车",
+          "pinyin": "xiàchē",
+          "meaning_vi": "xuống xe"
+        },
+        {
+          "hanzi": "换乘",
+          "pinyin": "huànchéng",
+          "meaning_vi": "đổi tuyến"
+        },
+        {
+          "hanzi": "终点",
+          "pinyin": "zhōngdiǎn",
+          "meaning_vi": "ga cuối"
+        },
+        {
+          "hanzi": "下一站",
+          "pinyin": "xià yí zhàn",
+          "meaning_vi": "trạm tiếp theo"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "请问在哪里买车票？",
+          "pinyin": "Qǐngwèn zài nǎlǐ mǎi chēpiào?",
+          "meaning_vi": "Xin hỏi mua vé ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在站台旁边。",
+          "pinyin": "Zài zhàntái pángbiān.",
+          "meaning_vi": "Ở cạnh sân ga."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "下一站下车，再换乘地铁。",
+          "pinyin": "Xià yí zhàn xiàchē, zài huànchéng dìtiě.",
+          "meaning_vi": "Xuống trạm kế tiếp rồi đổi tàu điện ngầm."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“车票” có nghĩa là gì?",
+          "options": [
+            "tàu điện ngầm",
+            "sân ga",
+            "xuống xe",
+            "vé"
+          ],
+          "correct_answer": "vé",
+          "explanation_vi": "车票 (chēpiào): vé."
+        },
+        {
+          "question": "“地铁” có nghĩa là gì?",
+          "options": [
+            "xe buýt",
+            "lên xe",
+            "đổi tuyến",
+            "tàu điện ngầm"
+          ],
+          "correct_answer": "tàu điện ngầm",
+          "explanation_vi": "地铁 (dìtiě): tàu điện ngầm."
+        },
+        {
+          "question": "“公交车” có nghĩa là gì?",
+          "options": [
+            "sân ga",
+            "xuống xe",
+            "ga cuối",
+            "xe buýt"
+          ],
+          "correct_answer": "xe buýt",
+          "explanation_vi": "公交车 (gōngjiāochē): xe buýt."
+        },
+        {
+          "question": "“站台” có nghĩa là gì?",
+          "options": [
+            "lên xe",
+            "đổi tuyến",
+            "trạm tiếp theo",
+            "sân ga"
+          ],
+          "correct_answer": "sân ga",
+          "explanation_vi": "站台 (zhàntái): sân ga."
+        },
+        {
+          "question": "“上车” có nghĩa là gì?",
+          "options": [
+            "xuống xe",
+            "ga cuối",
+            "vé",
+            "lên xe"
+          ],
+          "correct_answer": "lên xe",
+          "explanation_vi": "上车 (shàngchē): lên xe."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 8,
+      "kind": "new_lesson",
+      "title": "Ăn uống khi du lịch",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: ăn uống khi du lịch.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "餐厅",
+          "pinyin": "cāntīng",
+          "meaning_vi": "nhà hàng"
+        },
+        {
+          "hanzi": "菜单",
+          "pinyin": "càidān",
+          "meaning_vi": "thực đơn"
+        },
+        {
+          "hanzi": "点菜",
+          "pinyin": "diǎncài",
+          "meaning_vi": "gọi món"
+        },
+        {
+          "hanzi": "特产",
+          "pinyin": "tèchǎn",
+          "meaning_vi": "đặc sản"
+        },
+        {
+          "hanzi": "不辣",
+          "pinyin": "bú là",
+          "meaning_vi": "không cay"
+        },
+        {
+          "hanzi": "饮料",
+          "pinyin": "yǐnliào",
+          "meaning_vi": "đồ uống"
+        },
+        {
+          "hanzi": "结账",
+          "pinyin": "jiézhàng",
+          "meaning_vi": "thanh toán"
+        },
+        {
+          "hanzi": "推荐",
+          "pinyin": "tuījiàn",
+          "meaning_vi": "giới thiệu"
+        },
+        {
+          "hanzi": "口味",
+          "pinyin": "kǒuwèi",
+          "meaning_vi": "khẩu vị"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这里有什么特色菜？",
+          "pinyin": "Zhèlǐ yǒu shénme tèsè cài?",
+          "meaning_vi": "Ở đây có đặc sản gì?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我推荐这道菜，不太辣。",
+          "pinyin": "Wǒ tuījiàn zhè dào cài, bú tài là.",
+          "meaning_vi": "Tôi giới thiệu món này, không cay lắm."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我们点菜吧。",
+          "pinyin": "Hǎo, wǒmen diǎncài ba.",
+          "meaning_vi": "Được, chúng ta gọi món nhé."
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“餐厅” có nghĩa là gì?",
+          "options": [
+            "thực đơn",
+            "đặc sản",
+            "đồ uống",
+            "nhà hàng"
+          ],
+          "correct_answer": "nhà hàng",
+          "explanation_vi": "餐厅 (cāntīng): nhà hàng."
+        },
+        {
+          "question": "“菜单” có nghĩa là gì?",
+          "options": [
+            "gọi món",
+            "không cay",
+            "thanh toán",
+            "thực đơn"
+          ],
+          "correct_answer": "thực đơn",
+          "explanation_vi": "菜单 (càidān): thực đơn."
+        },
+        {
+          "question": "“点菜” có nghĩa là gì?",
+          "options": [
+            "đặc sản",
+            "đồ uống",
+            "giới thiệu",
+            "gọi món"
+          ],
+          "correct_answer": "gọi món",
+          "explanation_vi": "点菜 (diǎncài): gọi món."
+        },
+        {
+          "question": "“特产” có nghĩa là gì?",
+          "options": [
+            "không cay",
+            "thanh toán",
+            "khẩu vị",
+            "đặc sản"
+          ],
+          "correct_answer": "đặc sản",
+          "explanation_vi": "特产 (tèchǎn): đặc sản."
+        },
+        {
+          "question": "“不辣” có nghĩa là gì?",
+          "options": [
+            "đồ uống",
+            "giới thiệu",
+            "nhà hàng",
+            "không cay"
+          ],
+          "correct_answer": "không cay",
+          "explanation_vi": "不辣 (bú là): không cay."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 9,
+      "kind": "new_lesson",
+      "title": "Khám phá và tham quan",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: khám phá và tham quan.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "博物馆",
+          "pinyin": "bówùguǎn",
+          "meaning_vi": "bảo tàng"
+        },
+        {
+          "hanzi": "导游",
+          "pinyin": "dǎoyóu",
+          "meaning_vi": "hướng dẫn viên"
+        },
+        {
+          "hanzi": "门票",
+          "pinyin": "ménpiào",
+          "meaning_vi": "vé tham quan"
+        },
+        {
+          "hanzi": "排队",
+          "pinyin": "páiduì",
+          "meaning_vi": "xếp hàng"
+        },
+        {
+          "hanzi": "拍照",
+          "pinyin": "pāizhào",
+          "meaning_vi": "chụp ảnh"
+        },
+        {
+          "hanzi": "开放时间",
+          "pinyin": "kāifàng shíjiān",
+          "meaning_vi": "giờ mở cửa"
+        },
+        {
+          "hanzi": "出口",
+          "pinyin": "chūkǒu",
+          "meaning_vi": "lối ra"
+        },
+        {
+          "hanzi": "展览",
+          "pinyin": "zhǎnlǎn",
+          "meaning_vi": "triển lãm"
+        },
+        {
+          "hanzi": "集合",
+          "pinyin": "jíhé",
+          "meaning_vi": "tập hợp"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "博物馆几点开放？",
+          "pinyin": "Bówùguǎn jǐ diǎn kāifàng?",
+          "meaning_vi": "Bảo tàng mở cửa lúc mấy giờ?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "上午九点，请先买门票。",
+          "pinyin": "Shàngwǔ jiǔ diǎn, qǐng xiān mǎi ménpiào.",
+          "meaning_vi": "Chín giờ sáng, hãy mua vé trước."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "参观时可以拍照吗？",
+          "pinyin": "Cānguān shí kěyǐ pāizhào ma?",
+          "meaning_vi": "Khi tham quan có thể chụp ảnh không?"
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“博物馆” có nghĩa là gì?",
+          "options": [
+            "hướng dẫn viên",
+            "xếp hàng",
+            "giờ mở cửa",
+            "bảo tàng"
+          ],
+          "correct_answer": "bảo tàng",
+          "explanation_vi": "博物馆 (bówùguǎn): bảo tàng."
+        },
+        {
+          "question": "“导游” có nghĩa là gì?",
+          "options": [
+            "vé tham quan",
+            "chụp ảnh",
+            "lối ra",
+            "hướng dẫn viên"
+          ],
+          "correct_answer": "hướng dẫn viên",
+          "explanation_vi": "导游 (dǎoyóu): hướng dẫn viên."
+        },
+        {
+          "question": "“门票” có nghĩa là gì?",
+          "options": [
+            "xếp hàng",
+            "giờ mở cửa",
+            "triển lãm",
+            "vé tham quan"
+          ],
+          "correct_answer": "vé tham quan",
+          "explanation_vi": "门票 (ménpiào): vé tham quan."
+        },
+        {
+          "question": "“排队” có nghĩa là gì?",
+          "options": [
+            "chụp ảnh",
+            "lối ra",
+            "tập hợp",
+            "xếp hàng"
+          ],
+          "correct_answer": "xếp hàng",
+          "explanation_vi": "排队 (páiduì): xếp hàng."
+        },
+        {
+          "question": "“拍照” có nghĩa là gì?",
+          "options": [
+            "giờ mở cửa",
+            "triển lãm",
+            "bảo tàng",
+            "chụp ảnh"
+          ],
+          "correct_answer": "chụp ảnh",
+          "explanation_vi": "拍照 (pāizhào): chụp ảnh."
+        }
+      ]
+    },
+    {
+      "course_code": "CD_DULICH_26",
+      "lesson_number": 10,
+      "kind": "new_lesson",
+      "title": "Sự cố khi đi du lịch",
+      "objective": "Sử dụng từ vựng và giao tiếp trong tình huống: sự cố khi đi du lịch.",
+      "estimated_minutes": 20,
+      "vocabulary": [
+        {
+          "hanzi": "迷路",
+          "pinyin": "mílù",
+          "meaning_vi": "lạc đường"
+        },
+        {
+          "hanzi": "丢失",
+          "pinyin": "diūshī",
+          "meaning_vi": "đánh mất"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaning_vi": "giúp đỡ"
+        },
+        {
+          "hanzi": "报警",
+          "pinyin": "bàojǐng",
+          "meaning_vi": "báo cảnh sát"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaning_vi": "bệnh viện"
+        },
+        {
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaning_vi": "liên hệ"
+        },
+        {
+          "hanzi": "紧急",
+          "pinyin": "jǐnjí",
+          "meaning_vi": "khẩn cấp"
+        },
+        {
+          "hanzi": "护照",
+          "pinyin": "hùzhào",
+          "meaning_vi": "hộ chiếu"
+        },
+        {
+          "hanzi": "地址",
+          "pinyin": "dìzhǐ",
+          "meaning_vi": "địa chỉ"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "我的护照丢失了。",
+          "pinyin": "Wǒ de hùzhào diūshī le.",
+          "meaning_vi": "Tôi làm mất hộ chiếu."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "别着急，我可以帮助你。",
+          "pinyin": "Bié zháojí, wǒ kěyǐ bāngzhù nǐ.",
+          "meaning_vi": "Đừng lo, tôi có thể giúp bạn."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请问最近的警察局在哪里？",
+          "pinyin": "Qǐngwèn zuìjìn de jǐngchájú zài nǎlǐ?",
+          "meaning_vi": "Xin hỏi đồn cảnh sát gần nhất ở đâu?"
+        }
+      ],
+      "quiz_seed": [
+        {
+          "question": "“迷路” có nghĩa là gì?",
+          "options": [
+            "đánh mất",
+            "báo cảnh sát",
+            "liên hệ",
+            "lạc đường"
+          ],
+          "correct_answer": "lạc đường",
+          "explanation_vi": "迷路 (mílù): lạc đường."
+        },
+        {
+          "question": "“丢失” có nghĩa là gì?",
+          "options": [
+            "giúp đỡ",
+            "bệnh viện",
+            "khẩn cấp",
+            "đánh mất"
+          ],
+          "correct_answer": "đánh mất",
+          "explanation_vi": "丢失 (diūshī): đánh mất."
+        },
+        {
+          "question": "“帮助” có nghĩa là gì?",
+          "options": [
+            "báo cảnh sát",
+            "liên hệ",
+            "hộ chiếu",
+            "giúp đỡ"
+          ],
+          "correct_answer": "giúp đỡ",
+          "explanation_vi": "帮助 (bāngzhù): giúp đỡ."
+        },
+        {
+          "question": "“报警” có nghĩa là gì?",
+          "options": [
+            "bệnh viện",
+            "khẩn cấp",
+            "địa chỉ",
+            "báo cảnh sát"
+          ],
+          "correct_answer": "báo cảnh sát",
+          "explanation_vi": "报警 (bàojǐng): báo cảnh sát."
+        },
+        {
+          "question": "“医院” có nghĩa là gì?",
+          "options": [
+            "liên hệ",
+            "hộ chiếu",
+            "lạc đường",
+            "bệnh viện"
+          ],
+          "correct_answer": "bệnh viện",
+          "explanation_vi": "医院 (yīyuàn): bệnh viện."
+        }
+      ]
+    }
+  ]
+}

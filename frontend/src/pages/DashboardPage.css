@@ -1,0 +1,1154 @@
+.student-dashboard {
+  min-height: 100vh;
+  background: #f6f7fb;
+  color: #1f2437;
+  font-family:
+    Inter,
+    "Segoe UI",
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+}
+
+.student-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  min-height: 72px;
+  padding: 0 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e8eaf1;
+  backdrop-filter: blur(10px);
+}
+
+.student-brand {
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1f2437;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.student-brand-logo {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #6d5df4;
+  border-radius: 14px;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.student-brand strong,
+.student-brand small {
+  display: block;
+}
+
+.student-brand strong {
+  font-size: 16px;
+}
+
+.student-brand small {
+  margin-top: 2px;
+  color: #9498a9;
+  font-size: 11px;
+}
+
+.student-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-topbar-actions button,
+.dashboard-section-heading button,
+.dashboard-ai-tip button {
+  cursor: pointer;
+}
+
+.topbar-secondary,
+.topbar-review,
+.topbar-logout {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.topbar-secondary {
+  border: 1px solid #dfe2ea;
+  color: #51566a;
+  background: #fff;
+}
+
+.topbar-review {
+  border: 1px solid #dad5ff;
+  color: #6555df;
+  background: #f4f2ff;
+}
+
+.topbar-logout {
+  border: 0;
+  color: #fff;
+  background: #1f2437;
+}
+
+.student-dashboard-container {
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 30px 0 40px;
+}
+
+.dashboard-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr);
+  gap: 18px;
+}
+
+.dashboard-welcome,
+.dashboard-progress-card,
+.dashboard-current-lesson,
+.dashboard-review-card,
+.dashboard-review-hub,
+.dashboard-lesson-card {
+  border-radius: 24px;
+}
+
+.dashboard-welcome {
+  position: relative;
+  overflow: hidden;
+  padding: 36px;
+  color: #fff;
+  background:
+    linear-gradient(
+      135deg,
+      #6e55ef 0%,
+      #685ce9 52%,
+      #5968dd 100%
+    );
+}
+
+.dashboard-welcome-content {
+  position: relative;
+  z-index: 2;
+}
+
+.dashboard-welcome-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+}
+
+.dashboard-orb-one {
+  width: 260px;
+  height: 260px;
+  top: -110px;
+  right: -55px;
+}
+
+.dashboard-orb-two {
+  width: 180px;
+  height: 180px;
+  right: 150px;
+  bottom: -100px;
+}
+
+.dashboard-kicker {
+  display: block;
+  color: #6d5df4;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.dashboard-kicker.light {
+  color: #e0dcff;
+}
+
+.dashboard-welcome h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.05;
+}
+
+.dashboard-welcome p {
+  max-width: 680px;
+  margin: 0;
+  color: #e8e5ff;
+  line-height: 1.7;
+}
+
+.dashboard-profile-stats {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dashboard-profile-stats > div {
+  min-width: 150px;
+  padding: 13px 16px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+}
+
+.dashboard-profile-stats span,
+.dashboard-profile-stats strong {
+  display: block;
+}
+
+.dashboard-profile-stats span {
+  color: #ddd8ff;
+  font-size: 11px;
+}
+
+.dashboard-profile-stats strong {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.dashboard-progress-card,
+.dashboard-current-lesson,
+.dashboard-review-card,
+.dashboard-review-hub,
+.dashboard-lesson-card {
+  border: 1px solid #e2e5ed;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(34, 37, 59, .035);
+}
+
+.dashboard-progress-card {
+  padding: 25px;
+}
+
+.dashboard-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dashboard-card-top h2 {
+  margin: 6px 0 0;
+  font-size: 21px;
+}
+
+.dashboard-progress-circle {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  color: #6657df;
+  background: #f1efff;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.dashboard-progress-track {
+  height: 9px;
+  margin-top: 24px;
+  overflow: hidden;
+  background: #eef0f5;
+  border-radius: 999px;
+}
+
+.dashboard-progress-value {
+  height: 100%;
+  background: #6d5df4;
+  border-radius: inherit;
+  transition: width .35s ease;
+}
+
+.dashboard-progress-mini {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dashboard-progress-mini > div {
+  padding: 14px;
+  background: #f8f8fb;
+  border-radius: 14px;
+}
+
+.dashboard-progress-mini span,
+.dashboard-progress-mini strong {
+  display: block;
+}
+
+.dashboard-progress-mini span {
+  color: #9296a8;
+  font-size: 11px;
+}
+
+.dashboard-progress-mini strong {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.dashboard-warning {
+  margin-top: 18px;
+  padding: 13px 16px;
+  color: #8a5c12;
+  background: #fff9e8;
+  border: 1px solid #f4e0a7;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.dashboard-section {
+  margin-top: 32px;
+}
+
+.dashboard-section-heading {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboard-section-heading h2 {
+  margin: 5px 0 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.dashboard-section-heading button {
+  border: 0;
+  color: #6555df;
+  background: transparent;
+  font-weight: 800;
+}
+
+.dashboard-today-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 18px;
+}
+
+.dashboard-current-lesson {
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dashboard-current-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-current-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lesson-current-tag {
+  padding: 6px 10px;
+  color: #5546cf;
+  background: #efedff;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.dashboard-current-tags small {
+  color: #9b9eb0;
+}
+
+.dashboard-current-lesson h3 {
+  margin: 14px 0 8px;
+  font-size: 24px;
+}
+
+.dashboard-current-lesson p,
+.dashboard-review-card p,
+.dashboard-review-hub p,
+.dashboard-lesson-card p {
+  color: #73778b;
+  line-height: 1.65;
+}
+
+.dashboard-current-lesson p {
+  max-width: 720px;
+  margin: 0;
+}
+
+.dashboard-skill-tags {
+  margin-top: 17px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboard-skill-tags span {
+  padding: 8px 10px;
+  color: #666a7d;
+  background: #f7f7fa;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.dashboard-primary-button,
+.dashboard-review-button,
+.dashboard-outline-button,
+.dashboard-lesson-button {
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dashboard-primary-button {
+  padding: 11px 18px;
+  border: 0;
+  color: #fff;
+  background: #6d5df4;
+  white-space: nowrap;
+}
+
+.dashboard-primary-button:hover {
+  background: #5d4be5;
+}
+
+.dashboard-review-card {
+  padding: 24px;
+}
+
+.dashboard-icon-box {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(34,37,59,.06);
+  font-size: 22px;
+}
+
+.dashboard-icon-box.amber {
+  background: #fff7df;
+  box-shadow: none;
+}
+
+.amber-text {
+  color: #d58b00;
+}
+
+.dashboard-review-card h3 {
+  margin: 8px 0 4px;
+  font-size: 31px;
+}
+
+.dashboard-review-card p {
+  margin: 0;
+}
+
+.dashboard-review-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px;
+  border: 0;
+  color: #b87500;
+  background: #fff6dd;
+}
+
+.dashboard-review-button.primary-review {
+  width: auto;
+  min-width: 125px;
+  padding: 11px 18px;
+}
+
+.dashboard-review-hub {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr);
+  gap: 22px;
+}
+
+.dashboard-review-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  background: #fffaf0;
+  border: 1px solid #f4e4b8;
+  border-radius: 18px;
+}
+
+.dashboard-review-main-copy {
+  min-width: 0;
+}
+
+.dashboard-review-main h3 {
+  margin: 7px 0 7px;
+  font-size: 27px;
+}
+
+.dashboard-review-main p {
+  margin: 0;
+}
+
+.dashboard-review-side {
+  display: grid;
+  gap: 14px;
+}
+
+.dashboard-review-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.dashboard-review-stats > div {
+  padding: 14px 15px;
+  background: #f7f7fa;
+  border-radius: 14px;
+}
+
+.dashboard-review-stats > div.due {
+  background: #fff1f2;
+}
+
+.dashboard-review-stats > div.mastered {
+  background: #edf9f4;
+}
+
+.dashboard-review-stats span,
+.dashboard-review-stats strong {
+  display: block;
+}
+
+.dashboard-review-stats span {
+  color: #8f93a4;
+  font-size: 11px;
+}
+
+.dashboard-review-stats strong {
+  margin-top: 5px;
+  font-size: 23px;
+}
+
+.dashboard-review-stats .due strong {
+  color: #d84959;
+}
+
+.dashboard-review-stats .mastered strong {
+  color: #25825e;
+}
+
+.dashboard-ai-tip {
+  padding: 15px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  align-items: flex-start;
+  background: #f4f2ff;
+  border: 1px solid #ded8ff;
+  border-radius: 15px;
+}
+
+.dashboard-ai-tip-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.dashboard-ai-tip small,
+.dashboard-ai-tip strong {
+  display: block;
+}
+
+.dashboard-ai-tip small {
+  color: #6d5df4;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+
+.dashboard-ai-tip strong {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.dashboard-ai-tip p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dashboard-ai-tip button {
+  margin-top: 9px;
+  padding: 7px 10px;
+  border: 0;
+  color: #5c4fd0;
+  background: #fff;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.dashboard-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-lesson-card {
+  min-width: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+}
+
+.dashboard-lesson-top {
+  display: block;
+}
+
+.dashboard-lesson-top > div {
+  min-width: 0;
+}
+
+.dashboard-lesson-top > div > span {
+  display: block;
+  color: #9b9eae;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.dashboard-lesson-card h3 {
+  margin: 6px 0 0;
+  font-size: 19px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-status {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.dashboard-status.done {
+  color: #287f5e;
+  background: #eaf8f2;
+}
+
+.dashboard-status.locked {
+  color: #888c9c;
+  background: #f0f1f4;
+}
+
+.dashboard-status.active {
+  color: #5e50d3;
+  background: #f0eeff;
+}
+
+.dashboard-lesson-card p {
+  margin: 12px 0 0;
+  min-height: 48px;
+  font-size: 13px;
+}
+
+.dashboard-lesson-card small {
+  display: block;
+  margin-top: 10px;
+}
+
+.dashboard-lesson-button {
+  width: 100%;
+  margin-top: auto;
+  padding: 11px 12px;
+  border: 0;
+  color: #fff;
+  background: #1f2437;
+}
+
+.dashboard-lesson-button:hover {
+  background: #2a3047;
+}
+
+.dashboard-lesson-button.disabled {
+  color: #a1a5b3;
+  background: #f0f1f4;
+  cursor: not-allowed;
+}
+
+.dashboard-footer {
+  padding: 34px 0 8px;
+  color: #a0a3b1;
+  text-align: center;
+  font-size: 12px;
+}
+
+.dashboard-loading {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  color: #53576c;
+  background: #f7f8fc;
+  text-align: center;
+}
+
+.dashboard-loading-logo {
+  width: 62px;
+  height: 62px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #6d5df4;
+  border-radius: 18px;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+@media (max-width: 980px) {
+  .dashboard-hero-grid,
+  .dashboard-today-grid,
+  .dashboard-review-hub {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-recent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .student-topbar {
+    padding: 10px 14px;
+  }
+
+  .student-brand small,
+  .topbar-secondary {
+    display: none;
+  }
+
+  .student-dashboard-container {
+    width: min(100% - 24px, 1220px);
+    padding-top: 18px;
+  }
+
+  .dashboard-welcome,
+  .dashboard-progress-card,
+  .dashboard-current-lesson,
+  .dashboard-review-card,
+  .dashboard-review-hub {
+    padding: 20px;
+  }
+
+  .dashboard-current-lesson {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dashboard-current-lesson .dashboard-primary-button {
+    width: 100%;
+  }
+
+  .dashboard-progress-mini,
+  .dashboard-review-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-recent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-review-main {
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   FIX DỨT ĐIỂM CARD LỘ TRÌNH
+   ========================================================= */
+
+.dashboard-recent-grid {
+  align-items: stretch;
+}
+
+.dashboard-lesson-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.dashboard-lesson-meta {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.dashboard-lesson-number {
+  flex: 0 0 auto;
+
+  color: #9b9eae;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.dashboard-status {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
+.dashboard-lesson-title {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  color: #20243a;
+
+  font-family:
+    "Microsoft YaHei",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.45;
+
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+
+.dashboard-lesson-objective {
+  width: 100%;
+  max-width: 100%;
+
+  min-height: 54px;
+  margin: 12px 0 0;
+
+  color: #73778b;
+
+  font-size: 13px;
+  line-height: 1.65;
+
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  writing-mode: horizontal-tb !important;
+}
+
+.dashboard-lesson-progress-text {
+  margin-top: 12px;
+
+  color: #9094a7;
+
+  font-size: 12px;
+}
+
+.dashboard-lesson-progress-text strong {
+  color: #6555df;
+}
+
+.dashboard-lesson-button {
+  margin-top: 18px;
+}
+
+@media (min-width: 981px) {
+  .dashboard-recent-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-lesson-card {
+    min-height: 270px;
+  }
+}
+
+@media (max-width: 980px) {
+  .dashboard-lesson-title {
+    font-size: 20px;
+  }
+}
+
+
+/* =========================================================
+   PATH V2 - TÁCH HOÀN TOÀN KHỎI CSS CŨ
+   ========================================================= */
+
+.path-v2-grid {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+
+.path-v2-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 270px !important;
+  box-sizing: border-box !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+
+  padding: 22px !important;
+
+  background: #ffffff !important;
+  border: 1px solid #e2e5ed !important;
+  border-radius: 22px !important;
+
+  box-shadow: 0 8px 24px rgba(31, 36, 55, 0.04) !important;
+
+  overflow: hidden !important;
+}
+
+.path-v2-meta {
+  width: 100% !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  margin: 0 0 14px 0 !important;
+}
+
+.path-v2-number {
+  display: block !important;
+  flex: 0 0 auto !important;
+
+  color: #9aa0b2 !important;
+
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.08em !important;
+
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: nowrap !important;
+}
+
+.path-v2-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex: 0 0 auto !important;
+
+  width: auto !important;
+  max-width: none !important;
+
+  margin: 0 !important;
+  padding: 6px 9px !important;
+
+  border-radius: 9px !important;
+
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+
+  writing-mode: horizontal-tb !important;
+  white-space: nowrap !important;
+}
+
+.path-v2-status.done {
+  color: #237b59 !important;
+  background: #eaf8f2 !important;
+}
+
+.path-v2-status.locked {
+  color: #8d91a0 !important;
+  background: #f0f1f4 !important;
+}
+
+.path-v2-status.active {
+  color: #5d50d2 !important;
+  background: #f0eeff !important;
+}
+
+.path-v2-title {
+  display: block !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+
+  margin: 0 !important;
+
+  color: #1f2437 !important;
+
+  font-family:
+    "Microsoft YaHei",
+    "Segoe UI",
+    Arial,
+    sans-serif !important;
+
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+
+  text-align: left !important;
+
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+
+.path-v2-objective {
+  display: block !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+
+  margin: 14px 0 0 0 !important;
+
+  color: #73788b !important;
+
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+
+  text-align: left !important;
+
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+.path-v2-progress {
+  display: block !important;
+
+  width: 100% !important;
+
+  margin: 14px 0 0 0 !important;
+
+  color: #9094a7 !important;
+
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+
+  writing-mode: horizontal-tb !important;
+  white-space: normal !important;
+}
+
+.path-v2-progress strong {
+  color: #6555df !important;
+}
+
+.path-v2-button {
+  width: 100% !important;
+
+  margin: auto 0 0 0 !important;
+  padding: 11px 14px !important;
+
+  border: 0 !important;
+  border-radius: 12px !important;
+
+  color: #ffffff !important;
+  background: #1f2437 !important;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+
+  writing-mode: horizontal-tb !important;
+  white-space: nowrap !important;
+
+  cursor: pointer !important;
+}
+
+.path-v2-button:hover {
+  background: #2a3047 !important;
+}
+
+.path-v2-button.disabled {
+  color: #a1a5b3 !important;
+  background: #f0f1f4 !important;
+  cursor: not-allowed !important;
+}
+
+@media (max-width: 980px) {
+  .path-v2-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .path-v2-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .path-v2-title {
+    font-size: 20px !important;
+  }
+}
+
+/* =========================================================
+   LỘ TRÌNH - LUÔN GIỮ BÀI ĐÃ HỌC
+   ========================================================= */
+
+   .dashboard-path-note {
+    margin: 7px 0 0;
+    color: #7a7f91;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  
+  /* 20 bài nên có khoảng cách đều, không kéo card quá rộng */
+  #student-learning-path .path-v2-grid {
+    margin-top: 18px;
+  }
+  

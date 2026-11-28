@@ -5,10 +5,22 @@ __pycache__/
 # Virtual environment
 .venv/
 backend/.venv/
+backend/storage/
 
 # Environment variables
 .env
 *.env
+.env.*
+!.env.example
+
+# Local snapshots, database exports and project reports
+/.cla_backups/
+/.clai*_backups/
+/backend/backups/
+/backend/backup_*/
+*.bak
+*.bak_*
+/Bao_Cao*.docx
 
 # Node
 node_modules/

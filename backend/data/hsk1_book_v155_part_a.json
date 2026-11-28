@@ -1,0 +1,896 @@
+{
+  "metadata": {
+    "dataset_id": "NEW_HSK1_SCAN_2026_V15_5_PART_A",
+    "source_title": "Giáo trình NEW HSK 1 – 新HSK教程1",
+    "source_pdf_sha256": "99ca3e635bbf99bcbbe003e32a0dbdf7ad0af2300b7380959d647e1028cf2764",
+    "source_pdf_pages": 148,
+    "course_code": "HSK1_ED_2026",
+    "scope": "Bài 1–3: từ vựng, danh từ riêng, hội thoại, giải thích ngữ pháp",
+    "policy": "transcribed_from_uploaded_scanned_book; teacher_must_compare_page_images; do_not_claim_machine_verified_100_percent",
+    "review_status": "TEACHER_REVIEW_REQUIRED",
+    "chapters_not_ready": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "not_imported": [
+      "source audio/video",
+      "unverified exercise answer keys",
+      "recitation/rhyme and additional activities",
+      "grammar examples requiring Pinyin not in print"
+    ]
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "AI小语，你好！",
+      "title_vi": "Xin chào AI Tiểu Ngữ!",
+      "pdf_page_range": [
+        17,
+        20
+      ],
+      "objective": "Có thể nghe hiểu và sử dụng được ngôn ngữ lịch sự để chào hỏi, cảm ơn và tạm biệt. Hiểu về nghi thức giao tiếp tiếng Trung Quốc, có thể nghe hiểu và sử dụng được đại từ nhân xưng ngôi thứ hai mang tính trang trọng “您”.",
+      "objective_source_pdf_page": 17,
+      "vocabularies": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning_vi": "xin chào, chào bạn",
+          "word_type": "",
+          "source_pdf_page": 17,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "大家",
+          "pinyin": "dàjiā",
+          "meaning_vi": "mọi người",
+          "word_type": "đt.",
+          "source_pdf_page": 18,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "好",
+          "pinyin": "hǎo",
+          "meaning_vi": "tốt, khỏe",
+          "word_type": "tt.",
+          "source_pdf_page": 18,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "学生",
+          "pinyin": "xuéshēng",
+          "meaning_vi": "học sinh, sinh viên",
+          "word_type": "dt.",
+          "source_pdf_page": 18,
+          "book_item_no": 4
+        },
+        {
+          "hanzi": "们",
+          "pinyin": "men",
+          "meaning_vi": "dùng sau đại từ nhân xưng hoặc danh từ để chỉ số nhiều",
+          "word_type": "h.tố.",
+          "source_pdf_page": 18,
+          "book_item_no": 5
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaning_vi": "thầy giáo, cô giáo, giáo viên",
+          "word_type": "dt.",
+          "source_pdf_page": 18,
+          "book_item_no": 6
+        },
+        {
+          "hanzi": "您",
+          "pinyin": "nín",
+          "meaning_vi": "ngài, ông, bà… (đại từ nhân xưng ngôi thứ hai thể hiện sự trang trọng)",
+          "word_type": "đt.",
+          "source_pdf_page": 18,
+          "book_item_no": 7
+        },
+        {
+          "hanzi": "你们",
+          "pinyin": "nǐmen",
+          "meaning_vi": "các bạn, các anh, các chị… (đại từ nhân xưng ngôi thứ hai số nhiều)",
+          "word_type": "đt.",
+          "source_pdf_page": 18,
+          "book_item_no": 8
+        },
+        {
+          "hanzi": "谢谢",
+          "pinyin": "xièxie",
+          "meaning_vi": "cảm ơn",
+          "word_type": "đgt.",
+          "source_pdf_page": 19,
+          "book_item_no": 9
+        },
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning_vi": "đừng khách sáo, không cần khách khí",
+          "word_type": "",
+          "source_pdf_page": 19,
+          "book_item_no": 10
+        },
+        {
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "meaning_vi": "bạn học",
+          "word_type": "dt.",
+          "source_pdf_page": 19,
+          "book_item_no": 11
+        },
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning_vi": "tạm biệt",
+          "word_type": "đgt.",
+          "source_pdf_page": 19,
+          "book_item_no": 12
+        }
+      ],
+      "proper_nouns": [
+        {
+          "hanzi": "王老师",
+          "pinyin": "Wáng lǎoshī",
+          "meaning_vi": "cô Vương",
+          "word_type": "",
+          "source_pdf_page": 17,
+          "book_item_no": 1
+        }
+      ],
+      "sections": [
+        {
+          "section_key": "book_dialogue_1",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "order_index": 1,
+          "source_type": "textbook",
+          "source_pdf_page": 17,
+          "lines": [
+            {
+              "speaker": "王一飞",
+              "hanzi": "AI小语，你好！",
+              "pinyin": "AI Xiǎoyǔ, nǐ hǎo!",
+              "meaning_vi": "Xin chào AI Tiểu Ngữ!",
+              "source_pdf_page": 17
+            },
+            {
+              "speaker": "小语",
+              "hanzi": "王老师，你好！",
+              "pinyin": "Wáng lǎoshī, nǐ hǎo!",
+              "meaning_vi": "Chào cô Vương!",
+              "source_pdf_page": 17
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 2",
+          "order_index": 2,
+          "source_type": "textbook",
+          "source_pdf_page": 18,
+          "lines": [
+            {
+              "speaker": "王一飞",
+              "hanzi": "大家好！",
+              "pinyin": "Dàjiā hǎo!",
+              "meaning_vi": "Chào cả lớp!",
+              "source_pdf_page": 18
+            },
+            {
+              "speaker": "学生们",
+              "hanzi": "老师，您好！",
+              "pinyin": "Lǎoshī, nín hǎo!",
+              "meaning_vi": "Chào cô ạ!",
+              "source_pdf_page": 18
+            },
+            {
+              "speaker": "小语",
+              "hanzi": "你们好！",
+              "pinyin": "Nǐmen hǎo!",
+              "meaning_vi": "Chào các bạn!",
+              "source_pdf_page": 18
+            },
+            {
+              "speaker": "学生们",
+              "hanzi": "你好，小语！",
+              "pinyin": "Nǐ hǎo, Xiǎoyǔ!",
+              "meaning_vi": "Chào Tiểu Ngữ!",
+              "source_pdf_page": 18
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_3",
+          "section_type": "dialogue",
+          "title": "Bài khóa 3",
+          "order_index": 3,
+          "source_type": "textbook",
+          "source_pdf_page": 19,
+          "lines": [
+            {
+              "speaker": "学生们",
+              "hanzi": "谢谢！",
+              "pinyin": "Xièxie!",
+              "meaning_vi": "Cảm ơn bạn!",
+              "source_pdf_page": 19
+            },
+            {
+              "speaker": "小语",
+              "hanzi": "不客气！",
+              "pinyin": "Bú kèqi!",
+              "meaning_vi": "Đừng khách sáo!",
+              "source_pdf_page": 19
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "同学们，再见！",
+              "pinyin": "Tóngxuémen, zàijiàn!",
+              "meaning_vi": "Tạm biệt các em!",
+              "source_pdf_page": 19
+            },
+            {
+              "speaker": "学生们",
+              "hanzi": "老师，再见！",
+              "pinyin": "Lǎoshī, zàijiàn!",
+              "meaning_vi": "Tạm biệt cô ạ!",
+              "source_pdf_page": 19
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "source_only_supplements": [
+        {
+          "title": "Cùng đọc bài vè",
+          "source_pdf_page": 20,
+          "status": "not_transcribed"
+        },
+        {
+          "title": "Phiên âm tiếng Trung Quốc",
+          "source_pdf_page": 20,
+          "status": "not_transcribed"
+        }
+      ],
+      "source_exercises": {
+        "status": "no_comprehensive_exercise_in_printed_lesson",
+        "source_pdf_pages": [
+          17,
+          20
+        ]
+      }
+    },
+    {
+      "lesson_number": 2,
+      "title": "我叫李文",
+      "title_vi": "Mình tên là Lý Văn",
+      "pdf_page_range": [
+        21,
+        25
+      ],
+      "objective": "Có thể nghe hiểu và tự giới thiệu họ tên mình bằng tiếng Trung Quốc. Có thể nghe hiểu và sử dụng được cách nói xin lỗi, biết dùng “对不起” để xin lỗi và đáp lại bằng “没关系”. Nắm vững trật tự từ cơ bản của câu trong tiếng Trung Quốc. Hiểu về cấu trúc họ tên của người Trung Quốc.",
+      "objective_source_pdf_page": 21,
+      "vocabularies": [
+        {
+          "hanzi": "请问",
+          "pinyin": "qǐngwèn",
+          "meaning_vi": "xin hỏi",
+          "word_type": "đgt.",
+          "source_pdf_page": 22,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "你",
+          "pinyin": "nǐ",
+          "meaning_vi": "bạn, anh, chị, em… (đại từ nhân xưng ngôi thứ hai số ít)",
+          "word_type": "đt.",
+          "source_pdf_page": 22,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "叫",
+          "pinyin": "jiào",
+          "meaning_vi": "gọi là, tên là",
+          "word_type": "đgt.",
+          "source_pdf_page": 22,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "什么",
+          "pinyin": "shénme",
+          "meaning_vi": "gì, cái gì",
+          "word_type": "đt.",
+          "source_pdf_page": 22,
+          "book_item_no": 4
+        },
+        {
+          "hanzi": "名字",
+          "pinyin": "míngzi",
+          "meaning_vi": "tên",
+          "word_type": "dt.",
+          "source_pdf_page": 22,
+          "book_item_no": 5
+        },
+        {
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "meaning_vi": "tôi, mình… (đại từ nhân xưng ngôi thứ nhất số ít)",
+          "word_type": "đt.",
+          "source_pdf_page": 22,
+          "book_item_no": 6
+        },
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "meaning_vi": "không",
+          "word_type": "phó.",
+          "source_pdf_page": 23,
+          "book_item_no": 7
+        },
+        {
+          "hanzi": "是",
+          "pinyin": "shì",
+          "meaning_vi": "là",
+          "word_type": "đgt.",
+          "source_pdf_page": 23,
+          "book_item_no": 8
+        },
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning_vi": "xin lỗi",
+          "word_type": "đgt.",
+          "source_pdf_page": 23,
+          "book_item_no": 9
+        },
+        {
+          "hanzi": "没关系",
+          "pinyin": "méi guānxi",
+          "meaning_vi": "không sao, không có gì",
+          "word_type": "",
+          "source_pdf_page": 23,
+          "book_item_no": 10
+        },
+        {
+          "hanzi": "没事",
+          "pinyin": "méishi",
+          "meaning_vi": "không sao, không có gì",
+          "word_type": "đgt.",
+          "source_pdf_page": 23,
+          "book_item_no": 11
+        },
+        {
+          "hanzi": "很",
+          "pinyin": "hěn",
+          "meaning_vi": "rất",
+          "word_type": "phó.",
+          "source_pdf_page": 25,
+          "book_item_no": 12
+        },
+        {
+          "hanzi": "高兴",
+          "pinyin": "gāoxìng",
+          "meaning_vi": "vui, vui vẻ",
+          "word_type": "tt.",
+          "source_pdf_page": 25,
+          "book_item_no": 13
+        },
+        {
+          "hanzi": "认识",
+          "pinyin": "rènshi",
+          "meaning_vi": "quen, làm quen",
+          "word_type": "đgt.",
+          "source_pdf_page": 25,
+          "book_item_no": 14
+        },
+        {
+          "hanzi": "也",
+          "pinyin": "yě",
+          "meaning_vi": "cũng",
+          "word_type": "phó.",
+          "source_pdf_page": 25,
+          "book_item_no": 15
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "book_dialogue_1",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "order_index": 1,
+          "source_type": "textbook",
+          "source_pdf_page": 22,
+          "lines": [
+            {
+              "speaker": "王一飞",
+              "hanzi": "请问，你叫什么名字？",
+              "pinyin": "Qǐngwèn, nǐ jiào shénme míngzi?",
+              "meaning_vi": "Xin hỏi, em tên là gì?",
+              "source_pdf_page": 22
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "我叫陈天中。",
+              "pinyin": "Wǒ jiào Chén Tiānzhōng.",
+              "meaning_vi": "Em tên là Trần Thiên Trung ạ.",
+              "source_pdf_page": 22
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 2",
+          "order_index": 2,
+          "source_type": "textbook",
+          "source_pdf_page": 23,
+          "lines": [
+            {
+              "speaker": "陈天中",
+              "hanzi": "你好，安妮！",
+              "pinyin": "Nǐ hǎo, Ānnī!",
+              "meaning_vi": "Chào Annie!",
+              "source_pdf_page": 23
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "你好，陈天中！我不是安妮，我是白家月。",
+              "pinyin": "Nǐ hǎo, Chén Tiānzhōng! Wǒ bú shì Ānnī, wǒ shì Bái Jiāyuè.",
+              "meaning_vi": "Chào Trần Thiên Trung! Mình không phải là Annie, mình là Bạch Gia Nguyệt.",
+              "source_pdf_page": 23
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "对不起！",
+              "pinyin": "Duìbuqǐ!",
+              "meaning_vi": "Xin lỗi bạn!",
+              "source_pdf_page": 23
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "没关系！",
+              "pinyin": "Méi guānxi!",
+              "meaning_vi": "Không sao đâu!",
+              "source_pdf_page": 23
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_3",
+          "section_type": "dialogue",
+          "title": "Bài khóa 3",
+          "order_index": 3,
+          "source_type": "textbook",
+          "source_pdf_page": 24,
+          "lines": [
+            {
+              "speaker": "李文",
+              "hanzi": "你好！我叫李文。",
+              "pinyin": "Nǐ hǎo! Wǒ jiào Lǐ Wén.",
+              "meaning_vi": "Chào bạn! Mình tên là Lý Văn.",
+              "source_pdf_page": 24
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "你好！我叫白家月。",
+              "pinyin": "Nǐ hǎo! Wǒ jiào Bái Jiāyuè.",
+              "meaning_vi": "Xin chào! Mình tên là Bạch Gia Nguyệt.",
+              "source_pdf_page": 24
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "很高兴认识你。",
+              "pinyin": "Hěn gāoxìng rènshi nǐ.",
+              "meaning_vi": "Rất vui được làm quen với bạn.",
+              "source_pdf_page": 24
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "认识你我也很高兴。",
+              "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng.",
+              "meaning_vi": "Mình cũng rất vui được làm quen với bạn.",
+              "source_pdf_page": 24
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Trật tự từ cơ bản của câu trong tiếng Trung Quốc",
+          "explanation_vi": "Trật tự từ cơ bản của câu trong tiếng Trung Quốc là: Chủ ngữ + vị ngữ + tân ngữ. Ví dụ: 我 (chủ ngữ) 叫 (vị ngữ) 陈天中 (tân ngữ).",
+          "structure": "Chủ ngữ + vị ngữ + tân ngữ",
+          "example_hanzi": "我叫陈天中。",
+          "source_pdf_page": 24,
+          "examples_require_pinyin_review": true
+        }
+      ],
+      "source_only_supplements": [
+        {
+          "title": "Cùng đọc bài vè",
+          "source_pdf_page": 25,
+          "status": "not_transcribed"
+        },
+        {
+          "title": "Tên tiếng Trung Quốc của các nước trên thế giới",
+          "source_pdf_page": 25,
+          "status": "not_transcribed"
+        }
+      ],
+      "source_exercises": {
+        "status": "no_comprehensive_exercise_in_printed_lesson",
+        "source_pdf_pages": [
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "lesson_number": 3,
+      "title": "我是中国人",
+      "title_vi": "Mình là người Trung Quốc",
+      "pdf_page_range": [
+        26,
+        33
+      ],
+      "objective": "Có thể nghe hiểu và sử dụng được câu chữ “是” để diễn đạt sự đồng nhất hoặc phân loại. Nắm vững cách dùng của trợ từ kết cấu “的”. Nắm vững cách dùng của câu hỏi “có… (hay) không” sử dụng từ “吗”.",
+      "objective_source_pdf_page": 26,
+      "vocabularies": [
+        {
+          "hanzi": "人",
+          "pinyin": "rén",
+          "meaning_vi": "người",
+          "word_type": "dt.",
+          "source_pdf_page": 27,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "的",
+          "pinyin": "de",
+          "meaning_vi": "của (dùng sau định ngữ)",
+          "word_type": "trợ.",
+          "source_pdf_page": 27,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "这",
+          "pinyin": "zhè",
+          "meaning_vi": "này, đây",
+          "word_type": "đt.",
+          "source_pdf_page": 29,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "谁",
+          "pinyin": "shéi/shuí",
+          "meaning_vi": "ai",
+          "word_type": "đt.",
+          "source_pdf_page": 29,
+          "book_item_no": 4
+        },
+        {
+          "hanzi": "女朋友",
+          "pinyin": "nǚpéngyou",
+          "meaning_vi": "bạn gái, người yêu",
+          "word_type": "dt.",
+          "source_pdf_page": 29,
+          "book_item_no": 5
+        },
+        {
+          "hanzi": "哪",
+          "pinyin": "nǎ",
+          "meaning_vi": "nào",
+          "word_type": "đt.",
+          "source_pdf_page": 29,
+          "book_item_no": 6
+        },
+        {
+          "hanzi": "国",
+          "pinyin": "guó",
+          "meaning_vi": "quốc gia, đất nước",
+          "word_type": "dt.",
+          "source_pdf_page": 29,
+          "book_item_no": 7
+        },
+        {
+          "hanzi": "她",
+          "pinyin": "tā",
+          "meaning_vi": "cô ấy, chị ấy, bạn ấy…",
+          "word_type": "đt.",
+          "source_pdf_page": 29,
+          "book_item_no": 8
+        },
+        {
+          "hanzi": "喂",
+          "pinyin": "wèi",
+          "meaning_vi": "a lô",
+          "word_type": "ct.",
+          "source_pdf_page": 30,
+          "book_item_no": 9
+        },
+        {
+          "hanzi": "姐姐",
+          "pinyin": "jiějie",
+          "meaning_vi": "chị gái",
+          "word_type": "dt.",
+          "source_pdf_page": 30,
+          "book_item_no": 10
+        },
+        {
+          "hanzi": "工作",
+          "pinyin": "gōngzuò",
+          "meaning_vi": "công việc",
+          "word_type": "dt.",
+          "source_pdf_page": 30,
+          "book_item_no": 11
+        },
+        {
+          "hanzi": "还",
+          "pinyin": "hái",
+          "meaning_vi": "vẫn",
+          "word_type": "phó.",
+          "source_pdf_page": 30,
+          "book_item_no": 12
+        },
+        {
+          "hanzi": "忙",
+          "pinyin": "máng",
+          "meaning_vi": "bận, bận rộn",
+          "word_type": "tt.",
+          "source_pdf_page": 30,
+          "book_item_no": 13
+        },
+        {
+          "hanzi": "吗",
+          "pinyin": "ma",
+          "meaning_vi": "… phải không? (dùng ở cuối câu để hỏi)",
+          "word_type": "trợ.",
+          "source_pdf_page": 30,
+          "book_item_no": 14
+        },
+        {
+          "hanzi": "对",
+          "pinyin": "duì",
+          "meaning_vi": "đúng",
+          "word_type": "tt.",
+          "source_pdf_page": 30,
+          "book_item_no": 15
+        },
+        {
+          "hanzi": "太",
+          "pinyin": "tài",
+          "meaning_vi": "quá, lắm",
+          "word_type": "phó.",
+          "source_pdf_page": 30,
+          "book_item_no": 16
+        },
+        {
+          "hanzi": "我们",
+          "pinyin": "wǒmen",
+          "meaning_vi": "chúng tôi, chúng ta (đại từ nhân xưng ngôi thứ nhất số nhiều)",
+          "word_type": "đt.",
+          "source_pdf_page": 30,
+          "book_item_no": 17
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaning_vi": "nhớ",
+          "word_type": "đgt.",
+          "source_pdf_page": 30,
+          "book_item_no": 18
+        }
+      ],
+      "proper_nouns": [
+        {
+          "hanzi": "中国",
+          "pinyin": "Zhōngguó",
+          "meaning_vi": "Trung Quốc (tên nước)",
+          "word_type": "",
+          "source_pdf_page": 27,
+          "book_item_no": 1
+        },
+        {
+          "hanzi": "法国",
+          "pinyin": "Fǎguó",
+          "meaning_vi": "Pháp (tên nước)",
+          "word_type": "",
+          "source_pdf_page": 27,
+          "book_item_no": 2
+        },
+        {
+          "hanzi": "中文",
+          "pinyin": "Zhōngwén",
+          "meaning_vi": "tiếng Trung Quốc",
+          "word_type": "",
+          "source_pdf_page": 27,
+          "book_item_no": 3
+        },
+        {
+          "hanzi": "泰国",
+          "pinyin": "Tàiguó",
+          "meaning_vi": "Thái Lan (tên nước)",
+          "word_type": "",
+          "source_pdf_page": 29,
+          "book_item_no": 4
+        }
+      ],
+      "sections": [
+        {
+          "section_key": "book_dialogue_1",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "order_index": 1,
+          "source_type": "textbook",
+          "source_pdf_page": 26,
+          "lines": [
+            {
+              "speaker": "李文",
+              "hanzi": "我是中国人。",
+              "pinyin": "Wǒ shì Zhōngguó rén.",
+              "meaning_vi": "Mình là người Trung Quốc.",
+              "source_pdf_page": 26
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我是法国人。我的中文老师也是中国人。",
+              "pinyin": "Wǒ shì Fǎguó rén. Wǒ de Zhōngwén lǎoshī yě shì Zhōngguó rén.",
+              "meaning_vi": "Mình là người Pháp. Giáo viên tiếng Trung Quốc của mình cũng là người Trung Quốc.",
+              "source_pdf_page": 26
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 2",
+          "order_index": 2,
+          "source_type": "textbook",
+          "source_pdf_page": 28,
+          "lines": [
+            {
+              "speaker": "安妮",
+              "hanzi": "这是谁？",
+              "pinyin": "Zhè shì shéi?",
+              "meaning_vi": "Đây là ai vậy?",
+              "source_pdf_page": 28
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "这是我女朋友。",
+              "pinyin": "Zhè shì wǒ nǚpéngyou.",
+              "meaning_vi": "Đây là bạn gái mình.",
+              "source_pdf_page": 28
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "你女朋友是哪国人？",
+              "pinyin": "Nǐ nǚpéngyou shì nǎ guó rén?",
+              "meaning_vi": "Bạn gái của bạn là người nước nào?",
+              "source_pdf_page": 28
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "她也是泰国人。",
+              "pinyin": "Tā yě shì Tàiguó rén.",
+              "meaning_vi": "Cô ấy cũng là người Thái Lan.",
+              "source_pdf_page": 28
+            }
+          ]
+        },
+        {
+          "section_key": "book_dialogue_3",
+          "section_type": "dialogue",
+          "title": "Bài khóa 3",
+          "order_index": 3,
+          "source_type": "textbook",
+          "source_pdf_page": 30,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "喂，一飞！",
+              "pinyin": "Wèi, Yīfēi!",
+              "meaning_vi": "A lô, Nhất Phi à!",
+              "source_pdf_page": 30
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "姐姐！",
+              "pinyin": "Jiějie!",
+              "meaning_vi": "Vâng, chị!",
+              "source_pdf_page": 30
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你工作还忙吗？",
+              "pinyin": "Nǐ gōngzuò hái máng ma?",
+              "meaning_vi": "Công việc của em vẫn bận lắm à?",
+              "source_pdf_page": 30
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "对，还很忙。你也很忙吗？",
+              "pinyin": "Duì, hái hěn máng. Nǐ yě hěn máng ma?",
+              "meaning_vi": "Vâng, vẫn rất bận. Chị cũng bận lắm phải không?",
+              "source_pdf_page": 30
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我不太忙。我们很想你。",
+              "pinyin": "Wǒ bú tài máng. Wǒmen hěn xiǎng nǐ.",
+              "meaning_vi": "Chị không bận lắm. Mọi người đều rất nhớ em.",
+              "source_pdf_page": 30
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "我也想你们。",
+              "pinyin": "Wǒ yě xiǎng nǐmen.",
+              "meaning_vi": "Em cũng nhớ mọi người.",
+              "source_pdf_page": 30
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Câu chữ “是”",
+          "explanation_vi": "Câu chữ “是” được dùng để định danh người hoặc sự vật, hình thức phủ định là “不是”.",
+          "structure": "是 / 不是",
+          "example_hanzi": "我是法国人。",
+          "source_pdf_page": 27,
+          "examples_require_pinyin_review": true
+        },
+        {
+          "title": "Trợ từ kết cấu “的”",
+          "explanation_vi": "Trợ từ kết cấu “的” được đặt giữa định ngữ và trung tâm ngữ để diễn đạt mối quan hệ sở hữu. Trong trường hợp trước “的” là đại từ nhân xưng, sau “的” là từ chỉ quan hệ thân thuộc hoặc danh từ chỉ người, “的” có thể được lược bỏ.",
+          "structure": "định ngữ + 的 + trung tâm ngữ",
+          "example_hanzi": "白家月的中文老师",
+          "source_pdf_page": 27,
+          "examples_require_pinyin_review": true
+        },
+        {
+          "title": "Câu hỏi “có… (hay) không?” sử dụng từ “吗”",
+          "explanation_vi": "“吗” là trợ từ ngữ khí, thường được đặt ở cuối câu để tạo thành câu hỏi “có… (hay) không?”.",
+          "structure": "……吗？",
+          "example_hanzi": "你工作还忙吗？",
+          "source_pdf_page": 30,
+          "examples_require_pinyin_review": true
+        }
+      ],
+      "source_only_supplements": [
+        {
+          "title": "Bài tập tổng hợp (đáp án không có trong trang PDF)",
+          "source_pdf_page": 31,
+          "status": "answers_unverified"
+        },
+        {
+          "title": "Hoạt động trên lớp",
+          "source_pdf_page": 32,
+          "status": "not_transcribed"
+        },
+        {
+          "title": "Tổng kết học tập",
+          "source_pdf_page": 32,
+          "status": "not_transcribed"
+        }
+      ],
+      "source_exercises": {
+        "status": "printed_questions_without_verified_answer_key",
+        "source_pdf_pages": [
+          31
+        ]
+      }
+    }
+  ]
+}

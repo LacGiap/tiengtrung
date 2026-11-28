@@ -1,0 +1,151 @@
+.hsk-dialogues {
+    --hsk-ink: #1b2938;
+    --hsk-muted: #627186;
+    --hsk-border: #dce5ee;
+    max-width: 980px;
+    margin: 24px auto;
+    color: var(--hsk-ink);
+    font-family: inherit;
+  }
+  .hsk-dialogues-heading,
+  .hsk-dialogues-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .hsk-dialogues-heading { margin-bottom: 20px; }
+  .hsk-dialogues-overline,
+  .hsk-dialogues-section-number {
+    display: inline-block;
+    color: #386eb0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .hsk-dialogues h2 { margin: 6px 0 8px; font-size: clamp(22px, 3vw, 30px); }
+  .hsk-dialogues h3 { margin: 6px 0 0; font-size: 19px; }
+  .hsk-dialogues-heading p,
+  .hsk-dialogues-note { margin: 0; color: var(--hsk-muted); line-height: 1.65; }
+  .hsk-dialogues-count {
+    padding: 7px 11px;
+    border: 1px solid var(--hsk-border);
+    border-radius: 999px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .hsk-dialogues-section {
+    border: 1px solid var(--hsk-border);
+    border-radius: 18px;
+    padding: clamp(14px, 3vw, 24px);
+    margin: 18px 0;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(21, 45, 72, 0.045);
+  }
+  .hsk-dialogues-section-header {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hsk-border);
+  }
+  .hsk-dialogues-metadata { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hsk-dialogues-metadata span {
+    background: #f0f5fa;
+    border-radius: 7px;
+    color: #485c70;
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .hsk-dialogues-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    padding-top: 16px;
+  }
+  .hsk-dialogues-line {
+    background: #f8fafc;
+    border: 1px solid #e8eef4;
+    border-radius: 13px;
+    padding: 16px;
+  }
+  .hsk-dialogues-speaker {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #365d94;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .hsk-dialogues-hanzi {
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 650;
+    margin: 0 0 5px;
+    line-height: 1.5;
+  }
+  .hsk-dialogues-pinyin { margin: 0 0 6px; color: #326cb0; font-size: 16px; line-height: 1.5; }
+  .hsk-dialogues-vietnamese { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+  .hsk-dialogues-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hsk-dialogues-actions button {
+    border: 1px solid #bfd4e8;
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: inherit;
+    color: #254f7d;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hsk-dialogues-actions button:hover:not(:disabled) { background: #eaf4ff; }
+  .hsk-dialogues-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hsk-dialogues-actions button:focus-visible { outline: 3px solid #92b6e6; outline-offset: 2px; }
+  .hsk-dialogues-note { font-size: 13px; margin: 20px 0; }
+  .hsk-dialogues-status,
+  .hsk-dialogues-error,
+  .hsk-dialogues-speech-error {
+    padding: 18px;
+    margin: 16px 0;
+    border-radius: 10px;
+    line-height: 1.6;
+  }
+  .hsk-dialogues-status { background: #f0f5fa; color: #284563; }
+  .hsk-dialogues-error,
+  .hsk-dialogues-speech-error { background: #fff3f2; border: 1px solid #f4c9c5; color: #a52922; }
+  @media (max-width: 520px) {
+    .hsk-dialogues-section { border-radius: 12px; }
+    .hsk-dialogues-line { padding: 12px; }
+  }
+  
+  /* Luyện hội thoại phân vai — bổ sung, không thay đổi CSS bài khóa cũ */
+  .hsk-dialogues-line-current { border-color: #719add; box-shadow: 0 0 0 2px #dce9ff; }
+  .hsk-roleplay { margin-top: 20px; padding: 18px; border: 1px solid #cddbf0; border-radius: 14px; background: #f5f8ff; }
+  .hsk-roleplay-header h4 { margin: 0 0 6px; font-size: 17px; }
+  .hsk-roleplay-header p { margin: 0 0 14px; color: #627186; font-size: 14px; }
+  .hsk-roleplay-setup, .hsk-roleplay-buttons, .hsk-roleplay-footer, .hsk-roleplay-progress, .hsk-roleplay-turn-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .hsk-roleplay-setup label, .hsk-roleplay-input-label { color: #294a74; font-size: 13px; font-weight: 700; }
+  .hsk-roleplay-setup select, .hsk-roleplay-turn input { min-height: 40px; border: 1px solid #b9cce4; border-radius: 8px; background: white; color: #1b2938; padding: 9px 12px; font: inherit; }
+  .hsk-roleplay-setup select { min-width: 140px; }
+  .hsk-roleplay button { border: 1px solid #b5cbe8; border-radius: 8px; padding: 9px 12px; background: white; color: #214e84; font: inherit; font-weight: 650; cursor: pointer; }
+  .hsk-roleplay button:disabled { opacity: .55; cursor: not-allowed; }
+  .hsk-roleplay button:hover:not(:disabled) { background: #e9f2ff; }
+  .hsk-roleplay button:focus-visible, .hsk-roleplay input:focus-visible, .hsk-roleplay select:focus-visible { outline: 3px solid #a6c7f7; outline-offset: 2px; }
+  .hsk-roleplay .hsk-roleplay-primary { background: #436fe5; border-color: #436fe5; color: #fff; }
+  .hsk-roleplay .hsk-roleplay-primary:hover:not(:disabled) { background: #355ad0; }
+  .hsk-roleplay-session { background: white; border-radius: 12px; padding: 16px; border: 1px solid #dce5ee; }
+  .hsk-roleplay-progress { justify-content: space-between; margin-bottom: 14px; color: #556b83; font-size: 13px; }
+  .hsk-roleplay-chip { display: inline-flex; border-radius: 999px; background: #e9effa; color: #305781; padding: 5px 9px; font-size: 11px; font-weight: 750; }
+  .hsk-roleplay-chip-user { background: #e6f6ee; color: #15724c; }
+  .hsk-roleplay-target { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; font-size: clamp(22px, 3vw, 28px); font-weight: 700; margin: 13px 0 4px; }
+  .hsk-roleplay-translation { color: #627186; margin: 0 0 14px; line-height: 1.55; }
+  .hsk-roleplay-turn input { width: 100%; box-sizing: border-box; margin: 6px 0 8px; }
+  .hsk-roleplay-input-label { display: block; margin-top: 16px; }
+  .hsk-roleplay-check { margin-bottom: 6px; }
+  .hsk-roleplay-footer { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e3ebf5; }
+  .hsk-roleplay-feedback, .hsk-roleplay-hint, .hsk-roleplay-error { border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin: 8px 0; }
+  .hsk-roleplay-feedback-good { background: #eaf8f0; color: #13603f; }
+  .hsk-roleplay-feedback-retry { background: #fff6e7; color: #835700; }
+  .hsk-roleplay-hint { background: #f0f4f9; color: #45617e; }
+  .hsk-roleplay-error { background: #fff1ee; color: #a52922; }
+  .hsk-roleplay-completed p { color: #627186; }
+  @media(max-width:520px) { .hsk-roleplay { padding: 12px; } .hsk-roleplay-session { padding: 12px; } .hsk-roleplay-setup { align-items: stretch; flex-direction: column; } }
+  

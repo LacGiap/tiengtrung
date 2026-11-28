@@ -1,0 +1,965 @@
+{
+  "description": "60 câu hỏi bổ trợ do AI biên soạn theo phạm vi 15 bài, chưa là câu hỏi giáo trình chính thức",
+  "questions": [
+    {
+      "lesson_number": 1,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“你好！” dùng khi nào?",
+      "options": [
+        "Chào hỏi",
+        "Xin lỗi",
+        "Chúc ngủ ngon",
+        "Tạm biệt"
+      ],
+      "correct_answer": "Chào hỏi",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 1,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“谢谢！” có nghĩa là gì?",
+      "options": [
+        "Cảm ơn",
+        "Xin lỗi",
+        "Xin mời",
+        "Không sao"
+      ],
+      "correct_answer": "Cảm ơn",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 1,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "Cách nói tạm biệt trong tiếng Trung?",
+      "options": [
+        "再见",
+        "你们",
+        "大家",
+        "学生"
+      ],
+      "correct_answer": "再见",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 1,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "Đại từ xưng hô trang trọng hơn 你?",
+      "options": [
+        "您",
+        "我",
+        "他",
+        "她"
+      ],
+      "correct_answer": "您",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 2,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“你叫什么名字？” hỏi điều gì?",
+      "options": [
+        "Tên",
+        "Quốc tịch",
+        "Tuổi",
+        "Nghề nghiệp"
+      ],
+      "correct_answer": "Tên",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 2,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "Từ nào dùng để nói “tên”?",
+      "options": [
+        "名字",
+        "老师",
+        "国家",
+        "学生"
+      ],
+      "correct_answer": "名字",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 2,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“我叫李文” có nghĩa là gì?",
+      "options": [
+        "Tôi tên là Lý Văn",
+        "Tôi là giáo viên",
+        "Đây là Lý Văn",
+        "Lý Văn ở đâu"
+      ],
+      "correct_answer": "Tôi tên là Lý Văn",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 2,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“不是” thể hiện điều gì?",
+      "options": [
+        "Phủ định “là”",
+        "Đang làm",
+        "Sở hữu",
+        "Đếm người"
+      ],
+      "correct_answer": "Phủ định “là”",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 3,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“我是中国人。” nói về điều gì?",
+      "options": [
+        "Quốc tịch",
+        "Ngày tháng",
+        "Giá cả",
+        "Thời tiết"
+      ],
+      "correct_answer": "Quốc tịch",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 3,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "Trong “我是学生”, 是 mang nghĩa gì?",
+      "options": [
+        "Là",
+        "Có",
+        "Ở",
+        "Muốn"
+      ],
+      "correct_answer": "Là",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 3,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“我的书” thể hiện quan hệ nào?",
+      "options": [
+        "Sở hữu",
+        "So sánh",
+        "Thời gian",
+        "Phủ định"
+      ],
+      "correct_answer": "Sở hữu",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 3,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“吗” thường được thêm vào cuối câu để làm gì?",
+      "options": [
+        "Hỏi có/không",
+        "Chỉ quá khứ",
+        "Ra lệnh",
+        "Chỉ số lượng"
+      ],
+      "correct_answer": "Hỏi có/không",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 4,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“我有两个孩子” có nghĩa gì?",
+      "options": [
+        "Tôi có hai con",
+        "Tôi 2 tuổi",
+        "Tôi có hai anh trai",
+        "Tôi có hai sách"
+      ],
+      "correct_answer": "Tôi có hai con",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 4,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "Từ nào mang nghĩa “có”?",
+      "options": [
+        "有",
+        "是",
+        "在",
+        "会"
+      ],
+      "correct_answer": "有",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 4,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“几个孩子” hỏi điều gì?",
+      "options": [
+        "Số lượng con",
+        "Quốc tịch",
+        "Nơi ở",
+        "Thời gian"
+      ],
+      "correct_answer": "Số lượng con",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 4,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "Trong “三个人”, 个 là gì?",
+      "options": [
+        "Lượng từ",
+        "Động từ",
+        "Phó từ",
+        "Giới từ"
+      ],
+      "correct_answer": "Lượng từ",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 5,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“今天” chỉ thời gian nào?",
+      "options": [
+        "Hôm nay",
+        "Hôm qua",
+        "Ngày mai",
+        "Tuần trước"
+      ],
+      "correct_answer": "Hôm nay",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 5,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“休息” có nghĩa là gì?",
+      "options": [
+        "Nghỉ ngơi",
+        "Đi học",
+        "Mua sắm",
+        "Đi làm"
+      ],
+      "correct_answer": "Nghỉ ngơi",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 5,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“星期日” là ngày nào?",
+      "options": [
+        "Chủ nhật",
+        "Thứ hai",
+        "Thứ ba",
+        "Thứ bảy"
+      ],
+      "correct_answer": "Chủ nhật",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 5,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "Trong “我会做饭”, 会 thể hiện gì?",
+      "options": [
+        "Khả năng đã học",
+        "Sở hữu",
+        "Giá tiền",
+        "Quốc tịch"
+      ],
+      "correct_answer": "Khả năng đã học",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 6,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“手机号” là gì?",
+      "options": [
+        "Số điện thoại di động",
+        "Địa chỉ nhà",
+        "Số thứ tự",
+        "Mã hàng"
+      ],
+      "correct_answer": "Số điện thoại di động",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 6,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“想买” diễn đạt gì?",
+      "options": [
+        "Muốn mua",
+        "Đã bán",
+        "Đang bán",
+        "Không có"
+      ],
+      "correct_answer": "Muốn mua",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 6,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“怎么去？” có nghĩa gần nhất là gì?",
+      "options": [
+        "Đi như thế nào?",
+        "Đi lúc nào?",
+        "Đi đâu?",
+        "Đi với ai?"
+      ],
+      "correct_answer": "Đi như thế nào?",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 6,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“牛奶” là gì?",
+      "options": [
+        "Sữa bò",
+        "Nước",
+        "Bánh bao",
+        "Cơm"
+      ],
+      "correct_answer": "Sữa bò",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 7,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“六点半” chỉ thời gian nào?",
+      "options": [
+        "6 giờ 30",
+        "6 giờ 15",
+        "7 giờ 30",
+        "6 giờ đúng"
+      ],
+      "correct_answer": "6 giờ 30",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 7,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“下班” nghĩa là gì?",
+      "options": [
+        "Tan làm",
+        "Đi làm",
+        "Lên lớp",
+        "Nghỉ giải lao"
+      ],
+      "correct_answer": "Tan làm",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 7,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“晚上” là khoảng thời gian nào?",
+      "options": [
+        "Buổi tối",
+        "Buổi sáng",
+        "Buổi trưa",
+        "Buổi chiều"
+      ],
+      "correct_answer": "Buổi tối",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 7,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“电影院” là nơi nào?",
+      "options": [
+        "Rạp chiếu phim",
+        "Bệnh viện",
+        "Trường học",
+        "Cửa hàng"
+      ],
+      "correct_answer": "Rạp chiếu phim",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 8,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“医院” là nơi nào?",
+      "options": [
+        "Bệnh viện",
+        "Cửa hàng",
+        "Rạp phim",
+        "Phòng ngủ"
+      ],
+      "correct_answer": "Bệnh viện",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 8,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“桌子下” chỉ vị trí nào?",
+      "options": [
+        "Dưới bàn",
+        "Trên bàn",
+        "Ngoài bàn",
+        "Sau bàn"
+      ],
+      "correct_answer": "Dưới bàn",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 8,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“在学校” cho biết điều gì?",
+      "options": [
+        "Địa điểm ở trường",
+        "Sở hữu trường",
+        "Số trường",
+        "Tên trường"
+      ],
+      "correct_answer": "Địa điểm ở trường",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 8,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“医生” nghĩa là gì?",
+      "options": [
+        "Bác sĩ",
+        "Giáo viên",
+        "Sinh viên",
+        "Nhân viên bán hàng"
+      ],
+      "correct_answer": "Bác sĩ",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 9,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“学习” có nghĩa là gì?",
+      "options": [
+        "Học tập",
+        "Tan làm",
+        "Nấu ăn",
+        "Mua sắm"
+      ],
+      "correct_answer": "Học tập",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 9,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“明天上午” là khi nào?",
+      "options": [
+        "Sáng mai",
+        "Sáng nay",
+        "Tối nay",
+        "Chiều hôm qua"
+      ],
+      "correct_answer": "Sáng mai",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 9,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“椅子上” chỉ vị trí nào?",
+      "options": [
+        "Trên ghế",
+        "Dưới ghế",
+        "Sau ghế",
+        "Ngoài ghế"
+      ],
+      "correct_answer": "Trên ghế",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 9,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“第一本书” dùng từ nào thể hiện thứ tự?",
+      "options": [
+        "第",
+        "本",
+        "书",
+        "一"
+      ],
+      "correct_answer": "第",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 10,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“便宜” có nghĩa là gì?",
+      "options": [
+        "Rẻ",
+        "Đắt",
+        "Mới",
+        "Xa"
+      ],
+      "correct_answer": "Rẻ",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 10,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“多少钱？” hỏi điều gì?",
+      "options": [
+        "Giá tiền",
+        "Tên người",
+        "Thời gian",
+        "Số tuổi"
+      ],
+      "correct_answer": "Giá tiền",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 10,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“苹果” là gì?",
+      "options": [
+        "Táo",
+        "Cam",
+        "Lê",
+        "Chuối"
+      ],
+      "correct_answer": "Táo",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 10,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“怎么样？” thường hỏi gì?",
+      "options": [
+        "Như thế nào?",
+        "Bao nhiêu?",
+        "Tại sao?",
+        "Ở đâu?"
+      ],
+      "correct_answer": "Như thế nào?",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 11,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“大学生” có nghĩa là gì?",
+      "options": [
+        "Sinh viên đại học",
+        "Giáo viên",
+        "Bác sĩ",
+        "Học sinh tiểu học"
+      ],
+      "correct_answer": "Sinh viên đại học",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 11,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“正在学习” nhấn mạnh điều gì?",
+      "options": [
+        "Hành động đang diễn ra",
+        "Hành động đã xong",
+        "Hành động chưa có",
+        "Một nghề nghiệp"
+      ],
+      "correct_answer": "Hành động đang diễn ra",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 11,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“开车” nghĩa là gì?",
+      "options": [
+        "Lái xe",
+        "Đi bộ",
+        "Chờ xe",
+        "Sửa xe"
+      ],
+      "correct_answer": "Lái xe",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 11,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“读大学” nghĩa là gì?",
+      "options": [
+        "Học đại học",
+        "Đọc báo",
+        "Xem phim",
+        "Làm thêm"
+      ],
+      "correct_answer": "Học đại học",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 12,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“下雪了” diễn đạt điều gì?",
+      "options": [
+        "Tuyết đã rơi",
+        "Trời đang nắng",
+        "Không có tuyết",
+        "Trời sẽ nóng"
+      ],
+      "correct_answer": "Tuyết đã rơi",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 12,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“太冷了！” thể hiện cảm nhận nào?",
+      "options": [
+        "Lạnh quá!",
+        "Vừa đủ lạnh",
+        "Trời mưa",
+        "Rất nóng"
+      ],
+      "correct_answer": "Lạnh quá!",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 12,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“昨天” chỉ thời gian nào?",
+      "options": [
+        "Hôm qua",
+        "Hôm nay",
+        "Ngày mai",
+        "Tuần sau"
+      ],
+      "correct_answer": "Hôm qua",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 12,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“生病” có nghĩa là gì?",
+      "options": [
+        "Bị bệnh",
+        "Tan làm",
+        "Nấu cơm",
+        "Học chữ"
+      ],
+      "correct_answer": "Bị bệnh",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 13,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“一杯茶” là gì?",
+      "options": [
+        "Một cốc trà",
+        "Một bát cơm",
+        "Một cốc sữa",
+        "Một chai nước"
+      ],
+      "correct_answer": "Một cốc trà",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 13,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“请给我一杯茶” dùng để làm gì?",
+      "options": [
+        "Nhờ phục vụ đồ uống",
+        "Hỏi địa chỉ",
+        "Chào hỏi",
+        "Hỏi tuổi"
+      ],
+      "correct_answer": "Nhờ phục vụ đồ uống",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 13,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "Trong “看一下”, 一下 thường gợi ý gì?",
+      "options": [
+        "Làm thử/một chút",
+        "Số lượng lớn",
+        "Trạng thái sở hữu",
+        "Phủ định"
+      ],
+      "correct_answer": "Làm thử/một chút",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 13,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“服务员” là ai?",
+      "options": [
+        "Nhân viên phục vụ",
+        "Giáo viên",
+        "Bác sĩ",
+        "Tài xế"
+      ],
+      "correct_answer": "Nhân viên phục vụ",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 14,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“我看了一个电影” diễn đạt ý gì?",
+      "options": [
+        "Tôi đã xem một bộ phim",
+        "Tôi sẽ mua một phim",
+        "Tôi chưa xem phim",
+        "Tôi đang xem sách"
+      ],
+      "correct_answer": "Tôi đã xem một bộ phim",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 14,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "Trong “我们都去了”, 都 biểu thị gì?",
+      "options": [
+        "Tất cả",
+        "Cũng",
+        "Không",
+        "Lại"
+      ],
+      "correct_answer": "Tất cả",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 14,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“听见” có nghĩa là gì?",
+      "options": [
+        "Nghe thấy",
+        "Nhìn thấy",
+        "Nghĩ rằng",
+        "Hỏi thăm"
+      ],
+      "correct_answer": "Nghe thấy",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 14,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "Trong “看了”, 了 thường đánh dấu gì?",
+      "options": [
+        "Hành động hoàn thành",
+        "Câu hỏi",
+        "Số lượng",
+        "Mức độ sở hữu"
+      ],
+      "correct_answer": "Hành động hoàn thành",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 15,
+      "order_index": 1,
+      "exercise_type": "multiple_choice",
+      "question": "“大兴机场见！” có nghĩa gì?",
+      "options": [
+        "Hẹn gặp ở sân bay Đại Hưng",
+        "Chào ở bệnh viện",
+        "Mời vào nhà",
+        "Hẹn gặp ở cửa hàng"
+      ],
+      "correct_answer": "Hẹn gặp ở sân bay Đại Hưng",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 15,
+      "order_index": 2,
+      "exercise_type": "multiple_choice",
+      "question": "“飞机” là phương tiện gì?",
+      "options": [
+        "Máy bay",
+        "Tàu hỏa",
+        "Xe buýt",
+        "Xe máy"
+      ],
+      "correct_answer": "Máy bay",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 15,
+      "order_index": 3,
+      "exercise_type": "multiple_choice",
+      "question": "“小时” là đơn vị nào?",
+      "options": [
+        "Giờ (thời lượng)",
+        "Phút",
+        "Ngày",
+        "Tháng"
+      ],
+      "correct_answer": "Giờ (thời lượng)",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    },
+    {
+      "lesson_number": 15,
+      "order_index": 4,
+      "exercise_type": "multiple_choice",
+      "question": "“坐飞机” nghĩa là gì?",
+      "options": [
+        "Đi máy bay",
+        "Chờ xe",
+        "Đi tàu",
+        "Lái xe"
+      ],
+      "correct_answer": "Đi máy bay",
+      "explanation_vi": "Bài luyện bổ sung được biên soạn theo chủ điểm giáo trình, không phải câu hỏi trích nguyên văn.",
+      "source": "teacher_supplement_draft",
+      "approved": false
+    }
+  ]
+}

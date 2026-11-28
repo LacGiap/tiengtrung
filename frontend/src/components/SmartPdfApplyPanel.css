@@ -1,0 +1,27 @@
+.sp-apply { border:1px solid #e6d9cf; border-radius:18px; background:#fff; padding:26px 30px; margin:24px 0 30px; color:#152749; }
+.sp-apply h2{font-size:23px;margin:0 0 10px} .sp-apply p{line-height:1.6}
+.sp-apply-controls {display:flex; align-items:center; gap:12px; flex-wrap:wrap;margin:18px 0}
+.sp-apply-controls select {flex:1;min-width:240px;padding:11px;border:1px solid #d8dfe8;border-radius:10px}
+.sp-apply button {border:1px solid #f4b8a6;background:white;border-radius:10px;padding:11px 16px;cursor:pointer}
+.sp-apply button:disabled{opacity:.48;cursor:not-allowed}
+.sp-apply .sp-apply-submit{background:#fa5548;color:white;border-color:#fa5548;margin-top:16px;font-weight:700}
+.sp-apply-error{border-radius:10px;padding:12px;color:#a02424;background:#fff0ee} .sp-apply-success{padding:12px;border-radius:10px;color:#155733;background:#e7f6eb}
+.sp-apply-warning{border-radius:10px;padding:12px;background:#fff5e8;color:#88561a}
+.sp-apply-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:16px}
+.sp-apply-section{border:1px solid #eadfdb;border-radius:12px;padding:14px}
+.sp-apply-check{display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.sp-apply-check span{font-size:13px;color:#69798e}
+.sp-apply-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px}
+.sp-apply-cols>div{padding:9px;background:#f8f9fc;border-radius:8px;overflow-wrap:anywhere}
+.sp-apply-cols ul,.sp-apply-errors{padding-left:18px;margin:6px 0}
+.sp-apply-cols li{margin:6px 0} .sp-apply-errors{color:#a02424;font-size:12px}
+.sp-apply-confirms{display:grid;gap:10px;margin-top:18px} .sp-apply-confirms label{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+
+/* V13_PROGRESS_RESET — deliberate opt-in for a single lesson */
+.sp-apply-reset { border: 1px solid #f2bd81; border-radius: 14px; background: #fff7ed; padding: 18px; margin: 18px 0; color: #713f12; }
+.sp-apply-reset p { margin: 10px 0; line-height: 1.65; }
+.sp-apply-reset label { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; font-weight: 600; }
+.sp-apply-reset input[type="checkbox"] { margin-top: 4px; accent-color: #f97316; }
+.sp-apply-reset .sp-apply-reset-code { display: flex; flex-direction: column; gap: 8px; }
+.sp-apply-reset-code input { width: 100%; max-width: 340px; border: 1px solid #edb77a; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+.sp-apply-reset code { color: #9a3412; }

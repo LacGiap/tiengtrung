@@ -1,4 +1,7 @@
-export const API_URL = "http://127.0.0.1:8000";
+export const API_URL = (
+  import.meta.env.VITE_API_URL?.trim() ||
+  (import.meta.env.DEV ? "http://127.0.0.1:8000" : "/api")
+).replace(/\/+$/, "");
 
 
 export class ApiError extends Error {
@@ -28,7 +31,7 @@ export async function apiRequest(
     options.headers
   );
 
-  headers.set(
+  if (!(options.body instanceof FormData)) headers.set(
     "Content-Type",
     "application/json"
   );

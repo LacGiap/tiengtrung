@@ -1,0 +1,12 @@
+/* Chỉ bổ sung kiểu cho phần nhận xét 小语. Không thay thế CSS hội thoại cũ. */
+.hsk-roleplay-ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.hsk-roleplay-ai-actions small { color: #576a86; font-size: 12px; }
+.hsk-roleplay-ai-button { border: 1px solid #8a7df1; border-radius: 10px; background: #f2efff; color: #4433a9; font-weight: 700; padding: 11px 16px; cursor: pointer; }
+.hsk-roleplay-ai-button:hover:not(:disabled) { background: #e6e1ff; }
+.hsk-roleplay-ai-button:disabled { opacity: .55; cursor: not-allowed; }
+.hsk-roleplay-ai-feedback { margin-top: 14px; padding: 16px 18px; border: 1px solid #d8d1ff; border-radius: 12px; background: #f8f7ff; line-height: 1.6; color: #202b42; }
+.hsk-roleplay-ai-feedback strong { color: #4533a4; }
+.hsk-roleplay-ai-feedback p { margin: 8px 0; }
+.hsk-roleplay-ai-feedback ul { padding-left: 22px; margin: 8px 0; }
+.hsk-roleplay-ai-error { border: 1px solid #ffc4c4; color: #a52828; background: #fff3f3; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.hsk-roleplay-ai-note { color: #69788b; font-size: 12px; }

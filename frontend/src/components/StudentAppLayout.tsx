@@ -1,0 +1,380 @@
+/** Student navigation shared by Dashboard, Roadmap and Course Library.
+ * One sidebar/topbar, with the active item determined by the current route.
+ * Does not infer access to an unpublished lesson.
+ */
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { apiRequest } from "../services/api";
+import { LANGUAGE_OPTIONS, useAppLanguage, type AppLanguage } from "../services/i18n";
+import { AvatarContext, useAccountAvatar } from "./ProfileAvatar";
+import brandFace from "../assets/koala/brand-face.png";
+import "../pages/DashboardRedesign.css";
+import "../pages/DashboardKoala.css";
+
+export type StudentSearchLesson = {
+  id: number;
+  lesson_number: number;
+  title: string;
+  objective?: string | null;
+};
+
+type Props = {
+  children: ReactNode;
+  name?: string | null;
+  publishedCount?: number;
+  plannedCount?: number;
+  completedCount?: number;
+  searchLessons?: StudentSearchLesson[];
+  activeLessonId?: number | null;
+};
+
+type CatalogResult = {
+  courses: Array<{ lessons: Array<{ id: number | null; lesson_number: number; title: string; available: boolean }> }>;
+};
+
+type IconName = "learn" | "roadmap" | "review" | "library" | "profile" | "games" | "goals" | "search" | "menu" | "video";
+
+function NavIcon({ name }: { name: IconName }) {
+  const common = {
+    width: 18,
+    height: 18,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.9,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  switch (name) {
+    case "learn":
+      return <svg {...common}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h4"/></svg>;
+    case "roadmap":
+      return <svg {...common}><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 7.5 15.5 16.5"/><path d="M18 6h-5a3 3 0 0 0-3 3v1"/></svg>;
+    case "review":
+      return <svg {...common}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>;
+    case "library":
+      return <svg {...common}><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>;
+    case "profile":
+      return <svg {...common}><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>;
+    case "video":
+      return <svg {...common}><rect width="18" height="14" x="3" y="5" rx="2.5"/><path d="m10 9 5 3-5 3V9Z"/></svg>;
+    case "games":
+      return <svg {...common}><rect width="20" height="12" x="2" y="6" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg>;
+    case "goals":
+      return <svg {...common}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>;
+    case "search":
+      return <svg {...common}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>;
+    case "menu":
+      return <svg {...common}><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>;
+  }
+}
+
+const LAYOUT_TEXT: Record<AppLanguage, {
+  brandSub: string;
+  groupLearn: string;
+  navDashboard: string;
+  navRoadmap: string;
+  navVideos: string;
+  navReview: string;
+  navLibrary: string;
+  navProfile: string;
+  groupMore: string;
+  navMyVocab: string;
+  navGames: string;
+  navGoals: string;
+  standardCourse: string;
+  openRoadmap: string;
+  credit: string;
+  searchPlaceholder: string;
+  noSearchMatch: string;
+  lessonWord: string;
+  defaultStudent: string;
+  logout: string;
+}> = {
+  vi: {
+    brandSub: "HỌC TIẾNG TRUNG CÙNG 小语",
+    groupLearn: "HỌC TẬP",
+    navDashboard: "Bảng học tập",
+    navRoadmap: "Lộ trình HSK 1",
+    navVideos: "Video tình huống",
+    navReview: "Ôn tập từ vựng",
+    navLibrary: "Thư viện chủ đề",
+    navProfile: "Hồ sơ của tôi",
+    groupMore: "MỞ RỘNG",
+    navMyVocab: "Từ vựng của tôi",
+    navGames: "Trò chơi",
+    navGoals: "Mục tiêu học tập",
+    standardCourse: "Giáo trình chuẩn",
+    openRoadmap: "Mở lộ trình",
+    credit: "ChineseLearningAI · Đồ án chuyên ngành",
+    searchPlaceholder: "Tìm bài học, từ vựng, chủ đề...",
+    noSearchMatch: "Chưa tìm thấy bài đã xuất bản phù hợp.",
+    lessonWord: "Bài",
+    defaultStudent: "Học viên",
+    logout: "Đăng xuất",
+  },
+  en: {
+    brandSub: "LEARN CHINESE WITH 小语",
+    groupLearn: "LEARNING",
+    navDashboard: "Dashboard",
+    navRoadmap: "HSK 1 Roadmap",
+    navVideos: "Situational Videos",
+    navReview: "Vocab Review",
+    navLibrary: "Topic Library",
+    navProfile: "My Profile",
+    groupMore: "EXPLORE",
+    navMyVocab: "My Vocabulary",
+    navGames: "Games",
+    navGoals: "Learning Goals",
+    standardCourse: "Official Curriculum",
+    openRoadmap: "Open Roadmap",
+    credit: "ChineseLearningAI · Capstone Project",
+    searchPlaceholder: "Search lessons, vocabulary, topics...",
+    noSearchMatch: "No published lessons found.",
+    lessonWord: "Lesson",
+    defaultStudent: "Learner",
+    logout: "Log out",
+  },
+  zh: {
+    brandSub: "与小语一起学中文",
+    groupLearn: "学习中心",
+    navDashboard: "学习面板",
+    navRoadmap: "HSK 1 路线",
+    navVideos: "情景视频",
+    navReview: "词汇复习",
+    navLibrary: "主题课程库",
+    navProfile: "个人档案",
+    groupMore: "拓展练习",
+    navMyVocab: "我的词汇本",
+    navGames: "拼音游戏",
+    navGoals: "学习目标",
+    standardCourse: "标准教材",
+    openRoadmap: "查看路线",
+    credit: "ChineseLearningAI · 毕业设计项目",
+    searchPlaceholder: "搜索课程、词汇、主题...",
+    noSearchMatch: "未找到匹配的已发布课程。",
+    lessonWord: "第",
+    defaultStudent: "学员",
+    logout: "退出登录",
+  },
+};
+
+export default function StudentAppLayout({
+  children, name, publishedCount, completedCount,
+  searchLessons,
+}: Props) {
+  const navigate = useNavigate();
+  const avatar = useAccountAvatar();
+  const location = useLocation();
+  const { lang, setLang } = useAppLanguage();
+  const t = LAYOUT_TEXT[lang];
+  const [mobileNav, setMobileNav] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const [search, setSearch] = useState("");
+  const [catalogLessons, setCatalogLessons] = useState<StudentSearchLesson[]>([]);
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    window.addEventListener("mousedown", onPointerDown);
+    return () => window.removeEventListener("mousedown", onPointerDown);
+  }, [langOpen]);
+
+  useEffect(() => {
+    if (searchLessons !== undefined) return;
+    let live = true;
+    apiRequest("/catalog/courses")
+      .then((result) => {
+        if (!live) return;
+        const catalog = result as CatalogResult;
+        setCatalogLessons((catalog.courses || []).flatMap(c => c.lessons || [])
+          .filter(l => l.available && l.id !== null)
+          .map(l => ({ id: l.id!, lesson_number: l.lesson_number, title: l.title })));
+      })
+      .catch(() => { if (live) setCatalogLessons([]); });
+    return () => { live = false; };
+  }, [searchLessons]);
+
+  const matchedLessons = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase("vi");
+    if (!query) return [];
+    return (searchLessons ?? catalogLessons)
+      .filter(l => `${l.lesson_number} ${l.title} ${l.objective || ""}`.toLocaleLowerCase("vi").includes(query))
+      .slice(0, 12);
+  }, [search, searchLessons, catalogLessons]);
+
+  useEffect(() => { setMobileNav(false); setSearch(""); }, [location.pathname]);
+  useEffect(() => {
+    if (location.pathname !== "/dashboard" || !location.hash) return;
+    const anchor = location.hash.slice(1);
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
+
+  const go = (path: string) => { setMobileNav(false); navigate(path); };
+  const scroll = (id: string) => {
+    setMobileNav(false);
+    if (location.pathname === "/dashboard") {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      navigate(`/dashboard#${id}`);
+    }
+  };
+  const home = location.pathname === "/dashboard";
+  const isCurrent = (path: string) => location.pathname === path ? "cla-nav-active" : undefined;
+  const isReview = location.pathname === "/review" || location.pathname === "/adaptive-review" ? "cla-nav-active" : undefined;
+
+  const currentLangOption = LANGUAGE_OPTIONS.find((item) => item.code === lang) || LANGUAGE_OPTIONS[0];
+  const courseProgressLine =
+    publishedCount !== undefined
+      ? lang === "en"
+        ? `${completedCount ?? 0}/${publishedCount} unlocked lessons completed`
+        : lang === "zh"
+          ? `已完成 ${completedCount ?? 0}/${publishedCount} 节已开放课程`
+          : `${completedCount ?? 0}/${publishedCount} bài đã mở hoàn thành`
+      : lang === "en"
+        ? "Instructor-verified HSK 1 learning path"
+        : lang === "zh"
+          ? "教师审核发布的标准课程路线"
+          : "Lộ trình bài học đã được Giảng viên phê duyệt";
+
+  return (
+    <div className="cla-app">
+      <aside className={`cla-sidebar ${mobileNav ? "cla-sidebar-open" : ""}`} aria-label="Menu học tập">
+        <button className="cla-brand" onClick={() => go("/dashboard")} type="button">
+          <img className="cla-brand-face" src={brandFace} alt="" />
+          <span><strong>ChineseLearning<span>AI</span></strong><small>{t.brandSub}</small></span>
+        </button>
+
+        <div className="cla-nav-group">
+          <span className="cla-nav-caption">{t.groupLearn}</span>
+          <nav className="cla-nav" aria-label="Điều hướng chính">
+            <button className={isCurrent("/dashboard")} type="button" onClick={() => home ? scroll("cla-top") : go("/dashboard")}>
+              <span className="cla-nav-icon"><NavIcon name="learn" /></span> {t.navDashboard}
+            </button>
+            <button className={isCurrent("/roadmap")} type="button" onClick={() => go("/roadmap")}>
+              <span className="cla-nav-icon"><NavIcon name="roadmap" /></span> {t.navRoadmap}
+            </button>
+            <button className={isCurrent("/videos")} type="button" onClick={() => go("/videos")}>
+              <span className="cla-nav-icon"><NavIcon name="video" /></span> {t.navVideos}
+            </button>
+            <button className={isReview} type="button" onClick={() => go("/review")}>
+              <span className="cla-nav-icon"><NavIcon name="review" /></span> {t.navReview}
+            </button>
+            <button className={isCurrent("/library")} type="button" onClick={() => go("/library")}>
+              <span className="cla-nav-icon"><NavIcon name="library" /></span> {t.navLibrary}
+            </button>
+            <button className={isCurrent("/profile")} type="button" onClick={() => go("/profile")}>
+              <span className="cla-nav-icon"><NavIcon name="profile" /></span> {t.navProfile}
+            </button>
+          </nav>
+        </div>
+
+        <div className="cla-nav-group">
+          <span className="cla-nav-caption">{t.groupMore}</span>
+          <nav className="cla-nav cla-nav-secondary" aria-label="Khám phá thêm">
+            <button type="button" className={isCurrent("/vocabulary")} aria-current={location.pathname === "/vocabulary" ? "page" : undefined} onClick={() => go("/vocabulary")}>
+              <span className="cla-nav-icon"><NavIcon name="library" /></span> {t.navMyVocab}
+            </button>
+            <button type="button" className={isCurrent("/games")} aria-current={location.pathname === "/games" ? "page" : undefined} onClick={() => go("/games")}>
+              <span className="cla-nav-icon"><NavIcon name="games" /></span> {t.navGames}
+            </button>
+            <button type="button" className={isCurrent("/onboarding")} onClick={() => go("/onboarding")}>
+              <span className="cla-nav-icon"><NavIcon name="goals" /></span> {t.navGoals}
+            </button>
+          </nav>
+        </div>
+
+        <div className="cla-side-spacer" />
+        <div className="cla-side-course">
+          <div className="cla-side-course-head">
+            <span className="cla-side-seal">壹</span>
+            <div>
+              <h3>HSK 1 <em>(3.0)</em></h3>
+              <small>{t.standardCourse}</small>
+            </div>
+          </div>
+          <p>{courseProgressLine}</p>
+          <button type="button" onClick={() => go("/roadmap")}>{t.openRoadmap} <span>→</span></button>
+        </div>
+        <p className="cla-side-credit">{t.credit}</p>
+      </aside>
+      {mobileNav && <button className="cla-nav-overlay" type="button" aria-label="Đóng menu" onClick={() => setMobileNav(false)} />}
+      <div className="cla-main" id="cla-top">
+        <header className="cla-topbar">
+          <div className="cla-topbar-left">
+            <button className="cla-mobile-menu" type="button" onClick={() => setMobileNav(v => !v)} aria-label="Mở menu"><NavIcon name="menu" /></button>
+            <div className="cla-header-search">
+              <span className="cla-search-icon" aria-hidden="true"><NavIcon name="search" /></span>
+              <input aria-label={t.searchPlaceholder} placeholder={t.searchPlaceholder} value={search} onChange={e => setSearch(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && matchedLessons[0]) { go(`/learn/${matchedLessons[0].id}`); setSearch(""); } }} />
+              {search.trim() && <div className="cla-search-results" role="status">
+                {matchedLessons.length ? matchedLessons.map(l => <button key={l.id} type="button" onClick={() => { go(`/learn/${l.id}`); setSearch(""); }}>{lang === "zh" ? `第${l.lesson_number}课` : `${t.lessonWord} ${l.lesson_number}`}: {l.title} <span>→</span></button>) : <p>{t.noSearchMatch}</p>}
+              </div>}
+            </div>
+          </div>
+          <div className="cla-topbar-right">
+            <div className="cla-lang-switcher" ref={langMenuRef}>
+              <button
+                type="button"
+                className={`cla-lang-trigger ${langOpen ? "is-open" : ""}`}
+                aria-haspopup="listbox"
+                aria-expanded={langOpen}
+                onClick={() => setLangOpen((v) => !v)}
+              >
+                <svg className="cla-lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+                <span>{currentLangOption.short}</span>
+                <svg className="cla-lang-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={langOpen ? "m18 15-6-6-6 6" : "m6 9 6 6 6-6"} />
+                </svg>
+              </button>
+              {langOpen && (
+                <div className="cla-lang-menu" role="listbox" aria-label="Chọn ngôn ngữ hiển thị">
+                  {LANGUAGE_OPTIONS.map((option) => {
+                    const selected = option.code === lang;
+                    return (
+                      <button
+                        key={option.code}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        className={`cla-lang-option ${selected ? "is-selected" : ""}`}
+                        onClick={() => {
+                          setLang(option.code);
+                          setLangOpen(false);
+                        }}
+                      >
+                        <span>{option.label}</span>
+                        {selected && <span className="cla-lang-check" aria-hidden="true">✓</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <button className="cla-profile-chip" type="button" onClick={() => go("/profile")} title={t.navProfile}>
+              <img className="cla-avatar-img" src={avatar.src} alt="" />
+              <span className="cla-profile-name">{name || t.defaultStudent}</span>
+            </button>
+            <button type="button" className="cla-logout" onClick={() => { localStorage.removeItem("access_token"); go("/login"); }}>{t.logout}</button>
+          </div>
+        </header>
+        <AvatarContext.Provider value={avatar}>{children}</AvatarContext.Provider>
+      </div>
+      {notice && <div className="cla-toast" role="status">{notice}<button type="button" onClick={() => setNotice("")} aria-label="Đóng">×</button></div>}
+    </div>
+  );
+}

@@ -1,0 +1,164 @@
+.student-tutor {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #f0dfd8;
+  border-radius: 20px;
+  padding: 18px 18px 96px;
+  scroll-margin-top: 155px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px #c83e310d;
+}
+
+.student-tutor > h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  color: #1c1917;
+}
+
+.student-tutor-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.student-tutor-grid h2 {
+  font-size: 0.98rem;
+  margin: 12px 0 8px;
+  color: #292524;
+}
+
+.student-tutor-progress {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffaf7;
+  border: 1px solid #f3e2da;
+}
+
+.student-tutor-progress summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #7c2d12;
+}
+
+.student-tutor-grid article {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff7f4;
+  border: 1px solid #f5ded6;
+  overflow-wrap: anywhere;
+}
+
+.student-tutor-grid form {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.student-tutor-grid textarea {
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+  font: inherit;
+  border: 1px solid #e7d0c7;
+  border-radius: 12px;
+  outline: none;
+}
+
+.student-tutor-grid textarea:focus {
+  border-color: #c83e31;
+  box-shadow: 0 0 0 3px #c83e311f;
+}
+
+.student-tutor-grid button,
+.student-tutor-correction button {
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #c83e31;
+  color: #fff;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.student-tutor-grid button:hover:not(:disabled),
+.student-tutor-correction button:hover:not(:disabled) {
+  background: #ae3125;
+}
+
+.student-tutor-grid button:disabled {
+  opacity: 0.55;
+}
+
+.student-tutor-answer {
+  white-space: pre-wrap;
+}
+
+.student-tutor-correction {
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fff6ef;
+  border: 1px solid #efd8c9;
+  border-radius: 14px;
+}
+
+.student-tutor-correction h3 {
+  margin-top: 0;
+}
+
+.student-tutor-correction p {
+  margin: 8px 0;
+}
+
+.student-tutor-correction > div + div {
+  border-top: 1px solid #efd8c9;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+
+.si-stage-nav .student-tutor-link {
+  padding: 10px 15px;
+  border-radius: 30px;
+  color: #a83a31;
+  background: #fff0eb;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.si-workspace {
+  width: min(1440px, calc(100% - 40px));
+  margin: 25px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.si-screen .si-workspace > .si-content {
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+@media (min-width: 1040px) {
+  .si-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  }
+
+  .student-tutor {
+    position: sticky;
+    top: 155px;
+    max-height: calc(100dvh - 250px);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .si-workspace {
+    width: calc(100% - 24px);
+  }
+}

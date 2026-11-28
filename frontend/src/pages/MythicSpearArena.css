@@ -1,0 +1,807 @@
+.mythic-arena {
+  position: relative;
+  min-height: calc(100dvh - 72px);
+  padding: clamp(14px, 2vw, 26px);
+  color: #fef2f2;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(220, 38, 38, 0.3), transparent 34%),
+    radial-gradient(circle at 18% 72%, rgba(157, 23, 77, 0.25), transparent 44%),
+    linear-gradient(180deg, #1a060b 0%, #2a0911 58%, #160509 100%);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mythic-arena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(#ffffffcc 1px, transparent 1.5px),
+    radial-gradient(#fca5a599 1.3px, transparent 2px),
+    radial-gradient(#fde04788 1px, transparent 1.6px);
+  background-size: 115px 92px, 185px 155px, 250px 205px;
+  background-position: 14px 20px, 70px 54px, 135px 98px;
+  pointer-events: none;
+}
+
+/* Top Bar */
+.mythic-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  z-index: 3;
+}
+
+.mythic-exit-btn,
+.mythic-back-pill {
+  background: rgba(30, 12, 18, 0.85);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mythic-exit-btn:hover,
+.mythic-back-pill:hover {
+  border-color: #fbbf24;
+  color: #fde047;
+}
+
+.mythic-title-block h1 {
+  margin: 6px 0 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fde047;
+  text-shadow: 0 2px 14px rgba(245, 158, 11, 0.45);
+}
+
+.mythic-title-block span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f87171;
+  margin-top: 2px;
+}
+
+.mythic-top-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mythic-online-pill,
+.mythic-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(24, 10, 15, 0.82);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fef08a;
+}
+
+.mythic-online-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* Blood Moon */
+.mythic-blood-moon {
+  position: absolute;
+  right: 14%;
+  top: 10%;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fca5a5 0%, #ef4444 48%, #991b1b 90%);
+  box-shadow: 0 0 60px 18px rgba(239, 68, 68, 0.42);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Lobby Stage */
+.mythic-lobby-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.mythic-seal-monument {
+  position: relative;
+  width: 300px;
+  height: 185px;
+  display: grid;
+  place-items: center;
+}
+
+.seal-magic-circle {
+  position: absolute;
+  width: 215px;
+  height: 215px;
+  border-radius: 50%;
+  border: 2px solid rgba(239, 68, 68, 0.38);
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.25), inset 0 0 30px rgba(239, 68, 68, 0.2);
+  animation: magicCircleSpin 18s infinite linear;
+}
+
+@keyframes magicCircleSpin {
+  to { transform: rotate(360deg); }
+}
+
+.seal-chains {
+  position: absolute;
+  width: 270px;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, #dc2626 0 14px, #450a0a 14px 20px, #f87171 20px 26px);
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.75);
+}
+
+.seal-chains.chain-1 { transform: rotate(22deg); }
+.seal-chains.chain-2 { transform: rotate(-22deg); }
+
+.seal-core-emblem {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7f1d1d, #2a070b);
+  border: 3px solid #fbbf24;
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-core-emblem span {
+  font-size: 30px;
+  font-weight: 900;
+  color: #fde047;
+  line-height: 1;
+}
+
+.seal-core-emblem small {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #fca5a5;
+  margin-top: 3px;
+}
+
+.floating-rune {
+  position: absolute;
+  width: 36px;
+  height: 46px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #7f1d1d, #3b080e);
+  border: 1.5px solid #fbbf24;
+  color: #fde047;
+  font-weight: 900;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.65);
+  animation: runeFloat 3s infinite ease-in-out alternate;
+}
+
+.floating-rune.r1 { left: -14px; top: 10px; }
+.floating-rune.r2 { right: -14px; top: 16px; animation-delay: 0.6s; }
+.floating-rune.r3 { left: 10px; bottom: 8px; animation-delay: 1.1s; }
+.floating-rune.r4 { right: 10px; bottom: 10px; animation-delay: 1.6s; }
+
+@keyframes runeFloat {
+  from { transform: translateY(-6px) rotate(-5deg); }
+  to { transform: translateY(6px) rotate(5deg); }
+}
+
+/* Armored Koala Spear Warrior */
+.mythic-koala-warrior {
+  position: relative;
+  width: 155px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.16s ease;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.7));
+}
+
+.mythic-koala-warrior.is-throwing {
+  transform: translateY(-10px) scale(1.06);
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.95));
+}
+
+.warrior-divine-halo {
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.24), transparent 70%);
+  border: 1.5px dashed rgba(253, 224, 71, 0.42);
+  animation: magicCircleSpin 12s infinite linear;
+}
+
+.warrior-svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.warrior-koala-face {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -22%);
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.warrior-spear-group {
+  transform-origin: 174px 144px;
+  transition: transform 0.14s ease-out;
+}
+
+/* Lobby Panel */
+.mythic-lobby-panel {
+  width: min(520px, 96%);
+  background: rgba(20, 9, 14, 0.88);
+  border: 1.5px solid rgba(248, 113, 113, 0.32);
+  border-radius: 22px;
+  padding: 18px 22px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.mythic-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fca5a5;
+  margin-bottom: 8px;
+}
+
+.mythic-progress-head strong {
+  color: #4ade80;
+}
+
+.mythic-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #2b1219;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.mythic-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #34d399, #a7f3d0);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.6);
+}
+
+.mythic-lobby-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mythic-lobby-meta div {
+  background: rgba(38, 14, 21, 0.8);
+  border: 1px solid rgba(248, 113, 113, 0.24);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fde68a;
+  text-align: center;
+}
+
+.mythic-launch-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(225, 29, 72, 0.45);
+}
+
+/* BATTLE HUD */
+.mythic-battle-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  z-index: 4;
+}
+
+.mythic-hud-left,
+.mythic-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mythic-hud-chip {
+  background: rgba(25, 10, 16, 0.85);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fecaca;
+}
+
+.mythic-hud-chip b {
+  color: #ffffff;
+}
+
+.mythic-hearts {
+  display: flex;
+  gap: 5px;
+  background: rgba(25, 10, 16, 0.85);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.mythic-heart {
+  font-size: 17px;
+}
+
+.mythic-heart.alive {
+  color: #fb7185;
+  text-shadow: 0 0 10px rgba(251, 113, 133, 0.75);
+}
+
+.mythic-heart.lost {
+  color: #475569;
+  opacity: 0.3;
+}
+
+.mythic-icon-btn {
+  background: rgba(25, 10, 16, 0.85);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* SKY BATTLEFIELD WITH FALLING WORDS (Matching Reference Image 2) */
+.mythic-sky-field {
+  position: relative;
+  flex: 1;
+  min-height: 410px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.falling-sky-word {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  z-index: 3;
+  transition: left 0.15s ease;
+}
+
+.sky-word-pinyin {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+  margin-bottom: 2px;
+}
+
+.sky-word-hanzi {
+  font-size: clamp(32px, 4.2vw, 46px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.sky-word-meaning {
+  font-size: 11px;
+  color: rgba(254, 226, 226, 0.75);
+  margin-top: 2px;
+}
+
+/* Upper upcoming falling word: glowing white-cyan like "半年" in reference image 2 */
+.falling-sky-word.is-upcoming-white .sky-word-hanzi {
+  color: #f8fafc;
+  text-shadow:
+    0 0 12px rgba(224, 242, 254, 0.95),
+    0 0 26px rgba(125, 211, 252, 0.75),
+    0 0 42px rgba(56, 189, 248, 0.45);
+}
+
+/* Lowest locked target falling word: glowing fiery crimson-red like "最好" in reference image 2 */
+.falling-sky-word.is-locked-red .sky-word-pinyin {
+  color: #fecdd3;
+}
+
+.falling-sky-word.is-locked-red .sky-word-hanzi {
+  color: #fda4af;
+  text-shadow:
+    0 0 12px #fb7185,
+    0 0 26px #e11d48,
+    0 0 46px #be123c;
+  animation: lockedWordPulse 1s infinite alternate ease-in-out;
+}
+
+@keyframes lockedWordPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* Flying Golden Thunder Spear Projectile thrown from Koala up to the word */
+.flying-thunder-spear {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 34px;
+  height: 115px;
+  pointer-events: none;
+  z-index: 5;
+  animation: spearFlyToTarget 0.17s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+}
+
+.thrown-spear-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 14px #38bdf8) drop-shadow(0 0 24px #fde047);
+}
+
+@keyframes spearFlyToTarget {
+  0% {
+    left: 52%;
+    top: 72%;
+    transform: translate(-50%, -50%) rotate(var(--spear-angle)) scale(0.85);
+    opacity: 1;
+  }
+  100% {
+    left: var(--to-x);
+    top: var(--to-y);
+    transform: translate(-50%, -50%) rotate(var(--spear-angle)) scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* Mid-air Shatter Explosion */
+.sky-shatter-fx {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.shatter-core {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #67e8f9 38%, #f59e0b 75%, transparent 100%);
+  animation: shatterCoreAnim 0.5s ease-out forwards;
+}
+
+.sky-shatter-fx.is-miss .shatter-core {
+  background: radial-gradient(circle, #fecaca 0%, #ef4444 45%, #7f1d1d 80%, transparent 100%);
+}
+
+.shatter-ring {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 3px solid #fde047;
+  box-shadow: 0 0 24px #38bdf8;
+  animation: shatterRingAnim 0.55s ease-out forwards;
+}
+
+.shatter-tag {
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: 15px;
+  color: #fde047;
+  text-shadow: 0 2px 10px #000;
+  animation: shatterTagFloat 0.8s ease-out forwards;
+}
+
+.sky-shatter-fx.is-miss .shatter-tag {
+  color: #fca5a5;
+}
+
+@keyframes shatterCoreAnim {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes shatterRingAnim {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes shatterTagFloat {
+  0% { transform: translate(-50%, 6px); opacity: 1; }
+  100% { transform: translate(-50%, -34px); opacity: 0; }
+}
+
+/* Armored Koala Warrior Dock on Ground */
+.mythic-ground-warrior {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+/* Bottom Voice Control Dock */
+.mythic-voice-dock {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-target-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.target-bracket {
+  color: #94a3b8;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.target-current-word {
+  font-size: 22px;
+  font-weight: 900;
+  color: #e2e8f0;
+  letter-spacing: 0.06em;
+}
+
+.voice-sample-btn {
+  background: rgba(225, 29, 72, 0.24);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: #ffe4e6;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.voice-mic-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.voice-mic-orb {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid rgba(248, 113, 113, 0.38);
+  background: radial-gradient(circle, #f43f5e 0%, #be123c 100%);
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 25px rgba(244, 63, 94, 0.6);
+}
+
+.voice-mic-orb.is-listening {
+  animation: micOrbPulse 1.2s infinite ease-in-out;
+  border-color: #fde047;
+  box-shadow: 0 0 36px rgba(244, 63, 94, 0.95);
+}
+
+@keyframes micOrbPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.voice-latency-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.voice-latency-line i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.voice-latency-line .dot-live {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.voice-latency-line .dot-idle {
+  background: #94a3b8;
+}
+
+.voice-dock-bottom-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.voice-manual-form {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 250px;
+  max-width: 440px;
+}
+
+.voice-manual-form input {
+  flex: 1;
+  background: rgba(20, 8, 13, 0.85);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.voice-manual-form button {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #1c1917;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.voice-mode-pills {
+  display: flex;
+  background: rgba(20, 8, 13, 0.9);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.voice-mode-pills button {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.voice-mode-pills button.is-active {
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #1c1917;
+}
+
+.voice-status-banner {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fde047;
+  text-align: center;
+}
+
+/* Result Modal */
+.mythic-result-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 4, 8, 0.84);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.mythic-result-card {
+  width: min(500px, 100%);
+  background: linear-gradient(180deg, #270b14, #16060b);
+  border: 2px solid #fbbf24;
+  border-radius: 24px;
+  padding: 26px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+.mythic-result-card h2 {
+  margin: 0 0 10px;
+  color: #fde047;
+}
+
+.mythic-result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.mythic-result-actions button {
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: #2b1018;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mythic-result-actions button.primary {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #1c1917;
+  border: none;
+}
+
+.mythic-arena.is-damaged {
+  animation: mythicDamageShake 0.48s ease-in-out;
+}
+
+@keyframes mythicDamageShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}

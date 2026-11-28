@@ -1,0 +1,9 @@
+.home-carousel {position:relative;min-width:0;overflow:hidden;border-radius:20px}
+.home-carousel-track {display:flex;transition:transform .45s ease}
+.home-carousel-track a {flex:0 0 100%;min-width:0;display:grid;place-items:center;background:#e7f5ff}
+.home-carousel-track img {display:block;width:100%;aspect-ratio:2.2;object-fit:cover}
+.home-carousel-controls {position:absolute;bottom:6px;right:8px;display:flex;align-items:center;border-radius:99px;background:#19233d94}
+.home-carousel-controls button {display:grid;place-items:center;width:26px;height:24px;border:0;background:transparent}
+.home-carousel-controls i {width:6px;height:6px;border-radius:99px;background:#ffffff9e}
+.home-carousel-controls [aria-pressed=true] i {width:15px;background:white}
+@media(prefers-reduced-motion:reduce){.home-carousel-track{transition:none}}

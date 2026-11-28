@@ -1,0 +1,60 @@
+/* Student Vocabulary V5 — on-demand examples + inline listening/speech. */
+.si-screen .si-himi-word{max-width:1040px;margin:0 auto;color:#1e283d}
+.si-himi-intro{text-align:center;margin:9px 0 22px}
+.si-himi-pill{display:inline-flex;align-items:center;border:1px solid #ffd9cc;background:#fff3ed;color:#f15042;font-size:12px;font-weight:850;letter-spacing:.04em;padding:8px 16px;border-radius:99px}
+.si-himi-intro h1{font-size:clamp(23px,3vw,32px);margin:16px 0 5px;letter-spacing:-.03em}
+.si-himi-intro p{font-size:13px;color:#8792a6;margin:0}
+.si-himi-tabs{display:flex;justify-content:center;gap:7px;overflow-x:auto;padding:3px 4px 13px;margin:auto auto 2px;scrollbar-width:thin}
+.si-himi-tabs button{border:1px solid #eaded8;border-radius:11px;background:#fff8f4;color:#7b8490;font-size:19px;min-height:43px;min-width:44px;padding:7px 11px;box-shadow:0 3px 0 #eeded7;white-space:nowrap;font-weight:800}
+.si-himi-tabs button.selected{background:#fa584d;color:#fff;border-color:#fa584d;box-shadow:0 4px 0 #d34a3e}
+.si-himi-main-grid{display:grid;grid-template-columns:1fr 1.32fr;gap:12px;align-items:stretch}
+.si-himi-hanzi-card,.si-himi-meaning-card,.si-himi-example-card{background:#fff;border:1px solid #e0e7f3;border-radius:23px;box-shadow:0 5px 0 #e6e8ed,0 12px 24px #1721370b}
+.si-himi-hanzi-card{padding:25px;min-height:345px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.si-himi-overline{font-size:11px;font-weight:900;color:#b0a2a1;letter-spacing:.11em}
+.si-himi-big-hanzi{font-family:'Noto Sans SC','Microsoft Yahei','PingFang SC',Inter,system-ui,sans-serif;font-weight:900;color:#1a2440;font-size:clamp(58px,9vw,119px);line-height:1.45;text-shadow:4px 4px #f1ded5;overflow-wrap:anywhere;max-width:100%}
+.si-himi-pinyin{font-weight:900;color:#f24c3f;font-size:24px;margin:-4px 0 16px}
+.si-himi-audio-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.si-himi-circle-audio{background:linear-gradient(135deg,#ff927c,#fc4f45);color:#fff;border:0;border-radius:50%;width:57px;height:57px;box-shadow:0 5px 0 #d34138;font-size:23px}
+.si-himi-mic-button{background:#fff4ed;border:1px solid #ffc8b9;color:#bc5546;font-weight:800;border-radius:13px;padding:13px 16px}
+.si-himi-note{font-size:11px;color:#929ba9;line-height:1.5;margin-top:19px;max-width:270px}
+.si-himi-recognition{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin-top:17px;padding:10px 14px;border-radius:13px;background:#f4f8fd;font-size:12px}
+.si-himi-recognition small{width:100%;color:#7e899a}.si-himi-recognition strong{font-size:17px}.si-himi-recognition span{color:#36836c}
+.si-himi-error{background:#fff0ee;border:1px solid #ffcac0;border-radius:12px;padding:10px 13px;color:#a33d32;font-size:13px}
+.si-himi-meaning-card{padding:24px;display:flex;flex-direction:column}
+.si-himi-meaning-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:850}
+.si-himi-meaning-heading span{font-size:11px;border-radius:50px;padding:8px 11px;color:#d1584e;background:#fff2ef}
+.si-himi-meaning-box{display:flex;align-items:center;min-height:138px;background:linear-gradient(115deg,#fff1ed,#fff5eb);padding:28px 24px;border-radius:19px;font-size:clamp(20px,2.8vw,31px);line-height:1.4;color:#1c283b;margin:26px 0 20px;position:relative}
+.si-himi-meaning-box:after{content:'语';position:absolute;right:16px;bottom:0;font-size:65px;line-height:1;color:#ffb2a638;font-weight:900;pointer-events:none}
+.si-himi-card-actions{display:flex;gap:9px;flex-wrap:wrap}.si-himi-card-actions button{border:1px solid #efdbd7;background:#fff;color:#bc6157;border-radius:12px;padding:11px 13px;font-weight:800}
+.si-himi-tip{font-size:12px;color:#79879a;margin-top:auto;padding-top:18px;line-height:1.6}
+.si-himi-example-card{margin-top:17px;padding:20px}
+.si-himi-section-header{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.si-himi-section-header>div{display:flex;align-items:center;gap:10px}.si-himi-icon{display:inline-grid;place-items:center;background:#fff1ed;border-radius:12px;width:38px;height:38px}
+.si-himi-section-header>button{background:#fff1ed;border:0;border-radius:50%;width:41px;height:41px}
+.si-himi-existing-example{margin-top:15px;background:#f5f7fc;border-radius:15px;padding:19px 20px;display:flex;flex-direction:column;gap:5px}
+.si-himi-existing-example>strong{font-size:30px;color:#1e2a46}.si-himi-existing-example>span{font-size:15px;color:#f15b4b;font-weight:800}.si-himi-existing-example p{font-size:13px;color:#63728c;margin:0}
+.si-himi-existing-actions{margin-top:7px}.si-himi-existing-actions button{border:0;border-radius:10px;padding:9px 12px;background:#fff;color:#a05e54;font-weight:800}
+.si-himi-no-example{font-size:13px;color:#738096;padding:10px 5px}
+.si-himi-ai-panel{border-top:1px solid #eff0f4;margin-top:17px;padding-top:17px}
+.si-himi-ai-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.si-himi-ai-panel-heading>div{display:flex;flex-direction:column;gap:5px}.si-himi-ai-panel-heading strong{font-size:15px;color:#1c2941}
+.si-himi-ai-panel-heading small{font-size:11px;color:#7f8ba0}
+.si-himi-generate{background:linear-gradient(115deg,#ff735e,#fa4d43);color:white;border:0;border-radius:13px;padding:13px 18px;font-weight:900;white-space:nowrap;box-shadow:0 4px 0 #d74940}
+.si-himi-generated{margin-top:17px;padding:18px;border-radius:17px;border:1px solid #e9e1fa;background:#faf7ff;color:#2d3656}
+.si-himi-ai-tag{display:inline-block;color:#7953ad;background:#f2eafd;padding:6px 9px;border-radius:99px;font-size:10px;font-weight:850;letter-spacing:.035em}
+.si-himi-generated>div{white-space:pre-wrap;line-height:1.85;font-size:15px;margin:13px 0}.si-himi-generated>small{color:#777f9b;font-size:11px}
+@media(max-width:760px){.si-himi-main-grid{grid-template-columns:1fr}.si-himi-hanzi-card{min-height:295px;padding:20px}.si-himi-meaning-card{min-height:260px;padding:20px}.si-himi-meaning-box{margin:18px 0}.si-himi-ai-panel-heading{align-items:stretch;flex-direction:column}.si-himi-generate{width:100%}.si-himi-tabs{justify-content:flex-start}.si-himi-intro p{padding:0 12px}.si-himi-big-hanzi{font-size:clamp(55px,15vw,100px)}}
+@media(prefers-reduced-motion:no-preference){.si-himi-generate:hover,.si-himi-mic-button:hover,.si-himi-card-actions button:hover,.si-himi-tabs button:hover{transform:translateY(-1px)}}
+.si-himi-big-hanzi .si-reading-mismatch,
+.si-himi-recognition .si-reading-mismatch {
+  color: #b82f28;
+  font: inherit;
+  text-shadow: none;
+  padding: 0 0.08em;
+  border: 0;
+  border-radius: 0.2em;
+  background: #ffe0dc;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.si-himi-recognition strong { display: inline-flex; gap: 0.2em; flex-wrap: wrap; }

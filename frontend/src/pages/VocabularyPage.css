@@ -1,0 +1,22 @@
+.voc-page { width: min(100%, 960px); margin: 0 auto; padding: clamp(16px, 4vw, 48px); color: #332c30; box-sizing: border-box; overflow-wrap: anywhere }
+.voc-page h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .65em 0 }
+.voc-page h2 { margin: 1em 0 .6em; font-size: 1.3rem }
+.voc-panel { background: white; border: 1px solid #e9dbd5; border-radius: 18px; padding: 20px; box-shadow: 0 3px 0 #f5e8e3 }
+.voc-panel h2:first-child { margin-top: 0 }
+.voc-create { display: flex; align-items: end; gap: 12px; flex-wrap: wrap }
+.voc-create label { flex: 1 1 200px }
+.voc-page label { display: grid; gap: 6px; font-weight: 650 }
+.voc-page input { min-width: 0; padding: 10px; border: 1px solid #bbaea8; border-radius: 9px; font: inherit; color: inherit; background: white }
+.voc-page button { background: #973a29; color: white; padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer; font: inherit }
+.voc-page button:disabled { opacity: .55; cursor: default }
+.voc-page a { color: #963c2b; font-weight: 650 }
+.voc-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 14px; margin: 16px 0 }
+.voc-tile { display: grid; gap: 12px; text-decoration: none }
+.voc-page form span[role=status] { margin-inline-start: 12px }
+.voc-matches { display: grid; gap: 6px; max-height: 22rem; overflow: auto }
+.voc-matches button { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; text-align: left; color: #372c28; background: #fff8f3; border: 1px solid #ead9ce }
+.voc-matches button:is(:hover,:focus-visible) { background: #ffe9dc }
+.voc-matches small, .voc-preview small { margin-inline-start: auto; color: #824532 }
+.voc-preview strong, .voc-matches strong { font-size: 1.4rem }
+.voc-preview small { margin-inline-start: .75rem }
+.voc-panel button + button { margin-inline-start: .3rem }
