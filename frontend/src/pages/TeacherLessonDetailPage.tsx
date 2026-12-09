@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import type { Dispatch, SetStateAction } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { apiRequest } from "../services/api";
+import { API_URL, apiRequest } from "../services/api";
 import TeacherAppLayout from "../components/TeacherAppLayout";
+import TeacherExerciseEditorForm, { type ExerciseDraftPayload } from "../components/TeacherExerciseEditorForm";
+import TeacherQuestExtractorModal from "../components/TeacherQuestExtractorModal";
+import { EXERCISE_TYPE_META } from "../components/InteractiveExerciseCard";
 import "./TeacherLessonDetailPage.css";
 
 type LessonInfo = {
@@ -54,6 +56,7 @@ type TeacherSection = {
   title: string | null;
   section_type: string;
   source_type: string;
+  image_url?: string | null;
   lines: TeacherLine[];
 };
 
@@ -85,11 +88,14 @@ type ExerciseResponse = {
   exercise: ExerciseItem;
 };
 
-const emptyOptions = ["", "", "", ""];
+function resolveSectionImageUrl(imageUrl?: string | null): string | null {
+  if (!imageUrl) return null;
+  if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) return imageUrl;
+  return `${API_URL}${imageUrl}`;
+}
 
-function EditableSectionLine({line, published, onSaved, onDeleted}: {
+function EditableSectionLine({line, onSaved, onDeleted}: {
   line: TeacherLine;
-  published: boolean;
   onSaved: (updated: TeacherLine) => void;
   onDeleted: (lineId: number) => void;
 }) {
@@ -100,6 +106,14 @@ function EditableSectionLine({line, published, onSaved, onDeleted}: {
   const [hanzi, setHanzi] = useState(line.hanzi);
   const [pinyin, setPinyin] = useState(line.pinyin);
   const [meaning, setMeaning] = useState(line.meaning_vi);
+
+  useEffect(() => {
+    setSpeaker(line.speaker || "");
+    setHanzi(line.hanzi);
+    setPinyin(line.pinyin);
+    setMeaning(line.meaning_vi);
+  }, [line]);
+
   const save = async () => {
     if (!hanzi.trim() || !pinyin.trim() || !meaning.trim()) {
       setError("Phải có chữ Hán, Pinyin và nghĩa tiếng Việt."); return;
@@ -126,20 +140,22 @@ function EditableSectionLine({line, published, onSaved, onDeleted}: {
     finally { setSaving(false); }
   };
   return <div className="editorial-line">
-    {!editing ? <>
-      <div><strong>{line.speaker ? `${line.speaker}: ` : ""}{line.hanzi}</strong></div>
-      <div className={line.pinyin ? "pinyin" : "pinyin missing-pinyin"}>
-        {line.pinyin || "Pinyin chưa có — cần Giảng viên bổ sung"}
+    {!editing ? <div className="editorial-line-view">
+      <div className="editorial-line-content">
+        <div><strong>{line.speaker ? `${line.speaker} ` : ""}{line.hanzi}</strong></div>
+        <div className={line.pinyin ? "pinyin" : "pinyin missing-pinyin"}>
+          {line.pinyin || "Pinyin chưa có — cần Giảng viên bổ sung"}
+        </div>
+        <div className="editorial-line-meaning">{line.meaning_vi}</div>
       </div>
-      <div>{line.meaning_vi}</div>
-      {!published && <div style={{ display: "flex", gap: 6, justifyContent: "flex-end" }}>
+      <div className="editorial-line-actions">
         <button type="button" className="editorial-edit-line"
-          onClick={() => { setEditing(true); setError(""); }}>Sửa</button>
+          onClick={() => { setEditing(true); setError(""); }}>✏️ Sửa</button>
         <button type="button" className="editorial-edit-line danger"
           disabled={saving}
-          onClick={() => void remove()}>Xóa</button>
-      </div>}
-    </> : <div className="editorial-line-form">
+          onClick={() => void remove()}>🗑️ Xóa</button>
+      </div>
+    </div> : <div className="editorial-line-form">
       <label>Nhân vật (nếu có)<input value={speaker} onChange={e => setSpeaker(e.target.value)} /></label>
       <label>Chữ Hán<textarea value={hanzi} onChange={e => setHanzi(e.target.value)} rows={2}/></label>
       <label>Pinyin<textarea value={pinyin} onChange={e => setPinyin(e.target.value)} rows={2}/></label>
@@ -201,22 +217,14 @@ export default function TeacherLessonDetailPage() {
     useState("");
 
   const [showAddExercise, setShowAddExercise] = useState(false);
+  const [showQuestExtractor, setShowQuestExtractor] = useState(false);
   const [editingExerciseId, setEditingExerciseId] =
     useState<number | null>(null);
   const [exerciseSaving, setExerciseSaving] = useState(false);
   const [exerciseMessage, setExerciseMessage] = useState("");
-
-  const [newQuestion, setNewQuestion] = useState("");
-  const [newOptions, setNewOptions] =
-    useState<string[]>([...emptyOptions]);
-  const [newCorrectAnswer, setNewCorrectAnswer] = useState("");
-  const [newExplanation, setNewExplanation] = useState("");
-
-  const [draftQuestion, setDraftQuestion] = useState("");
-  const [draftOptions, setDraftOptions] =
-    useState<string[]>([...emptyOptions]);
-  const [draftCorrectAnswer, setDraftCorrectAnswer] = useState("");
-  const [draftExplanation, setDraftExplanation] = useState("");
+  const [imageUrlSectionId, setImageUrlSectionId] = useState<number | null>(null);
+  const [draftImageUrl, setDraftImageUrl] = useState("");
+  const [uploadingImageSectionId, setUploadingImageSectionId] = useState<number | null>(null);
 
   // Lesson Sections (Bài khóa: Hội thoại & Bài đọc) states
   const [showAddSection, setShowAddSection] = useState(false);
@@ -690,70 +698,98 @@ export default function TeacherLessonDetailPage() {
     }
   };
 
-  const updateOption = (
-    setter: Dispatch<SetStateAction<string[]>>,
-    index: number,
-    value: string
-  ) => {
-    setter((previous) =>
-      previous.map((item, currentIndex) =>
-        currentIndex === index ? value : item
-      )
-    );
+  const reloadLessonDetail = async () => {
+    if (!lessonId) return;
+    const result = (await apiRequest(`/teacher/lessons/${lessonId}`)) as LessonDetailResponse;
+    setData({
+      ...result,
+      vocabularies: result.vocabularies ?? [],
+      grammar_points: result.grammar_points ?? [],
+      exercises: result.exercises ?? [],
+      lesson_sections: result.lesson_sections ?? [],
+    });
   };
 
-  const addExercise = async () => {
+  const uploadSectionImage = async (sectionId: number, file: File) => {
+    if (!data) return;
+    setUploadingImageSectionId(sectionId);
+    setSectionMessage("");
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const token = localStorage.getItem("access_token");
+      const resp = await fetch(`${API_URL}/teacher/lesson-sections/${sectionId}/image`, {
+        method: "POST",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        body: form,
+      });
+      const res = await resp.json();
+      if (!resp.ok) throw new Error(res?.detail || "Không thể tải ảnh bài khóa.");
+      setData((current) =>
+        current
+          ? {
+              ...current,
+              lesson_sections: current.lesson_sections?.map((sec) =>
+                sec.id === sectionId ? { ...sec, image_url: res.image_url } : sec
+              ),
+            }
+          : current
+      );
+      setSectionMessage(res.message || "Đã cập nhật ảnh bài khóa.");
+    } catch (err) {
+      setSectionMessage(err instanceof Error ? err.message : "Không thể tải ảnh bài khóa.");
+    } finally {
+      setUploadingImageSectionId(null);
+    }
+  };
+
+  const saveSectionImageUrl = async (sectionId: number, url: string | null) => {
+    if (!data) return;
+    setSectionSaving(true);
+    setSectionMessage("");
+    try {
+      const res = (await apiRequest(`/teacher/lesson-sections/${sectionId}/image-url`, {
+        method: "PUT",
+        body: JSON.stringify({ image_url: url }),
+      })) as { message: string; image_url: string | null };
+      setData((current) =>
+        current
+          ? {
+              ...current,
+              lesson_sections: current.lesson_sections?.map((sec) =>
+                sec.id === sectionId ? { ...sec, image_url: res.image_url } : sec
+              ),
+            }
+          : current
+      );
+      setImageUrlSectionId(null);
+      setDraftImageUrl("");
+      setSectionMessage(res.message);
+    } catch (err) {
+      setSectionMessage(err instanceof Error ? err.message : "Không thể cập nhật link ảnh.");
+    } finally {
+      setSectionSaving(false);
+    }
+  };
+
+  const addExercise = async (payload: ExerciseDraftPayload) => {
     if (!lessonId || !data) return;
-
-    const options = newOptions
-      .map((option) => option.trim())
-      .filter(Boolean);
-
-    if (!newQuestion.trim()) {
-      setExerciseMessage("Câu hỏi không được để trống.");
-      return;
-    }
-
-    if (options.length < 2) {
-      setExerciseMessage("Cần ít nhất 2 đáp án.");
-      return;
-    }
-
-    if (!newCorrectAnswer.trim()) {
-      setExerciseMessage("Hãy chọn đáp án đúng.");
-      return;
-    }
-
     try {
       setExerciseSaving(true);
       setExerciseMessage("");
-
       const result = (await apiRequest(
         `/teacher/lessons/${lessonId}/exercises`,
         {
           method: "POST",
-          body: JSON.stringify({
-            exercise_type: "multiple_choice",
-            question: newQuestion.trim(),
-            options,
-            correct_answer: newCorrectAnswer.trim(),
-            explanation_vi: newExplanation.trim() || null,
-          }),
+          body: JSON.stringify(payload),
         }
       )) as ExerciseResponse;
 
       setData({
         ...data,
-        exercises: [
-          ...data.exercises,
-          result.exercise,
-        ],
+        exercises: [...data.exercises, result.exercise],
       });
 
-      setNewQuestion("");
-      setNewOptions([...emptyOptions]);
-      setNewCorrectAnswer("");
-      setNewExplanation("");
       setShowAddExercise(false);
       setExerciseMessage("Đã thêm câu hỏi.");
     } catch (err) {
@@ -767,58 +803,16 @@ export default function TeacherLessonDetailPage() {
     }
   };
 
-  const startEditExercise = (item: ExerciseItem) => {
-    const options = [...item.options];
-
-    while (options.length < 4) {
-      options.push("");
-    }
-
-    setEditingExerciseId(item.id);
-    setDraftQuestion(item.question);
-    setDraftOptions(options);
-    setDraftCorrectAnswer(item.correct_answer);
-    setDraftExplanation(item.explanation_vi || "");
-    setExerciseMessage("");
-  };
-
-  const saveExercise = async (id: number) => {
+  const saveExercise = async (id: number, payload: ExerciseDraftPayload) => {
     if (!data) return;
-
-    const options = draftOptions
-      .map((option) => option.trim())
-      .filter(Boolean);
-
-    if (!draftQuestion.trim()) {
-      setExerciseMessage("Câu hỏi không được để trống.");
-      return;
-    }
-
-    if (options.length < 2) {
-      setExerciseMessage("Cần ít nhất 2 đáp án.");
-      return;
-    }
-
-    if (!draftCorrectAnswer.trim()) {
-      setExerciseMessage("Hãy chọn đáp án đúng.");
-      return;
-    }
-
     try {
       setExerciseSaving(true);
       setExerciseMessage("");
-
       const result = (await apiRequest(
         `/teacher/exercises/${id}`,
         {
           method: "PUT",
-          body: JSON.stringify({
-            exercise_type: "multiple_choice",
-            question: draftQuestion.trim(),
-            options,
-            correct_answer: draftCorrectAnswer.trim(),
-            explanation_vi: draftExplanation.trim() || null,
-          }),
+          body: JSON.stringify(payload),
         }
       )) as ExerciseResponse;
 
@@ -1051,20 +1045,18 @@ export default function TeacherLessonDetailPage() {
               <p className="teacher-detail-eyebrow">HỘI THOẠI VÀ BÀI ĐỌC · LESSON TEXTS</p>
               <h2>Nội dung bài khóa ({lesson_sections.length} phần)</h2>
             </div>
-            {!lesson.is_published && (
-              <div className="teacher-section-actions">
-                <span>{lesson_sections.reduce((acc, s) => acc + s.lines.length, 0)} câu</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowAddSection(!showAddSection);
-                    setSectionMessage("");
-                  }}
-                >
-                  {showAddSection ? "Đóng form" : "+ Thêm bài khóa"}
-                </button>
-              </div>
-            )}
+            <div className="teacher-section-actions">
+              <span>{lesson_sections.reduce((acc, s) => acc + s.lines.length, 0)} câu</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAddSection(!showAddSection);
+                  setSectionMessage("");
+                }}
+              >
+                {showAddSection ? "Đóng form" : "+ Thêm bài khóa"}
+              </button>
+            </div>
           </div>
 
           {sectionMessage && (
@@ -1073,7 +1065,7 @@ export default function TeacherLessonDetailPage() {
             </div>
           )}
 
-          {showAddSection && !lesson.is_published && (
+          {showAddSection && (
             <div className="teacher-add-grammar-form" style={{ marginBottom: 18 }}>
               <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: 10 }}>
                 <select
@@ -1145,33 +1137,114 @@ export default function TeacherLessonDetailPage() {
                       ({section.section_type === "dialogue" ? "Hội thoại" : "Bài đọc"} · {section.lines.length} câu)
                     </small>
                   </h3>
-                  {!lesson.is_published && (
-                    <div className="teacher-row-actions">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAddingLineToSectionId(addingLineToSectionId === section.id ? null : section.id);
-                          setNewLineSpeaker("");
-                          setNewLineHanzi("");
-                          setNewLinePinyin("");
-                          setNewLineMeaning("");
+                  <div className="teacher-row-actions">
+                    <label
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 5,
+                        padding: "6px 11px",
+                        borderRadius: 9,
+                        border: "1px solid #dfd6cb",
+                        background: "#fff",
+                        fontSize: 12.5,
+                        fontWeight: 700,
+                        color: "#44403c",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        style={{ display: "none" }}
+                        disabled={uploadingImageSectionId === section.id}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) void uploadSectionImage(section.id, file);
+                          e.target.value = "";
                         }}
-                      >
-                        {addingLineToSectionId === section.id ? "Đóng thêm câu" : "+ Thêm câu thoại"}
-                      </button>
+                      />
+                      {uploadingImageSectionId === section.id ? "⏳ Đang tải ảnh..." : "🖼 Tải ảnh bài khóa"}
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (imageUrlSectionId === section.id) {
+                          setImageUrlSectionId(null);
+                        } else {
+                          setImageUrlSectionId(section.id);
+                          setDraftImageUrl(section.image_url || "");
+                        }
+                      }}
+                    >
+                      🔗 Link ảnh
+                    </button>
+                    {section.image_url && (
                       <button
                         type="button"
                         className="danger"
                         disabled={sectionSaving}
-                        onClick={() => void deleteLessonSection(section)}
+                        onClick={() => void saveSectionImageUrl(section.id, null)}
                       >
-                        Xóa bài khóa này
+                        Gỡ ảnh
                       </button>
-                    </div>
-                  )}
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAddingLineToSectionId(addingLineToSectionId === section.id ? null : section.id);
+                        setNewLineSpeaker("");
+                        setNewLineHanzi("");
+                        setNewLinePinyin("");
+                        setNewLineMeaning("");
+                      }}
+                    >
+                      {addingLineToSectionId === section.id ? "Đóng thêm câu" : "+ Thêm câu thoại"}
+                    </button>
+                    <button
+                      type="button"
+                      className="danger"
+                      disabled={sectionSaving}
+                      onClick={() => void deleteLessonSection(section)}
+                    >
+                      Xóa bài khóa này
+                    </button>
+                  </div>
                 </div>
 
-                {addingLineToSectionId === section.id && !lesson.is_published && (
+                {imageUrlSectionId === section.id && (
+                  <div style={{ display: "flex", gap: 8, marginBottom: 10, alignItems: "center" }}>
+                    <input
+                      style={{ flex: 1, padding: "8px 11px", borderRadius: 9, border: "1px solid #dfd6cb" }}
+                      placeholder="Dán đường dẫn ảnh (https://...)"
+                      value={draftImageUrl}
+                      onChange={(e) => setDraftImageUrl(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="primary"
+                      disabled={sectionSaving}
+                      onClick={() => void saveSectionImageUrl(section.id, draftImageUrl.trim() || null)}
+                    >
+                      Lưu ảnh
+                    </button>
+                    <button type="button" onClick={() => setImageUrlSectionId(null)}>
+                      Đóng
+                    </button>
+                  </div>
+                )}
+
+                {resolveSectionImageUrl(section.image_url) && (
+                  <div style={{ marginBottom: 12, padding: 8, borderRadius: 12, border: "1px solid #eadfd6", background: "#faf7f4", display: "inline-block" }}>
+                    <img
+                      src={resolveSectionImageUrl(section.image_url) || ""}
+                      alt={section.title || "Ảnh minh họa bài khóa"}
+                      style={{ maxHeight: 160, maxWidth: "100%", borderRadius: 8, display: "block", objectFit: "contain" }}
+                    />
+                  </div>
+                )}
+
+                {addingLineToSectionId === section.id && (
                   <div className="teacher-add-grammar-form" style={{ marginBottom: 12, background: "#fffaf6" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "150px 1fr 1fr", gap: 10 }}>
                       <input
@@ -1220,7 +1293,6 @@ export default function TeacherLessonDetailPage() {
                     <EditableSectionLine
                       key={line.id}
                       line={line}
-                      published={Boolean(lesson.is_published)}
                       onSaved={(updated) =>
                         setData((current) =>
                           current
@@ -1591,11 +1663,18 @@ export default function TeacherLessonDetailPage() {
               <span>{exercises.length} câu</span>
               <button
                 type="button"
+                style={{ background: "linear-gradient(135deg, #e65d33, #c83e31)", color: "#fff", borderColor: "#e65d33" }}
+                onClick={() => setShowQuestExtractor(true)}
+              >
+                ✨ Trích xuất bài tập từ giáo trình
+              </button>
+              <button
+                type="button"
                 onClick={() =>
                   setShowAddExercise(!showAddExercise)
                 }
               >
-                + Thêm câu hỏi
+                {showAddExercise ? "Đóng form" : "+ Thêm câu hỏi"}
               </button>
             </div>
           </div>
@@ -1607,97 +1686,25 @@ export default function TeacherLessonDetailPage() {
           )}
 
           {showAddExercise && (
-            <div className="teacher-quiz-form">
-              <label>Câu hỏi</label>
-              <textarea
-                value={newQuestion}
-                onChange={(e) =>
-                  setNewQuestion(e.target.value)
-                }
-                rows={3}
-                placeholder="Nhập nội dung câu hỏi"
-              />
-
-              <label>Các lựa chọn</label>
-              <div className="teacher-quiz-options-edit">
-                {newOptions.map((option, index) => (
-                  <div
-                    className="teacher-option-edit-row"
-                    key={index}
-                  >
-                    <span>
-                      {String.fromCharCode(65 + index)}
-                    </span>
-                    <input
-                      value={option}
-                      onChange={(e) =>
-                        updateOption(
-                          setNewOptions,
-                          index,
-                          e.target.value
-                        )
-                      }
-                      placeholder={`Đáp án ${index + 1}`}
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <label>Đáp án đúng</label>
-              <select
-                value={newCorrectAnswer}
-                onChange={(e) =>
-                  setNewCorrectAnswer(e.target.value)
-                }
-              >
-                <option value="">
-                  -- Chọn đáp án đúng --
-                </option>
-                {newOptions
-                  .filter((option) => option.trim())
-                  .map((option) => (
-                    <option
-                      key={option}
-                      value={option.trim()}
-                    >
-                      {option}
-                    </option>
-                  ))}
-              </select>
-
-              <label>Giải thích tiếng Việt</label>
-              <textarea
-                value={newExplanation}
-                onChange={(e) =>
-                  setNewExplanation(e.target.value)
-                }
-                rows={3}
-                placeholder="Có thể để trống"
-              />
-
-              <button
-                type="button"
-                className="primary quiz-save"
-                onClick={addExercise}
-                disabled={exerciseSaving}
-              >
-                {exerciseSaving
-                  ? "Đang thêm..."
-                  : "Thêm câu hỏi"}
-              </button>
-            </div>
+            <TeacherExerciseEditorForm
+              saving={exerciseSaving}
+              submitLabel="Thêm câu hỏi"
+              onSubmit={addExercise}
+              onCancel={() => setShowAddExercise(false)}
+            />
           )}
 
           <div className="teacher-quiz-list">
             {exercises.length === 0 && (
               <div className="teacher-empty">
-                Bài học chưa có câu hỏi Quiz.
+                Bài học chưa có bài tập. Bấm <b>✨ Trích xuất bài tập từ giáo trình</b> để lấy nhanh từ sách hoặc bấm <b>+ Thêm câu hỏi</b>.
               </div>
             )}
 
             {exercises.map((item, index) => {
-              const isEditing =
-                editingExerciseId === item.id;
+              const isEditing = editingExerciseId === item.id;
+              const etype = (item.exercise_type || "multiple_choice").toLowerCase();
+              const badge = EXERCISE_TYPE_META[etype]?.badge || "Trắc nghiệm";
 
               return (
                 <article
@@ -1711,14 +1718,20 @@ export default function TeacherLessonDetailPage() {
                   {!isEditing ? (
                     <div className="teacher-quiz-content">
                       <div className="teacher-quiz-top">
-                        <h3>{item.question}</h3>
+                        <div>
+                          <span className={`iec-type-badge iec-badge-${etype}`} style={{ marginBottom: 6 }}>
+                            {badge}
+                          </span>
+                          <h3>{item.question}</h3>
+                        </div>
 
                         <div className="teacher-row-actions">
                           <button
                             type="button"
-                            onClick={() =>
-                              startEditExercise(item)
-                            }
+                            onClick={() => {
+                              setEditingExerciseId(item.id);
+                              setExerciseMessage("");
+                            }}
                           >
                             Sửa
                           </button>
@@ -1734,30 +1747,61 @@ export default function TeacherLessonDetailPage() {
                         </div>
                       </div>
 
-                      <div className="teacher-quiz-options">
-                        {item.options.map(
-                          (option, optionIndex) => (
-                            <div
-                              key={`${item.id}-${optionIndex}`}
-                              className={
-                                option === item.correct_answer
-                                  ? "teacher-quiz-option correct"
-                                  : "teacher-quiz-option"
-                              }
-                            >
-                              <strong>
-                                {String.fromCharCode(
-                                  65 + optionIndex
-                                )}.
-                              </strong>
-                              <span>{option}</span>
-                              {option === item.correct_answer && (
-                                <em>Đáp án đúng</em>
-                              )}
-                            </div>
-                          )
-                        )}
-                      </div>
+                      {etype === "matching" ? (
+                        <div className="teacher-quiz-options">
+                          {item.options.map((pair, pIdx) => {
+                            const [left, right] = pair.split("|||").map((s) => s.trim());
+                            return (
+                              <div key={`${item.id}-${pIdx}`} className="teacher-quiz-option correct">
+                                <strong>{pIdx + 1}.</strong>
+                                <span>{left} <b>↔</b> {right || ""}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : etype === "reorder" ? (
+                        <div style={{ display: "grid", gap: 6, margin: "8px 0" }}>
+                          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                            {item.options.map((tok, tIdx) => (
+                              <span
+                                key={`${item.id}-${tIdx}`}
+                                style={{ padding: "4px 10px", borderRadius: 8, background: "#f5f1ec", border: "1px solid #e4dad0", fontSize: 13, fontWeight: 700 }}
+                              >
+                                {tok}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="teacher-quiz-option correct">
+                            <strong>Đáp án đúng:</strong>
+                            <span>{item.correct_answer}</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="teacher-quiz-options">
+                          {item.options.map(
+                            (option, optionIndex) => (
+                              <div
+                                key={`${item.id}-${optionIndex}`}
+                                className={
+                                  option === item.correct_answer
+                                    ? "teacher-quiz-option correct"
+                                    : "teacher-quiz-option"
+                                }
+                              >
+                                <strong>
+                                  {String.fromCharCode(
+                                    65 + optionIndex
+                                  )}.
+                                </strong>
+                                <span>{option}</span>
+                                {option === item.correct_answer && (
+                                  <em>Đáp án đúng</em>
+                                )}
+                              </div>
+                            )
+                          )}
+                        </div>
+                      )}
 
                       {item.explanation_vi && (
                         <p className="teacher-quiz-explanation">
@@ -1767,104 +1811,13 @@ export default function TeacherLessonDetailPage() {
                       )}
                     </div>
                   ) : (
-                    <div className="teacher-quiz-form">
-                      <label>Câu hỏi</label>
-                      <textarea
-                        value={draftQuestion}
-                        onChange={(e) =>
-                          setDraftQuestion(e.target.value)
-                        }
-                        rows={3}
-                      />
-
-                      <label>Các lựa chọn</label>
-                      <div className="teacher-quiz-options-edit">
-                        {draftOptions.map(
-                          (option, optionIndex) => (
-                            <div
-                              className="teacher-option-edit-row"
-                              key={optionIndex}
-                            >
-                              <span>
-                                {String.fromCharCode(
-                                  65 + optionIndex
-                                )}
-                              </span>
-                              <input
-                                value={option}
-                                onChange={(e) =>
-                                  updateOption(
-                                    setDraftOptions,
-                                    optionIndex,
-                                    e.target.value
-                                  )
-                                }
-                              />
-                            </div>
-                          )
-                        )}
-                      </div>
-
-                      <label>Đáp án đúng</label>
-                      <select
-                        value={draftCorrectAnswer}
-                        onChange={(e) =>
-                          setDraftCorrectAnswer(
-                            e.target.value
-                          )
-                        }
-                      >
-                        <option value="">
-                          -- Chọn đáp án đúng --
-                        </option>
-                        {draftOptions
-                          .filter((option) =>
-                            option.trim()
-                          )
-                          .map((option) => (
-                            <option
-                              key={option}
-                              value={option.trim()}
-                            >
-                              {option}
-                            </option>
-                          ))}
-                      </select>
-
-                      <label>Giải thích tiếng Việt</label>
-                      <textarea
-                        value={draftExplanation}
-                        onChange={(e) =>
-                          setDraftExplanation(
-                            e.target.value
-                          )
-                        }
-                        rows={3}
-                      />
-
-                      <div className="teacher-row-actions">
-                        <button
-                          type="button"
-                          className="primary"
-                          onClick={() =>
-                            saveExercise(item.id)
-                          }
-                          disabled={exerciseSaving}
-                        >
-                          {exerciseSaving
-                            ? "Đang lưu..."
-                            : "Lưu"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setEditingExerciseId(null)
-                          }
-                        >
-                          Hủy
-                        </button>
-                      </div>
-                    </div>
+                    <TeacherExerciseEditorForm
+                      initial={item}
+                      saving={exerciseSaving}
+                      submitLabel="Lưu thay đổi"
+                      onSubmit={(payload) => saveExercise(item.id, payload)}
+                      onCancel={() => setEditingExerciseId(null)}
+                    />
                   )}
                 </article>
               );
@@ -1872,6 +1825,18 @@ export default function TeacherLessonDetailPage() {
           </div>
         </section>
       </main>
+
+      {showQuestExtractor && (
+        <TeacherQuestExtractorModal
+          lessonId={lesson.id}
+          lessonTitle={`Bài ${lesson.lesson_number}: ${lesson.title}`}
+          onClose={() => setShowQuestExtractor(false)}
+          onSaved={async () => {
+            await reloadLessonDetail();
+            setExerciseMessage("Đã lưu các bài tập trích xuất từ sách giáo trình!");
+          }}
+        />
+      )}
     </TeacherAppLayout>
   );
 }

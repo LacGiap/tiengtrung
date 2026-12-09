@@ -6,6 +6,7 @@ import { API_URL, apiRequest } from "../services/api";
 import "./TeacherSmartPdfPage.css";
 
 type PdfInfo = { id: number; course_id?: number; original_filename: string; page_count: number };
+type CourseOption = { id: number; code: string; title: string; is_active?: boolean };
 type LessonOption = { id: number; course_id?: number; course_code: string; course_title: string; lesson_number: number; lesson_title: string };
 type NewLessonDraft = { courseId: number; title: string; lessonNumber: string; objective: string };
 type ContentPage = {
@@ -43,6 +44,7 @@ export default function TeacherSmartPdfPage() {
   const [pageSpec, setPageSpec] = useState("17-20");
   const [jobList, setJobList] = useState<JobSummary[]>([]);
   const [job, setJob] = useState<Job | null>(null);
+  const [courses, setCourses] = useState<CourseOption[]>([]);
   const [lessons, setLessons] = useState<LessonOption[]>([]);
   const [selectedPage, setSelectedPage] = useState(1);
   const [preview, setPreview] = useState<string | null>(null);
@@ -61,12 +63,18 @@ export default function TeacherSmartPdfPage() {
       apiRequest(`${endpoint(id)}/info`) as Promise<PdfInfo>,
       apiRequest(`${endpoint(id)}/smart-jobs`) as Promise<JobSummary[]>,
       apiRequest(`${endpoint(id)}/smart-candidate-lessons`) as Promise<LessonOption[]>,
-    ]).then(([pdf, jobs, options]) => {
+      apiRequest("/teacher/courses").catch(() => []) as Promise<CourseOption[]>,
+    ]).then(([pdf, jobs, options, courseList]) => {
       if (!alive) return;
-      setInfo(pdf); setJobList(jobs); setLessons(options);
+      setInfo(pdf); setJobList(jobs); setLessons(options); setCourses(courseList);
       setPageSpec(pdf.page_count < 20 ? "1-2" : "17-20");
       if (jobs.length) void apiRequest(`${endpoint(id)}/smart-jobs/${jobs[0].id}`)
-        .then(value => { if (alive) setJob(value as Job); });
+        .then(value => {
+          if (!alive) return;
+          const loaded = value as Job;
+          setJob(loaded);
+          if (loaded.selected_pages?.length) setSelectedPage(loaded.selected_pages[0]);
+        });
     }).catch(e => { if (alive) setError(describe(e)); });
     return () => { alive = false; };
   }, [id]);
@@ -139,6 +147,71 @@ export default function TeacherSmartPdfPage() {
     } catch (e) { setError(`${describe(e)} Các trang đã xong vẫn được giữ. Có thể trích xuất tiếp sau.`); }
     finally { setRunning(false); }
   };
+  const extractSinglePage = async (page: number) => {
+    if (!job || busy || running || isDirty) return;
+    setRunning(true); setError(""); setMessage(`Đang trích xuất riêng trang ${page}...`);
+    try {
+      const updated = await apiRequest(`${endpoint(id)}/smart-jobs/${job.id}/pages/${page}/extract`, { method: "POST" }) as Job;
+      setJob(updated);
+      setSelectedPage(page);
+      setMessage(`Đã trích xuất xong trang ${page}. Hãy đối chiếu với PDF rồi bấm duyệt trang.`);
+      await reloadJobs();
+    } catch (e) { setError(describe(e)); }
+    finally { setRunning(false); }
+  };
+  const removePage = async (page: number) => {
+    if (!job || busy || running) return;
+    if (job.selected_pages.length <= 1) {
+      setError("Bản nháp cần giữ lại ít nhất 1 trang.");
+      return;
+    }
+    if (page === selectedPage && isDirty && !window.confirm("Trang này có thay đổi chưa lưu. Vẫn xóa khỏi bản nháp?")) return;
+    if (!window.confirm(`Xóa trang ${page} khỏi bản nháp #${job.id}? (Không ảnh hưởng file PDF gốc)`)) return;
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const res = await apiRequest(`${endpoint(id)}/smart-jobs/${job.id}/pages/${page}`, {
+        method: "DELETE",
+      }) as { message: string; job: Job };
+      setJob(res.job);
+      if (page === selectedPage || !res.job.selected_pages.includes(selectedPage)) {
+        setSelectedPage(res.job.selected_pages[0]);
+      }
+      setMessage(res.message);
+      await reloadJobs();
+    } catch (e) { setError(describe(e)); }
+    finally { setBusy(false); }
+  };
+  const pruneUnreviewedPages = async () => {
+    if (!job || busy || running) return;
+    const kept = job.selected_pages.filter(p => Boolean(job.page_results[String(p)]?.reviewed));
+    const removed = job.selected_pages.filter(p => !job.page_results[String(p)]?.reviewed);
+    if (!kept.length) {
+      setError("Chưa có trang nào được kiểm duyệt để giữ lại. Hãy duyệt ít nhất 1 trang trước.");
+      return;
+    }
+    if (!removed.length) {
+      setMessage("Tất cả các trang trong bản nháp đều đã được kiểm duyệt.");
+      return;
+    }
+    if (isDirty && !window.confirm("Bạn đang có thay đổi JSON chưa lưu. Bỏ thay đổi chưa lưu và tiếp tục xóa các trang chưa duyệt?")) return;
+    if (!window.confirm(
+      `Xóa ${removed.length} trang chưa kiểm duyệt (${removed.join(", ")}) khỏi bản nháp?\n\n` +
+      `Chỉ giữ lại ${kept.length} trang đã duyệt (${kept.join(", ")}) để liên kết và đẩy lên bài học.`
+    )) return;
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const res = await apiRequest(`${endpoint(id)}/smart-jobs/${job.id}/prune-unreviewed`, {
+        method: "POST",
+      }) as { message: string; kept_pages: number[]; removed_pages: number[]; job: Job };
+      setJob(res.job);
+      if (!res.job.selected_pages.includes(selectedPage) && res.job.selected_pages.length > 0) {
+        setSelectedPage(res.job.selected_pages[0]);
+      }
+      setMessage(res.message);
+      await reloadJobs();
+    } catch (e) { setError(describe(e)); }
+    finally { setBusy(false); }
+  };
   const saveReview = async (reviewed: boolean) => {
     if (!job || !rec || busy || running) return;
     let content: unknown;
@@ -156,13 +229,27 @@ export default function TeacherSmartPdfPage() {
   };
   const availableCourses = useMemo(() => {
     const map = new Map<number, { id: number; code: string; title: string }>();
+    for (const c of courses) {
+      if (c.id && !map.has(c.id)) {
+        map.set(c.id, { id: c.id, code: c.code, title: c.title });
+      }
+    }
     for (const l of lessons) {
       if (l.course_id && !map.has(l.course_id)) {
         map.set(l.course_id, { id: l.course_id, code: l.course_code, title: l.course_title });
       }
     }
     return Array.from(map.values());
-  }, [lessons]);
+  }, [courses, lessons]);
+
+  const reviewedPages = useMemo(
+    () => (job ? job.selected_pages.filter(p => Boolean(job.page_results[String(p)]?.reviewed)) : []),
+    [job],
+  );
+  const unreviewedPages = useMemo(
+    () => (job ? job.selected_pages.filter(p => !job.page_results[String(p)]?.reviewed) : []),
+    [job],
+  );
 
   const getNewDraft = (group: Group): NewLessonDraft => {
     const existing = newLessonDrafts[group.first_page];
@@ -278,18 +365,89 @@ export default function TeacherSmartPdfPage() {
     </section>
     {job && <>
       <section className="smartpdf-panel">
-        <div className="smartpdf-between"><div><h2>2. Trích xuất và lưu từng trang</h2><p>Đã lưu <b>{job.completed}/{job.total}</b> trang · Nếu Gemini lỗi, cậu vẫn tiếp tục được từ trang còn thiếu.</p></div>
-        <div className="smartpdf-actions"><button disabled={busy || running || job.next_page === null || isDirty} onClick={() => void extractPages(false)}>Đọc trang tiếp theo</button>
-          <button className="smartpdf-primary" disabled={busy || running || job.next_page === null || isDirty} onClick={() => void extractPages(true)}>{running ? "Đang đọc..." : "Trích xuất toàn bộ trang đã chọn"}</button></div></div>
-        <div className="smartpdf-chips">{job.selected_pages.map(n => <button key={n} type="button" className={selectedPage === n ? "active" : ""} disabled={busy || running} onClick={() => switchPage(n)}>
-          Trang {n} {job.page_results[String(n)] ? job.page_results[String(n)].reviewed ? "✓" : "•" : "○"}</button>)}</div>
+        <div className="smartpdf-between">
+          <div>
+            <h2>2. Trích xuất và lưu từng trang</h2>
+            <p>
+              Đã đọc <b>{job.completed}/{job.total}</b> trang · Đã duyệt <b>{reviewedPages.length}</b> · Chưa duyệt <b>{unreviewedPages.length}</b>.
+              {" "}Bạn có thể chỉ trích xuất &amp; duyệt các trang từ mới / bài khóa rồi xóa các trang chưa duyệt để đẩy lên bài học.
+            </p>
+          </div>
+          <div className="smartpdf-actions">
+            {reviewedPages.length > 0 && unreviewedPages.length > 0 && (
+              <button
+                type="button"
+                className="smartpdf-prune-btn"
+                disabled={busy || running}
+                onClick={() => void pruneUnreviewedPages()}
+                title="Xóa tất cả trang chưa trích xuất hoặc chưa duyệt, chỉ giữ lại các trang đã kiểm duyệt để đẩy lên bài học"
+              >
+                🧹 Xóa {unreviewedPages.length} trang chưa duyệt (giữ {reviewedPages.length} đã duyệt)
+              </button>
+            )}
+            <button disabled={busy || running || job.next_page === null || isDirty} onClick={() => void extractPages(false)}>Đọc trang tiếp theo</button>
+            <button className="smartpdf-primary" disabled={busy || running || job.next_page === null || isDirty} onClick={() => void extractPages(true)}>{running ? "Đang đọc..." : "Trích xuất toàn bộ trang đã chọn"}</button>
+          </div>
+        </div>
+        <div className="smartpdf-chips">
+          {job.selected_pages.map(n => {
+            const pageRec = job.page_results[String(n)];
+            const statusClass = pageRec ? (pageRec.reviewed ? "is-reviewed" : "is-extracted") : "is-pending";
+            const statusMark = pageRec ? (pageRec.reviewed ? "✓" : "•") : "○";
+            return (
+              <div key={n} className={`smartpdf-chip-wrap ${selectedPage === n ? "active" : ""} ${statusClass}`}>
+                <button
+                  type="button"
+                  className="smartpdf-chip-main"
+                  disabled={busy || running}
+                  onClick={() => switchPage(n)}
+                >
+                  Trang {n} <span className="smartpdf-chip-mark">{statusMark}</span>
+                </button>
+                {job.selected_pages.length > 1 && (
+                  <button
+                    type="button"
+                    className="smartpdf-chip-remove"
+                    disabled={busy || running}
+                    title={`Xóa trang ${n} khỏi bản nháp`}
+                    aria-label={`Xóa trang ${n} khỏi bản nháp`}
+                    onClick={() => void removePage(n)}
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </section>
       <div className="smartpdf-columns">
         <section className="smartpdf-panel"><h2>3. Đối chiếu trang {selectedPage} của PDF gốc</h2>
           <div className="smartpdf-image">{preview ? <img src={preview} alt={`Trang PDF gốc ${selectedPage}`} /> : "Đang tải ảnh trang..."}</div>
         </section>
         <section className="smartpdf-panel"><h2>4. Kiểm duyệt bản nháp</h2>
-          {!rec ? <p>Trang {selectedPage} chưa được trích xuất. Những trang đã đọc được lưu riêng và không bị mất khi Gemini lỗi.</p> : <>
+          {!rec ? <div className="smartpdf-empty-page">
+            <p>Trang <b>{selectedPage}</b> chưa được trích xuất. Bạn có thể trích xuất riêng trang này nếu đây là trang từ mới / bài khóa, hoặc bấm dấu <b>×</b> trên chip để bỏ qua nếu đây là trang bài tập.</p>
+            <div className="smartpdf-actions" style={{ marginTop: 12 }}>
+              <button
+                type="button"
+                className="smartpdf-primary"
+                disabled={busy || running || isDirty}
+                onClick={() => void extractSinglePage(selectedPage)}
+              >
+                {running ? "Đang trích xuất..." : `✨ Trích xuất riêng trang ${selectedPage}`}
+              </button>
+              {job.selected_pages.length > 1 && (
+                <button
+                  type="button"
+                  disabled={busy || running}
+                  onClick={() => void removePage(selectedPage)}
+                >
+                  🗑 Bỏ trang {selectedPage} khỏi bản nháp
+                </button>
+              )}
+            </div>
+          </div> : <>
             <p><b>Loại trang:</b> {rec.data.page_kind} · <b>AI:</b> {rec.model}</p>
             <p><b>Bài AI nhận diện:</b> {rec.data.lesson.number ? `Bài ${rec.data.lesson.number}` : "Chưa rõ"}{rec.data.lesson.title ? ` — ${rec.data.lesson.title}` : ""}</p>
             <p><b>Độ tin cậy ước lượng:</b> {Math.round(100 * (rec.data.lesson.confidence || 0))}% · <b>Bằng chứng:</b> {rec.data.lesson.evidence || "Không có"}</p>
@@ -311,7 +469,18 @@ export default function TeacherSmartPdfPage() {
             <div><b>Trang {group.pages.join(", ")}</b> · {group.is_frontmatter ? "Bìa / mục lục / phần đầu tài liệu" : group.lesson_number ? `Đề xuất: Bài ${group.lesson_number}` : "Chưa xác định bài"}
               {group.lesson_title && <span> — {group.lesson_title}</span>}
               <p>{group.counts.vocabularies} từ · {group.counts.dialogues + group.counts.readings} mục bài khóa (hội thoại, trước lọc trùng) · {group.counts.grammar_points} ngữ pháp · {group.counts.exercises} bài tập</p>
-              <small>{group.reviewed ? "Đã đối chiếu toàn bộ trang" : "Cần duyệt các trang"}{group.linked_lesson_id ? ` · Đã liên kết nháp với bài ID ${group.linked_lesson_id}` : ""}</small>
+              <small>{group.reviewed ? "✓ Đã đối chiếu toàn bộ trang" : "Cần duyệt các trang trong nhóm (hoặc xóa các trang chưa duyệt)"}{group.linked_lesson_id ? ` · Đã liên kết nháp với bài ID ${group.linked_lesson_id}` : ""}</small>
+              {!group.reviewed && reviewedPages.length > 0 && unreviewedPages.length > 0 && (
+                <button
+                  type="button"
+                  className="smartpdf-prune-btn"
+                  style={{ marginTop: 10 }}
+                  disabled={busy || running}
+                  onClick={() => void pruneUnreviewedPages()}
+                >
+                  🧹 Xóa {unreviewedPages.length} trang chưa duyệt để giữ riêng {reviewedPages.length} trang đã duyệt
+                </button>
+              )}
             </div>
             {!group.is_frontmatter && <div className="smartpdf-link"><label htmlFor={`sp-link-${group.first_page}`}>Liên kết bài sau kiểm duyệt</label>
               <select

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import TeacherAppLayout, { TeacherLessonSearchSelect } from "../components/TeacherAppLayout";
 import TeacherAddLessonModal from "../components/TeacherAddLessonModal";
+import TeacherCreateCourseModal from "../components/TeacherCreateCourseModal";
 import "./TeacherLessonsPage.css";
 
 type TeacherLesson = {
@@ -46,18 +47,6 @@ type LegacyCourseReview = {
   review_token: string;
 };
 
-type ImportStats = {
-  courses_created: number;
-  courses_existing: number;
-  lessons_created: number;
-  lessons_existing: number;
-  words_created: number;
-  questions_created: number;
-  open_ended_not_imported: number;
-};
-
-type ImportResponse = { message: string; summary: ImportStats };
-
 const preferredCourse = "HSK1_ED_2026";
 
 export default function TeacherLessonsPage() {
@@ -67,7 +56,6 @@ export default function TeacherLessonsPage() {
   const [courseFilter, setCourseFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
   const [loading, setLoading] = useState(true);
-  const [importing, setImporting] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [deletionReview, setDeletionReview] = useState<LessonDeletionReview | null>(null);
   const [deletionTarget, setDeletionTarget] = useState<TeacherLesson | null>(null);
@@ -83,6 +71,7 @@ export default function TeacherLessonsPage() {
   const [exporting, setExporting] = useState(false);
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [addModalMode, setAddModalMode] = useState<"manual" | "pdf">("manual");
+  const [createCourseOpen, setCreateCourseOpen] = useState(false);
   const [togglingPublishId, setTogglingPublishId] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -157,31 +146,6 @@ export default function TeacherLessonsPage() {
           .toLocaleLowerCase("vi").includes(keyword));
     });
   }, [lessons, search, courseFilter, statusFilter]);
-
-  const importLibrary = async () => {
-    if (!window.confirm(
-      "Nhập 15 chặng HSK 1 tự biên soạn và 30 bài chủ đề vào database dưới dạng NHÁP?\n\n" +
-      "Các bài cũ được giữ nguyên. Không bài nào được tự động xuất bản."
-    )) return;
-    setImporting(true);
-    setNotice("");
-    setError("");
-    try {
-      const response = await apiRequest("/teacher/editorial-library-import", {
-        method: "POST",
-      }) as ImportResponse;
-      const s = response.summary;
-      setNotice(`Đã nhập ${s.lessons_created} bài nháp mới, ${s.words_created} mục từ, ` +
-        `${s.questions_created} câu trắc nghiệm. ${s.lessons_existing} bài đã có được giữ nguyên. ` +
-        "Các bài đọc/khóa còn thiếu Pinyin phải được Teacher kiểm duyệt trước khi xuất bản.");
-      setSearch("");
-      await loadLessons(true);
-    } catch (err) {
-      setError(`${err instanceof Error ? err.message : "Không thể nhập học liệu."} — Hãy kiểm tra backend V5 đang chạy đúng thư mục dự án, rồi thử lại.`);
-    } finally {
-      setImporting(false);
-    }
-  };
 
   const selectedLesson = filteredLessons.find(x => x.id === selectedLessonId) ?? filteredLessons[0];
   const isEditorialLesson = Boolean(selectedLesson?.course_code === "HSK1_ED_2026"
@@ -348,6 +312,13 @@ export default function TeacherLessonsPage() {
             <button
               type="button"
               className="teacher-header-pill"
+              onClick={() => setCreateCourseOpen(true)}
+            >
+              🗂️ Tạo khóa / Chủ đề mới
+            </button>
+            <button
+              type="button"
+              className="teacher-header-pill"
               onClick={() => {
                 setAddModalMode("pdf");
                 setAddModalOpen(true);
@@ -360,15 +331,6 @@ export default function TeacherLessonsPage() {
             </button>
           </div>
         </header>
-        <section className="teacher-import-banner">
-          <div>
-            <strong>📚 Kho HSK 1 &amp; chủ đề mới</strong>
-            <p>15 chặng HSK 1 (300 từ) + 6 khóa chuyên đề (30 bài). Nhập vào database để duyệt và biên tập trong Trung tâm Giảng viên. Không thay bài cũ, không tự mở khóa cho học viên.</p>
-          </div>
-          <button type="button" disabled={importing || loading} onClick={() => void importLibrary()}>
-            {importing ? "Đang nhập..." : "Nhập 45 bài học nháp"}
-          </button>
-        </section>
         {notice && <p className="teacher-import-notice" role="status">{notice}</p>}
         {error && <p className="teacher-import-error" role="alert">{error} {error.includes("404") ? "Hãy khởi động lại backend sau khi chép bản V5." : ""}</p>}
 
@@ -585,6 +547,18 @@ export default function TeacherLessonsPage() {
             setLessons((prev) => [...prev, created]);
             setSelectedLessonId(created.id);
             setNotice(`Đã tạo Bài ${created.lesson_number}: ${created.title} (bản nháp).`);
+          }}
+        />
+
+        <TeacherCreateCourseModal
+          open={createCourseOpen}
+          onClose={() => setCreateCourseOpen(false)}
+          onCreated={(created) => {
+            setNotice(
+              `Đã tạo khóa học / chủ đề mới: "${created.title}" (${created.code}). Bạn có thể thêm bài học hoặc đẩy PDF vào khóa này ngay!`
+            );
+            setAddModalMode("manual");
+            setAddModalOpen(true);
           }}
         />
       </div>

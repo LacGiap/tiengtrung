@@ -805,3 +805,159 @@
   20%, 60% { transform: translateX(-8px); }
   40%, 80% { transform: translateX(8px); }
 }
+
+@media (max-width: 768px) {
+  .mythic-arena {
+    min-height: calc(100dvh - 110px);
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding: 10px 10px 98px;
+    gap: 10px;
+  }
+  .mythic-blood-moon {
+    width: 52px;
+    height: 52px;
+    right: 8%;
+    top: 7%;
+  }
+  .mythic-top-bar {
+    gap: 8px;
+  }
+  .mythic-title-block h1 {
+    font-size: 18px;
+    margin-top: 4px;
+  }
+  .mythic-title-block span {
+    font-size: 10px;
+  }
+  .mythic-exit-btn,
+  .mythic-back-pill {
+    padding: 6px 11px;
+    font-size: 11.5px;
+  }
+  .mythic-online-pill,
+  .mythic-rank-pill {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  .mythic-lobby-stage {
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .mythic-seal-monument {
+    width: 230px;
+    height: 138px;
+    transform: scale(0.84);
+  }
+  .mythic-koala-warrior {
+    width: 112px;
+    height: 106px;
+  }
+  .warrior-divine-halo {
+    width: 92px;
+    height: 92px;
+  }
+  .warrior-koala-face {
+    width: 34px;
+    height: 34px;
+  }
+  .mythic-lobby-panel {
+    width: 100%;
+    padding: 14px 14px;
+    border-radius: 18px;
+  }
+  .mythic-lobby-meta {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mythic-lobby-meta div {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+  .mythic-launch-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .mythic-battle-hud {
+    gap: 6px;
+  }
+  .mythic-hud-left,
+  .mythic-hud-right {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mythic-hud-chip {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .mythic-hearts {
+    padding: 4px 9px;
+  }
+  .mythic-heart {
+    font-size: 14px;
+  }
+  .mythic-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .mythic-sky-field {
+    min-height: 290px;
+    height: 40dvh;
+    flex: none;
+  }
+  .sky-word-hanzi {
+    font-size: 26px;
+  }
+  .sky-word-pinyin {
+    font-size: 11.5px;
+  }
+  .sky-word-meaning {
+    font-size: 10.5px;
+  }
+  .mythic-ground-warrior .mythic-koala-warrior {
+    width: 92px;
+    height: 86px;
+  }
+  .mythic-voice-dock {
+    gap: 6px;
+  }
+  .target-current-word {
+    font-size: 18px;
+  }
+  .voice-mic-orb {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+  }
+  .voice-dock-bottom-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .voice-manual-form {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .voice-manual-form input {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+  .voice-manual-form button {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+  .voice-mode-pills {
+    justify-content: center;
+  }
+  .voice-mode-pills button {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+  .mythic-result-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+}

@@ -57,7 +57,7 @@ class Exercise(Base):
     )
 
     correct_answer = Column(
-        String(255),
+        Text,
         nullable=False,
     )
 

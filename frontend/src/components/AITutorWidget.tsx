@@ -13,12 +13,27 @@ import { hasMistakes, MistakePractice, scoreLine, useStudyMemory } from "./Koala
 import { useKoalaDock } from "./useKoalaDock";
 import { koalaStudyTips, lessonStageEvent, practiceReactionEvent, type PracticeReaction, type KoalaLessonStage } from "./koalaLesson";
 import { getSnowPreference, SNOW_TOGGLE_EVENT, toggleSnowPreference } from "./SnowfallControl";
+import { getKoalaSkinById, getSavedEquippedSkinId } from "../utils/koalaSkins";
+import { speakChineseAudio, stopChineseAudio } from "../utils/chineseTts";
 import "./AITutorWidget.css";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 type TutorResponse = { answer: string; model?: string; lesson_id?: number | null };
-type Mood = "idle" | "greeting" | "thinking" | "helping" | "celebrating" | "sleeping" | "angry";
+type Mood =
+  | "idle"
+  | "greeting"
+  | "thinking"
+  | "helping"
+  | "celebrating"
+  | "sleeping"
+  | "angry"
+  | "love"
+  | "ear_twitch"
+  | "ticklish"
+  | "dizzy"
+  | "sad";
 type Prompt = { text: string; cn: string; primary: string; action: "roadmap" | "chat" | "review" | "resume" | "listen"; key?: string; draft?: string; walk?: boolean; lessonId?: number; angry?: boolean };
+type PokeReaction = { id: number; symbol: string; cn: string; vi: string; zone: "head" | "ear" | "belly" | "overpoke" };
 
 const KEYS = {
   reminders: "clai-koala-reminders-v163",
@@ -55,8 +70,11 @@ function reduceMotionDefault() {
 }
 
 export default function AITutorWidget() {
-  useLocation();
+  const location = useLocation();
   if (!hasAuthToken()) return null;
+  if (location.pathname.startsWith("/admin") || location.pathname.startsWith("/speaking")) {
+    return null;
+  }
   return <StudentCompanion key={window.localStorage.getItem("access_token")} />;
 }
 
@@ -79,6 +97,42 @@ function StudentCompanion() {
   const [reminders, setReminders] = useState(() => getStoredBoolean(KEYS.reminders, true));
   const [reducedMotion, setReducedMotion] = useState(() => getStoredBoolean(KEYS.reducedMotion, reduceMotionDefault()));
   const [focus, setFocus] = useState(() => getStoredBoolean(KEYS.focus, false));
+  const [equippedSkinId, setEquippedSkinId] = useState<string>(() => getSavedEquippedSkinId());
+  const [pokeReaction, setPokeReaction] = useState<PokeReaction | null>(null);
+  const pokeTimestampsRef = useRef<number[]>([]);
+  const pokeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prevSkinRef = useRef<string>(equippedSkinId);
+
+  useEffect(() => {
+    const syncSkin = () => {
+      const nextSkin = getSavedEquippedSkinId();
+      setEquippedSkinId(nextSkin);
+      if (prevSkinRef.current !== nextSkin) {
+        prevSkinRef.current = nextSkin;
+        setMood("love");
+        const rxId = Date.now();
+        setPokeReaction({
+          id: rxId,
+          symbol: "💗✨",
+          cn: "😍 新衣服真好看，谢谢你！",
+          vi: "Oa, bộ đồ mới đẹp quá đi! Cảm ơn cậu nhiều nha!",
+          zone: "head",
+        });
+        if (pokeTimeoutRef.current) clearTimeout(pokeTimeoutRef.current);
+        pokeTimeoutRef.current = setTimeout(() => {
+          setPokeReaction(null);
+          setMood((m) => (m === "love" ? "idle" : m));
+        }, 3800);
+      }
+    };
+    syncSkin();
+    window.addEventListener("koala-gamification-updated", syncSkin);
+    return () => {
+      window.removeEventListener("koala-gamification-updated", syncSkin);
+    };
+  }, []);
+
+  const equippedSkin = getKoalaSkinById(equippedSkinId);
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const inFlight = useRef(false);
@@ -154,12 +208,15 @@ function StudentCompanion() {
   const [talking, setTalking] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
-  const canRead = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const readTokenRef = useRef(0);
+  const canRead = typeof window !== "undefined";
 
   function stopReading() {
+    readTokenRef.current += 1;
     const owned = utterance.current;
     utterance.current = null;
-    if (owned) window.speechSynthesis.cancel();
+    if (owned && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopChineseAudio();
     setTalking(false);
     setReading(null);
   }
@@ -167,10 +224,12 @@ function StudentCompanion() {
   useEffect(() => {
     stopReading();
     return () => {
+      readTokenRef.current += 1;
       if (utterance.current) {
         utterance.current = null;
-        window.speechSynthesis.cancel();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       }
+      stopChineseAudio();
     };
   }, [open, path]);
 
@@ -182,26 +241,59 @@ function StudentCompanion() {
     if (!segments.length) return;
     setError("");
     setReading(index);
+    const token = readTokenRef.current;
     function play(i: number) {
-      const voice = new SpeechSynthesisUtterance(segments[i]);
-      voice.lang = /\p{Script=Han}/u.test(segments[i]) ? "zh-CN" : "vi-VN";
+      if (readTokenRef.current !== token) return;
+      if (i >= segments.length) {
+        utterance.current = null;
+        setTalking(false);
+        setReading(null);
+        return;
+      }
+      const seg = segments[i];
+      const isHanzi = /\p{Script=Han}/u.test(seg);
+      if (isHanzi) {
+        utterance.current = null;
+        setTalking(true);
+        speakChineseAudio(seg, {
+          rate: 0.9,
+          onStart: () => {
+            if (readTokenRef.current === token) setTalking(true);
+          },
+          onEnd: () => {
+            if (readTokenRef.current !== token) return;
+            setTalking(false);
+            play(i + 1);
+          },
+          onError: () => {
+            if (readTokenRef.current !== token) return;
+            setTalking(false);
+            play(i + 1);
+          },
+        });
+        return;
+      }
+      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        play(i + 1);
+        return;
+      }
+      const voice = new SpeechSynthesisUtterance(seg);
+      voice.lang = "vi-VN";
       utterance.current = voice;
       voice.onstart = voice.onresume = () => {
         if (utterance.current === voice) setTalking(true);
       };
       voice.onpause = () => { if (utterance.current === voice) setTalking(false); };
       voice.onend = () => {
-        if (utterance.current !== voice) return;
+        if (utterance.current !== voice || readTokenRef.current !== token) return;
         setTalking(false);
-        if (i + 1 < segments.length) play(i + 1);
-        else { utterance.current = null; setReading(null); }
+        play(i + 1);
       };
       voice.onerror = () => {
-        if (utterance.current !== voice) return;
+        if (utterance.current !== voice || readTokenRef.current !== token) return;
         utterance.current = null;
-        setReading(null);
         setTalking(false);
-        setError("Chưa phát được giọng đọc. Cậu kiểm tra giọng tiếng Việt hoặc tiếng Trung trên máy rồi thử lại nhé.");
+        play(i + 1);
       };
       window.speechSynthesis.speak(voice);
     }
@@ -339,6 +431,12 @@ function StudentCompanion() {
       }
       if (handled.current.has(key)) return;
       seen.current.add(key);
+      if (window.matchMedia("(max-width: 600px)").matches) {
+        // Keep the learning screen clear on phones. The reminder stays on the
+        // Koala button and opens when the learner taps it.
+        setPending(prompt);
+        return;
+      }
       setBubble(prompt); setGreetingId(id => id + 1); setMood("greeting");
     }
     timer = setTimeout(show, pending ? 10000 : 1200);
@@ -364,20 +462,6 @@ function StudentCompanion() {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [open]);
 
-  function greetOnDemand() {
-    setGreetingId((id) => id + 1);
-    if (reactionTimer.current) clearTimeout(reactionTimer.current);
-    if (focus) { openChat(); return; }
-    setSettingsOpen(false);
-    setBubble({
-      cn: "你好！Nǐ hǎo! 👋",
-      walk: true,
-      text: "Koala có mặt nè! Cậu muốn hỏi gì về tiếng Trung không? Nhấn vào tớ để trò chuyện nha! 🐨",
-      primary: "Hỏi Koala",
-      action: "chat",
-    });
-    setMood("greeting");
-  }
   function reactToHover() {
     if (reducedMotion || focus || open || sending || bubble || Date.now() - lastHover.current < 20000) return;
     lastHover.current = Date.now();
@@ -516,6 +600,47 @@ function StudentCompanion() {
   }, [quiet, lessonStage, path]);
   const showPractice = practice && inLesson && reminders && !open && !settingsOpen && !focus && !visibleResult;
   const hasDot = Boolean((resultEnabled && deferredResult === resultTip?.attempt) || (pending && isMainMenuPage && reminders && !focus && !bubble));
+
+  // Auto-sleep (😴 Zzz...) after 50 seconds of user inactivity
+  useEffect(() => {
+    if (open || focus || reducedMotion || suppressed) return;
+    let sleepTimer: ReturnType<typeof setTimeout>;
+    const resetIdleSleep = () => {
+      clearTimeout(sleepTimer);
+      setMood((cur) => (cur === "sleeping" ? "idle" : cur));
+      sleepTimer = setTimeout(() => {
+        setMood((cur) => (cur === "idle" ? "sleeping" : cur));
+      }, 50000);
+    };
+    resetIdleSleep();
+    window.addEventListener("pointerDown", resetIdleSleep, { passive: true });
+    window.addEventListener("keydown", resetIdleSleep, { passive: true });
+    window.addEventListener("mousemove", resetIdleSleep, { passive: true });
+    return () => {
+      clearTimeout(sleepTimer);
+      window.removeEventListener("pointerDown", resetIdleSleep);
+      window.removeEventListener("keydown", resetIdleSleep);
+      window.removeEventListener("mousemove", resetIdleSleep);
+    };
+  }, [open, focus, reducedMotion, suppressed]);
+
+  function speakPokePhrase(zhText: string) {
+    if (!canRead) return;
+    readTokenRef.current += 1;
+    const token = readTokenRef.current;
+    setTalking(true);
+    speakChineseAudio(zhText, {
+      rate: 0.95,
+      voice: "xiaoyi",
+      onEnd: () => {
+        if (readTokenRef.current === token) setTalking(false);
+      },
+      onError: () => {
+        if (readTokenRef.current === token) setTalking(false);
+      },
+    });
+  }
+
   function later() {
     if (bubble && !bubble.angry) {
       if (bubble.key) setPending(bubble);
@@ -524,13 +649,97 @@ function StudentCompanion() {
     }
     dismissBubble();
   }
-  function clickKoala() {
-    if (open) { closeChat(); return; }
-    if (hasDot && resultEnabled && resultTip) {
-      setSettingsOpen(false); setDeferredResult(null); return;
+
+  function handleKoalaBodyClick(e: React.MouseEvent<HTMLButtonElement>) {
+    if (open) {
+      closeChat();
+      return;
     }
-    if (hasDot && pending) { setBubble(pending); setPending(null); return; }
-    openChat();
+    if (hasDot && resultEnabled && resultTip) {
+      setSettingsOpen(false);
+      setDeferredResult(null);
+      return;
+    }
+    if (hasDot && pending) {
+      setBubble(pending);
+      setPending(null);
+      return;
+    }
+
+    // Calculate relative touch coordinate on Koala's body (0..1)
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = rect.width > 0 ? (e.clientX - rect.left) / rect.width : 0.5;
+    const relY = rect.height > 0 ? (e.clientY - rect.top) / rect.height : 0.5;
+
+    const now = Date.now();
+    const recent = pokeTimestampsRef.current.filter((t) => now - t < 3200);
+    recent.push(now);
+    pokeTimestampsRef.current = recent;
+
+    if (reactionTimer.current) clearTimeout(reactionTimer.current);
+    if (pokeTimeoutRef.current) clearTimeout(pokeTimeoutRef.current);
+    setBubble(null);
+    setStudyTip("");
+    setGreetingId((id) => id + 1);
+
+    let nextMood: Mood;
+    let nextPoke: PokeReaction;
+    let zhVoice: string;
+
+    if (recent.length >= 5) {
+      // Over-poked (> 4 times in 3.2s) -> Dizzy / Angry tantrum!
+      nextMood = recent.length % 2 === 1 ? "dizzy" : "angry";
+      zhVoice = "别戳啦！头都晕了，快去学习！";
+      nextPoke = {
+        id: now,
+        symbol: "😵‍💫💢",
+        cn: "😵‍💫 别戳啦，头都晕了！",
+        vi: "Đừng chọc tớ nữa mà, chóng mặt quá rồi! Mau đi học bài thôi!",
+        zone: "overpoke",
+      };
+    } else if (relY < 0.48 && (relX < 0.28 || relX > 0.72)) {
+      // Touched Left or Right Ear -> Ear twitch + Wink!
+      nextMood = "ear_twitch";
+      zhVoice = "嘿嘿，别挠我耳朵啦！";
+      nextPoke = {
+        id: now,
+        symbol: "😉✨",
+        cn: "😉 嘿嘿，别挠我耳朵啦！",
+        vi: "Hihi, đừng cù tai tớ mà, nhột lắm đó!",
+        zone: "ear",
+      };
+    } else if (relY < 0.48) {
+      // Petted Top of Head -> Love / Happy eyes + Floating hearts!
+      nextMood = "love";
+      zhVoice = "好舒服呀！今天也要加油哦！";
+      nextPoke = {
+        id: now,
+        symbol: "💗😍",
+        cn: "😍 好舒服呀！摸摸头~",
+        vi: "Được xoa đầu thích quá đi! Hôm nay cũng cố gắng học tiếng Trung nha!",
+        zone: "head",
+      };
+    } else {
+      // Poked Belly / Body -> Ticklish giggling jump!
+      nextMood = "ticklish";
+      zhVoice = "哈哈，肚皮好痒呀！";
+      nextPoke = {
+        id: now,
+        symbol: "😆🎵",
+        cn: "😆 哈哈，肚皮好痒呀！",
+        vi: "Haha, chọc bụng nhột quá đi!",
+        zone: "belly",
+      };
+    }
+
+    setMood(nextMood);
+    setPokeReaction(nextPoke);
+    speakPokePhrase(zhVoice);
+
+    pokeTimeoutRef.current = setTimeout(() => {
+      setPokeReaction(null);
+      setMood((cur) => (cur === nextMood ? "idle" : cur));
+    }, 3600);
   }
   if (suppressed) return null;
 
@@ -549,11 +758,24 @@ function StudentCompanion() {
       {open && (
         <section className="koala-chat" role="dialog" aria-label="Trò chuyện cùng Koala 小语">
           <header className="koala-chat-header">
-            <img src={koalaHero} alt="" className="koala-chat-avatar" />
+            <img src={equippedSkin.cutout || koalaHero} alt="" className="koala-chat-avatar" />
             <div className="koala-chat-heading">
-              <strong>Koala 小语 <span>🐾</span></strong>
+              <strong>Koala 小语 <span>🐾 {equippedSkin.name}</span></strong>
               <small>Bạn thân AI · Học tiếng Trung cùng cậu</small>
             </div>
+            <button
+              type="button"
+              className="koala-icon-button"
+              onClick={() => {
+                closeChat();
+                navigate("/shop");
+              }}
+              aria-label="Đổi trang phục cho Koala"
+              title="Đổi trang phục cho Koala"
+              style={{ fontSize: "15px" }}
+            >
+              👕
+            </button>
             <button type="button" className="koala-icon-button" onClick={() => setSettingsOpen((v) => !v)} aria-label="Cài đặt Koala" aria-expanded={settingsOpen} title="Cài đặt">⚙</button>
             <button type="button" className="koala-icon-button" onClick={closeChat} aria-label="Thu nhỏ trò chuyện" title="Thu nhỏ">−</button>
           </header>
@@ -629,20 +851,81 @@ function StudentCompanion() {
         </div>
       )}
 
+      {!showPractice && !visibleResult && !open && !bubble && pokeReaction && !focus && (
+        <div
+          key={pokeReaction.id}
+          className={`koala-bubble koala-poke-bubble ${
+            pokeReaction.zone === "overpoke" ? "koala-bubble-angry" : ""
+          }`}
+          role="status"
+        >
+          <button
+            type="button"
+            className="koala-bubble-close"
+            onClick={() => {
+              setPokeReaction(null);
+              setMood("idle");
+            }}
+            aria-label="Đóng"
+          >
+            ×
+          </button>
+          <strong>{pokeReaction.cn}</strong>
+          <p>{pokeReaction.vi}</p>
+          <div className="koala-bubble-actions">
+            <button type="button" onClick={openChat}>
+              💬 Mở khung chat
+            </button>
+          </div>
+        </div>
+      )}
+
       {!open && settingsOpen && <Settings reminders={reminders} reducedMotion={reducedMotion} focus={focus}
         setReminders={setReminders} setReducedMotion={setReducedMotion} setFocus={setFocus} />}
       <div className={`koala-character ${bubble && !open && !focus ? "koala-character-approach" : ""} koala-mood-${mood}`}>
-        <button type="button" className="koala-character-button" onPointerEnter={reactToHover} onFocus={reactToHover} onClick={clickKoala}
-          aria-label={hasDot ? "Xem lời nhắc của Koala" : open ? "Thu nhỏ Koala" : "Mở trò chuyện với Koala 小语"}
-          title="Nhấn để trò chuyện • Di chuột để Koala chào" aria-expanded={open}>
+        <button
+          type="button"
+          className="koala-character-button"
+          onPointerEnter={reactToHover}
+          onFocus={reactToHover}
+          onClick={handleKoalaBodyClick}
+          onDoubleClick={openChat}
+          aria-label={hasDot ? "Xem lời nhắc của Koala" : open ? "Thu nhỏ Koala" : "Chạm vào Đầu, Tai hoặc Bụng để tương tác với Koala 小语"}
+          title="Chạm Đầu / Tai / Bụng để tương tác • Nhấn nút 💬 để mở Chat"
+          aria-expanded={open}
+        >
           {hasDot && <span className="koala-reminder-dot" aria-hidden="true" />}
           {mood === "angry" && <span className="koala-anger-mark" aria-hidden="true">💢</span>}
+          {mood === "sleeping" && <span className="koala-sleep-mark" aria-hidden="true">💤</span>}
+          {pokeReaction && (
+            <span key={pokeReaction.id} className="koala-poke-fx" aria-hidden="true">
+              {pokeReaction.symbol}
+            </span>
+          )}
           {showPractice && practice.success && <span key={reactionId} aria-hidden="true" className="koala-praise-heart">♥</span>}
-          <Koala3DCanvas talking={talking} chatOpen={open} greetingId={greetingId} approach={Boolean(bubble?.walk) && !open && !focus && !inLesson} mood={open && sending ? "thinking" : mood} reducedMotion={reducedMotion || focus} fallbackImage={image} />
+          <Koala3DCanvas
+            talking={talking}
+            chatOpen={open}
+            greetingId={greetingId}
+            approach={Boolean(bubble?.walk) && !open && !focus && !inLesson}
+            mood={open && sending ? "thinking" : mood}
+            reducedMotion={reducedMotion || focus}
+            fallbackImage={image}
+            skinId={equippedSkin.id}
+          />
         </button>
-        {!open && !focus && <button type="button" className="koala-wave-button"
-          onClick={greetOnDemand} aria-label="Gọi Koala chào hỏi" title="Gọi 小语 vẫy tay">👋</button>}
-        {!open && <span className="koala-name-tag">Koala 小语</span>}
+        {!open && !focus && (
+          <button
+            type="button"
+            className="koala-wave-button"
+            onClick={openChat}
+            aria-label="Mở khung trò chuyện với Koala 小语"
+            title="Mở khung trò chuyện với Koala 小语"
+          >
+            💬
+          </button>
+        )}
+        {!open && <span className="koala-name-tag">小语 · {equippedSkin.name}</span>}
         {!open && <button type="button" className="koala-settings-toggle" onClick={() => setSettingsOpen((v) => !v)}
           aria-label="Tùy chọn Koala" aria-expanded={settingsOpen} title="Tùy chọn Koala">⚙</button>}
       </div>

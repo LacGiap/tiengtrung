@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from app.core.config import settings
+from app.services.ai_usage_tracker import record_ai_error, record_ai_success
 
 load_dotenv()
 
@@ -79,10 +80,12 @@ def generate_with_fallback(prompt: str, json_mode: bool = False, skill: str | No
                     raise RuntimeError("Gemini không trả về nội dung.")
 
                 elapsed = time.monotonic() - started
+                record_ai_success(skill or "general", model, response)
                 print(f"[AI] model={model} OK ({elapsed:.1f}s)")
                 return response
             except Exception as error:
                 last_error = error
+                record_ai_error(skill or "general", model, error)
                 elapsed = time.monotonic() - started
                 code = getattr(error, "code", None)
                 # Avoid logging full response payloads, API keys or prompt data.

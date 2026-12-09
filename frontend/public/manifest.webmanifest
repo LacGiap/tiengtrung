@@ -1,0 +1,46 @@
+{
+  "name": "小语 AI — Học tiếng Trung thông minh",
+  "short_name": "小语 AI",
+  "description": "Ứng dụng học tiếng Trung HSK 1–2 cùng trợ giảng AI Tiểu Ngữ: bài khóa, từ vựng, luyện nói gọi điện AI, video và trò chơi.",
+  "lang": "vi",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff8f2",
+  "theme_color": "#e65d33",
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lộ trình HSK",
+      "short_name": "Lộ trình",
+      "url": "/roadmap",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Luyện nói AI",
+      "short_name": "Luyện nói",
+      "url": "/speaking",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Video tình huống",
+      "short_name": "Video",
+      "url": "/videos",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

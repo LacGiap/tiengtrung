@@ -24,6 +24,7 @@ from app.models.user import User
 from app.models.user_profile import UserProfile
 from app.models.user_vocabulary_review import UserVocabularyReview
 from app.models.vocabulary import Vocabulary
+from app.services.exercise_grading import normalize_and_validate_exercise
 
 
 router = APIRouter(
@@ -78,8 +79,8 @@ class ExerciseWriteRequest(BaseModel):
         max_length=50,
     )
     question: str = Field(min_length=1, max_length=3000)
-    options: list[str] = Field(min_length=2, max_length=8)
-    correct_answer: str = Field(min_length=1, max_length=255)
+    options: list[str] = Field(min_length=2, max_length=20)
+    correct_answer: str = Field(min_length=1, max_length=3000)
     explanation_vi: str | None = Field(
         default=None,
         max_length=3000,
@@ -113,34 +114,13 @@ def assert_lesson_editable(lesson: Lesson, db: Session) -> None:
 
 def validate_exercise_data(
     data: ExerciseWriteRequest,
-) -> list[str]:
-    options = [
-        option.strip()
-        for option in data.options
-        if option.strip()
-    ]
-
-    if len(options) < 2:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Câu hỏi phải có ít nhất 2 đáp án.",
-        )
-
-    if len(set(options)) != len(options):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Các đáp án không được trùng nhau.",
-        )
-
-    correct_answer = data.correct_answer.strip()
-
-    if correct_answer not in options:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Đáp án đúng phải nằm trong danh sách lựa chọn.",
-        )
-
-    return options
+) -> tuple[str, list[str], str]:
+    return normalize_and_validate_exercise(
+        data.exercise_type,
+        data.question,
+        data.options,
+        data.correct_answer,
+    )
 
 
 @router.get("/dashboard")
@@ -320,6 +300,7 @@ def get_teacher_lesson_detail(
                 "title": section.title,
                 "section_type": section.section_type,
                 "source_type": section.source_type,
+                "image_url": section.image_url,
                 "lines": [
                     {"id": line.id, "speaker": line.speaker, "hanzi": line.hanzi,
                      "pinyin": line.pinyin, "meaning_vi": line.meaning_vi}
@@ -471,6 +452,7 @@ def create_teacher_lesson_section(
             "title": section.title,
             "section_type": section.section_type,
             "source_type": section.source_type,
+            "image_url": section.image_url,
             "lines": [
                 {
                     "id": line.id,
@@ -865,7 +847,7 @@ def create_teacher_exercise(
 ):
     assert_lesson_editable(get_lesson_or_404(lesson_id, db), db)
 
-    options = validate_exercise_data(
+    exercise_type, options, correct_answer = validate_exercise_data(
         data,
     )
 
@@ -884,10 +866,10 @@ def create_teacher_exercise(
 
     exercise = Exercise(
         lesson_id=lesson_id,
-        exercise_type=data.exercise_type.strip(),
+        exercise_type=exercise_type,
         question=data.question.strip(),
         options=options,
-        correct_answer=data.correct_answer.strip(),
+        correct_answer=correct_answer,
         explanation_vi=(
             data.explanation_vi.strip()
             if data.explanation_vi
@@ -935,18 +917,14 @@ def update_teacher_exercise(
 
     assert_lesson_editable(get_lesson_or_404(exercise.lesson_id, db), db)
 
-    options = validate_exercise_data(
+    exercise_type, options, correct_answer = validate_exercise_data(
         data,
     )
 
-    exercise.exercise_type = (
-        data.exercise_type.strip()
-    )
+    exercise.exercise_type = exercise_type
     exercise.question = data.question.strip()
     exercise.options = options
-    exercise.correct_answer = (
-        data.correct_answer.strip()
-    )
+    exercise.correct_answer = correct_answer
     exercise.explanation_vi = (
         data.explanation_vi.strip()
         if data.explanation_vi

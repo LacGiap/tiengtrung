@@ -1,0 +1,4653 @@
+{
+  "course": {
+    "code": "HSK2_2026",
+    "title": "HSK 2 — Giáo trình chuẩn",
+    "level": "HSK2",
+    "total_lessons": 15
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Chị ấy đã mời chúng em ăn vịt quay Bắc kinh",
+      "objective": "Giao tiếp",
+      "estimated_minutes": 20,
+      "vocabularies": [
+        {
+          "hanzi": "就",
+          "pinyin": "jiù",
+          "meaning_vi": "chính (là), thì",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "给",
+          "pinyin": "gěi",
+          "meaning_vi": "cho",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "让",
+          "pinyin": "ràng",
+          "meaning_vi": "bảo, để, cho phép, nhờ",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "接",
+          "pinyin": "jiē",
+          "meaning_vi": "đón",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "次",
+          "pinyin": "cì",
+          "meaning_vi": "lượng. lần",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "旅游",
+          "pinyin": "lǚyóu",
+          "meaning_vi": "đg t. du lịch",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "帮忙",
+          "pinyin": "bāngmáng",
+          "meaning_vi": "giúp đỡ",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning_vi": "xin lỗi, áy náy, ngại",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaning_vi": "đã",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "那",
+          "pinyin": "nà",
+          "meaning_vi": "vậy, vậy thì, thế, thế thì",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "介绍",
+          "pinyin": "jièshào",
+          "meaning_vi": "giới thiệu",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "有时",
+          "pinyin": "yǒushí",
+          "meaning_vi": "có lúc, có khi",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "懂",
+          "pinyin": "dǒng",
+          "meaning_vi": "hiểu",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "意思",
+          "pinyin": "yìsi",
+          "meaning_vi": "ý, ý nghĩa",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [
+        {
+          "hanzi": "北京烤鸭",
+          "pinyin": "Běijīng Kǎoyā",
+          "meaning_vi": "vịt quay Bắc Kinh"
+        }
+      ],
+      "sections": [
+        {
+          "section_key": "smartpdf_v11_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "请问，您是王一飞老师\n的姐姐吗？",
+              "pinyin": "Qǐngwèn, nín shì Wáng Yifēi lǎoshī\nde jiějie ma?",
+              "meaning_vi": "Xin hỏi, chị là chị gái của cô Vương Nhất Phi phải không ạ?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "是的，你们就是她的\n学生吧？",
+              "pinyin": "Shì de, nǐmen jiù shì tā de\nxuéshēng ba?",
+              "meaning_vi": "Đúng rồi, các em là học sinh của cô ấy phải không?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "对。我是白家月，她是\n安妮。",
+              "pinyin": "Duì. Wǒ shì Bái Jiāyuè, tā shì\nĀnnī.",
+              "meaning_vi": "Vâng ạ, em là Bạch Gia Nguyệt, bạn ấy là Annie."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你们好，我叫王一雪。\n一飞给我打电话了，让\n我来接你们。",
+              "pinyin": "Nǐmen hǎo, wǒ jiào Wáng Yixuě.\nYifēi gěi wǒ dǎ diànhuà le, ràng\nwǒ lái jiē nǐmen.",
+              "meaning_vi": "Chào các em. Chị tên là Vương Nhất Tuyết. Nhất Phi đã gọi điện thoại cho chị, nhờ chị đến đón các em."
+            },
+            {
+              "speaker": "白家月 安妮",
+              "hanzi": "谢谢您。",
+              "pinyin": "Xièxie nín.",
+              "meaning_vi": "Chúng em cảm ơn chị ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "不客气。",
+              "pinyin": "Bú kèqi.",
+              "meaning_vi": "Đừng khách sáo vậy."
+            }
+          ]
+        },
+        {
+          "section_key": "smartpdf_v11_dialogue_2",
+          "section_type": "dialogue",
+          "title": "Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "你们是第一次来北京吗？",
+              "pinyin": "Nǐmen shì dì-yī cì lái Běijīng ma?",
+              "meaning_vi": "Vương Nhất Tuyết: Đây là lần đầu các em đến Bắc Kinh phải không?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "是的，我们都是第一次来。",
+              "pinyin": "Shì de, wǒmen dōu shì dì-yī cì lái.",
+              "meaning_vi": "Bạch Gia Nguyệt: Vâng ạ, chúng em đều là lần đầu tiên đến đây ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你们是来学 中文的吗？",
+              "pinyin": "Nǐmen shì lái xué Zhōngwén de ma?",
+              "meaning_vi": "Vương Nhất Tuyết: Các em đến học tiếng Trung Quốc à?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "不是，我们是来旅游的。",
+              "pinyin": "Bú shì, wǒmen shì lái lǚyóu de.",
+              "meaning_vi": "Annie: Không phải, chúng em đến du lịch ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我这几天都不忙，你们\n有事就找我。",
+              "pinyin": "Wǒ zhè jǐ tiān dōu bù máng, nǐmen\nyǒu shì jiù zhǎo wǒ.",
+              "meaning_vi": "Vương Nhất Tuyết: Mấy hôm nay chị đều không bận, các em có việc gì thì cứ tìm chị nhé."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "好的，谢谢您。",
+              "pinyin": "Hǎo de, xièxie nín.",
+              "meaning_vi": "Bạch Gia Nguyệt: Vâng ạ, cảm ơn chị."
+            }
+          ]
+        },
+        {
+          "section_key": "smartpdf_v11_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "陈天中",
+              "hanzi": "喂，家月，你明天有时间吗？我想请你帮个忙。",
+              "pinyin": "Wèi, Jiāyuè, nǐ míngtiān yǒu shíjiān ma? Wǒ xiǎng qǐng nǐ bāng gè máng.",
+              "meaning_vi": "A lô, Gia Nguyệt à, mai bạn có thời gian không? Mình muốn nhờ bạn giúp một việc."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "不好意思，天中，我已经到北京了。",
+              "pinyin": "Bù hǎoyìsi, Tiānzhōng, wǒ yǐjīng dào Běijīng le.",
+              "meaning_vi": "Xin lỗi Thiên Trung nhé, mình đã đến Bắc Kinh rồi."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "你是什么时候到的？",
+              "pinyin": "Nǐ shì shénme shíhou dào de?",
+              "meaning_vi": "Bạn đến khi nào vậy?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我是今天早上到的。你有事可以叫李文帮忙，他还在学校呢。",
+              "pinyin": "Wǒ shì jīntiān zǎoshang dào de. Nǐ yǒu shì kěyǐ jiào Lǐ Wén bāngmáng, tā hái zài xuéxiào ne.",
+              "meaning_vi": "Sáng hôm nay mình đến. Nếu bạn cần giúp việc gì thì có thể nhờ Lý Văn nhé, bạn ấy vẫn đang ở trường."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "好的，那我给他打个电话。",
+              "pinyin": "Hǎo de, nà wǒ gěi tā dǎ gè diànhuà.",
+              "meaning_vi": "Được rồi, vậy mình sẽ gọi điện thoại cho bạn ấy."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "好，再见！",
+              "pinyin": "Hǎo, zàijiàn!",
+              "meaning_vi": "Ừ, tạm biệt nhé."
+            }
+          ]
+        },
+        {
+          "section_key": "smartpdf_v11_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "王老师，我们已经到北京了，是您姐姐来接的我们。她请我们吃了北京烤鸭，还给我们介绍了很多东西。我们的中文不太好，有时不太懂她的意思。",
+              "pinyin": "Wáng lǎoshī, wǒmen yǐjīng dào Běijīng le, shì nín jiějie lái jiē de wǒmen. Tā qǐng wǒmen chī le Běijīng kǎoyā, hái gěi wǒmen jièshào le hěn duō dōngxi. Wǒmen de zhōngwén bú tài hǎo, yǒushí bú tài dǒng tā de yìsi.",
+              "meaning_vi": "Thưa cô Vương, chúng em đã tới Bắc Kinh rồi, chị gái của cô đã tới đón chúng em. Chị ấy đã mời chúng em ăn vịt quay Bắc Kinh, còn giới thiệu cho chúng em rất nhiều thứ. Tiếng Trung Quốc của chúng em không tốt lắm, đôi khi chưa hiểu hết ý của chị ấy."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "“是……的”句 Câu “是……”",
+          "structure": "“是……的”句用来强调事情发生的时间、地点、方式、动作者、目的等。肯定句和疑问句中可以省略“是”，否定句中不能省略“是”。例如：",
+          "explanation_vi": "Câu “是……” dùng để nhấn mạnh thời gian, địa điểm, cách thức, người thực hiện động tác, mục đích… của sự việc. Trong câu khẳng định và câu nghi vấn có thể lược bỏ “是”, trong câu phủ định không được lược bỏ “是”. Ví dụ:",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "exercises": [
+        {
+          "exercise_type": "multiple_choice",
+          "question": "听两遍对话，选择正确答案。(1) 谁来接白家月了？",
+          "options": [
+            "A 王一飞",
+            "B 王一雪",
+            "C 她的姐姐"
+          ],
+          "correct_answer": "B 王一雪",
+          "explanation_vi": "Theo bài khóa 1, chị của Vương Nhất Phi là Vương Nhất 雪 (Wang Yixue) đã đến đón Bạch Gia Nguyệt và Annie."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "听两遍对话，选择正确答案。(2) 王一飞给谁打电话了？",
+          "options": [
+            "A 安妮",
+            "B 白家月",
+            "C 王一雪"
+          ],
+          "correct_answer": "C 王一雪",
+          "explanation_vi": "Vương Nhất Phi đã gọi điện cho chị mình là Vương Nhất Tuyết (Vương Nhất Tuyết/Vương Nhất Tuyết) để nhờ ra sân bay đón các bạn."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "完成对话 (1) A: 这是____？ B: 对，是我的手机，谢谢你！",
+          "options": [
+            "A 你的手机吗",
+            "B 老师的电脑",
+            "C 你的书吗",
+            "D 我们的学校"
+          ],
+          "correct_answer": "A 你的手机吗",
+          "explanation_vi": "Dựa vào câu trả lời '对，是我的手机' (Đúng, là điện thoại của tôi), câu hỏi phù hợp nhất là hỏi về chiếc điện thoại."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "完成对话 (2) A: 你____？认识你很高兴。 B: 是。认识你，我也很高兴。",
+          "options": [
+            "A 是不是泰国人",
+            "B 是王一飞吧",
+            "C 叫什么名字",
+            "D 喜欢吃烤鸭吗"
+          ],
+          "correct_answer": "A 是不是泰国人",
+          "explanation_vi": "Đáp án B trả lời '是' (Phải/Đúng) cho thấy câu hỏi của A là dạng câu hỏi chính phản hoặc nghi vấn xác nhận."
+        },
+        {
+          "exercise_type": "multiple_choice",
+          "question": "完成对话 (3) A: 很晚了，老师____？ B: 那我们明天再去学校找她。",
+          "options": [
+            "A 在不在学校呢吧",
+            "B 已经回家了吧",
+            "C 什么时候去北京",
+            "D 喜欢吃什么菜"
+          ],
+          "correct_answer": "B 已经回家了吧",
+          "explanation_vi": "Vì đã muộn nên dùng trợ từ '吧' để phỏng đoán rằng giáo viên đã về nhà rồi."
+        },
+        {
+          "exercise_type": "fill_blank",
+          "question": "我____去电影院看个电影。",
+          "options": [
+            "帮忙",
+            "已经",
+            "意思",
+            "介绍",
+            "有时"
+          ],
+          "correct_answer": "有时",
+          "explanation_vi": "Dùng '有时' (có lúc) để chỉ tần suất đi xem phim."
+        },
+        {
+          "exercise_type": "fill_blank",
+          "question": "上课要多听、多说，你懂我的____吗？",
+          "options": [
+            "帮忙",
+            "已经",
+            "意思",
+            "介绍",
+            "有时"
+          ],
+          "correct_answer": "意思",
+          "explanation_vi": "Cụm từ '懂我的意思吗' có nghĩa là 'bạn có hiểu ý tôi không?'"
+        },
+        {
+          "exercise_type": "fill_blank",
+          "question": "我很喜欢北京，这____是我第三次来北京了。",
+          "options": [
+            "帮忙",
+            "已经",
+            "意思",
+            "介绍",
+            "有时"
+          ],
+          "correct_answer": "已经",
+          "explanation_vi": "Dùng '已经' (đã) để nhấn mạnh sự việc đã đạt đến mốc lần thứ ba."
+        },
+        {
+          "exercise_type": "fill_blank",
+          "question": "A: 安妮，我给你____一下，这是我的中国朋友李文。 B: 你好，李文。认识你很高兴。",
+          "options": [
+            "帮忙",
+            "已经",
+            "意思",
+            "介绍",
+            "有时"
+          ],
+          "correct_answer": "介绍",
+          "explanation_vi": "Cấu trúc '我给你介绍一下' dùng để giới thiệu ai đó với người khác."
+        },
+        {
+          "exercise_type": "fill_blank",
+          "question": "A: 今天的的工作太多了！ B: 那你找个人来____吧。",
+          "options": [
+            "帮忙",
+            "已经",
+            "意思",
+            "介绍",
+            "有时"
+          ],
+          "correct_answer": "帮忙",
+          "explanation_vi": "Việc nhiều nên cần tìm người đến '帮忙' (giúp đỡ)."
+        }
+      ]
+    },
+    {
+      "lesson_number": 2,
+      "title": "Chúng ta vẫn nên gọi taxi đi Đại học Bắc Kinh nhé",
+      "objective": "Hỏi đường, phương tiện di chuyển (xe buýt, taxi), cấu trúc 是...的 và diễn đạt số lượng lớn",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "公交车",
+          "pinyin": "gōngjiāochē",
+          "meaning_vi": "xe buýt",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "但",
+          "pinyin": "dàn",
+          "meaning_vi": "nhưng, nhưng mà",
+          "word_type": "liên.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "车站",
+          "pinyin": "chēzhàn",
+          "meaning_vi": "bến xe buýt",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "远",
+          "pinyin": "yuǎn",
+          "meaning_vi": "xa",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "打车",
+          "pinyin": "dǎchē",
+          "meaning_vi": "gọi xe, đi xe, bắt (taxi)",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "还是",
+          "pinyin": "háishi",
+          "meaning_vi": "vẫn, tốt hơn là...",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "啊",
+          "pinyin": "a",
+          "meaning_vi": "trợ từ ngữ khí",
+          "word_type": "trợ.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "万",
+          "pinyin": "wàn",
+          "meaning_vi": "vạn, mười nghìn",
+          "word_type": "số.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "名",
+          "pinyin": "míng",
+          "meaning_vi": "(lượng từ chỉ người), thứ hạng trong cuộc thi, tên",
+          "word_type": "lượng./dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "网上",
+          "pinyin": "wǎngshang",
+          "meaning_vi": "trên mạng",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "外国",
+          "pinyin": "wàiguó",
+          "meaning_vi": "nước ngoài",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "间",
+          "pinyin": "jiān",
+          "meaning_vi": "gian, căn... (phòng)",
+          "word_type": "lượng.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "教室",
+          "pinyin": "jiàoshì",
+          "meaning_vi": "phòng học",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "票",
+          "pinyin": "piào",
+          "meaning_vi": "vé",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "别",
+          "pinyin": "bié",
+          "meaning_vi": "đừng",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "过来",
+          "pinyin": "guòlái",
+          "meaning_vi": "đến, đến đây",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [
+        {
+          "hanzi": "北京大学",
+          "pinyin": "Běijīng Dàxué",
+          "meaning_vi": "Đại học Bắc Kinh"
+        }
+      ],
+      "sections": [
+        {
+          "section_key": "hsk2_l2_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "请问，这儿有到北京大学的公交车吗？",
+              "pinyin": "Qǐngwèn, zhèr yǒu dào Běijīng Dàxué de gōngjiāochē ma?",
+              "meaning_vi": "Xin hỏi, ở đây có xe buýt đi đến Đại học Bắc Kinh không?"
+            },
+            {
+              "speaker": "服务员",
+              "hanzi": "有，但车站有点儿远。",
+              "pinyin": "Yǒu, dàn chēzhàn yǒudiǎnr yuǎn.",
+              "meaning_vi": "Có đấy, nhưng bến xe buýt hơi xa."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "这儿好打车吗？",
+              "pinyin": "Zhèr hǎo dǎchē ma?",
+              "meaning_vi": "Ở đây gọi xe taxi có dễ không vậy?"
+            },
+            {
+              "speaker": "服务员",
+              "hanzi": "好打车。",
+              "pinyin": "Hǎo dǎchē.",
+              "meaning_vi": "Dễ gọi."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "谢谢。安妮，我们还是打车去吧。",
+              "pinyin": "Xièxie. Ānnī, wǒmen háishi dǎchē qù ba.",
+              "meaning_vi": "Cảm ơn! Annie, chúng ta vẫn nên gọi xe taxi đi thôi."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "好，没问题。",
+              "pinyin": "Hǎo, méi wèntí.",
+              "meaning_vi": "Được, không vấn đề gì cả."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l2_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "学校里人真多啊！",
+              "pinyin": "Xuéxiào li rén zhēn duō a!",
+              "meaning_vi": "Trường học đông người quá!"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "是啊，北京大学有四万多名学生呢！",
+              "pinyin": "Shì a, Běijīng Dàxué yǒu sìwàn duō míng xuéshēng ne!",
+              "meaning_vi": "Đúng vậy, Đại học Bắc Kinh có hơn 40 000 sinh viên."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "你是怎么知道的？",
+              "pinyin": "Nǐ shì zěnme zhīdào de?",
+              "meaning_vi": "Làm sao bạn biết được thế?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "是网上说的，网上还说北京大学有三千多名外国学生。",
+              "pinyin": "Shì wǎngshang shuō de, wǎngshang hái shuō Běijīng Dàxué yǒu sānqiān duō míng wàiguó xuéshēng.",
+              "meaning_vi": "Là thông tin trên mạng nói vậy, trên mạng còn cho biết Đại học Bắc Kinh có hơn 3 000 sinh viên nước ngoài."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我也想来这儿学习。",
+              "pinyin": "Wǒ yě xiǎng lái zhèr xuéxí.",
+              "meaning_vi": "Mình cũng muốn đến đây học tập."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "那边就有一间教室，我们去看一下吧。",
+              "pinyin": "Nàbiān jiù yǒu yì jiān jiàoshì, wǒmen qù kàn yíxià ba.",
+              "meaning_vi": "Đằng kia có một phòng học, chúng ta đến xem đi."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l2_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "安妮",
+              "hanzi": "家月，你看，学校里有家电影院！",
+              "pinyin": "Jiāyuè, nǐ kàn, xuéxiào li yǒu jiā diànyǐngyuàn!",
+              "meaning_vi": "Gia Nguyệt, bạn nhìn kìa, trong trường có rạp chiếu phim đấy."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "是啊，电影院还不小。",
+              "pinyin": "Shì a, diànyǐngyuàn hái bù xiǎo.",
+              "meaning_vi": "Đúng rồi, rạp chiếu phim cũng không nhỏ."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "他们卖的电影票也很便宜。",
+              "pinyin": "Tāmen mài de diànyǐngpiào yě hěn piányi.",
+              "meaning_vi": "Họ bán vé xem phim cũng rất rẻ nhé."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "天啊！有的还不到二十块钱。",
+              "pinyin": "Tiān a! Yǒude hái bú dào èrshí kuài qián.",
+              "meaning_vi": "Trời, có loại vé còn không đến 20 đồng kìa."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "那你想不想去看个电影？",
+              "pinyin": "Nà nǐ xiǎng bu xiǎng qù kàn gè diànyǐng?",
+              "meaning_vi": "Thế bạn có muốn đi xem phim không?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "还是别看电影了，北京大学就很好看！",
+              "pinyin": "Háishi bié kàn diànyǐng le, Běijīng Dàxué jiù hěn hǎokàn!",
+              "meaning_vi": "Thôi đừng xem phim nữa, Đại học Bắc Kinh đã rất đẹp rồi."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l2_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "北京大学很大，有四万多名学生。学校很漂亮，里边还有家电影院，电影票也不贵，我们有时间还想再过来看个电影。",
+              "pinyin": "Běijīng Dàxué hěn dà, yǒu sìwàn duō míng xuéshēng. Xuéxiào hěn piàoliang, lǐbian hái yǒu jiā diànyǐngyuàn, diànyǐngpiào yě bú guì, wǒmen yǒu shíjiān hái xiǎng zài guòlái kàn gè diànyǐng.",
+              "meaning_vi": "Đại học Bắc Kinh rất lớn, có hơn 40 000 sinh viên. Trường rất đẹp, trong trường còn có rạp chiếu phim, vé xem phim cũng không đắt, chúng tôi vẫn muốn quay lại để xem phim nếu có thời gian."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách dùng “好” + Động từ (dễ, dễ dàng)",
+          "structure": "好 + Động từ",
+          "explanation_vi": "“好” trong cấu trúc này có nghĩa là “容易” (dễ, dễ dàng). Ví dụ: 这儿好打车吗？(Ở đây gọi xe taxi có dễ không vậy?)",
+          "example_hanzi": "这儿好打车吗？— 好打车。",
+          "example_pinyin": "Zhèr hǎo dǎchē ma? — Hǎo dǎchē.",
+          "example_meaning_vi": "Ở đây gọi xe taxi có dễ không vậy? — Dễ gọi."
+        },
+        {
+          "title": "“天啊” và cách dùng “到” (đạt đến)",
+          "structure": "天啊！ / 不到 + Số lượng",
+          "explanation_vi": "“天啊” dùng để biểu thị sự kinh ngạc. Từ “到” trong “不到二十块钱” có nghĩa là “达到” (đạt đến).",
+          "example_hanzi": "天啊！有的还不到二十块钱。",
+          "example_pinyin": "Tiān a! Yǒude hái bú dào èrshí kuài qián.",
+          "example_meaning_vi": "Trời, có loại vé còn không đến 20 đồng kìa."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "lesson_number": 3,
+      "title": "Em muốn đi Tây An du lịch",
+      "objective": "Bổ ngữ kết quả (做完, 做好, 想好, 洗好), lập kế hoạch du lịch và hỏi lý do với 为什么",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "回来",
+          "pinyin": "huílái",
+          "meaning_vi": "quay về, quay lại",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "这么",
+          "pinyin": "zhème",
+          "meaning_vi": "như vậy",
+          "word_type": "đt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "完",
+          "pinyin": "wán",
+          "meaning_vi": "xong",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaning_vi": "cùng, cùng nhau",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "出去",
+          "pinyin": "chūqù",
+          "meaning_vi": "đi ra, đi khỏi, đi",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "洗",
+          "pinyin": "xǐ",
+          "meaning_vi": "rửa",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "自己",
+          "pinyin": "zìjǐ",
+          "meaning_vi": "tự, tự mình, bản thân",
+          "word_type": "đt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "拿",
+          "pinyin": "ná",
+          "meaning_vi": "cầm, nắm",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "手",
+          "pinyin": "shǒu",
+          "meaning_vi": "tay",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "为什么",
+          "pinyin": "wèi shénme",
+          "meaning_vi": "tại sao, vì sao",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "不错",
+          "pinyin": "búcuò",
+          "meaning_vi": "không tồi, hay",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "送",
+          "pinyin": "sòng",
+          "meaning_vi": "đưa, tiễn, tặng",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "回去",
+          "pinyin": "huíqù",
+          "meaning_vi": "quay về, về",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "每",
+          "pinyin": "měi",
+          "meaning_vi": "mỗi, hàng (ngày, năm...)",
+          "word_type": "đt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "累",
+          "pinyin": "lèi",
+          "meaning_vi": "mệt",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l3_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "今天回来这么晚啊！",
+              "pinyin": "Jīntiān huílái zhème wǎn a!",
+              "meaning_vi": "Hôm nay anh về muộn thế!"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "工作太多了，下班的时候没做完。",
+              "pinyin": "Gōngzuò tài duō le, xiàbān de shíhou méi zuòwán.",
+              "meaning_vi": "Anh có nhiều việc quá, đến giờ tan làm mà vẫn chưa xong."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "菜都做好了，过来吃饭吧。",
+              "pinyin": "Cài dōu zuòhǎo le, guòlái chī fàn ba.",
+              "meaning_vi": "Cơm nấu xong rồi. Anh ra ăn cơm nhé."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "我想休息一下，喝杯水。",
+              "pinyin": "Wǒ xiǎng xiūxi yíxià, hē bēi shuǐ.",
+              "meaning_vi": "Anh muốn nghỉ ngơi một lát, uống cốc nước đã."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好的。",
+              "pinyin": "Hǎo de.",
+              "meaning_vi": "Vâng ạ."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l3_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "我们找个时间去旅游，怎么样？",
+              "pinyin": "Wǒmen zhǎo gè shíjiān qù lǚyóu, zěnmeyàng?",
+              "meaning_vi": "Chúng ta sắp xếp thời gian đi du lịch, em thấy thế nào?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好啊，我也很想一起出去玩。",
+              "pinyin": "Hǎo a, wǒ yě hěn xiǎng yìqǐ chūqù wán.",
+              "meaning_vi": "Nhất trí! Em cũng rất muốn đi chơi cùng anh."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "你想去哪儿？",
+              "pinyin": "Nǐ xiǎng qù nǎr?",
+              "meaning_vi": "Em muốn đi đâu?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我还没想好呢。",
+              "pinyin": "Wǒ hái méi xiǎnghǎo ne.",
+              "meaning_vi": "Em vẫn chưa nghĩ ra."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "那你再想一想，你想好了，我来买票。",
+              "pinyin": "Nà nǐ zài xiǎng yi xiǎng, nǐ xiǎnghǎo le, wǒ lái mǎipiào.",
+              "meaning_vi": "Vậy em cứ nghĩ thêm nhé. Khi nào em nghĩ xong, anh sẽ mua vé."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l3_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "吃个苹果吧，我都洗好了。",
+              "pinyin": "Chī gè píngguǒ ba, wǒ dōu xǐhǎo le.",
+              "meaning_vi": "Ăn quả táo đi, anh đã rửa sạch rồi."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好的。",
+              "pinyin": "Hǎo de.",
+              "meaning_vi": "Vâng ạ."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "就在桌子上，你自己拿。",
+              "pinyin": "Jiù zài zhuōzi shang, nǐ zìjǐ ná.",
+              "meaning_vi": "Táo để trên bàn, em tự đi lấy nhé."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我去洗洗手。对了，我们去西安旅游，怎么样？",
+              "pinyin": "Wǒ qù xǐxi shǒu. Duìle, wǒmen qù Xī'ān lǚyóu, zěnmeyàng?",
+              "meaning_vi": "Em đi rửa tay đã. À đúng rồi, mình đi Tây An du lịch, anh thấy thế nào?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "为什么想去西安？",
+              "pinyin": "Wèi shénme xiǎng qù Xī'ān?",
+              "meaning_vi": "Vì sao em muốn đi Tây An?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我看了看网上的介绍，这个时候去西安很不错！",
+              "pinyin": "Wǒ kànle kàn wǎngshang de jièshào, zhège shíhou qù Xī'ān hěn búcuò!",
+              "meaning_vi": "Em có xem qua giới thiệu ở trên mạng. Thời điểm này đi Tây An rất tuyệt!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l3_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "早上，刘明开车送孩子去学校，送完孩子回家后，医院就来电话了，让他回去上班。我觉得他这个月每天都很累，真想让他休息休息。",
+              "pinyin": "Zǎoshang, Liú Míng kāichē sòng háizi qù xuéxiào, sòngwán háizi huí jiā hòu, yīyuàn jiù lái diànhuà le, ràng tā huíqù shàngbān. Wǒ juéde tā zhège yuè měi tiān dōu hěn lèi, zhēn xiǎng ràng tā xiūxi xiūxi.",
+              "meaning_vi": "Buổi sáng, Lưu Minh lái xe đưa con đi đến trường, sau khi đưa con xong quay về nhà thì bệnh viện gọi điện đến, yêu cầu anh ấy quay về bệnh viện làm việc. Tôi cảm thấy tháng này ngày nào Lưu Minh cũng đều rất bận, thật muốn anh ấy được nghỉ ngơi một chút."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách dùng “对了” (À đúng rồi)",
+          "structure": "对了，...",
+          "explanation_vi": "“对了” được dùng khi người nói chợt nhớ ra điều gì đó hoặc muốn chuyển sang chủ đề khác.",
+          "example_hanzi": "对了，我们去西安旅游，怎么样？",
+          "example_pinyin": "Duìle, wǒmen qù Xī'ān lǚyóu, zěnmeyàng?",
+          "example_meaning_vi": "À đúng rồi, mình đi Tây An du lịch, anh thấy thế nào?"
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "lesson_number": 4,
+      "title": "Con mặc đồ màu đỏ rất đẹp",
+      "objective": "Trợ từ động thái 过, cấu trúc 因为...所以..., màu sắc và mua sắm quần áo",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "过",
+          "pinyin": "guo",
+          "meaning_vi": "đã từng",
+          "word_type": "trợ.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "商场",
+          "pinyin": "shāngchǎng",
+          "meaning_vi": "trung tâm thương mại, khu mua sắm",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "进去",
+          "pinyin": "jìnqù",
+          "meaning_vi": "đi vào",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "条",
+          "pinyin": "tiáo",
+          "meaning_vi": "cái, chiếc (quần, váy...)",
+          "word_type": "lượng.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "裤子",
+          "pinyin": "kùzi",
+          "meaning_vi": "quần",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "白色",
+          "pinyin": "báisè",
+          "meaning_vi": "màu trắng",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "meaning_vi": "bởi vì, vì",
+          "word_type": "liên.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "试",
+          "pinyin": "shì",
+          "meaning_vi": "thử",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "红色",
+          "pinyin": "hóngsè",
+          "meaning_vi": "màu đỏ",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "meaning_vi": "cho nên, nên",
+          "word_type": "liên.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "书包",
+          "pinyin": "shūbāo",
+          "meaning_vi": "cặp sách",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "过去",
+          "pinyin": "guòqù",
+          "meaning_vi": "sang, đi sang",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "绿色",
+          "pinyin": "lǜsè",
+          "meaning_vi": "màu xanh lá cây",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "黑色",
+          "pinyin": "hēisè",
+          "meaning_vi": "màu đen",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "更",
+          "pinyin": "gèng",
+          "meaning_vi": "càng, hơn",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "颜色",
+          "pinyin": "yánsè",
+          "meaning_vi": "màu sắc",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l4_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘小雪",
+              "hanzi": "妈妈，我们来过这家商场吗？",
+              "pinyin": "Māma, wǒmen láiguo zhè jiā shāngchǎng ma?",
+              "meaning_vi": "Mẹ ơi, chúng ta đã từng đến trung tâm mua sắm này chưa ạ?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "没来过，这是新开的。",
+              "pinyin": "Méi láiguo, zhè shì xīn kāi de.",
+              "meaning_vi": "Chưa con ạ, đây là trung tâm mua sắm mới mở."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "我们进去看看吧。",
+              "pinyin": "Wǒmen jìnqù kànkan ba.",
+              "meaning_vi": "Chúng ta đi vào xem một chút nhé."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好啊！你想买点儿什么？",
+              "pinyin": "Hǎo a! Nǐ xiǎng mǎi diǎnr shénme?",
+              "meaning_vi": "Được thôi. Con muốn mua chút gì không?"
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "我想买条裤子。",
+              "pinyin": "Wǒ xiǎng mǎi tiáo kùzi.",
+              "meaning_vi": "Con muốn mua chiếc quần."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "没问题。",
+              "pinyin": "Méi wèntí.",
+              "meaning_vi": "Được nhé."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l4_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘小雪",
+              "hanzi": "妈妈，我想买这条白色的裤子。",
+              "pinyin": "Māma, wǒ xiǎng mǎi zhè tiáo báisè de kùzi.",
+              "meaning_vi": "Mẹ ơi, con muốn mua chiếc quần màu trắng này."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你有很多白色的衣服，为什么还买白色的？",
+              "pinyin": "Nǐ yǒu hěn duō báisè de yīfu, wèi shénme hái mǎi báisè de?",
+              "meaning_vi": "Con đã có rất nhiều quần áo màu trắng rồi, sao vẫn còn mua màu trắng nữa?"
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "因为我喜欢白色啊！",
+              "pinyin": "Yīnwèi wǒ xǐhuan báisè a!",
+              "meaning_vi": "Vì con thích màu trắng ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我觉得这条白色的不太好看，你试试那条红色的吧。",
+              "pinyin": "Wǒ juéde zhè tiáo báisè de bú tài hǎokàn, nǐ shìshi nà tiáo hóngsè de ba.",
+              "meaning_vi": "Mẹ thấy chiếc quần màu trắng này không được đẹp lắm, con thử chiếc màu đỏ kia xem sao."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "我没穿过红色的，红色的好看吗？",
+              "pinyin": "Wǒ méi chuānguo hóngsè de, hóngsè de hǎokàn ma?",
+              "meaning_vi": "Con chưa từng mặc quần màu đỏ, quần màu đỏ có đẹp không mẹ?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "就是因为没穿过，所以要试试啊！",
+              "pinyin": "Jiù shì yīnwèi méi chuānguo, suǒyǐ yào shìshi a!",
+              "meaning_vi": "Chính là vì chưa từng mặc nên cần phải thử xem."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l4_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘小雪",
+              "hanzi": "妈妈，我想买个新书包。",
+              "pinyin": "Māma, wǒ xiǎng mǎi gè xīn shūbāo.",
+              "meaning_vi": "Mẹ ơi, con muốn mua cặp sách mới ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好，那边卖书包，我们过去看看吧。",
+              "pinyin": "Hǎo, nàbiān mài shūbāo, wǒmen guòqù kànkan ba.",
+              "meaning_vi": "Được, đằng kia có bán cặp sách, chúng ta sang đó xem thử nhé."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "这么多漂亮的书包！",
+              "pinyin": "Zhème duō piàoliang de shūbāo!",
+              "meaning_vi": "Bao nhiêu là cặp sách đẹp!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "红色的、绿色的、黑色的，你想买哪个？",
+              "pinyin": "Hóngsè de, lǜsè de, hēisè de, nǐ xiǎng mǎi nǎge?",
+              "meaning_vi": "Cái màu đỏ, cái màu xanh lá cây, cái màu đen, con muốn mua cái nào?"
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "绿色的吧。",
+              "pinyin": "Lǜsè de ba.",
+              "meaning_vi": "Cái màu xanh lá cây ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "不错，我也觉得绿色的更好看。",
+              "pinyin": "Búcuò, wǒ yě juéde lǜsè de gèng hǎokàn.",
+              "meaning_vi": "Đẹp đấy, mẹ cũng thấy cặp sách màu xanh lá cây đẹp hơn."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l4_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "我和妈妈去了一家商场。因为是新开的，所以这几天东西很便宜。商场里的衣服颜色很多。我没穿过红色的裤子，妈妈让我试了试，我觉得我穿红色的也很好看。",
+              "pinyin": "Wǒ hé māma qùle yì jiā shāngchǎng. Yīnwèi shì xīn kāi de, suǒyǐ zhè jǐ tiān dōngxi hěn piányi. Shāngchǎng li de yīfu yánsè hěn duō. Wǒ méi chuānguo hóngsè de kùzi, māma ràng wǒ shìle shì, wǒ juéde wǒ chuān hóngsè de yě hěn hǎokàn.",
+              "meaning_vi": "Mình đã đi đến một trung tâm thương mại với mẹ. Vì trung tâm thương mại vừa mới khai trương, nên mấy hôm nay đồ rất rẻ. Quần áo trong trung tâm thương mại có rất nhiều màu sắc. Mình chưa từng mặc quần màu đỏ, mẹ đã bảo mình thử xem, mình nghĩ mình mặc quần màu đỏ cũng rất đẹp."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    },
+    {
+      "lesson_number": 5,
+      "title": "Lần đầu đến thăm nhà bạn người Trung Quốc",
+      "objective": "Bổ ngữ xu hướng (下来, 上来, 上去, 下去, 进来), thăm nhà bạn và phép lịch sự giao tiếp",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "快",
+          "pinyin": "kuài",
+          "meaning_vi": "mau, nhanh",
+          "word_type": "phó./tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "下来",
+          "pinyin": "xiàlái",
+          "meaning_vi": "xuống, xuống dưới, xuống đây",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "上来",
+          "pinyin": "shànglái",
+          "meaning_vi": "lên, lên trên, lên đây",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "上去",
+          "pinyin": "shàngqù",
+          "meaning_vi": "lên, lên trên, lên đi",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "下面",
+          "pinyin": "xiàmian",
+          "meaning_vi": "dưới, phía dưới",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "面",
+          "pinyin": "miàn",
+          "meaning_vi": "phía",
+          "word_type": "htố.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "等",
+          "pinyin": "děng",
+          "meaning_vi": "đợi",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "一会儿",
+          "pinyin": "yíhuìr",
+          "meaning_vi": "một lát",
+          "word_type": "sl.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "下去",
+          "pinyin": "xiàqù",
+          "meaning_vi": "xuống, đi xuống, xuống kia",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "进来",
+          "pinyin": "jìnlái",
+          "meaning_vi": "vào, đi vào, vào đây",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "爷爷",
+          "pinyin": "yéye",
+          "meaning_vi": "ông nội",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "奶奶",
+          "pinyin": "nǎinai",
+          "meaning_vi": "bà nội",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "礼物",
+          "pinyin": "lǐwù",
+          "meaning_vi": "quà, quà tặng",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaning_vi": "chuẩn bị",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "奶茶",
+          "pinyin": "nǎichá",
+          "meaning_vi": "trà sữa",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "跟",
+          "pinyin": "gēn",
+          "meaning_vi": "với, và",
+          "word_type": "giới./liên.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaning_vi": "đi bộ, đi",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "酒店",
+          "pinyin": "jiǔdiàn",
+          "meaning_vi": "khách sạn",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l5_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "安妮",
+              "hanzi": "家月，快下来吧，第一次去中国朋友家，别晚了。",
+              "pinyin": "Jiāyuè, kuài xiàlái ba, dì-yī cì qù Zhōngguó péngyou jiā, bié wǎn le.",
+              "meaning_vi": "Gia Nguyệt, mau xuống nhé, lần đầu đến thăm nhà bạn người Trung Quốc, đừng đến muộn nhé."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "还有时间，你上来吧。",
+              "pinyin": "Hái yǒu shíjiān, nǐ shànglái ba.",
+              "meaning_vi": "Vẫn còn thời gian, bạn lên đây đi."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "我不上去了，就在下面等你。",
+              "pinyin": "Wǒ bú shàngqù le, jiù zài xiàmian děng nǐ.",
+              "meaning_vi": "Mình không lên nữa, đợi bạn ở dưới này thôi."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "那我一会儿就下去。",
+              "pinyin": "Nà wǒ yíhuìr jiù xiàqù.",
+              "meaning_vi": "Vậy thì một lát nữa mình sẽ xuống."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "你快点儿吧。",
+              "pinyin": "Nǐ kuài diǎnr ba.",
+              "meaning_vi": "Bạn nhanh lên một chút nhé."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "没事，一雪姐说 11 点前到就可以。",
+              "pinyin": "Méishì, Yīxuě jiě shuō shíyī diǎn qián dào jiù kěyǐ.",
+              "meaning_vi": "Không sao đâu, chị Nhất Tuyết bảo chúng ta đến trước 11 giờ là được."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l5_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "家月、安妮，快进来！我给你们介绍一下，这是孩子们的爷爷、奶奶。",
+              "pinyin": "Jiāyuè, Ānnī, kuài jìnlái! Wǒ gěi nǐmen jièshào yíxià, zhè shì háizimen de yéye, nǎinai.",
+              "meaning_vi": "Gia Nguyệt, Annie, mau vào đây! Để chị giới thiệu với các em, đây là ông nội và bà nội của bọn trẻ."
+            },
+            {
+              "speaker": "白家月、安妮",
+              "hanzi": "你们好！",
+              "pinyin": "Nǐmen hǎo!",
+              "meaning_vi": "Cháu chào ông bà ạ!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "爸，妈，这是白家月，这是安妮。她们都是一飞的学生。",
+              "pinyin": "Bà, mā, zhè shì Bái Jiāyuè, zhè shì Ānnī. Tāmen dōu shì Yīfēi de xuéshēng.",
+              "meaning_vi": "Bố, mẹ, đây là Bạch Gia Nguyệt, đây là Annie. Hai bạn đều là học sinh của Nhất Phi."
+            },
+            {
+              "speaker": "刘爷爷",
+              "hanzi": "家月、安妮，你们好！",
+              "pinyin": "Jiāyuè, Ānnī, nǐmen hǎo!",
+              "meaning_vi": "Chào Gia Nguyệt và Annie!"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "这是送你们的礼物。",
+              "pinyin": "Zhè shì sòng nǐmen de lǐwù.",
+              "meaning_vi": "Đây là quà chúng cháu biếu ông bà ạ."
+            },
+            {
+              "speaker": "刘爷爷",
+              "hanzi": "你们太客气了，还拿这么多礼物来！",
+              "pinyin": "Nǐmen tài kèqi le, hái ná zhème duō lǐwù lái!",
+              "meaning_vi": "Các cháu khách sáo quá, còn mang theo nhiều quà thế này!"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "一雪姐，这是给孩子们准备的礼物。",
+              "pinyin": "Yīxuě jiě, zhè shì gěi háizimen zhǔnbèi de lǐwù.",
+              "meaning_vi": "Chị Nhất Tuyết, đây là quà em chuẩn bị cho các bé ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "谢谢！你们别客气，快坐吧！",
+              "pinyin": "Xièxie! Nǐmen bié kèqi, kuài zuò ba!",
+              "meaning_vi": "Cảm ơn các em! Các em đừng khách sáo, mau ngồi đi!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l5_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "都 12 点了，我们吃饭吧。",
+              "pinyin": "Dōu shí'èr diǎn le, wǒmen chī fàn ba.",
+              "meaning_vi": "Đã 12 giờ rồi, chúng ta ăn cơm thôi."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "这么多好吃的，您太客气了！",
+              "pinyin": "Zhème duō hǎochī de, nín tài kèqi le!",
+              "meaning_vi": "Nhiều món ngon quá ạ. Chị chu đáo quá!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "都是我自己做的，你们多吃点儿。",
+              "pinyin": "Dōu shì wǒ zìjǐ zuò de, nǐmen duō chī diǎnr.",
+              "meaning_vi": "Tất cả những món này đều là chị nấu cả đấy. Các em ăn nhiều một chút nhé."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "奶茶也很好喝，是您自己做的吗？",
+              "pinyin": "Nǎichá yě hěn hǎohē, shì nín zìjǐ zuò de ma?",
+              "meaning_vi": "Trà sữa cũng rất ngon. Chị tự làm à?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "不是，奶茶是爷爷买的。",
+              "pinyin": "Bú shì, nǎichá shì yéye mǎi de.",
+              "meaning_vi": "Không, trà sữa là ông nội bọn trẻ mua."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "在哪儿买的？我还没喝过这么好喝的奶茶。",
+              "pinyin": "Zài nǎr mǎi de? Wǒ hái méi hēguo zhème hǎohē de nǎichá.",
+              "meaning_vi": "Ông mua ở đâu vậy ạ? Em chưa từng uống trà sữa ngon như thế này ạ."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "就在前边的商场，吃完饭你们可以跟我去看看。",
+              "pinyin": "Jiù zài qiánbian de shāngchǎng, chīwán fàn nǐmen kěyǐ gēn wǒ qù kànkan.",
+              "meaning_vi": "Ở trung tâm thương mại phía trước. Ăn xong các em có thể cùng chị xem qua."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l5_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "回国前一天，我们去一雪姐家了。到她家的时候，饭菜都做好了。刘爷爷还准备了奶茶。因为吃了太多东西，我们吃完饭是走回酒店的。",
+              "pinyin": "Huí guó qián yì tiān, wǒmen qù Yīxuě jiě jiā le. Dào tā jiā de shíhou, fàncài dōu zuòhǎo le. Liú yéye hái zhǔnbèile nǎichá. Yīnwèi chīle tài duō dōngxi, wǒmen chīwán fàn shì zǒuhuí jiǔdiàn de.",
+              "meaning_vi": "Một ngày trước khi về nước, chúng tôi đã đi thăm nhà chị Nhất Tuyết. Khi chúng tôi đến nơi, đồ ăn đã sẵn sàng. Bác Lưu còn chuẩn bị cả trà sữa nữa. Vì ăn quá nhiều món, nên sau bữa ăn chúng tôi đã đi bộ về khách sạn."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    },
+    {
+      "lesson_number": 6,
+      "title": "Chúc mừng sinh nhật Tiểu Tuyết",
+      "objective": "Tính từ lặp lại (大大的, 长长的, 高高兴兴地, 舒舒服服地), trợ từ kết cấu 地 và chủ đề chúc mừng sinh nhật",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "生日",
+          "pinyin": "shēngrì",
+          "meaning_vi": "sinh nhật",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "忘",
+          "pinyin": "wàng",
+          "meaning_vi": "quên",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "画",
+          "pinyin": "huà",
+          "meaning_vi": "vẽ, tranh",
+          "word_type": "đgt./dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "画笔",
+          "pinyin": "huàbǐ",
+          "meaning_vi": "bút màu, bút vẽ",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "蛋糕",
+          "pinyin": "dàngāo",
+          "meaning_vi": "bánh kem, bánh ga tô",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "快乐",
+          "pinyin": "kuàilè",
+          "meaning_vi": "vui vẻ",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "打开",
+          "pinyin": "dǎkāi",
+          "meaning_vi": "mở ra, bóc ra",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "长",
+          "pinyin": "cháng",
+          "meaning_vi": "dài",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "鱼",
+          "pinyin": "yú",
+          "meaning_vi": "cá",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "肉",
+          "pinyin": "ròu",
+          "meaning_vi": "thịt",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "过",
+          "pinyin": "guò",
+          "meaning_vi": "trải qua, đón (sinh nhật)",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "地",
+          "pinyin": "de",
+          "meaning_vi": "dùng để nối trạng ngữ với động từ",
+          "word_type": "trợ.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "床",
+          "pinyin": "chuáng",
+          "meaning_vi": "giường",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaning_vi": "thoải mái, dễ chịu",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l6_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "明天就是女儿的生日了。",
+              "pinyin": "Míngtiān jiù shì nǚ'ér de shēngrì le.",
+              "meaning_vi": "Ngày mai là sinh nhật con gái rồi."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "你不说，我还真忘了。我们给她准备个什么礼物呢？",
+              "pinyin": "Nǐ bù shuō, wǒ hái zhēn wàng le. Wǒmen gěi tā zhǔnbèi gè shénme lǐwù ne?",
+              "meaning_vi": "Nếu em không nhắc thì anh đã quên mất rồi. Chúng ta nên chuẩn bị quà gì cho con nhỉ?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "她喜欢画画，你觉得画笔怎么样？",
+              "pinyin": "Tā xǐhuan huà huà, nǐ juéde huàbǐ zěnmeyàng?",
+              "meaning_vi": "Con thích vẽ tranh. Anh thấy tặng con bút vẽ màu có được không?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "就送画笔吧！",
+              "pinyin": "Jiù sòng huàbǐ ba!",
+              "meaning_vi": "Thế thì tặng bút màu nhé!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "那我明天上午就去买。",
+              "pinyin": "Nà wǒ míngtiān shàngwǔ jiù qù mǎi.",
+              "meaning_vi": "Vậy thì sáng mai em sẽ đi mua."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "好的！我再给她买个大大的生日蛋糕。",
+              "pinyin": "Hǎo de! Wǒ zài gěi tā mǎi gè dàdà de shēngrì dàngāo.",
+              "meaning_vi": "Được! Anh cũng sẽ mua thêm cho con một chiếc bánh sinh nhật to."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l6_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "小雪，生日快乐！",
+              "pinyin": "Xiǎoxuě, shēngrì kuàilè!",
+              "meaning_vi": "Chúc mừng sinh nhật Tiểu Tuyết!"
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "姐姐，生日快乐！",
+              "pinyin": "Jiějie, shēngrì kuàilè!",
+              "meaning_vi": "Chúc mừng sinh nhật chị!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "小雪，这是爸爸、妈妈送你的礼物。",
+              "pinyin": "Xiǎoxuě, zhè shì bàba, māma sòng nǐ de lǐwù.",
+              "meaning_vi": "Tiểu Tuyết, đây là quà bố mẹ tặng con."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "你打开看看喜欢不喜欢。",
+              "pinyin": "Nǐ dǎkāi kànkan xǐhuan bu xǐhuan.",
+              "meaning_vi": "Con mở ra xem có thích không."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "画笔！我很喜欢！",
+              "pinyin": "Huàbǐ! Wǒ hěn xǐhuan!",
+              "meaning_vi": "Bút vẽ à, con rất thích ạ!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "那你想画点儿什么？",
+              "pinyin": "Nà nǐ xiǎng huà diǎnr shénme?",
+              "meaning_vi": "Thế con muốn vẽ gì đây?"
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗、白色的猫什么的。",
+              "pinyin": "Huà wǒmen de jiā! Yǒu bàba, māma, dìdi, hái yǒu hēisè de gǒu, báisè de māo shénmede.",
+              "meaning_vi": "Vẽ cả gia đình mình. Có bố, mẹ, em trai, có thêm con chó màu đen, con mèo màu trắng..."
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "那我要画一个穿白色衣服的姐姐。",
+              "pinyin": "Nà wǒ yào huà yí gè chuān báisè yīfu de jiějie.",
+              "meaning_vi": "Vậy em muốn vẽ một chị gái mặc quần áo màu trắng."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l6_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "小雪，看看今天有什么好吃的。",
+              "pinyin": "Xiǎoxuě, kànkan jīntiān yǒu shénme hǎochī de.",
+              "meaning_vi": "Tiểu Tuyết, con nhìn xem hôm nay có những món gì ngon nào."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "长长的面条儿，大大的蛋糕。",
+              "pinyin": "Chángcháng de miàntiáor, dàdà de dàngāo.",
+              "meaning_vi": "Mì sợi dài và chiếc bánh ga tô lớn."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "你看，还有鱼啊肉啊什么的，都是你喜欢吃的。",
+              "pinyin": "Nǐ kàn, hái yǒu yú a ròu a shénmede, dōu shì nǐ xǐhuan chī de.",
+              "meaning_vi": "Con nhìn xem, còn có cá, thịt và những món khác nữa. Tất cả đều là những món con thích ăn."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "谢谢爸爸、妈妈！",
+              "pinyin": "Xièxie bàba, māma!",
+              "meaning_vi": "Cảm ơn bố mẹ ạ!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "快去叫弟弟过来吃饭吧，吃完饭我们还要出去玩呢。",
+              "pinyin": "Kuài qù jiào dìdi guòlái chī fàn ba, chīwán fàn wǒmen hái yào chūqù wán ne.",
+              "meaning_vi": "Mau gọi em trai con ra ăn cơm đi. Ăn xong chúng ta sẽ đi chơi nhé."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "过生日真好啊！",
+              "pinyin": "Guò shēngrì zhēn hǎo a!",
+              "meaning_vi": "Sinh nhật thật tuyệt!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "是的，过生日就要吃好吃的，还要高高兴兴地玩。",
+              "pinyin": "Shì de, guò shēngrì jiù yào chī hǎochī de, hái yào gāogāoxìngxìng de wán.",
+              "meaning_vi": "Đúng vậy, sinh nhật thì phải ăn món ngon, còn phải chơi vui nữa."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l6_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "今天是女儿的生日。我们买了蛋糕，做了面条儿，还做了鱼啊肉啊什么的。吃完晚饭，一家人去看了个电影。回家后，孩子们早早地就上床了。明天不上学，他们说要舒舒服服地睡一觉，让我们晚点儿叫他们起床。这是很忙、很累，但很快乐的一天。",
+              "pinyin": "Jīntiān shì nǚ'ér de shēngrì. Wǒmen mǎile dàngāo, zuòle miàntiáor, hái zuòle yú a ròu a shénmede. Chīwán wǎnfàn, yì jiā rén qù kànle gè diànyǐng. Huí jiā hòu, háizimen zǎozǎo de jiù shàng chuáng le. Míngtiān bú shàngxué, tāmen shuō yào shūshūfūfū de shuì yí jiào, ràng wǒmen wǎn diǎnr jiào tāmen qǐchuáng. Zhè shì hěn máng, hěn lèi, dàn hěn kuàilè de yì tiān.",
+              "meaning_vi": "Hôm nay là sinh nhật con gái. Chúng tôi đã mua một chiếc bánh ga tô, nấu mì sợi, còn làm các món như cá, thịt... Sau khi ăn tối xong, cả gia đình chúng tôi đã đi xem phim. Sau khi về nhà, bọn trẻ đi ngủ sớm. Ngày mai không phải đi học, chúng nói muốn ngủ một giấc thật thoải mái, bảo chúng tôi gọi chúng dậy muộn hơn một chút. Hôm nay là một ngày rất bận rộn và rất mệt, nhưng cũng là một ngày rất vui."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    },
+    {
+      "lesson_number": 7,
+      "title": "Bạn ấy chơi bóng rổ rất hay",
+      "objective": "Bổ ngữ trạng thái với 得, cấu trúc 一...就..., giới từ 从/往 và chủ đề thể thao, sở thích",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning_vi": "từ",
+          "word_type": "giới.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "往",
+          "pinyin": "wǎng",
+          "meaning_vi": "hướng tới, đi đến, về phía",
+          "word_type": "giới./đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "跑",
+          "pinyin": "pǎo",
+          "meaning_vi": "chạy",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "打",
+          "pinyin": "dǎ",
+          "meaning_vi": "đánh, chơi (thể thao)",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "篮球",
+          "pinyin": "lánqiú",
+          "meaning_vi": "bóng rổ",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "运动",
+          "pinyin": "yùndòng",
+          "meaning_vi": "thể thao, môn thể thao, vận động, tập thể dục...",
+          "word_type": "dt./đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "踢",
+          "pinyin": "tī",
+          "meaning_vi": "đá",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "足球",
+          "pinyin": "zúqiú",
+          "meaning_vi": "bóng đá",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "球",
+          "pinyin": "qiú",
+          "meaning_vi": "quả bóng",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "得",
+          "pinyin": "de",
+          "meaning_vi": "dùng giữa động từ/tính từ và bổ ngữ kết quả/trình độ",
+          "word_type": "trợ.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "跑步",
+          "pinyin": "pǎobù",
+          "meaning_vi": "chạy bộ",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "游泳",
+          "pinyin": "yóuyǒng",
+          "meaning_vi": "bơi, bơi lội",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "游",
+          "pinyin": "yóu",
+          "meaning_vi": "bơi, bơi lội",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "爱好",
+          "pinyin": "àihào",
+          "meaning_vi": "sở thích, thích",
+          "word_type": "dt./đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaning_vi": "bắt đầu, lúc đầu",
+          "word_type": "đgt./dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l7_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "陈天中",
+              "hanzi": "安妮，你是什么时候从北京回来的？",
+              "pinyin": "Ānnī, nǐ shì shénme shíhou cóng Běijīng huílái de?",
+              "meaning_vi": "Annie, bạn từ Bắc Kinh về khi nào vậy?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "昨天下午。天中，你怎么一下课就往外跑？",
+              "pinyin": "Zuótiān xiàwǔ. Tiānzhōng, nǐ zěnme yí xiàkè jiù wǎng wài pǎo?",
+              "meaning_vi": "Chiều hôm qua. Thiên Trung, sao vừa mới tan học bạn đã chạy ra ngoài ngay vậy?"
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "我跟同学说好了，一起去打篮球。",
+              "pinyin": "Wǒ gēn tóngxué shuōhǎo le, yìqǐ qù dǎ lánqiú.",
+              "meaning_vi": "Mình đã hẹn với các bạn cùng đi chơi bóng rổ rồi."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "我也想跟你们一起玩。",
+              "pinyin": "Wǒ yě xiǎng gēn nǐmen yìqǐ wán.",
+              "meaning_vi": "Mình cũng muốn chơi cùng các bạn."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "没问题，走吧。",
+              "pinyin": "Méi wèntí, zǒu ba.",
+              "meaning_vi": "Không vấn đề gì, đi thôi!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l7_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "安妮",
+              "hanzi": "天中，你是不是很喜欢打篮球？",
+              "pinyin": "Tiānzhōng, nǐ shì bu shì hěn xǐhuan dǎ lánqiú?",
+              "meaning_vi": "Thiên Trung, có phải bạn rất thích chơi bóng rổ không?"
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "没错。",
+              "pinyin": "Méi cuò.",
+              "meaning_vi": "Đúng vậy."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "你还喜欢什么运动？",
+              "pinyin": "Nǐ hái xǐhuan shénme yùndòng?",
+              "meaning_vi": "Bạn còn thích môn thể thao nào khác?"
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "我还喜欢踢足球，一到星期天就跟朋友们去踢球。",
+              "pinyin": "Wǒ hái xǐhuan tī zúqiú, yí dào Xīngqītiān jiù gēn péngyoumen qù tī qiú.",
+              "meaning_vi": "Mình còn thích chơi bóng đá nữa, cứ đến Chủ nhật mình lại đi đá bóng cùng bạn bè."
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "你踢得怎么样？",
+              "pinyin": "Nǐ tī de zěnmeyàng?",
+              "meaning_vi": "Bạn chơi có tốt không?"
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "我踢得还可以。",
+              "pinyin": "Wǒ tī de hái kěyǐ.",
+              "meaning_vi": "Mình chơi cũng tàm tạm."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l7_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "陈天中",
+              "hanzi": "你篮球打得怎么样？",
+              "pinyin": "Nǐ lánqiú dǎ de zěnmeyàng?",
+              "meaning_vi": "Bạn chơi bóng rổ thế nào?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "打得还可以。",
+              "pinyin": "Dǎ de hái kěyǐ.",
+              "meaning_vi": "Chơi cũng tàm tạm thôi."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "跑步呢？你跑得快不快？",
+              "pinyin": "Pǎobù ne? Nǐ pǎo de kuài bu kuài?",
+              "meaning_vi": "Còn chạy bộ thì sao? Bạn chạy có nhanh không?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "我跑得不快，也不太喜欢跑步。",
+              "pinyin": "Wǒ pǎo de bú kuài, yě bú tài xǐhuan pǎobù.",
+              "meaning_vi": "Mình chạy không nhanh, mình cũng không thích chạy bộ lắm."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "那你喜欢游泳吗？",
+              "pinyin": "Nà nǐ xǐhuan yóuyǒng ma?",
+              "meaning_vi": "Vậy bạn có thích bơi không?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "喜欢，但我游泳游得不快。",
+              "pinyin": "Xǐhuan, dàn wǒ yóuyǒng yóu de bú kuài.",
+              "meaning_vi": "Có, nhưng mình bơi không nhanh lắm."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l7_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "我的爱好是运动。从上小学开始，我每天都跟爸爸去运动。现在我篮球打得很好，足球踢得不错，游泳游得也很快。我一有时间就去运动。",
+              "pinyin": "Wǒ de àihào shì yùndòng. Cóng shàng xiǎoxué kāishǐ, wǒ měi tiān dōu gēn bàba qù yùndòng. Xiànzài wǒ lánqiú dǎ de hěn hǎo, zúqiú tī de búcuò, yóuyǒng yóu de yě hěn kuài. Wǒ yì yǒu shíjiān jiù qù yùndòng.",
+              "meaning_vi": "Sở thích của tôi là thể thao. Bắt đầu từ khi học tiểu học, ngày nào tôi cũng tập thể dục cùng bố. Bây giờ tôi chơi bóng rổ rất giỏi, chơi bóng đá khá tốt, bơi cũng rất nhanh. Hễ có thời gian là tôi đi chơi thể thao."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    },
+    {
+      "lesson_number": 8,
+      "title": "Chiếc bên trái đẹp hơn chiếc bên phải",
+      "objective": "Câu so sánh với 比, cấu trúc nhượng bộ 虽然...但是..., phương vị 左边/右边",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "手表",
+          "pinyin": "shǒubiǎo",
+          "meaning_vi": "đồng hồ đeo tay",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "左边",
+          "pinyin": "zuǒbian",
+          "meaning_vi": "bên trái",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "左",
+          "pinyin": "zuǒ",
+          "meaning_vi": "trái",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "比",
+          "pinyin": "bǐ",
+          "meaning_vi": "so, so với, hơn (so sánh)",
+          "word_type": "giới./đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "右边",
+          "pinyin": "yòubian",
+          "meaning_vi": "bên phải",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "右",
+          "pinyin": "yòu",
+          "meaning_vi": "phải",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "记得",
+          "pinyin": "jìde",
+          "meaning_vi": "nhớ, nhớ là",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "爱情片",
+          "pinyin": "àiqíngpiàn",
+          "meaning_vi": "phim tình cảm",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "有意思",
+          "pinyin": "yǒu yìsi",
+          "meaning_vi": "hay, thú vị",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "点",
+          "pinyin": "diǎn",
+          "meaning_vi": "gọi, chọn (món)",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "虽然",
+          "pinyin": "suīrán",
+          "meaning_vi": "mặc dù, tuy",
+          "word_type": "liên.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "但是",
+          "pinyin": "dànshì",
+          "meaning_vi": "nhưng",
+          "word_type": "liên.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "花",
+          "pinyin": "huā",
+          "meaning_vi": "tiêu, chi tiêu",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "妻子",
+          "pinyin": "qīzi",
+          "meaning_vi": "vợ",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "丈夫",
+          "pinyin": "zhàngfu",
+          "meaning_vi": "chồng",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "饭馆",
+          "pinyin": "fànguǎn",
+          "meaning_vi": "nhà hàng, quán ăn",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l8_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "你看，这两块手表怎么样？",
+              "pinyin": "Nǐ kàn, zhè liǎng kuài shǒubiǎo zěnmeyàng?",
+              "meaning_vi": "Anh nhìn này, hai chiếc đồng hồ này thế nào?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "都不错！",
+              "pinyin": "Dōu búcuò!",
+              "meaning_vi": "Đều rất đẹp!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我喜欢左边这个。",
+              "pinyin": "Wǒ xǐhuan zuǒbian zhège.",
+              "meaning_vi": "Em thích chiếc bên trái này."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "我也觉得左边的比右边的好看。",
+              "pinyin": "Wǒ yě juéde zuǒbian de bǐ yòubian de hǎokàn.",
+              "meaning_vi": "Anh cũng thấy chiếc bên trái đẹp hơn chiếc bên phải."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你看看要多少钱！",
+              "pinyin": "Nǐ kànkan yào duōshao qián!",
+              "meaning_vi": "Anh nhìn xem bao nhiêu tiền!"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "真不便宜！八千八！",
+              "pinyin": "Zhēn bù piányi! Bā qiān bā!",
+              "meaning_vi": "Thật không rẻ! 8800 đồng!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l8_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "今天有不少电影，我们看个电影吧。",
+              "pinyin": "Jīntiān yǒu bù shǎo diànyǐng, wǒmen kàn gè diànyǐng ba.",
+              "meaning_vi": "Hôm nay có rất nhiều phim, chúng ta đi xem phim nhé."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好啊！我们看哪个？",
+              "pinyin": "Hǎo a! Wǒmen kàn nǎge?",
+              "meaning_vi": "Hay quá! Chúng ta xem phim nào?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "我记得你喜欢看爱情片，我们看那个爱情片，怎么样？",
+              "pinyin": "Wǒ jìde nǐ xǐhuan kàn àiqíngpiàn, wǒmen kàn nàge àiqíngpiàn, zěnmeyàng?",
+              "meaning_vi": "Anh nhớ là em thích xem phim tình cảm, hay chúng ta xem bộ phim tình cảm kia, được không?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "还是看这个吧，我看网上说这个电影比那个爱情片更有意思。",
+              "pinyin": "Háishi kàn zhège ba, wǒ kàn wǎngshang shuō zhège diànyǐng bǐ nàge àiqíngpiàn gèng yǒu yìsi.",
+              "meaning_vi": "Xem bộ phim này đi, em thấy trên mạng nói bộ phim này hay hơn bộ phim tình cảm đó."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "好。我去买票。",
+              "pinyin": "Hǎo. Wǒ qù mǎi piào.",
+              "meaning_vi": "Được, anh đi mua vé."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "到网上买吧，网上买比在这里买便宜。",
+              "pinyin": "Dào wǎngshang mǎi ba, wǎngshang mǎi bǐ zài zhèlǐ mǎi piányi.",
+              "meaning_vi": "Mua trên mạng đi ạ, mua trên mạng rẻ hơn mua ở đây."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l8_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "您好！就要这几个菜吧，谢谢！",
+              "pinyin": "Nínhǎo! Jiù yào zhè jǐ gè cài ba, xièxie!",
+              "meaning_vi": "Chào chị! Chúng tôi sẽ gọi những món này nhé, cảm ơn!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "怎么点这么多菜？",
+              "pinyin": "Zěnme diǎn zhème duō cài?",
+              "meaning_vi": "Sao anh gọi nhiều món thế?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "你想想，今天是几月几号？",
+              "pinyin": "Nǐ xiǎngxiang, jīntiān shì jǐ yuè jǐ hào?",
+              "meaning_vi": "Em thử nghĩ xem, hôm nay là ngày mấy, tháng mấy vậy?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "8 月 27 号。啊！我的生日！",
+              "pinyin": "Bā yuè èrshíqī hào. À! Wǒ de shēngrì!",
+              "meaning_vi": "Ngày 27 tháng 8. À! Là ngày sinh nhật của em!"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "生日快乐！虽然你忘了，但是我记得。看看这是什么？",
+              "pinyin": "Shēngrì kuàilè! Suīrán nǐ wàng le, dànshì wǒ jìde. Kànkan zhè shì shénme?",
+              "meaning_vi": "Chúc mừng sinh nhật! Mặc dù em quên, nhưng anh vẫn nhớ. Em nhìn xem, đây là cái gì nào?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "手表！吃饭、看电影、买手表，今天花了不少钱吧？",
+              "pinyin": "Shǒubiǎo! Chī fàn, kàn diànyǐng, mǎi shǒubiǎo, jīntiān huāle bù shǎo qián ba?",
+              "meaning_vi": "Đồng hồ đeo tay! Ăn cơm, xem phim, rồi còn mua đồng hồ nữa. Hôm nay anh đã tiêu tốn không ít tiền nhỉ?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "虽然花了一些钱，但是我们过了一个快乐的生日。",
+              "pinyin": "Suīrán huāle yìxiē qián, dànshì wǒmen guòle yí gè kuàilè de shēngrì.",
+              "meaning_vi": "Mặc dù đã tiêu một ít tiền, nhưng chúng ta đã đón một sinh nhật vui vẻ."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l8_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "虽然妻子忘了今天是自己的生日，但是丈夫记得。丈夫请妻子去饭馆吃饭、去电影院看电影，还给妻子买了一块非常漂亮的手表。妻子觉得今天很快乐。",
+              "pinyin": "Suīrán qīzi wàngle jīntiān shì zìjǐ de shēngrì, dànshì zhàngfu jìde. Zhàngfu qǐng qīzi qù fànguǎn chī fàn, qù diànyǐngyuàn kàn diànyǐng, hái gěi qīzi mǎile yí kuài fēicháng piàoliang de shǒubiǎo. Qīzi juéde jīntiān hěn kuàilè.",
+              "meaning_vi": "Mặc dù người vợ quên mất hôm nay là sinh nhật của mình, nhưng người chồng vẫn nhớ. Anh ấy mời vợ đi ăn ở nhà hàng, đi xem phim ở rạp chiếu phim, còn mua cho cô ấy một chiếc đồng hồ rất đẹp. Người vợ cảm thấy hôm nay rất vui."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    },
+    {
+      "lesson_number": 9,
+      "title": "Em đi mua một cốc trà sữa",
+      "objective": "Câu so sánh kém với 没有...那么..., cấu trúc khoảng cách A 离 B 很远/很近, bổ ngữ thời lượng",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "坏",
+          "pinyin": "huài",
+          "meaning_vi": "xấu, hỏng",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "旁边",
+          "pinyin": "pángbiān",
+          "meaning_vi": "bên cạnh",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "男孩儿",
+          "pinyin": "nánháir",
+          "meaning_vi": "con trai, cậu bé",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "这样",
+          "pinyin": "zhèyàng",
+          "meaning_vi": "như thế này",
+          "word_type": "đt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "个子",
+          "pinyin": "gèzi",
+          "meaning_vi": "chiều cao",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "那么",
+          "pinyin": "nàme",
+          "meaning_vi": "như thế, vậy",
+          "word_type": "đt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "高",
+          "pinyin": "gāo",
+          "meaning_vi": "cao",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "门口",
+          "pinyin": "ménkǒu",
+          "meaning_vi": "cửa ra vào, cổng",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "咖啡",
+          "pinyin": "kāfēi",
+          "meaning_vi": "cà phê",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "离",
+          "pinyin": "lí",
+          "meaning_vi": "cách, cách xa",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "近",
+          "pinyin": "jìn",
+          "meaning_vi": "gần",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "走路",
+          "pinyin": "zǒulù",
+          "meaning_vi": "đi bộ",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "周",
+          "pinyin": "zhōu",
+          "meaning_vi": "tuần",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l9_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "儿子的裤子坏了，我们给他买条新的吧。",
+              "pinyin": "Érzi de kùzi huài le, wǒmen gěi tā mǎi tiáo xīn de ba.",
+              "meaning_vi": "Quần của con trai bị rách rồi, chúng ta mua cho con một chiếc mới đi."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "好啊。",
+              "pinyin": "Hǎo a.",
+              "meaning_vi": "Nhất trí nhé."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你看这条黑色的怎么样？",
+              "pinyin": "Nǐ kàn zhè tiáo hēisè de zěnmeyàng?",
+              "meaning_vi": "Anh xem chiếc màu đen này thế nào?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "没有你上次买的那条好看。",
+              "pinyin": "Méiyǒu nǐ shàng cì mǎi de nà tiáo hǎokàn.",
+              "meaning_vi": "Không đẹp bằng chiếc mà em đã mua lần trước."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "旁边那个男孩儿就穿了这样的裤子，我觉得很好看啊！",
+              "pinyin": "Pángbiān nàge nánháir jiù chuānle zhèyàng de kùzi, wǒ juéde hěn hǎokàn a!",
+              "meaning_vi": "Cậu bé bên cạnh đang mặc kiểu quần này đấy, em thấy rất đẹp mà!"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "儿子的个子没有他那么高，穿上就不会太好看。",
+              "pinyin": "Érzi de gèzi méiyǒu tā nàme gāo, chuānshàng jiù bú huì tài hǎokàn.",
+              "meaning_vi": "Con trai chúng ta không cao bằng cậu bé đó, mặc vào có thể không đẹp được thế."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好吧，我们再去那边看看。",
+              "pinyin": "Hǎo ba, wǒmen zài qù nàbiān kànkan.",
+              "meaning_vi": "Vâng, chúng ta qua bên kia xem thêm nhé."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l9_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "门口有家奶茶店。你想喝杯奶茶吗？",
+              "pinyin": "Ménkǒu yǒu jiā nǎichádiàn. Nǐ xiǎng hē bēi nǎichá ma?",
+              "meaning_vi": "Trước cửa có quán trà sữa. Anh có muốn uống trà sữa không?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "我想喝咖啡，还是去咖啡店吧。",
+              "pinyin": "Wǒ xiǎng hē kāfēi, háishi qù kāfēidiàn ba.",
+              "meaning_vi": "Anh muốn uống cà phê, hay là đến quán cà phê đi."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "咖啡店离这儿有点儿远。",
+              "pinyin": "Kāfēidiàn lí zhèr yǒudiǎnr yuǎn.",
+              "meaning_vi": "Quán cà phê cách chỗ này hơi xa."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "没关系，那家店的咖啡很好喝。",
+              "pinyin": "Méi guānxi, nà jiā diàn de kāfēi hěn hǎohē.",
+              "meaning_vi": "Không sao đâu, cà phê ở quán đó rất ngon."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "那你等一下，我去买杯奶茶。",
+              "pinyin": "Nà nǐ děng yíxià, wǒ qù mǎi bēi nǎichá.",
+              "meaning_vi": "Vậy anh đợi một lát, em đi mua cốc trà sữa."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "你不想喝咖啡吗？",
+              "pinyin": "Nǐ bù xiǎng hē kāfēi ma?",
+              "meaning_vi": "Em không muốn uống cà phê sao?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "喝了咖啡，晚上就别想睡觉了。",
+              "pinyin": "Hēle kāfēi, wǎnshang jiù bié xiǎng shuìjiào le.",
+              "meaning_vi": "Uống cà phê thì buổi tối khỏi ngủ mất."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l9_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "我们打车回去吧。",
+              "pinyin": "Wǒmen dǎchē huíqù ba.",
+              "meaning_vi": "Chúng ta bắt taxi về nhé."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "这里离家很近，还是走路吧。",
+              "pinyin": "Zhèlǐ lí jiā hěn jìn, háishi zǒulù ba.",
+              "meaning_vi": "Chỗ này cách nhà mình rất gần, hay là đi bộ về đi."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "要走多长时间？",
+              "pinyin": "Yào zǒu duō cháng shíjiān?",
+              "meaning_vi": "Đi bộ mất bao lâu vậy?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "走半个多小时就到了。",
+              "pinyin": "Zǒu bàn gè duō xiǎoshí jiù dào le.",
+              "meaning_vi": "Đi bộ hơn nửa tiếng thì sẽ tới."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "好的。每天上下班都坐车，今天运动运动吧。",
+              "pinyin": "Hǎo de. Měi tiān shàng xià bān dōu zuò chē, jīntiān yùndòng yùndòng ba.",
+              "meaning_vi": "Được rồi. Hàng ngày anh đi làm bằng ô tô, hôm nay vận động một chút vậy."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l9_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "这周刘明休息，我下班后跟他去了一家商店。商店里边的衣服没有大商场里的好看。我们没有买到喜欢的衣服，从商店出来就到咖啡店坐了坐。因为想运动运动，所以喝完东西，我们就走回家了。",
+              "pinyin": "Zhè zhōu Liú Míng xiūxi, wǒ xiàbān hòu gēn tā qùle yì jiā shāngdiàn. Shāngdiàn lǐbian de yīfu méiyǒu dà shāngchǎng li de hǎokàn. Wǒmen méiyǒu mǎidào xǐhuan de yīfu, cóng shāngdiàn chūlái jiù dào kāfēidiàn zuòle zuò. Yīnwèi xiǎng yùndòng yùndòng, suǒyǐ hēwán dōngxi, wǒmen jiù zǒuhuí jiā le.",
+              "meaning_vi": "Tuần này, Lưu Minh được nghỉ, sau giờ làm tôi đã đi cùng anh ấy đến một cửa hàng. Quần áo trong cửa hàng đó không đẹp bằng quần áo trong trung tâm thương mại. Chúng tôi không mua được quần áo nào mình thích, vì vậy sau khi rời cửa hàng, chúng tôi đến quán cà phê ngồi một lúc. Vì muốn vận động một chút, nên sau khi uống xong cà phê chúng tôi đã đi bộ về nhà."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách dùng “会” biểu thị khả năng (có thể)",
+          "structure": "(不)会 + Động từ / Tính từ",
+          "explanation_vi": "Từ “会” trong ngữ cảnh này có nghĩa là “可能” (có thể, chắc là sẽ).",
+          "example_hanzi": "儿子的个子没有他那么高，穿上就不会太好看。",
+          "example_pinyin": "Érzi de gèzi méiyǒu tā nàme gāo, chuānshàng jiù bú huì tài hǎokàn.",
+          "example_meaning_vi": "Con trai chúng ta không cao bằng cậu bé đó, mặc vào có thể không đẹp được thế."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "lesson_number": 10,
+      "title": "Sắp thi rồi",
+      "objective": "Cấu trúc 快要...了 / 就要...了, câu hỏi lựa chọn 还是, bổ ngữ kết quả và chủ đề khai giảng, ôn thi",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "开学",
+          "pinyin": "kāixué",
+          "meaning_vi": "khai giảng",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "门",
+          "pinyin": "mén",
+          "meaning_vi": "cửa",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "后面",
+          "pinyin": "hòumiàn",
+          "meaning_vi": "phía sau, đằng sau",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaning_vi": "bút, viết",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "帮",
+          "pinyin": "bāng",
+          "meaning_vi": "giúp, giúp đỡ",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "考试",
+          "pinyin": "kǎoshì",
+          "meaning_vi": "thi, kiểm tra, kỳ thi",
+          "word_type": "đgt./dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "词",
+          "pinyin": "cí",
+          "meaning_vi": "từ",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "本子",
+          "pinyin": "běnzi",
+          "meaning_vi": "vở, tập ghi chép",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "错",
+          "pinyin": "cuò",
+          "meaning_vi": "sai, nhầm",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "题",
+          "pinyin": "tí",
+          "meaning_vi": "câu hỏi, bài tập, đề, tiêu đề",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "还是",
+          "pinyin": "háishi",
+          "meaning_vi": "hay, hay là (trong câu hỏi lựa chọn)",
+          "word_type": "liên.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "考",
+          "pinyin": "kǎo",
+          "meaning_vi": "thi, kiểm tra",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "快要",
+          "pinyin": "kuàiyào",
+          "meaning_vi": "sắp, chuẩn bị",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "笑",
+          "pinyin": "xiào",
+          "meaning_vi": "cười",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l10_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘明",
+              "hanzi": "小明，你们明天开学，你准备好了吗？",
+              "pinyin": "Xiǎomíng, nǐmen míngtiān kāixué, nǐ zhǔnbèi hǎo le ma?",
+              "meaning_vi": "Tiểu Minh, ngày mai khai giảng rồi, con đã chuẩn bị xong chưa?"
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "明天就开学啊？爸爸，我的书包你看见了吗？",
+              "pinyin": "Míngtiān jiù kāixué a? Bàba, wǒ de shūbāo nǐ kànjiànle ma?",
+              "meaning_vi": "Ngày mai khai giảng ạ? Bố ơi, bố có thấy cặp sách của con không?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "书包在门后面。",
+              "pinyin": "Shūbāo zài mén hòumiàn.",
+              "meaning_vi": "Nó ở phía sau cửa."
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "书在哪儿呢？笔呢？",
+              "pinyin": "Shū zài nǎr ne? Bǐ ne?",
+              "meaning_vi": "Sách ở đâu nhỉ? Cả bút nữa?"
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "书在床上，笔在桌子上。",
+              "pinyin": "Shū zài chuáng shang, bǐ zài zhuōzi shang.",
+              "meaning_vi": "Sách ở trên giường, bút ở trên bàn."
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "太好了！现在都准备好了。",
+              "pinyin": "Tài hǎo le! Xiànzài dōu zhǔnbèi hǎo le.",
+              "meaning_vi": "May quá! Bây giờ đã chuẩn bị xong rồi."
+            },
+            {
+              "speaker": "刘明",
+              "hanzi": "这次爸爸帮你，下次你自己准备，好不好？",
+              "pinyin": "Zhè cì bàba bāng nǐ, xià cì nǐ zìjǐ zhǔnbèi, hǎo bu hǎo?",
+              "meaning_vi": "Lần này, bố đã giúp con. Lần sau con phải tự chuẩn bị nhé, được không?"
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "好！",
+              "pinyin": "Hǎo!",
+              "meaning_vi": "Vâng ạ!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l10_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "小雪，你在做什么呢？",
+              "pinyin": "Xiǎoxuě, nǐ zài zuò shénme ne?",
+              "meaning_vi": "Tiểu Tuyết, con đang làm gì vậy?"
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "明天考试，我在看书呢。",
+              "pinyin": "Míngtiān kǎoshì, wǒ zài kàn shū ne.",
+              "meaning_vi": "Ngày mai con thi, nên con đang học bài."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "这些词要好好看看。",
+              "pinyin": "Zhèxiē cí yào hǎohǎo kànkan.",
+              "meaning_vi": "Con nên xem lại những từ này thật kỹ nhé."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "我看过了，意思也都懂了。",
+              "pinyin": "Wǒ kànguo le, yìsi yě dōu dǒng le.",
+              "meaning_vi": "Con đã xem rồi, cũng đã hiểu hết nghĩa của chúng rồi."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你的本子呢？本子上做错的题也要看一看。",
+              "pinyin": "Nǐ de běnzi ne? Běnzi shang zuòcuò de tí yě yào kàn yi kàn.",
+              "meaning_vi": "Vở của con đâu? Những câu làm sai trong vở con cũng cần xem lại nhé."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "妈妈，是您准备考试还是我准备考试？",
+              "pinyin": "Māma, shì nín zhǔnbèi kǎoshì háishi wǒ zhǔnbèi kǎoshì?",
+              "meaning_vi": "Mẹ ơi, là mẹ chuẩn bị thi hay là con chuẩn bị thi vậy?"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l10_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "刘小雪",
+              "hanzi": "妈妈，我回来了！",
+              "pinyin": "Māma, wǒ huílái le!",
+              "meaning_vi": "Mẹ ơi, con về rồi!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "我买了奶茶，就在桌子上，自己去拿吧。",
+              "pinyin": "Wǒ mǎile nǎichá, jiù zài zhuōzi shang, zìjǐ qù ná ba.",
+              "meaning_vi": "Mẹ đã mua trà sữa, để ngay trên bàn, con tự đi lấy nhé."
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "谢谢妈妈！",
+              "pinyin": "Xièxie māma!",
+              "meaning_vi": "Cảm ơn mẹ!"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "今天考试考得怎么样？",
+              "pinyin": "Jīntiān kǎoshì kǎo de zěnmeyàng?",
+              "meaning_vi": "Hôm nay con thi thế nào?"
+            },
+            {
+              "speaker": "刘小雪",
+              "hanzi": "我觉得比上次好。",
+              "pinyin": "Wǒ juéde bǐ shàng cì hǎo.",
+              "meaning_vi": "Con thấy tốt hơn lần trước."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "真不错！饭菜快要做好了，你叫弟弟一起去洗手吧。",
+              "pinyin": "Zhēn búcuò! Fàncài kuàiyào zuòhǎo le, nǐ jiào dìdi yìqǐ qù xǐshǒu ba.",
+              "meaning_vi": "Thật tuyệt! Cơm sắp nấu xong rồi. Con gọi em trai cùng đi rửa tay nhé."
+            },
+            {
+              "speaker": "刘小明",
+              "hanzi": "妈妈，我是第一名，姐姐还没洗完呢。",
+              "pinyin": "Māma, wǒ shì dì-yī míng, jiějie hái méi xǐwán ne.",
+              "meaning_vi": "Mẹ ơi, con xong nhanh nhất, chị vẫn chưa rửa tay xong."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "你洗得真快啊！",
+              "pinyin": "Nǐ xǐ de zhēn kuài a!",
+              "meaning_vi": "Con rửa tay nhanh thật đấy!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l10_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "快要开学了，爸爸帮弟弟准备书包、本子和笔。我就要考试了，妈妈让我看书、看做错的题。我们上学，爸爸、妈妈比我们还忙。我问他们：“是我和弟弟上学还是你们上学？”我问完，他们都笑了。",
+              "pinyin": "Kuàiyào kāixué le, bàba bāng dìdi zhǔnbèi shūbāo, běnzi hé bǐ. Wǒ jiù yào kǎoshì le, māma ràng wǒ kàn shū, kàn zuòcuò de tí. Wǒmen shàngxué, bàba, māma bǐ wǒmen hái máng. Wǒ wèn tāmen: “Shì wǒ hé dìdi shàngxué háishi nǐmen shàngxué?” Wǒ wènwán, tāmen dōu xiào le.",
+              "meaning_vi": "Sắp khai giảng rồi, bố giúp em trai chuẩn bị cặp sách, vở và bút. Tôi sắp thi, mẹ bảo tôi học bài và xem lại những câu làm sai. Chúng tôi đi học, nhưng bố mẹ còn bận hơn cả chúng tôi. Tôi hỏi bố mẹ rằng: “Là em trai và con đi học hay là bố mẹ đi học vậy?” Tôi hỏi xong, cả hai đều bật cười."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách dùng trợ từ ngữ khí “呢”",
+          "structure": "Danh từ / Câu hỏi + 呢？",
+          "explanation_vi": "Từ “呢” ở đây biểu thị ngữ khí nhắc nhở hoặc truy hỏi vị trí, tình huống.",
+          "example_hanzi": "书在哪儿呢？笔呢？",
+          "example_pinyin": "Shū zài nǎr ne? Bǐ ne?",
+          "example_meaning_vi": "Sách ở đâu nhỉ? Cả bút nữa?"
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "lesson_number": 11,
+      "title": "Em thích ăn món Trung Quốc nhất",
+      "objective": "Trợ từ động thái 着 (duy trì trạng thái), phó từ 最, so sánh nhất và chủ đề sức khỏe, đi khám bệnh",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "头",
+          "pinyin": "tóu",
+          "meaning_vi": "đầu",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "疼",
+          "pinyin": "téng",
+          "meaning_vi": "đau, nhức",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "经常",
+          "pinyin": "jīngcháng",
+          "meaning_vi": "thường xuyên",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "动",
+          "pinyin": "dòng",
+          "meaning_vi": "di chuyển, cử động",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "着",
+          "pinyin": "zhe",
+          "meaning_vi": "đặt sau động từ hoặc tính từ để chỉ sự duy trì của động tác hoặc trạng thái",
+          "word_type": "trợ.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "路上",
+          "pinyin": "lùshang",
+          "meaning_vi": "trên đường",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "慢",
+          "pinyin": "màn",
+          "meaning_vi": "chậm",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "进",
+          "pinyin": "jìn",
+          "meaning_vi": "vào",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "药",
+          "pinyin": "yào",
+          "meaning_vi": "thuốc",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "身体",
+          "pinyin": "shēntǐ",
+          "meaning_vi": "cơ thể, sức khoẻ",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "时",
+          "pinyin": "shí",
+          "meaning_vi": "khi, lúc",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "最",
+          "pinyin": "zuì",
+          "meaning_vi": "nhất",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "药店",
+          "pinyin": "yàodiàn",
+          "meaning_vi": "hiệu thuốc, nhà thuốc",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l11_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一飞",
+              "hanzi": "家月，都下课了，你怎么还不回家？",
+              "pinyin": "Jiāyuè, dōu xiàkè le, nǐ zěnme hái bù huí jiā?",
+              "meaning_vi": "Gia Nguyệt, đã tan học rồi, sao em vẫn chưa về nhà?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我头疼，不太舒服。",
+              "pinyin": "Wǒ tóu téng, bú tài shūfu.",
+              "meaning_vi": "Em bị đau đầu, không được khoẻ lắm."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "你这几天经常头疼，去医院看看吧。",
+              "pinyin": "Nǐ zhè jǐ tiān jīngcháng tóu téng, qù yīyuàn kànkan ba.",
+              "meaning_vi": "Mấy ngày nay em thường xuyên đau đầu, hay là đi bệnh viện khám thử xem."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我想休息一下，现在不能动，一动就疼。",
+              "pinyin": "Wǒ xiǎng xiūxi yíxià, xiànzài bù néng dòng, yí dòng jiù téng.",
+              "meaning_vi": "Em muốn nghỉ ngơi một lát, bây giờ không cử động được, cứ đi lại là đau."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "那你在这儿坐着，我去开车，一会儿送你去医院。",
+              "pinyin": "Nà nǐ zài zhèr zuòzhe, wǒ qù kāichē, yíhuìr sòng nǐ qù yīyuàn.",
+              "meaning_vi": "Vậy em cứ ngồi ở đây nhé, cô đi lấy xe, lát nữa sẽ đưa em đến bệnh viện."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "谢谢王老师。",
+              "pinyin": "Xièxie Wáng lǎoshī.",
+              "meaning_vi": "Cảm ơn cô Vương ạ."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l11_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一飞",
+              "hanzi": "现在路上车多，还下着雪，我开慢一点儿。",
+              "pinyin": "Xiànzài lùshang chē duō, hái xiàzhe xuě, wǒ kāi màn yìdiǎnr.",
+              "meaning_vi": "Bây giờ rất nhiều xe cộ trên đường, lại còn đang có tuyết rơi nên cô lái chậm một chút."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "没问题，现在头没那么疼了。",
+              "pinyin": "Méi wèntí, xiànzài tóu méi nàme téng le.",
+              "meaning_vi": "Không sao đâu ạ, bây giờ đầu em không còn đau như vừa nãy nữa rồi."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "好。李文来电话了，你帮我接一下。",
+              "pinyin": "Hǎo. Lǐ Wén lái diànhuà le, nǐ bāng wǒ jiē yíxià.",
+              "meaning_vi": "Được rồi. Lý Văn gọi điện thoại đến kìa, em nghe máy hộ cô một chút."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "喂，李文，王老师开着车呢，你找她有事吗？",
+              "pinyin": "Wèi, Lǐ Wén, Wáng lǎoshī kāizhe chē ne, nǐ zhǎo tā yǒu shì ma?",
+              "meaning_vi": "A lô, Lý Văn à, cô Vương đang lái xe, bạn tìm cô có việc gì không?"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "没什么事。今天雪这么大，你们开车去哪儿啊？",
+              "pinyin": "Méi shénme shì. Jīntiān xuě zhème dà, nǐmen kāichē qù nǎr a?",
+              "meaning_vi": "Không có việc gì quan trọng đâu. Hôm nay tuyết rơi dày thế này, hai người lái xe đi đâu vậy?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "去医院，我头有点儿疼。",
+              "pinyin": "Qù yīyuàn, wǒ tóu yǒudiǎnr téng.",
+              "meaning_vi": "Đi bệnh viện, mình hơi đau đầu."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "那我一会儿去看看你。",
+              "pinyin": "Nà wǒ yíhuìr qù kànkan nǐ.",
+              "meaning_vi": "Vậy lát nữa mình sẽ đi thăm bạn."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l11_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "李文，快请进！",
+              "pinyin": "Lǐ Wén, kuài qǐng jìn!",
+              "meaning_vi": "Lý Văn, mau vào đi!"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "家月，你怎么样了？头还疼吗？",
+              "pinyin": "Jiāyuè, nǐ zěnmeyàng le? Tóu hái téng ma?",
+              "meaning_vi": "Gia Nguyệt, bạn thế nào rồi? Còn đau đầu không?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "不那么疼了。医生开了一些药，吃完就好多了。",
+              "pinyin": "Bú nàme téng le. Yīshēng kāile yìxiē yào, chīwán jiù hǎoduō le.",
+              "meaning_vi": "Không đau như trước nữa rồi. Bác sĩ đã kê một ít thuốc, uống xong thấy khoẻ hơn nhiều rồi."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "那就好！",
+              "pinyin": "Nà jiù hǎo!",
+              "meaning_vi": "Vậy thì tốt rồi!"
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "家月，你想不想吃点儿东西？",
+              "pinyin": "Jiāyuè, nǐ xiǎng bu xiǎng chī diǎnr dōngxi?",
+              "meaning_vi": "Gia Nguyệt, em có muốn ăn chút gì không?"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "吃点儿吧，身体不舒服时更要好好吃饭。",
+              "pinyin": "Chī diǎnr ba, shēntǐ bù shūfu shí gèng yào hǎohǎo chī fàn.",
+              "meaning_vi": "Ăn một chút đi, khi cơ thể không khoẻ thì càng phải ăn uống đầy đủ."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "吃点儿什么呢？",
+              "pinyin": "Chī diǎnr shénme ne?",
+              "meaning_vi": "Ăn chút gì bây giờ ạ?"
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "你最喜欢吃中国菜，我做几个中国菜吧。",
+              "pinyin": "Nǐ zuì xǐhuan chī Zhōngguó cài, wǒ zuò jǐ gè Zhōngguó cài ba.",
+              "meaning_vi": "Em thích ăn món Trung Quốc nhất, cô nấu mấy món Trung Quốc nhé."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "好的，谢谢王老师。",
+              "pinyin": "Hǎo de, xièxie Wáng lǎoshī.",
+              "meaning_vi": "Vâng ạ, cảm ơn cô Vương."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l11_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "我这几天经常头疼，从药店买了点儿药，没去医院。今天下课后，王老师看我不舒服，就送我去医院了。从医院回来，李文也来看我了。现在他们都回去了，我也要睡觉了。",
+              "pinyin": "Wǒ zhè jǐ tiān jīngcháng tóu téng, cóng yàodiàn mǎile diǎnr yào, méi qù yīyuàn. Jīntiān xiàkè hòu, Wáng lǎoshī kàn wǒ bù shūfu, jiù sòng wǒ qù yīyuàn le. Cóng yīyuàn huílái, Lǐ Wén yě lái kàn wǒ le. Xiànzài tāmen dōu huíqù le, wǒ yě yào shuìjiào le.",
+              "meaning_vi": "Mấy ngày nay tôi thường xuyên bị đau đầu, đã mua một ít thuốc từ hiệu thuốc về mà không đi bệnh viện. Hôm nay sau khi tan học, cô Vương thấy tôi không được khoẻ nên đã đưa tôi đến bệnh viện. Sau khi từ bệnh viện về, Lý Văn cũng đến thăm tôi. Bây giờ họ đều về cả rồi, tôi cũng phải đi ngủ đây."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách dùng “没什么事”",
+          "structure": "没什么事",
+          "explanation_vi": "“没什么事” có nghĩa là “没有重要的事” (không có việc gì quan trọng).",
+          "example_hanzi": "没什么事。今天雪这么大，你们开车去哪儿啊？",
+          "example_pinyin": "Méi shénme shì. Jīntiān xuě zhème dà, nǐmen kāichē qù nǎr a?",
+          "example_meaning_vi": "Không có việc gì quan trọng đâu. Hôm nay tuyết rơi dày thế này, hai người lái xe đi đâu vậy?"
+        },
+        {
+          "title": "Nghĩa của từ “开” trong khám bệnh (kê đơn)",
+          "structure": "医生开药",
+          "explanation_vi": "Từ “开” trong ngữ cảnh khám bệnh mang nghĩa viết/kê (đơn thuốc).",
+          "example_hanzi": "医生开了一些药，吃完就好多了。",
+          "example_pinyin": "Yīshēng kāile yìxiē yào, chīwán jiù hǎoduō le.",
+          "example_meaning_vi": "Bác sĩ đã kê một ít thuốc, uống xong thấy khoẻ hơn nhiều rồi."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "lesson_number": 12,
+      "title": "Ở đây lạnh hơn Bắc Kinh nhiều",
+      "objective": "Câu so sánh mức độ (比...多了), hành động đang tiếp diễn (正...着...呢), so sánh với bổ ngữ trạng thái và thời tiết",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "事情",
+          "pinyin": "shìqing",
+          "meaning_vi": "sự việc, việc",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "晴",
+          "pinyin": "qíng",
+          "meaning_vi": "nắng, tạnh ráo, quang đãng",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "正",
+          "pinyin": "zhèng",
+          "meaning_vi": "đang (chỉ hành động hoặc trạng thái đang diễn ra)",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "外面",
+          "pinyin": "wàimiàn",
+          "meaning_vi": "bên ngoài",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "阴",
+          "pinyin": "yīn",
+          "meaning_vi": "âm u, có mây, râm",
+          "word_type": "tt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "从小",
+          "pinyin": "cóngxiǎo",
+          "meaning_vi": "từ nhỏ",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "地铁",
+          "pinyin": "dìtiě",
+          "meaning_vi": "tàu điện ngầm",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "楼",
+          "pinyin": "lóu",
+          "meaning_vi": "toà nhà, lầu, tầng",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "站",
+          "pinyin": "zhàn",
+          "meaning_vi": "trạm, bến",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "小时候",
+          "pinyin": "xiǎoshíhou",
+          "meaning_vi": "lúc nhỏ, thời thơ ấu",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "好",
+          "pinyin": "hǎo",
+          "meaning_vi": "rất, thật là",
+          "word_type": "phó.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l12_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "喂，家月，是你啊！有什么事情吗？",
+              "pinyin": "Wèi, Jiāyuè, shì nǐ a! Yǒu shénme shìqing ma?",
+              "meaning_vi": "A lô, Gia Nguyệt, là em à! Có việc gì không?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "没什么事，就想跟您说说话。",
+              "pinyin": "Méi shénme shì, jiù xiǎng gēn nín shuōshuohuà.",
+              "meaning_vi": "Không có việc gì ạ, chỉ là muốn trò chuyện với chị một chút thôi."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "好啊。你今天没课吗？",
+              "pinyin": "Hǎo a. Nǐ jīntiān méi kè ma?",
+              "meaning_vi": "Được chứ. Hôm nay em không lên lớp à?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "下午有课。您那里天气怎么样？",
+              "pinyin": "Xiàwǔ yǒu kè. Nín nàlǐ tiānqì zěnmeyàng?",
+              "meaning_vi": "Buổi chiều em mới có tiết. Thời tiết chỗ chị thế nào?"
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "北京这几天虽然是晴天，但是有点儿冷。",
+              "pinyin": "Běijīng zhè jǐ tiān suīrán shì qíng tiān, dànshì yǒudiǎnr lěng.",
+              "meaning_vi": "Mấy ngày nay, Bắc Kinh tuy nắng nhưng vẫn hơi lạnh."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我这里比北京冷多了，外边还正下着雪呢！",
+              "pinyin": "Wǒ zhèlǐ bǐ Běijīng lěngduō le, wàibian hái zhèng xiàzhe xuě ne!",
+              "meaning_vi": "Chỗ em lạnh hơn Bắc Kinh nhiều, bên ngoài tuyết vẫn đang rơi đấy!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l12_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一雪",
+              "hanzi": "喂，一飞，听家月说你那边下雪了，下得大不大？",
+              "pinyin": "Wèi, Yīfēi, tīng Jiāyuè shuō nǐ nàbiān xià xuě le, xià de dà bu dà?",
+              "meaning_vi": "A lô, Nhất Phi à, nghe Gia Nguyệt nói chỗ em tuyết rơi rồi, tuyết to không em?"
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "今天不大，昨天比今天下得大。",
+              "pinyin": "Jīntiān bú dà, zuótiān bǐ jīntiān xià de dà.",
+              "meaning_vi": "Hôm nay không to, hôm qua tuyết to hơn hôm nay."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "天气不好，你去外面的时候多穿点儿衣服。",
+              "pinyin": "Tiānqì bù hǎo, nǐ qù wàimiàn de shíhou duō chuān diǎnr yīfu.",
+              "meaning_vi": "Thời tiết xấu, khi đi ra ngoài, em nhớ mặc thêm nhiều quần áo một chút nhé."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "这几天我在网上上课，没出去过。",
+              "pinyin": "Zhè jǐ tiān wǒ zài wǎngshang shàngkè, méi chūqùguo.",
+              "meaning_vi": "Mấy ngày nay em dạy online nên không đi ra ngoài."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "那就好，有事记得给我打电话。",
+              "pinyin": "Nà jiù hǎo, yǒu shì jìde gěi wǒ dǎ diànhuà.",
+              "meaning_vi": "Vậy thì tốt rồi, có việc gì nhớ gọi điện cho chị nhé."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "好的。现在不下雪了，我出去买点儿吃的。",
+              "pinyin": "Hǎo de. Xiànzài bú xià xuě le, wǒ chūqù mǎi diǎnr chī de.",
+              "meaning_vi": "Vâng ạ. Bây giờ tuyết ngừng rơi rồi, em ra ngoài mua chút đồ ăn."
+            },
+            {
+              "speaker": "王一雪",
+              "hanzi": "一次多买点儿，阴天下雪什么的就少出去吧。",
+              "pinyin": "Yí cì duō mǎi diǎnr, yīn tiān xià xuě shénmede jiù shǎo chūqù ba.",
+              "meaning_vi": "Mỗi lần mua thì nên mua nhiều một chút, những lúc trời âm u hoặc có tuyết thì nên hạn chế ra ngoài."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l12_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "李文",
+              "hanzi": "喂，家月，今天天气不错，我们去跑步吧！",
+              "pinyin": "Wèi, Jiāyuè, jīntiān tiānqì búcuò, wǒmen qù pǎobù ba!",
+              "meaning_vi": "A lô, Gia Nguyệt à, hôm nay thời tiết khá đẹp, chúng ta đi chạy bộ nhé!"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "你跑步跑得比我快，我们能一起跑吗？",
+              "pinyin": "Nǐ pǎobù pǎo de bǐ wǒ kuài, wǒmen néng yìqǐ pǎo ma?",
+              "meaning_vi": "Bạn chạy nhanh hơn mình, chúng ta có thể chạy cùng nhau không?"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "可以的，我慢慢跑，等着你。",
+              "pinyin": "Kěyǐ de, wǒ mànmàn pǎo, děngzhe nǐ.",
+              "meaning_vi": "Được mà, mình sẽ chạy chầm chậm để đợi bạn."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "好吧。你真爱跑步啊！",
+              "pinyin": "Hǎo ba. Nǐ zhēn ài pǎobù a!",
+              "meaning_vi": "Vậy được. Bạn đúng là mê chạy bộ thật đấy!"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "我从小就经常跟爸爸跑步，跑步能让人快乐！",
+              "pinyin": "Wǒ cóngxiǎo jiù jīngcháng gēn bàba pǎobù, pǎobù néng ràng rén kuàilè!",
+              "meaning_vi": "Từ nhỏ mình đã thường xuyên chạy bộ cùng bố rồi. Chạy bộ khiến con người ta thấy sảng khoái hẳn ra!"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "好，那我准备一下。",
+              "pinyin": "Hǎo, nà wǒ zhǔnbèi yíxià.",
+              "meaning_vi": "Ừ, vậy để mình chuẩn bị một chút."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "我现在坐地铁去找你，一会儿楼下见。",
+              "pinyin": "Wǒ xiànzài zuò dìtiě qù zhǎo nǐ, yíhuìr lóu xià jiàn.",
+              "meaning_vi": "Bây giờ mình đi tàu điện ngầm qua chỗ bạn, lát nữa gặp nhau ở dưới tầng nhé."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l12_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "前几天天气不好，我没走路，每天坐两站地铁去学校。今天是个大晴天，李文让我跟他去外面跑步。他小时候经常跑步，跑得比我快，但是他会等我。跟李文一起跑步，我好高兴啊！",
+              "pinyin": "Qián jǐ tiān tiānqì bù hǎo, wǒ méi zǒulù, měi tiān zuò liǎng zhàn dìtiě qù xuéxiào. Jīntiān shì gè dà qíng tiān, Lǐ Wén ràng wǒ gēn tā qù wàimiàn pǎobù. Tā xiǎoshíhou jīngcháng pǎobù, pǎo de bǐ wǒ kuài, dànshì tā huì děng wǒ. Gēn Lǐ Wén yìqǐ pǎobù, wǒ hǎo gāoxìng a!",
+              "meaning_vi": "Mấy hôm trước thời tiết xấu, tôi không đi bộ mà mỗi ngày đều đi hai trạm tàu điện ngầm để đến trường. Hôm nay trời quang đãng, Lý Văn bảo tôi cùng bạn ấy ra ngoài chạy bộ. Hồi nhỏ, bạn ấy thường xuyên chạy bộ, chạy nhanh hơn tôi, nhưng bạn ấy sẽ đợi tôi. Chạy bộ cùng Lý Văn tôi thấy rất vui!"
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    },
+    {
+      "lesson_number": 13,
+      "title": "Chúng tôi yêu thích môn Tiếng Trung",
+      "objective": "Câu song tân ngữ (教, 送给, 告诉), so sánh cụ thể số lượng (比...多/贵...), phương vị 上面/里面",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "新年",
+          "pinyin": "xīnnián",
+          "meaning_vi": "năm mới",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "教",
+          "pinyin": "jiāo",
+          "meaning_vi": "dạy",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "花",
+          "pinyin": "huā",
+          "meaning_vi": "hoa",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaning_vi": "hy vọng, mong muốn",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "上面",
+          "pinyin": "shàngmiàn",
+          "meaning_vi": "phía trên, bên trên",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "洗手间",
+          "pinyin": "xǐshǒujiān",
+          "meaning_vi": "nhà vệ sinh",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "里面",
+          "pinyin": "lǐmiàn",
+          "meaning_vi": "bên trong",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaning_vi": "nét, nét bút",
+          "word_type": "lượng.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "可能",
+          "pinyin": "kěnéng",
+          "meaning_vi": "có thể, có lẽ",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "上网",
+          "pinyin": "shàngwǎng",
+          "meaning_vi": "lên mạng",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "那样",
+          "pinyin": "nàyàng",
+          "meaning_vi": "như vậy, thế kia",
+          "word_type": "đt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "告诉",
+          "pinyin": "gàosu",
+          "meaning_vi": "nói cho biết, kể",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "班",
+          "pinyin": "bān",
+          "meaning_vi": "lớp",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l13_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "时间过得真快啊！新年就要到了。",
+              "pinyin": "Shíjiān guò de zhēn kuài a! Xīnnián jiù yào dào le.",
+              "meaning_vi": "Thời gian trôi nhanh thật đấy! Sắp đến năm mới rồi."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "这一年王老师教我们中文，每天工作都很累。",
+              "pinyin": "Zhè yì nián Wáng lǎoshī jiāo wǒmen Zhōngwén, měi tiān gōngzuò dōu hěn lèi.",
+              "meaning_vi": "Một năm nay, cô Vương dạy chúng ta tiếng Trung Quốc, ngày nào làm việc cũng đều rất mệt."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "是啊，她教得很好。因为她，我们都非常爱上中文课。",
+              "pinyin": "Shì a, tā jiāo de hěn hǎo. Yīnwèi tā, wǒmen dōu fēicháng ài shàng Zhōngwén kè.",
+              "meaning_vi": "Đúng vậy, cô dạy rất hay. Nhờ có cô mà chúng ta ai cũng yêu thích môn tiếng Trung Quốc."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "我们给她准备个新年礼物吧。你觉得送给她什么好呢？",
+              "pinyin": "Wǒmen gěi tā zhǔnbèi gè xīnnián lǐwù ba. Nǐ juéde sòng gěi tā shénme hǎo ne?",
+              "meaning_vi": "Chúng ta hãy chuẩn bị một món quà năm mới tặng cô nhé. Bạn thấy tặng cô quà gì thì hợp nhỉ?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "王老师喜欢花，就送给她花吧。",
+              "pinyin": "Wáng lǎoshī xǐhuan huā, jiù sòng gěi tā huā ba.",
+              "meaning_vi": "Cô Vương thích hoa đấy, cứ tặng hoa cho cô đi."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "那我们去花店看看，现在买花的人多，希望花店还有漂亮的花。",
+              "pinyin": "Nà wǒmen qù huādiàn kànkan, xiànzài mǎi huā de rén duō, xīwàng huādiàn hái yǒu piàoliang de huā.",
+              "meaning_vi": "Vậy chúng ta ra cửa hàng hoa xem thử. Bây giờ người mua hoa rất đông, hy vọng ở đó vẫn còn hoa đẹp."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l13_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "王老师，今天的词比昨天多了十个。",
+              "pinyin": "Wáng lǎoshī, jīntiān de cí bǐ zuótiān duōle shí gè.",
+              "meaning_vi": "Cô Vương ơi, từ mới của ngày hôm nay nhiều hơn hôm qua mười từ ạ."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "是啊！你们都学会了吗？",
+              "pinyin": "Shì a! Nǐmen dōu xuéhuìle ma?",
+              "meaning_vi": "Đúng vậy! Các em đã nắm được hết chưa?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "学会了，没有问题。",
+              "pinyin": "Xuéhuì le, méiyǒu wèntí.",
+              "meaning_vi": "Dạ, chúng em đã nắm được rồi ạ, không có vấn đề gì đâu cô."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "好。现在我来说，你们在本子上面写。",
+              "pinyin": "Hǎo. Xiànzài wǒ lái shuō, nǐmen zài běnzi shàngmiàn xiě.",
+              "meaning_vi": "Tốt. Bây giờ cô sẽ đọc, các em viết vào vở nhé."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "同学们，“洗手间”的“间”字写错了，它的里面是“日”，不是“口”。",
+              "pinyin": "Tóngxuémen, “xǐshǒujiān” de “jiān” zì xiěcuò le, tā de lǐmiàn shì “rì”, bú shì “kǒu”.",
+              "meaning_vi": "Các em ơi, chữ “间” trong từ “洗手间” viết sai rồi, bên trong nó là chữ “日” (nhật) chứ không phải chữ “口” (khẩu) đâu nhé."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "“日”比“口”多一笔，写“口”就是“问题”的“问”了。",
+              "pinyin": "“Rì” bǐ “kǒu” duō yì bǐ, xiě “kǒu” jiù shì “wèntí” de “wèn” le.",
+              "meaning_vi": "Chữ “日” nhiều hơn chữ “口” một nét, nếu viết thành “口” thì sẽ thành chữ “问” trong từ “问题” rồi ạ."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "没错，你说得很对。",
+              "pinyin": "Méi cuò, nǐ shuō de hěn duì.",
+              "meaning_vi": "Đúng rồi, em nói rất chính xác."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l13_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "安妮",
+              "hanzi": "家月，你觉得这个本子怎么样？",
+              "pinyin": "Jiāyuè, nǐ juéde zhège běnzi zěnmeyàng?",
+              "meaning_vi": "Gia Nguyệt, bạn thấy cuốn vở này thế nào?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "很漂亮，多少钱一个？",
+              "pinyin": "Hěn piàoliang, duōshao qián yí gè?",
+              "meaning_vi": "Rất đẹp. Bao nhiêu tiền một cuốn vậy?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "比我们一起买的那个本子贵一点儿。",
+              "pinyin": "Bǐ wǒmen yìqǐ mǎi de nàge běnzi guì yìdiǎnr.",
+              "meaning_vi": "Đắt hơn cuốn hôm trước mà chúng ta cùng đi mua một chút."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "这么漂亮的本子，不可能贵一点儿吧？",
+              "pinyin": "Zhème piàoliang de běnzi, bù kěnéng guì yìdiǎnr ba?",
+              "meaning_vi": "Cuốn vở đẹp thế này, không thể chỉ đắt hơn một chút nhỉ?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "我是上网买的，真没那么贵。我买了两个，送你一个。",
+              "pinyin": "Wǒ shì shàngwǎng mǎi de, zhēn méi nàme guì. Wǒ mǎile liǎng gè, sòng nǐ yí gè.",
+              "meaning_vi": "Mình mua trên mạng đấy, thật sự không đắt đến thế đâu. Mình mua hai cuốn, tặng bạn một cuốn này."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "谢谢！那我送给你什么呢？",
+              "pinyin": "Xièxie! Nà wǒ sòng gěi nǐ shénme ne?",
+              "meaning_vi": "Cảm ơn nhé! Vậy mình nên tặng lại bạn cái gì đây?"
+            },
+            {
+              "speaker": "安妮",
+              "hanzi": "咖啡杯吧，我最喜欢喝咖啡了。",
+              "pinyin": "Kāfēibēi ba, wǒ zuì xǐhuan hē kāfēi le.",
+              "meaning_vi": "Tặng cốc uống cà phê đi, mình thích uống cà phê nhất."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "好，那样我们就都有新年礼物了！",
+              "pinyin": "Hǎo, nàyàng wǒmen jiù dōu yǒu xīnnián lǐwù le!",
+              "meaning_vi": "Được, như vậy là chúng ta ai cũng đều có quà năm mới rồi!"
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l13_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "新年就要到了，安妮送给我一个新本子。她告诉我是在网上买的，比我的本子贵一点儿。我们班同学也送了王老师漂亮的花，希望她高高兴兴地过个新年。",
+              "pinyin": "Xīnnián jiù yào dào le, Ānnī sòng gěi wǒ yí gè xīn běnzi. Tā gàosu wǒ shì zài wǎngshang mǎi de, bǐ wǒ de běnzi guì yìdiǎnr. Wǒmen bān tóngxué yě sòngle Wáng lǎoshī piàoliang de huā, xīwàng tā gāogāoxìngxìng de guò gè xīnnián.",
+              "meaning_vi": "Sắp sang năm mới rồi, Annie tặng tôi một cuốn vở mới. Bạn ấy kể với tôi là mua ở trên mạng, đắt hơn cuốn vở của tôi một chút. Các bạn lớp tôi cũng tặng cô Vương bó hoa đẹp, hy vọng cô sẽ đón một năm mới thật vui vẻ."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    },
+    {
+      "lesson_number": 14,
+      "title": "Một mình đón năm mới thì thật vô vị",
+      "objective": "Câu tồn hiện với 着 (楼下站着一个人, 楼下住着一家中国人), miêu tả ngoại hình và trạng thái穿着/拿着",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "站",
+          "pinyin": "zhàn",
+          "meaning_vi": "đứng",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "包",
+          "pinyin": "bāo",
+          "meaning_vi": "túi, gói, bao",
+          "word_type": "dt./đgt./lượng.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "过年",
+          "pinyin": "guònián",
+          "meaning_vi": "đón Tết, ăn Tết",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "没意思",
+          "pinyin": "méi yìsi",
+          "meaning_vi": "vô vị, chán",
+          "word_type": "",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "位",
+          "pinyin": "wèi",
+          "meaning_vi": "vị (dùng cho người một cách lịch sự)",
+          "word_type": "lượng.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "前面",
+          "pinyin": "qiánmiàn",
+          "meaning_vi": "phía trước",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "房子",
+          "pinyin": "fángzi",
+          "meaning_vi": "nhà, ngôi nhà, căn hộ",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "小孩儿",
+          "pinyin": "xiǎoháir",
+          "meaning_vi": "đứa trẻ, trẻ con",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "女孩儿",
+          "pinyin": "nǚháir",
+          "meaning_vi": "bé gái, cô bé",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "姓",
+          "pinyin": "xìng",
+          "meaning_vi": "họ",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "眼睛",
+          "pinyin": "yǎnjing",
+          "meaning_vi": "mắt",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "跳舞",
+          "pinyin": "tiàowǔ",
+          "meaning_vi": "nhảy múa, khiêu vũ",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [],
+      "sections": [
+        {
+          "section_key": "hsk2_l14_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "李文",
+              "hanzi": "王老师，你家楼下站着一个人。",
+              "pinyin": "Wáng lǎoshī, nǐ jiā lóu xià zhànzhe yí gè rén.",
+              "meaning_vi": "Cô Vương ơi, ở dưới tầng nhà cô có một người đang đứng kìa."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "我家楼下？我看看。",
+              "pinyin": "Wǒ jiā lóu xià? Wǒ kànkan.",
+              "meaning_vi": "Dưới tầng nhà cô á? Để cô xem nào."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "那个人穿着黑色的裤子，手里还拿着一个黑色的包。",
+              "pinyin": "Nàge rén chuānzhe hēisè de kùzi, shǒuli hái názhe yí gè hēisè de bāo.",
+              "meaning_vi": "Người đó mặc chiếc quần màu đen, trên tay còn đang cầm một chiếc túi màu đen nữa."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "我看见那个人了，他是我男朋友。",
+              "pinyin": "Wǒ kànjiàn nàge rén le, tā shì wǒ nánpéngyou.",
+              "meaning_vi": "Cô nhìn thấy người đó rồi, anh ấy là bạn trai của cô."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "那我们快过去吧。",
+              "pinyin": "Nà wǒmen kuài guòqù ba.",
+              "meaning_vi": "Vậy chúng ta mau qua đó đi ạ."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l14_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一飞",
+              "hanzi": "同乐，真是你啊！上次打电话，你说有时间过来看我，没想到这么快就来了！",
+              "pinyin": "Tónglè, zhēn shì nǐ a! Shàng cì dǎ diànhuà, nǐ shuō yǒu shíjiān guòlái kàn wǒ, méi xiǎngdào zhème kuài jiù lái le!",
+              "meaning_vi": "Đồng Lạc, đúng là anh rồi! Lần trước gọi điện, anh nói lúc nào rảnh sẽ đến thăm em, không ngờ anh lại đến nhanh thế này!"
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "就要过年了，你一个人在这儿多没意思啊，所以我就早早过来了。",
+              "pinyin": "Jiù yào guònián le, nǐ yí gè rén zài zhèr duō méi yìsi a, suǒyǐ wǒ jiù zǎozǎo guòlái le.",
+              "meaning_vi": "Sắp đến Tết rồi, em ở đây một mình thì thật vô vị, nên anh đến sớm một chút."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "你能来，我太高兴了！",
+              "pinyin": "Nǐ néng lái, wǒ tài gāoxìng le!",
+              "meaning_vi": "Anh đến được em vui quá!"
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "一飞，你旁边这位是？",
+              "pinyin": "Yīfēi, nǐ pángbiān zhè wèi shì?",
+              "meaning_vi": "Nhất Phi, bạn bên cạnh em là ai vậy?"
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "同乐，这是李文，他在我们学校学医。李文，这是我男朋友杨同乐。",
+              "pinyin": "Tónglè, zhè shì Lǐ Wén, tā zài wǒmen xuéxiào xué yī. Lǐ Wén, zhè shì wǒ nánpéngyou Yáng Tónglè.",
+              "meaning_vi": "Đồng Lạc ơi, đây là Lý Văn, em ấy học ngành y ở trường em. Lý Văn, đây là bạn trai của cô, anh Dương Đồng Lạc."
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "李文，很高兴认识你！",
+              "pinyin": "Lǐ Wén, hěn gāoxìng rènshi nǐ!",
+              "meaning_vi": "Chào Lý Văn, rất vui được làm quen với em!"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "认识你我也很高兴！我家就在前面那个楼，有时间来玩。",
+              "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng! Wǒ jiā jiù zài qiánmiàn nàge lóu, yǒu shíjiān lái wán.",
+              "meaning_vi": "Em cũng rất vui được quen biết anh! Nhà em ở ngay toà nhà phía trước kia, lúc nào rảnh anh qua chơi nhé."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l14_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "杨同乐",
+              "hanzi": "一飞，你住的房子真不错，很大，离学校也不远。",
+              "pinyin": "Yīfēi, nǐ zhù de fángzi zhēn búcuò, hěn dà, lí xuéxiào yě bù yuǎn.",
+              "meaning_vi": "Nhất Phi, căn hộ em ở thật đẹp, rộng rãi, lại không xa trường học."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "是啊！我楼下还住着一家中国人，他们人很好。",
+              "pinyin": "Shì a! Wǒ lóu xià hái zhùzhe yì jiā Zhōngguó rén, tāmen rén hěn hǎo.",
+              "meaning_vi": "Vâng ạ! Dưới tầng nhà em còn có một gia đình người Trung Quốc sinh sống, họ rất tốt bụng."
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "这样你有事情就可以找他们帮忙。",
+              "pinyin": "Zhèyàng nǐ yǒu shìqing jiù kěyǐ zhǎo tāmen bāngmáng.",
+              "meaning_vi": "Như vậy thì khi em có việc gì có thể nhờ họ giúp đỡ."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "对，我也帮他们家的小孩儿学中文。",
+              "pinyin": "Duì, wǒ yě bāng tāmen jiā de xiǎoháir xué Zhōngwén.",
+              "meaning_vi": "Đúng vậy, em cũng đang giúp con họ học tiếng Trung Quốc."
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "我记得你跟我说过，是个女孩儿，学得也很好。",
+              "pinyin": "Wǒ jìde nǐ gēn wǒ shuōguo, shì gè nǚháir, xué de yě hěn hǎo.",
+              "meaning_vi": "Anh nhớ em đã từng kể với anh rồi, là một bé gái, học cũng rất giỏi."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "没错，她经常跑上来找我玩。",
+              "pinyin": "Méi cuò, tā jīngcháng pǎo shànglái zhǎo wǒ wán.",
+              "meaning_vi": "Vâng, con bé thường xuyên lên đây chơi với em."
+            },
+            {
+              "speaker": "杨同乐",
+              "hanzi": "你问问他们什么时候有时间，我请他们吃个饭。",
+              "pinyin": "Nǐ wènwen tāmen shénme shíhou yǒu shíjiān, wǒ qǐng tāmen chī gè fàn.",
+              "meaning_vi": "Em hỏi xem khi nào họ rảnh, anh muốn mời họ ăn một bữa cơm."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l14_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "我男朋友姓杨，叫杨同乐。他高个子、大眼睛，唱歌唱得很好，跳舞跳得也不错。他和我姐姐一起工作，是姐姐介绍我们认识的。他告诉我，从见到我的第一天开始，他就喜欢上我了。",
+              "pinyin": "Wǒ nánpéngyou xìng Yáng, jiào Yáng Tónglè. Tā gāo gèzi, dà yǎnjing, chàng gē chàng de hěn hǎo, tiàowǔ tiào de yě búcuò. Tā hé wǒ jiějie yìqǐ gōngzuò, shì jiějie jièshào wǒmen rènshi de. Tā gàosu wǒ, cóng jiàndào wǒ de dì-yī tiān kāishǐ, tā jiù xǐhuan shàng wǒ le.",
+              "meaning_vi": "Bạn trai tôi họ Dương, tên là Dương Đồng Lạc. Anh ấy có dáng người cao, mắt to, hát rất hay và nhảy cũng rất đẹp. Anh ấy làm việc cùng với chị gái tôi, chị chính là người đã giới thiệu chúng tôi quen nhau. Anh ấy kể với tôi rằng, ngay từ ngày đầu tiên gặp tôi, anh ấy đã đem lòng yêu mến tôi rồi."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [
+        {
+          "title": "Cách dùng “喜欢上”",
+          "structure": "喜欢上 + Tân ngữ",
+          "explanation_vi": "“喜欢上” biểu thị bắt đầu thích một ai đó hoặc cái gì đó và duy trì tình cảm đó đến mãi về sau.",
+          "example_hanzi": "从见到我的第一天开始，他就喜欢上我了。",
+          "example_pinyin": "Cóng jiàndào wǒ de dì-yī tiān kāishǐ, tā jiù xǐhuan shàng wǒ le.",
+          "example_meaning_vi": "Ngay từ ngày đầu tiên gặp tôi, anh ấy đã đem lòng yêu mến tôi rồi."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "lesson_number": 15,
+      "title": "Em muốn đi Trung Quốc một lần nữa",
+      "objective": "Ôn tập tổng hợp HSK 2: bổ ngữ kết quả, số lần động tác (一次), cấu trúc 好像 và chủ đề du lịch, về quê ăn Tết",
+      "estimated_minutes": 25,
+      "vocabularies": [
+        {
+          "hanzi": "姓名",
+          "pinyin": "xìngmíng",
+          "meaning_vi": "họ tên",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "出国",
+          "pinyin": "chūguó",
+          "meaning_vi": "ra nước ngoài, xuất ngoại",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "门票",
+          "pinyin": "ménpiào",
+          "meaning_vi": "vé vào cửa",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "高中",
+          "pinyin": "gāozhōng",
+          "meaning_vi": "cấp ba, trung học phổ thông",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "出门",
+          "pinyin": "chūmén",
+          "meaning_vi": "ra ngoài, rời nhà",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "路",
+          "pinyin": "lù",
+          "meaning_vi": "con đường",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "机场",
+          "pinyin": "jīchǎng",
+          "meaning_vi": "sân bay",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "机票",
+          "pinyin": "jīpiào",
+          "meaning_vi": "vé máy bay",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "飞",
+          "pinyin": "fēi",
+          "meaning_vi": "bay",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "好像",
+          "pinyin": "hǎoxiàng",
+          "meaning_vi": "dường như, giống như, hình như",
+          "word_type": "đgt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        },
+        {
+          "hanzi": "鸟",
+          "pinyin": "niǎo",
+          "meaning_vi": "con chim",
+          "word_type": "dt.",
+          "example_hanzi": "",
+          "example_pinyin": "",
+          "example_meaning_vi": ""
+        }
+      ],
+      "proper_nouns": [
+        {
+          "hanzi": "颐和园",
+          "pinyin": "Yíhé Yuán",
+          "meaning_vi": "Di Hoà Viên (ở Bắc Kinh)"
+        }
+      ],
+      "sections": [
+        {
+          "section_key": "hsk2_l15_dialogue_1",
+          "section_type": "dialogue",
+          "title": "课文 1 Bài khóa 1",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "王一飞",
+              "hanzi": "考试就要开始了，请大家写上姓名，写好后就可以做题了。",
+              "pinyin": "Kǎoshì jiù yào kāishǐ le, qǐng dàjiā xiě shàng xìngmíng, xiěhǎo hòu jiù kěyǐ zuò tí le.",
+              "meaning_vi": "Sắp bắt đầu vào giờ thi rồi, mời các em viết họ tên mình vào, viết xong là có thể làm bài."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "老师，我做完了。",
+              "pinyin": "Lǎoshī, wǒ zuòwán le.",
+              "meaning_vi": "Thưa cô, em làm xong rồi ạ."
+            },
+            {
+              "speaker": "陈天中",
+              "hanzi": "老师，我也做完了。",
+              "pinyin": "Lǎoshī, wǒ yě zuòwán le.",
+              "meaning_vi": "Thưa cô, em cũng làm xong rồi ạ."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "……对了，你们考完试想做什么？",
+              "pinyin": "…… Duìle, nǐmen kǎowán shì xiǎng zuò shénme?",
+              "meaning_vi": "Đúng rồi, thi xong các em muốn làm gì?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我很想去中国，虽然去过一次，但是很想再去一次。",
+              "pinyin": "Wǒ hěn xiǎng qù Zhōngguó, suīrán qùguo yí cì, dànshì hěn xiǎng zài qù yí cì.",
+              "meaning_vi": "Em rất muốn đi Trung Quốc, tuy đã từng đi một lần rồi nhưng em rất muốn đi thêm một lần nữa."
+            },
+            {
+              "speaker": "王一飞",
+              "hanzi": "不错，到中国后你就可以经常说中文了。",
+              "pinyin": "Búcuò, dào Zhōngguó hòu nǐ jiù kěyǐ jīngcháng shuō Zhōngwén le.",
+              "meaning_vi": "Tốt lắm, sau khi đến Trung Quốc em có thể thường xuyên nói tiếng Trung Quốc rồi."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l15_dialogue_2",
+          "section_type": "dialogue",
+          "title": "课文 2 Bài khóa 2",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "考完试了，我现在可以出国旅游了。",
+              "pinyin": "Kǎowán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.",
+              "meaning_vi": "Thi xong rồi, bây giờ mình có thể đi du lịch nước ngoài được rồi."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "你要去哪儿？",
+              "pinyin": "Nǐ yào qù nǎr?",
+              "meaning_vi": "Bạn định đi đâu?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我要再去一次北京。",
+              "pinyin": "Wǒ yào zài qù yí cì Běijīng.",
+              "meaning_vi": "Mình muốn đi Bắc Kinh một lần nữa."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "为什么还去北京？",
+              "pinyin": "Wèi shénme hái qù Běijīng?",
+              "meaning_vi": "Tại sao vẫn đi Bắc Kinh?"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "因为我想再吃一次烤鸭，再喝一次奶茶，再去北京大学看一次电影……",
+              "pinyin": "Yīnwèi wǒ xiǎng zài chī yí cì kǎoyā, zài hē yí cì nǎichá, zài qù Běijīng Dàxué kàn yí cì diànyǐng……",
+              "meaning_vi": "Vì mình muốn ăn vịt quay một lần nữa, uống trà sữa một lần nữa, muốn đến Đại học Bắc Kinh xem phim một lần nữa…"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "你想做的事情很多啊！",
+              "pinyin": "Nǐ xiǎng zuò de shìqing hěn duō a!",
+              "meaning_vi": "Những việc bạn muốn làm nhiều thật đấy!"
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "是啊，你看，我还在网上买好颐和园的门票了呢。",
+              "pinyin": "Shì a, nǐ kàn, wǒ hái zài wǎngshang mǎihǎo Yíhé Yuán de ménpiào le ne.",
+              "meaning_vi": "Đúng vậy, bạn xem này, mình còn mua sẵn vé vào cổng Di Hoà Viên trên mạng rồi đây này."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。",
+              "pinyin": "Wǒ de gāozhōng tóngxué jiù zài Yíhé Yuán shàngbān, kěyǐ ràng tā gěi nǐ hǎohǎo jièshào jièshào.",
+              "meaning_vi": "Bạn học thời phổ thông trung học của mình đang làm việc ngay tại Di Hoà Viên, có thể bảo cậu ấy giới thiệu thật kỹ cho bạn."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "太好了！出门旅游，多个朋友多条路。",
+              "pinyin": "Tài hǎo le! Chūmén lǚyóu, duō gè péngyou duō tiáo lù.",
+              "meaning_vi": "Tuyệt quá! Đi du lịch, thêm một người bạn là thêm một con đường."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l15_dialogue_3",
+          "section_type": "dialogue",
+          "title": "课文 3 Bài khóa 3",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": "白家月",
+              "hanzi": "李文，你有一年没回国了吧？",
+              "pinyin": "Lǐ Wén, nǐ yǒu yì nián méi huí guó le ba?",
+              "meaning_vi": "Lý Văn, bạn cũng cả năm rồi chưa về nước lần nào nhỉ?"
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "不到一年。我六月的时候回去了一次。",
+              "pinyin": "Bú dào yì nián. Wǒ Liùyuè de shíhou huíqùle yí cì.",
+              "meaning_vi": "Chưa đến một năm đâu. Hồi tháng Sáu mình có về một lần mà."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我怎么忘了？还是我送你去的机场呢。",
+              "pinyin": "Wǒ zěnme wàng le? Hái shì wǒ sòng nǐ qù de jīchǎng ne.",
+              "meaning_vi": "Sao mình lại quên mất nhỉ? Chính là mình tiễn bạn ra sân bay mà."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "是啊。",
+              "pinyin": "Shì a.",
+              "meaning_vi": "Đúng rồi."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "我记得你那次的机票很便宜。",
+              "pinyin": "Wǒ jìde nǐ nà cì de jīpiào hěn piányi.",
+              "meaning_vi": "Mình nhớ lần đó vé máy bay của bạn rẻ lắm."
+            },
+            {
+              "speaker": "李文",
+              "hanzi": "没错，可能因为那个时候去北京的人不多吧。",
+              "pinyin": "Méi cuò, kěnéng yīnwèi nàge shíhou qù Běijīng de rén bù duō ba.",
+              "meaning_vi": "Đúng vậy, chắc do dạo đó không có nhiều người đi Bắc Kinh chăng."
+            },
+            {
+              "speaker": "白家月",
+              "hanzi": "这次的机票虽然有点儿贵，但想到就要飞北京了，我还是很高兴的。",
+              "pinyin": "Zhè cì de jīpiào suīrán yǒudiǎnr guì, dàn xiǎngdào jiù yào fēi Běijīng le, wǒ hái shì hěn gāoxìng de.",
+              "meaning_vi": "Vé máy bay lần này tuy hơi đắt một chút, nhưng cứ nghĩ đến việc sắp được bay đến Bắc Kinh là mình vẫn thấy rất háo hức."
+            }
+          ]
+        },
+        {
+          "section_key": "hsk2_l15_dialogue_4",
+          "section_type": "dialogue",
+          "title": "课文 4 Bài khóa 4 (Đoạn văn)",
+          "image_url": null,
+          "lines": [
+            {
+              "speaker": null,
+              "hanzi": "我六月的时候回过一次北京，现在有半年多没回去了，我有点儿想家。就要过年了，我要回家过年。家月这次也要去北京，我们都是星期五的飞机。家月说我们好像小鸟，一起飞到北京，再一起飞回这里。",
+              "pinyin": "Wǒ Liùyuè de shíhou huíguo yí cì Běijīng, xiànzài yǒu bàn nián duō méi huíqù le, wǒ yǒudiǎnr xiǎng jiā. Jiù yào guònián le, wǒ yào huí jiā guònián. Jiāyuè zhè cì yě yào qù Běijīng, wǒmen dōu shì Xīngqīwǔ de fēijī. Jiāyuè shuō wǒmen hǎoxiàng xiǎoniǎo, yìqǐ fēidào Běijīng, zài yìqǐ fēihuí zhèlǐ.",
+              "meaning_vi": "Hồi tháng Sáu tôi từng về Bắc Kinh một lần, đến nay đã hơn nửa năm chưa về rồi, tôi thấy hơi nhớ nhà. Năm mới sắp đến rồi, tôi phải về nhà đón Tết thôi. Lần này Gia Nguyệt cũng đi Bắc Kinh, chúng tôi đều đi chuyến bay ngày thứ Sáu. Gia Nguyệt nói chúng tôi giống như đôi chim nhỏ vậy, cùng nhau bay đến Bắc Kinh rồi lại cùng nhau bay trở về đây."
+            }
+          ]
+        }
+      ],
+      "grammar_points": [],
+      "exercises": []
+    }
+  ]
+}

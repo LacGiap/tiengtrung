@@ -12,18 +12,16 @@ from app.models import User, UserProfile
 config = context.config
 
 
-database_url = URL.create(
-    drivername="postgresql+psycopg",
-    username=settings.DB_USER,
-    password=settings.DB_PASSWORD,
-    host=settings.DB_HOST,
-    port=settings.DB_PORT,
-    database=settings.DB_NAME,
+database_url = settings.resolved_database_url()
+rendered_url = (
+    database_url.render_as_string(hide_password=False)
+    if isinstance(database_url, URL)
+    else str(database_url)
 )
 
 config.set_main_option(
     "sqlalchemy.url",
-    database_url.render_as_string(hide_password=False),
+    rendered_url.replace("%", "%%"),
 )
 
 

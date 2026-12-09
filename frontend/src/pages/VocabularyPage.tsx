@@ -64,7 +64,7 @@ function WordSearch({ onSelect, disabled }: { onSelect: (entry: DictionaryEntry)
     <label>Tìm từ vựng<input type="search" placeholder="Chữ Hán, Pinyin hoặc nghĩa tiếng Việt" maxLength={120}
       disabled={disabled} value={query} onChange={e => { setQuery(e.target.value); setResults(undefined); setError(""); }} /></label>
     {query.trim() && <>{error ? <p role="alert">{error}</p> : <p role="status">{results === undefined ? "Đang tìm…" :
-      results.length ? "Chọn từ để tạo thẻ" : "Chưa tìm thấy trong kho từ HSK 1. Thử cách đọc hoặc nghĩa khác nhé."}</p>}
+      results.length ? "Chọn từ để tạo thẻ" : "Chưa tìm thấy trong kho từ HSK 1–2. Thử cách đọc hoặc nghĩa khác nhé."}</p>}
       <div className="voc-matches">{results?.map(entry => <button type="button" key={JSON.stringify(entry)} disabled={disabled}
         onClick={() => onSelect(entry)}><strong lang="zh">{entry.hanzi}</strong> <em>{entry.pinyin}</em>
         <span>{entry.meaning_vi}</span><small>{entry.word_type}</small></button>)}</div></>}

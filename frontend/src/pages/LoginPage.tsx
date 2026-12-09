@@ -8,9 +8,13 @@ import {
   useNavigate,
 } from "react-router-dom";
 
+import { Capacitor } from "@capacitor/core";
 import {
+  API_URL,
   apiRequest,
   ApiError,
+  getCustomServerUrl,
+  setCustomServerUrl,
 } from "../services/api";
 
 import AuthShell from "../components/AuthShell";
@@ -43,6 +47,11 @@ export default function LoginPage() {
   // UI only: toggles password visibility
   const [showPassword, setShowPassword] =
     useState(false);
+
+  const isNativeApp = Capacitor.isNativePlatform();
+  const [showServerConfig, setShowServerConfig] = useState(false);
+  const [serverDraft, setServerDraft] = useState(() => getCustomServerUrl() || API_URL);
+  const [serverNote, setServerNote] = useState("");
 
 
   async function handleSubmit(
@@ -225,6 +234,88 @@ export default function LoginPage() {
         Chưa có tài khoản?
         <Link to="/register">Đăng ký</Link>
       </p>
+
+      {isNativeApp && (
+        <div style={{ marginTop: 14, textAlign: "center" }}>
+          <button
+            type="button"
+            onClick={() => setShowServerConfig((v) => !v)}
+            style={{
+              border: 0,
+              background: "transparent",
+              color: "#78716c",
+              fontSize: 12,
+              fontWeight: 700,
+              cursor: "pointer",
+              textDecoration: "underline",
+            }}
+          >
+            ⚙️ {showServerConfig ? "Ẩn cài đặt máy chủ" : `Đổi địa chỉ máy chủ (${API_URL})`}
+          </button>
+
+          {showServerConfig && (
+            <div
+              style={{
+                marginTop: 10,
+                padding: 12,
+                borderRadius: 12,
+                background: "#faf6f0",
+                border: "1px solid #eadfd2",
+                textAlign: "left",
+              }}
+            >
+              <label
+                htmlFor="custom-server-url"
+                style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#44403c", marginBottom: 6 }}
+              >
+                Địa chỉ Server Cloud (HTTPS) hoặc Wi-Fi LAN:
+              </label>
+              <div style={{ display: "flex", gap: 6 }}>
+                <input
+                  id="custom-server-url"
+                  type="url"
+                  value={serverDraft}
+                  onChange={(e) => setServerDraft(e.target.value)}
+                  placeholder="https://chinese-learning-ai.onrender.com"
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    padding: "8px 10px",
+                    borderRadius: 9,
+                    border: "1px solid #d6ccc2",
+                    fontSize: 14,
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const saved = setCustomServerUrl(serverDraft);
+                    setServerNote(saved ? `Đã lưu: ${saved}. Đang kết nối lại...` : "Đã khôi phục mặc định...");
+                    window.setTimeout(() => window.location.reload(), 350);
+                  }}
+                  style={{
+                    padding: "8px 12px",
+                    borderRadius: 9,
+                    border: 0,
+                    background: "#c83e31",
+                    color: "#fff",
+                    fontWeight: 800,
+                    fontSize: 12.5,
+                    cursor: "pointer",
+                  }}
+                >
+                  Lưu
+                </button>
+              </div>
+              {serverNote && (
+                <p style={{ margin: "6px 0 0", fontSize: 11.5, color: "#15803d", fontWeight: 700 }}>
+                  {serverNote}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </AuthShell>
   );
 }

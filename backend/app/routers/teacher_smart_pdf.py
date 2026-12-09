@@ -19,7 +19,12 @@ from app.models.course import Course
 from app.models.user import User
 from app.routers.teacher_materials import _material_file, require_textbook_teacher
 from app.services.smart_pdf_extractor import (
-    SmartExtractionError, extract_smart_page, group_extracted_pages, normalize_page, parse_page_selection,
+    SmartExtractionError,
+    extract_smart_page,
+    format_page_spec,
+    group_extracted_pages,
+    normalize_page,
+    parse_page_selection,
 )
 
 router = APIRouter(prefix="/teacher/materials", tags=["Giáo viên - Trích xuất PDF thông minh"])
@@ -109,15 +114,7 @@ def get_smart_job(material_id: int, job_id: int, user: User = Depends(require_te
     return _serialize(_job(db, material_id, job_id))
 
 
-@router.post("/{material_id}/smart-jobs/{job_id}/extract-next")
-def extract_next_page(material_id: int, job_id: int, user: User = Depends(require_textbook_teacher), db: Session = Depends(get_db)):
-    """Process one page and COMMIT IT before another request. No batch rollback on Gemini outage."""
-    material = _material(db, material_id)
-    job = _job(db, material_id, job_id)
-    pending = [p for p in job.selected_pages if str(p) not in (job.page_results or {})]
-    if not pending:
-        return _serialize(job)
-    page = pending[0]
+def _extract_single_page(db: Session, material: TextbookMaterial, job_id: int, page: int) -> SmartPdfDraft:
     try:
         model, content = extract_smart_page(_material_file(material), page)
     except ValueError as exc:
@@ -136,7 +133,88 @@ def extract_next_page(material_id: int, job_id: int, user: User = Depends(requir
         locked.page_results = records
     locked.last_error = None
     db.commit(); db.refresh(locked)
+    return locked
+
+
+@router.post("/{material_id}/smart-jobs/{job_id}/extract-next")
+def extract_next_page(material_id: int, job_id: int, user: User = Depends(require_textbook_teacher), db: Session = Depends(get_db)):
+    """Process one page and COMMIT IT before another request. No batch rollback on Gemini outage."""
+    material = _material(db, material_id)
+    job = _job(db, material_id, job_id)
+    pending = [p for p in job.selected_pages if str(p) not in (job.page_results or {})]
+    if not pending:
+        return _serialize(job)
+    locked = _extract_single_page(db, material, job_id, pending[0])
     return _serialize(locked)
+
+
+@router.post("/{material_id}/smart-jobs/{job_id}/pages/{page}/extract")
+def extract_specific_page(material_id: int, job_id: int, page: int, user: User = Depends(require_textbook_teacher), db: Session = Depends(get_db)):
+    """Extract only one specific page in the draft (so teachers can skip exercise/filler pages)."""
+    material = _material(db, material_id)
+    job = _job(db, material_id, job_id)
+    if page not in (job.selected_pages or []):
+        raise HTTPException(404, f"Trang {page} không nằm trong bản nháp này.")
+    if str(page) in (job.page_results or {}):
+        return _serialize(job)
+    locked = _extract_single_page(db, material, job_id, page)
+    return _serialize(locked)
+
+
+@router.delete("/{material_id}/smart-jobs/{job_id}/pages/{page}")
+def remove_draft_page(material_id: int, job_id: int, page: int, user: User = Depends(require_textbook_teacher), db: Session = Depends(get_db)):
+    """Remove a single unwanted page (e.g. exercises/cover) from the SmartPDF draft."""
+    job = _job(db, material_id, job_id)
+    selected = list(job.selected_pages or [])
+    if page not in selected:
+        raise HTTPException(404, f"Trang {page} không có trong bản nháp này.")
+    if len(selected) <= 1:
+        raise HTTPException(400, "Bản nháp cần giữ lại ít nhất 1 trang.")
+    new_pages = [p for p in selected if p != page]
+    records = dict(job.page_results or {})
+    records.pop(str(page), None)
+    job.selected_pages = new_pages
+    job.page_results = records
+    job.page_spec = format_page_spec(new_pages)
+    job.group_links = {}
+    db.commit()
+    db.refresh(job)
+    return {
+        "message": f"Đã xóa trang {page} khỏi bản nháp (còn {len(new_pages)} trang).",
+        "removed_page": page,
+        "job": _serialize(job),
+    }
+
+
+@router.post("/{material_id}/smart-jobs/{job_id}/prune-unreviewed")
+def prune_unreviewed_pages(material_id: int, job_id: int, user: User = Depends(require_textbook_teacher), db: Session = Depends(get_db)):
+    """Keep ONLY reviewed pages in the draft and remove all unextracted/unreviewed pages."""
+    job = _job(db, material_id, job_id)
+    selected = list(job.selected_pages or [])
+    records = dict(job.page_results or {})
+    kept = [p for p in selected if bool((records.get(str(p)) or {}).get("reviewed"))]
+    removed = [p for p in selected if p not in kept]
+    if not kept:
+        raise HTTPException(409, "Chưa có trang nào được kiểm duyệt để giữ lại. Hãy duyệt ít nhất 1 trang trước.")
+    if not removed:
+        return {
+            "message": "Tất cả các trang trong bản nháp đều đã được kiểm duyệt.",
+            "removed_pages": [],
+            "kept_pages": kept,
+            "job": _serialize(job),
+        }
+    job.selected_pages = kept
+    job.page_results = {str(p): records[str(p)] for p in kept if str(p) in records}
+    job.page_spec = format_page_spec(kept)
+    job.group_links = {}
+    db.commit()
+    db.refresh(job)
+    return {
+        "message": f"Đã xóa {len(removed)} trang chưa kiểm duyệt ({', '.join(map(str, removed))}), giữ lại {len(kept)} trang đã duyệt ({', '.join(map(str, kept))}).",
+        "removed_pages": removed,
+        "kept_pages": kept,
+        "job": _serialize(job),
+    }
 
 
 @router.put("/{material_id}/smart-jobs/{job_id}/pages/{page}")

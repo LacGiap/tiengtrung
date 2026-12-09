@@ -6,12 +6,13 @@ No file system path supplied by the client is ever used as a destination.
 
 import hashlib
 import re
+import unicodedata
 from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from pypdf import PdfReader
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -45,11 +46,45 @@ class TeacherCourseOut(BaseModel):
     id: int
     code: str
     title: str
+    description: str | None = None
     level: str
     total_lessons: int
     is_active: bool
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class TeacherCourseCreateRequest(BaseModel):
+    title: str = Field(min_length=2, max_length=150)
+    code: str | None = Field(default=None, max_length=20)
+    category: str = Field(default="topic", pattern=r"^(hsk|topic)$")
+    level: str = Field(default="CHU_DE", max_length=20)
+    description: str | None = Field(default=None, max_length=1000)
+    total_lessons: int = Field(default=10, ge=1, le=100)
+    is_active: bool = True
+
+
+class TeacherCourseUpdateRequest(BaseModel):
+    title: str | None = Field(default=None, min_length=2, max_length=150)
+    level: str | None = Field(default=None, max_length=20)
+    description: str | None = Field(default=None, max_length=1000)
+    total_lessons: int | None = Field(default=None, ge=1, le=100)
+    is_active: bool | None = None
+
+
+def _slugify_course_code(title: str, category: str, level: str) -> str:
+    # Remove Vietnamese diacritics and keep uppercase alphanumeric + underscore
+    normalized = unicodedata.normalize("NFKD", title.replace("đ", "d").replace("Đ", "D"))
+    ascii_only = "".join(ch for ch in normalized if not unicodedata.combining(ch))
+    tokens = re.findall(r"[A-Za-z0-9]+", ascii_only.upper())
+    prefix = "HSK" if category == "hsk" else "CD"
+    if category == "hsk":
+        lvl_digits = re.sub(r"[^A-Z0-9]", "", (level or "HSK2").upper())
+        base = (lvl_digits if lvl_digits.startswith("HSK") else f"HSK{lvl_digits}") + "_2026"
+    else:
+        body = "".join(tokens)[:11] or "CHUDE"
+        base = f"{prefix}_{body}_26"
+    return base[:20]
 
 
 class TextbookMaterialOut(BaseModel):
@@ -104,11 +139,75 @@ def _material_file(material: TextbookMaterial) -> Path:
 
 @router.get("/courses", response_model=list[TeacherCourseOut])
 def get_teacher_courses(
-    current_user: User = Depends(require_textbook_teacher),
+    current_user: User = Depends(require_teacher),
     db: Session = Depends(get_db),
 ):
     """Teacher sees active AND draft courses; Student cannot call this API."""
     return db.scalars(select(Course).order_by(Course.id.asc())).all()
+
+
+@router.post("/courses", status_code=status.HTTP_201_CREATED, response_model=TeacherCourseOut)
+def create_teacher_course(
+    payload: TeacherCourseCreateRequest,
+    current_user: User = Depends(require_teacher),
+    db: Session = Depends(get_db),
+):
+    """Create a new HSK level course (e.g., HSK 2, HSK 3) or custom topic course."""
+    title = payload.title.strip()
+    raw_code = (payload.code or "").strip().upper()
+    if raw_code:
+        clean_code = re.sub(r"[^A-Z0-9_]", "_", raw_code).strip("_")[:20]
+    else:
+        clean_code = _slugify_course_code(title, payload.category, payload.level)
+
+    if not clean_code:
+        clean_code = f"CD_{uuid4().hex[:6].upper()}"
+
+    # Ensure unique code within 20-char column limit
+    candidate = clean_code
+    suffix = 2
+    while db.scalar(select(Course).where(Course.code == candidate)) is not None:
+        tail = f"_{suffix}"
+        candidate = f"{clean_code[: 20 - len(tail)]}{tail}"
+        suffix += 1
+
+    clean_level = (payload.level or ("HSK2" if payload.category == "hsk" else "CHU_DE")).strip()[:20]
+
+    course = Course(
+        code=candidate,
+        title=title,
+        description=(payload.description or "").strip() or None,
+        level=clean_level,
+        total_lessons=payload.total_lessons,
+        is_active=payload.is_active,
+    )
+    db.add(course)
+    db.commit()
+    db.refresh(course)
+    return course
+
+
+@router.put("/courses/{course_id}", response_model=TeacherCourseOut)
+def update_teacher_course(
+    course_id: int,
+    payload: TeacherCourseUpdateRequest,
+    current_user: User = Depends(require_teacher),
+    db: Session = Depends(get_db),
+):
+    course = _require_course(db, course_id)
+    if payload.title is not None:
+        course.title = payload.title.strip()
+    if payload.level is not None:
+        course.level = payload.level.strip()[:20]
+    if payload.description is not None:
+        course.description = payload.description.strip() or None
+    if payload.total_lessons is not None:
+        course.total_lessons = payload.total_lessons
+    if payload.is_active is not None:
+        course.is_active = payload.is_active
+    db.commit()
+    db.refresh(course)
+    return course
 
 
 @router.get("/courses/{course_id}/materials", response_model=list[TextbookMaterialOut])

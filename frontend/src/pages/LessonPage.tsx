@@ -5,6 +5,7 @@ import {
 } from "react-router-dom";
 
 import { apiRequest } from "../services/api";
+import { speakChineseAudio } from "../utils/chineseTts";
 import "./VocabularyDetailModal.css";
 import "./LessonCompletion.css";
 import "./LessonListening.css";
@@ -1026,21 +1027,7 @@ export default function LessonPage() {
   function speakChinese(
     text: string
   ) {
-    if (!("speechSynthesis" in window)) {
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    const utterance =
-      new SpeechSynthesisUtterance(text);
-
-    utterance.lang = "zh-CN";
-    utterance.rate = 0.82;
-
-    window.speechSynthesis.speak(
-      utterance
-    );
+    speakChineseAudio(text, { rate: 0.85 });
   }
 
 

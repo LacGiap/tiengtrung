@@ -45,6 +45,7 @@ class LessonSection(Base):
     )
 
     source_pdf_page = Column(Integer, nullable=True)
+    image_url = Column(Text, nullable=True)
 
     lines = relationship(
         "LessonSectionLine",

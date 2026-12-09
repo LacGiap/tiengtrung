@@ -3,11 +3,19 @@
  * Does not infer access to an unpublished lesson.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Capacitor } from "@capacitor/core";
 import { useLocation, useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import { LANGUAGE_OPTIONS, useAppLanguage, type AppLanguage } from "../services/i18n";
 import { AvatarContext, useAccountAvatar } from "./ProfileAvatar";
+import {
+  fetchGamificationState,
+  getKoalaSkinById,
+  readLocalGamificationState,
+} from "../utils/koalaSkins";
 import brandFace from "../assets/koala/brand-face.png";
+import MobilePwaBar from "./MobilePwaBar";
+import AppDownloadQrModal from "./AppDownloadQrModal";
 import "../pages/DashboardRedesign.css";
 import "../pages/DashboardKoala.css";
 
@@ -32,7 +40,7 @@ type CatalogResult = {
   courses: Array<{ lessons: Array<{ id: number | null; lesson_number: number; title: string; available: boolean }> }>;
 };
 
-type IconName = "learn" | "roadmap" | "review" | "library" | "profile" | "games" | "goals" | "search" | "menu" | "video";
+type IconName = "learn" | "roadmap" | "review" | "library" | "profile" | "games" | "shop" | "goals" | "search" | "menu" | "video" | "speaking";
 
 function NavIcon({ name }: { name: IconName }) {
   const common = {
@@ -59,8 +67,12 @@ function NavIcon({ name }: { name: IconName }) {
       return <svg {...common}><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>;
     case "video":
       return <svg {...common}><rect width="18" height="14" x="3" y="5" rx="2.5"/><path d="m10 9 5 3-5 3V9Z"/></svg>;
+    case "speaking":
+      return <svg {...common}><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>;
     case "games":
       return <svg {...common}><rect width="20" height="12" x="2" y="6" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg>;
+    case "shop":
+      return <svg {...common}><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>;
     case "goals":
       return <svg {...common}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>;
     case "search":
@@ -76,6 +88,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
   navDashboard: string;
   navRoadmap: string;
   navVideos: string;
+  navSpeaking: string;
   navReview: string;
   navLibrary: string;
   navProfile: string;
@@ -98,6 +111,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navDashboard: "Bảng học tập",
     navRoadmap: "Lộ trình HSK 1",
     navVideos: "Video tình huống",
+    navSpeaking: "Luyện nói AI",
     navReview: "Ôn tập từ vựng",
     navLibrary: "Thư viện chủ đề",
     navProfile: "Hồ sơ của tôi",
@@ -120,6 +134,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navDashboard: "Dashboard",
     navRoadmap: "HSK 1 Roadmap",
     navVideos: "Situational Videos",
+    navSpeaking: "AI Speaking Tutor",
     navReview: "Vocab Review",
     navLibrary: "Topic Library",
     navProfile: "My Profile",
@@ -142,6 +157,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navDashboard: "学习面板",
     navRoadmap: "HSK 1 路线",
     navVideos: "情景视频",
+    navSpeaking: "AI 口语陪练",
     navReview: "词汇复习",
     navLibrary: "主题课程库",
     navProfile: "个人档案",
@@ -170,11 +186,39 @@ export default function StudentAppLayout({
   const { lang, setLang } = useAppLanguage();
   const t = LAYOUT_TEXT[lang];
   const [mobileNav, setMobileNav] = useState(false);
+  const [showQrModal, setShowQrModal] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
   const [search, setSearch] = useState("");
   const [catalogLessons, setCatalogLessons] = useState<StudentSearchLesson[]>([]);
   const [notice, setNotice] = useState("");
+  const [gamState, setGamState] = useState(() => readLocalGamificationState());
+  const streakDays = gamState.streak_days;
+  const coins = gamState.coins;
+  const equippedSkinId = gamState.equipped_skin;
+
+  useEffect(() => {
+    let live = true;
+    void fetchGamificationState().then((res) => {
+      if (!live) return;
+      setGamState(res);
+      if (Number(res.streak_bonus_claimed) > 0) {
+        setNotice(
+          `🔥 Điểm danh chuỗi ${res.streak_days} ngày liên tiếp! +${res.streak_bonus_claimed} Xu Koala`
+        );
+      }
+    });
+    const onUpdated = () => {
+      if (live) setGamState(readLocalGamificationState());
+    };
+    window.addEventListener("koala-gamification-updated", onUpdated);
+    return () => {
+      live = false;
+      window.removeEventListener("koala-gamification-updated", onUpdated);
+    };
+  }, []);
+
+  const equippedSkin = getKoalaSkinById(equippedSkinId);
 
   useEffect(() => {
     if (!langOpen) return;
@@ -267,6 +311,9 @@ export default function StudentAppLayout({
             <button className={isCurrent("/videos")} type="button" onClick={() => go("/videos")}>
               <span className="cla-nav-icon"><NavIcon name="video" /></span> {t.navVideos}
             </button>
+            <button className={isCurrent("/speaking")} type="button" onClick={() => go("/speaking")}>
+              <span className="cla-nav-icon"><NavIcon name="speaking" /></span> {t.navSpeaking}
+            </button>
             <button className={isReview} type="button" onClick={() => go("/review")}>
               <span className="cla-nav-icon"><NavIcon name="review" /></span> {t.navReview}
             </button>
@@ -288,6 +335,14 @@ export default function StudentAppLayout({
             <button type="button" className={isCurrent("/games")} aria-current={location.pathname === "/games" ? "page" : undefined} onClick={() => go("/games")}>
               <span className="cla-nav-icon"><NavIcon name="games" /></span> {t.navGames}
             </button>
+            <button
+              type="button"
+              className={location.pathname === "/shop" || location.pathname === "/leaderboard" ? "cla-nav-active" : undefined}
+              onClick={() => go("/shop")}
+            >
+              <span className="cla-nav-icon"><NavIcon name="shop" /></span>{" "}
+              {lang === "en" ? "Koala Shop & Rank" : lang === "zh" ? "考拉衣橱与排行榜" : "Tủ đồ & Xếp hạng"}
+            </button>
             <button type="button" className={isCurrent("/onboarding")} onClick={() => go("/onboarding")}>
               <span className="cla-nav-icon"><NavIcon name="goals" /></span> {t.navGoals}
             </button>
@@ -306,6 +361,16 @@ export default function StudentAppLayout({
           <p>{courseProgressLine}</p>
           <button type="button" onClick={() => go("/roadmap")}>{t.openRoadmap} <span>→</span></button>
         </div>
+        <button
+          type="button"
+          className="cla-side-mobile-logout"
+          onClick={() => {
+            localStorage.removeItem("access_token");
+            go("/login");
+          }}
+        >
+          {t.logout}
+        </button>
         <p className="cla-side-credit">{t.credit}</p>
       </aside>
       {mobileNav && <button className="cla-nav-overlay" type="button" aria-label="Đóng menu" onClick={() => setMobileNav(false)} />}
@@ -365,15 +430,84 @@ export default function StudentAppLayout({
               )}
             </div>
 
+            <button
+              type="button"
+              className="cla-streak-pill"
+              onClick={() => go("/shop")}
+              title="Chuỗi ngày đăng nhập học liên tiếp"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "5px",
+                padding: "6px 12px",
+                borderRadius: "999px",
+                border: "1.5px solid #fed7aa",
+                background: "#fff7ed",
+                color: "#c2410c",
+                fontSize: "12.5px",
+                fontWeight: 900,
+                cursor: "pointer",
+              }}
+            >
+              <span>🔥</span>
+              <span>{streakDays} ngày</span>
+            </button>
+
+            <button
+              type="button"
+              className="cla-coin-pill"
+              onClick={() => go("/shop")}
+              title="Xu Koala · Bấm để mở Tủ đồ Skin & Bảng xếp hạng"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "5px 12px",
+                borderRadius: "999px",
+                border: "1.5px solid #fde68a",
+                background: "#fffbeb",
+                color: "#b45309",
+                fontSize: "12.5px",
+                fontWeight: 900,
+                cursor: "pointer",
+              }}
+            >
+              <img
+                src={equippedSkin.image}
+                alt={equippedSkin.name}
+                style={{
+                  width: "22px",
+                  height: "22px",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  border: "1.5px solid #f59e0b",
+                }}
+              />
+              <span>🪙 {coins.toLocaleString("vi-VN")} Xu</span>
+            </button>
+
             <button className="cla-profile-chip" type="button" onClick={() => go("/profile")} title={t.navProfile}>
               <img className="cla-avatar-img" src={avatar.src} alt="" />
               <span className="cla-profile-name">{name || t.defaultStudent}</span>
             </button>
+            {!Capacitor.isNativePlatform() && <button
+              type="button"
+              className="cla-download-app-btn"
+              onClick={() => setShowQrModal(true)}
+              title="Quét mã QR để tải ứng dụng về điện thoại"
+            >
+              <span aria-hidden="true">📲</span>
+              <span className="cla-download-app-text">
+                {lang === "en" ? "Get App" : lang === "zh" ? "下载App" : "Tải App"}
+              </span>
+            </button>}
             <button type="button" className="cla-logout" onClick={() => { localStorage.removeItem("access_token"); go("/login"); }}>{t.logout}</button>
           </div>
         </header>
         <AvatarContext.Provider value={avatar}>{children}</AvatarContext.Provider>
       </div>
+      <MobilePwaBar />
+      <AppDownloadQrModal open={showQrModal} onClose={() => setShowQrModal(false)} />
       {notice && <div className="cla-toast" role="status">{notice}<button type="button" onClick={() => setNotice("")} aria-label="Đóng">×</button></div>}
     </div>
   );

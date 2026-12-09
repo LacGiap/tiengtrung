@@ -19,6 +19,7 @@ from app.models.vocabulary import Vocabulary
 
 from app.schemas.ai_tutor import AITutorRequest, AITutorResponse
 from app.services.companion import companion_lessons, companion_summary, tutor_context
+from app.services.ai_usage_tracker import record_ai_error, record_ai_success
 from app.routers.ai_tutor_context import learning_snapshot
 
 
@@ -390,6 +391,8 @@ def chat_with_ai_tutor(
                     ),
                 )
 
+            record_ai_success("general", model_name, response)
+
             return AITutorResponse(
                 answer=answer,
                 model=model_name,
@@ -400,6 +403,7 @@ def chat_with_ai_tutor(
             raise
 
         except Exception as exc:
+            record_ai_error("general", model_name, exc)
             if is_transient_gemini_error(
                 exc
             ):

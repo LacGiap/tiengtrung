@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { lessonStageEvent, reactToPractice, type KoalaLessonStage, type LessonStageKind } from "../components/koalaLesson";
+import { getHsk1VideoByLessonNumber, getYouTubeEmbedUrl } from "../utils/hsk1VideoLessons";
 import koalaBook from "../assets/koala/book.webp";
 import koalaWin from "../assets/koala/celebrate.webp";
 import StudentLessonDialogue from "./StudentLessonDialogue";
+import InteractiveExerciseCard from "../components/InteractiveExerciseCard";
+import { speakChineseAudio, stopChineseAudio } from "../utils/chineseTts";
 import StudentVocabularyHimi from "./StudentVocabularyHimi";
 import LessonTutor from "./StudentLessonTutorPage";
 import KoalaResultReview from "../components/KoalaResultReview";
@@ -159,7 +162,7 @@ type AIContextResponse = {
 
 
 type TextbookLine = { id:number; speaker:string|null; hanzi:string; pinyin:string|null; meaning_vi:string|null };
-type TextbookSection = { id:number; title:string|null; section_type:string; lines:TextbookLine[] };
+type TextbookSection = { id:number; title:string|null; section_type:string; image_url?:string|null; lines:TextbookLine[] };
 type HSK1BookContent = {
   active:boolean;
   version_id?:number;
@@ -607,10 +610,17 @@ export default function StudentIntegratedLessonPage() {
       return;
     }
 
-    setAnswers((previous) => ({
-      ...previous,
-      [exerciseId]: answer,
-    }));
+    setAnswers((previous) => {
+      if (!answer) {
+        const next = { ...previous };
+        delete next[exerciseId];
+        return next;
+      }
+      return {
+        ...previous,
+        [exerciseId]: answer,
+      };
+    });
   }
 
 
@@ -929,21 +939,7 @@ export default function StudentIntegratedLessonPage() {
   function speakChinese(
     text: string
   ) {
-    if (!("speechSynthesis" in window)) {
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    const utterance =
-      new SpeechSynthesisUtterance(text);
-
-    utterance.lang = "zh-CN";
-    utterance.rate = 0.82;
-
-    window.speechSynthesis.speak(
-      utterance
-    );
+    speakChineseAudio(text, { rate: 0.85 });
   }
 
 
@@ -1027,7 +1023,7 @@ export default function StudentIntegratedLessonPage() {
   const gotoStep = (next:number) => {
     setSpeechError("");
     setGuidedKey(stageKey(stages[Math.min(stages.length-1,Math.max(0,next))]));
-    if (typeof window !== "undefined") {window.scrollTo({top:0,behavior:"smooth"});window.speechSynthesis?.cancel();}
+    if (typeof window !== "undefined") {window.scrollTo({top:0,behavior:"smooth"});stopChineseAudio();}
   };
 
   async function continueLesson() {
@@ -1117,6 +1113,15 @@ export default function StudentIntegratedLessonPage() {
             {tab.label}
           </button>;
         })}
+        {lesson.lesson_number >= 1 && lesson.lesson_number <= 15 && (
+          <button
+            type="button"
+            onClick={() => navigate(`/videos?lesson=${lesson.lesson_number}`)}
+            title={`Mở video bài giảng cố định Bài ${lesson.lesson_number}`}
+          >
+            📺 Video bài giảng
+          </button>
+        )}
         <a className="student-tutor-link" href="#lesson-tutor">Trợ giảng AI</a>
       </nav>
 
@@ -1124,7 +1129,11 @@ export default function StudentIntegratedLessonPage() {
       <div className="si-workspace">
       <main className="lesson-container si-content">
 
-        {stage.kind === "intro" && (
+        {stage.kind === "intro" && (() => {
+          const fixedVideo = getHsk1VideoByLessonNumber(lesson.lesson_number);
+          const ytEmbed = getYouTubeEmbedUrl(fixedVideo?.youtube_url);
+          return (
+          <>
           <section className="si-intro">
             <div>
               <span className="sj-chip">{isHsk1 ? "GIÁO TRÌNH HSK 1 (3.0)" : "HỌC TIẾNG TRUNG THEO CHỦ ĐỀ"} · CÙNG 小语</span>
@@ -1141,7 +1150,74 @@ export default function StudentIntegratedLessonPage() {
             </div>
             <img src={koalaBook} alt="Koala đồng hành học tiếng Trung"/>
           </section>
-        )}
+          {fixedVideo && ytEmbed && (
+            <section
+              style={{
+                marginTop: "18px",
+                background: "#ffffff",
+                border: "1.5px solid #eadfd4",
+                borderRadius: "20px",
+                padding: "18px 20px",
+                boxShadow: "0 8px 24px rgba(28, 25, 23, 0.05)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  flexWrap: "wrap",
+                  marginBottom: "12px",
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: "16px", color: "#1c1917" }}>
+                    📺 Video bài giảng cố định · {fixedVideo.title_vi}
+                  </strong>
+                  <p style={{ margin: "3px 0 0", fontSize: "13px", color: "#57534e" }}>
+                    {fixedVideo.summary_vi}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/videos?lesson=${lesson.lesson_number}`)}
+                  style={{
+                    padding: "8px 14px",
+                    borderRadius: "10px",
+                    border: "1.5px solid #e8553e",
+                    background: "#fff5f0",
+                    color: "#c83e31",
+                    fontSize: "12.5px",
+                    fontWeight: 800,
+                    cursor: "pointer",
+                  }}
+                >
+                  Mở kèm Phụ đề & Đổi link YouTube →
+                </button>
+              </div>
+              <div
+                style={{
+                  width: "100%",
+                  aspectRatio: "16 / 9",
+                  borderRadius: "14px",
+                  overflow: "hidden",
+                  background: "#0c0a09",
+                }}
+              >
+                <iframe
+                  src={ytEmbed}
+                  title={fixedVideo.title_vi}
+                  style={{ width: "100%", height: "100%", border: 0, display: "block" }}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </section>
+          )}
+          </>
+          );
+        })()}
         {stage.kind === "vocab" && vocabularies[stage.index] && (
           <>
           <StudentVocabularyHimi
@@ -1726,160 +1802,18 @@ export default function StudentIntegratedLessonPage() {
 
 
           <div className="quiz-list">
-
-            {exercises.map(
-              (exercise, index) => {
-
-                const result =
-                  getQuestionResult(
-                    exercise.id
-                  );
-
-
-                return (
-
-                  <article
-                    className="quiz-question-card"
-                    key={exercise.id}
-                  >
-
-                    <div className="quiz-question-number">
-                      Câu {index + 1}
-                    </div>
-
-
-                    <h3>
-                      {exercise.question}
-                    </h3>
-
-
-                    <div className="quiz-options">
-
-                      {exercise.options.map(
-                        (option) => {
-
-                          const selected =
-                            answers[
-                              exercise.id
-                            ] === option;
-
-
-                          const correct =
-                            result &&
-                            option ===
-                              result.correct_answer;
-
-
-                          const wrongSelected =
-                            result &&
-                            selected &&
-                            !result.correct;
-
-
-                          let className =
-                            "quiz-option";
-
-
-                          if (selected) {
-                            className +=
-                              " selected";
-                          }
-
-
-                          if (correct) {
-                            className +=
-                              " correct";
-                          }
-
-
-                          if (wrongSelected) {
-                            className +=
-                              " wrong";
-                          }
-
-
-                          return (
-
-                            <button
-                              type="button"
-                              className={
-                                className
-                              }
-                              key={option}
-                              onClick={() =>
-                                handleSelectAnswer(
-                                  exercise.id,
-                                  option
-                                )
-                              }
-                            >
-
-                              <span className="option-circle">
-                                {selected
-                                  ? "●"
-                                  : "○"}
-                              </span>
-
-                              <span>
-                                {option}
-                              </span>
-
-                            </button>
-
-                          );
-                        }
-                      )}
-
-                    </div>
-
-
-                    {result && (
-
-                      <div
-                        className={
-                          result.correct
-                            ? "question-feedback correct"
-                            : "question-feedback wrong"
-                        }
-                      >
-
-                        <strong>
-                          {result.correct
-                            ? "✓ Chính xác"
-                            : "✕ Chưa chính xác"}
-                        </strong>
-
-
-                        {!result.correct && (
-                          <p>
-                            Đáp án đúng:{" "}
-                            <b>
-                              {
-                                result.correct_answer
-                              }
-                            </b>
-                          </p>
-                        )}
-
-
-                        {result.explanation_vi && (
-                          <p>
-                            {
-                              result.explanation_vi
-                            }
-                          </p>
-                        )}
-
-                      </div>
-
-                    )}
-
-                  </article>
-
-                );
-              }
-            )}
-
+            {exercises.map((exercise, index) => (
+              <InteractiveExerciseCard
+                key={exercise.id}
+                exercise={exercise}
+                index={index}
+                value={answers[exercise.id] || ""}
+                onChange={(ans) => handleSelectAnswer(exercise.id, ans)}
+                result={getQuestionResult(exercise.id)}
+                disabled={submitting}
+                onSpeak={speakChinese}
+              />
+            ))}
           </div>
 
 

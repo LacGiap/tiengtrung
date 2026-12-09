@@ -1,0 +1,81 @@
+.clai-game-vol-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #e4d8ca;
+  background: #fdfaf5;
+  color: #44403c;
+  font-size: 12px;
+  font-weight: 800;
+  transition: padding 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clai-game-vol-pill.is-dark {
+  border-color: #4c4a6e;
+  background: #232238;
+  color: #f5eef3;
+}
+
+.clai-game-vol-pill:hover,
+.clai-game-vol-pill:focus-within {
+  border-color: #f59e0b;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.16);
+}
+
+.clai-vol-trigger {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clai-vol-drawer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-left: 0;
+  pointer-events: none;
+  transition: max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease,
+    margin-left 0.2s ease;
+}
+
+.clai-game-vol-pill:hover .clai-vol-drawer,
+.clai-game-vol-pill:focus-within .clai-vol-drawer {
+  max-width: 130px;
+  opacity: 1;
+  margin-left: 8px;
+  pointer-events: auto;
+}
+
+.clai-vol-range {
+  width: 78px;
+  height: 4px;
+  accent-color: #f59e0b;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.clai-vol-pct {
+  min-width: 30px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 900;
+  color: #b45309;
+}
+
+.clai-game-vol-pill.is-dark .clai-vol-pct {
+  color: #fde047;
+}

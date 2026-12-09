@@ -1,0 +1,857 @@
+/* Single-screen Carnival Duck Shooting Gallery */
+.duck-arena {
+  height: calc(100dvh - 76px);
+  max-height: calc(100dvh - 76px);
+  padding: 10px 18px 14px;
+  background: linear-gradient(180deg, #faf5ee 0%, #f3e8d8 100%);
+  color: #1c1917;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1180px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Top HUD */
+.duck-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1px solid #eadfd2;
+  border-radius: 16px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 12px rgba(28, 25, 23, 0.05);
+  flex-shrink: 0;
+}
+
+.duck-hud-left,
+.duck-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.duck-btn {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid #e4d8ca;
+  background: #fdfaf5;
+  color: #44403c;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.duck-btn:hover {
+  border-color: #c83e31;
+  color: #c83e31;
+}
+
+.duck-btn.is-off {
+  background: #f5f5f4;
+  color: #a8a29e;
+  border-style: dashed;
+}
+
+.duck-title-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.duck-title-badge img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.duck-title-badge strong {
+  display: block;
+  font-size: 14px;
+  color: #9a3412;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.duck-title-badge span {
+  display: block;
+  font-size: 10.5px;
+  color: #78716c;
+  font-weight: 700;
+}
+
+.duck-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #faf6f0;
+  border: 1px solid #eadfd2;
+  font-size: 12px;
+}
+
+.duck-stat-pill img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.duck-stat-pill span {
+  color: #78716c;
+  font-weight: 700;
+}
+
+.duck-stat-pill strong {
+  color: #1c1917;
+  font-weight: 900;
+}
+
+.duck-stat-pill.is-score {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.duck-stat-pill.is-score strong {
+  color: #b45309;
+  font-size: 14px;
+}
+
+.duck-stat-pill.is-hearts .heart-on {
+  color: #e11d48;
+  font-size: 16px;
+}
+
+.duck-stat-pill.is-hearts .heart-off {
+  color: #d6d3d1;
+  font-size: 16px;
+}
+
+/* Main Carnival Booth Stage */
+.duck-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 5px solid #6b3e26;
+  box-shadow: 0 16px 36px rgba(28, 25, 23, 0.16);
+  background-image: url("/assets/shooting-gallery/bg_blue.png");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+}
+
+/* Floating Clouds */
+.duck-cloud {
+  position: absolute;
+  top: 56px;
+  height: 54px;
+  width: auto;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.duck-cloud.cloud-a {
+  left: 16%;
+  animation: cloudFloatA 16s ease-in-out infinite alternate;
+}
+
+.duck-cloud.cloud-b {
+  right: 18%;
+  top: 74px;
+  height: 46px;
+  animation: cloudFloatB 19s ease-in-out infinite alternate;
+}
+
+@keyframes cloudFloatA {
+  from { transform: translateX(-18px); }
+  to { transform: translateX(28px); }
+}
+
+@keyframes cloudFloatB {
+  from { transform: translateX(22px); }
+  to { transform: translateX(-24px); }
+}
+
+/* Background Trees & Grass Horizon */
+.duck-tree {
+  position: absolute;
+  bottom: 245px;
+  height: 155px;
+  width: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.duck-tree.tree-left {
+  left: 6%;
+}
+
+.duck-tree.tree-right {
+  right: 7%;
+}
+
+.duck-grass-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 235px;
+  height: 50px;
+  background-image: url("/assets/shooting-gallery/grass1.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Water Waves & Duck Lanes */
+.duck-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 165px;
+  pointer-events: none;
+}
+
+.duck-lane.lane-0 {
+  bottom: 182px;
+  z-index: 4;
+}
+
+.duck-water-wave {
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  height: 76px;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  pointer-events: none;
+}
+
+.duck-water-wave.wave-back {
+  bottom: 168px;
+  background-image: url("/assets/shooting-gallery/water1.png");
+  z-index: 5;
+  animation: waveSlideBack 4.5s ease-in-out infinite alternate;
+}
+
+.duck-lane.lane-1 {
+  bottom: 118px;
+  z-index: 6;
+}
+
+.duck-water-wave.wave-front {
+  bottom: 100px;
+  height: 82px;
+  background-image: url("/assets/shooting-gallery/water2.png");
+  z-index: 7;
+  animation: waveSlideFront 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes waveSlideBack {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(16px); }
+}
+
+@keyframes waveSlideFront {
+  from { transform: translateX(18px); }
+  to { transform: translateX(-18px); }
+}
+
+/* Swimming Duck Actor + Word Signboard Above Head */
+.duck-actor {
+  position: absolute;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  animation: duckBob 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes duckBob {
+  from { transform: translateX(-50%) translateY(0px); }
+  to { transform: translateX(-50%) translateY(-6px); }
+}
+
+.duck-word-board {
+  position: relative;
+  background: #fffbeb;
+  border: 3px solid #b45309;
+  border-radius: 14px;
+  padding: 5px 12px 6px;
+  min-width: 92px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(28, 25, 23, 0.25);
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.duck-word-board::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 7px 0;
+  border-style: solid;
+  border-color: #b45309 transparent transparent;
+}
+
+.duck-speak-mini {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #b45309;
+  background: #fef3c7;
+  font-size: 11px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.duck-speak-mini:hover {
+  background: #fde68a;
+  transform: scale(1.1);
+}
+
+.duck-hanzi {
+  font-size: 23px;
+  font-weight: 900;
+  color: #1c1917;
+  line-height: 1.1;
+}
+
+.duck-pinyin {
+  font-size: 13px;
+  font-weight: 800;
+  color: #c2410c;
+  line-height: 1.15;
+}
+
+.duck-vi {
+  font-size: 11px;
+  font-weight: 700;
+  color: #57534e;
+  line-height: 1.15;
+}
+
+.duck-sprite-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: crosshair;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.duck-body-img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.28));
+  transition: transform 0.12s ease;
+}
+
+/* Kenney duck sprites face right by default; flip horizontally when swimming left */
+.duck-actor.dir-left .duck-body-img {
+  transform: scaleX(-1);
+}
+
+.duck-sprite-btn:hover .duck-body-img {
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.75));
+}
+
+.duck-stick-img {
+  width: 16px;
+  height: 44px;
+  object-fit: contain;
+  margin-top: -6px;
+}
+
+/* Hit / Shot Duck FX */
+.duck-hit-fx {
+  position: absolute;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  animation: duckHitPop 0.85s ease-out forwards;
+}
+
+@keyframes duckHitPop {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px) scale(0.88);
+  }
+}
+
+.duck-hit-score {
+  background: #15803d;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 2px solid #bbf7d0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+
+.duck-shot-splat {
+  position: absolute;
+  top: 38px;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.duck-flip-img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+}
+
+/* Red Crosshair Lock-On */
+.duck-crosshair {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 12;
+  transition: left 0.12s ease-out, top 0.12s ease-out, opacity 0.12s ease, transform 0.12s ease;
+}
+
+.duck-crosshair.is-locked {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Stage Curtains */
+.duck-curtain-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background-image: url("/assets/shooting-gallery/curtain_top.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.duck-curtain-side {
+  position: absolute;
+  top: 26px;
+  height: calc(100% - 120px);
+  width: 82px;
+  object-fit: fill;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.duck-curtain-side.side-left {
+  left: 0;
+}
+
+.duck-curtain-side.side-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* Bottom Wooden Carnival Counter + Rifle + Voice Controls */
+.duck-booth-counter {
+  position: relative;
+  z-index: 11;
+  height: 108px;
+  background-image: url("/assets/shooting-gallery/bg_wood.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  border-top: 6px solid #5c3317;
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.25);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.duck-rifle-turret {
+  position: absolute;
+  left: 50%;
+  top: -72px;
+  width: 72px;
+  height: 110px;
+  transform-origin: bottom center;
+  transition: transform 0.12s ease-out;
+  pointer-events: none;
+}
+
+.duck-rifle-turret img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+
+.duck-rifle-turret.is-firing img {
+  transform: translateY(12px) scale(0.96);
+}
+
+.duck-voice-dock {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 251, 235, 0.94);
+  border: 2px solid #92400e;
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.duck-mic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 2px solid #b91c1c;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+  white-space: nowrap;
+}
+
+.duck-mic-btn.is-listening {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  border-color: #14532d;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.28);
+}
+
+.duck-mic-btn .mic-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.duck-mic-btn.is-listening .mic-dot {
+  animation: micPulse 1s infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.45; }
+}
+
+.duck-status-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.duck-status-box strong {
+  font-size: 13px;
+  color: #1c1917;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duck-status-box small {
+  font-size: 11.5px;
+  color: #b45309;
+  font-weight: 700;
+}
+
+.duck-manual-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.duck-manual-form input {
+  width: 210px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #d6c7b2;
+  background: #ffffff;
+  font-size: 12.5px;
+  color: #1c1917;
+}
+
+.duck-manual-form button {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Victory / Game Over Modal */
+.duck-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: rgba(28, 25, 23, 0.68);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.duck-modal-card {
+  background: #fffbeb;
+  border: 4px solid #b45309;
+  border-radius: 24px;
+  padding: 26px 30px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
+}
+
+.duck-modal-banner {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.duck-modal-card h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #9a3412;
+  font-weight: 900;
+}
+
+.duck-modal-card p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #57534e;
+  line-height: 1.5;
+}
+
+.duck-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.duck-primary-btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .duck-arena {
+    height: auto;
+    max-height: none;
+    min-height: calc(100dvh - 110px);
+    overflow: visible;
+    padding: 8px 10px 96px;
+    gap: 8px;
+  }
+  .duck-hud {
+    padding: 7px 10px;
+    gap: 6px;
+    border-radius: 13px;
+  }
+  .duck-title-badge span {
+    display: none;
+  }
+  .duck-title-badge img {
+    width: 22px;
+    height: 22px;
+  }
+  .duck-title-badge strong {
+    font-size: 13px;
+  }
+  .duck-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  .duck-stat-pill {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .duck-stage {
+    flex: none;
+    min-height: 460px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+  .duck-curtain-top {
+    height: 26px;
+  }
+  .duck-curtain-side {
+    width: 24px;
+    height: calc(100% - 140px);
+  }
+  .duck-cloud {
+    top: 32px;
+    height: 32px;
+  }
+  .duck-cloud.cloud-b {
+    top: 44px;
+    height: 28px;
+  }
+  .duck-tree {
+    bottom: 268px;
+    height: 82px;
+  }
+  .duck-grass-strip {
+    bottom: 260px;
+    height: 30px;
+  }
+  .duck-lane {
+    height: 116px;
+  }
+  .duck-lane.lane-0 {
+    bottom: 218px;
+  }
+  .duck-water-wave.wave-back {
+    bottom: 208px;
+    height: 46px;
+  }
+  .duck-lane.lane-1 {
+    bottom: 146px;
+  }
+  .duck-water-wave.wave-front {
+    bottom: 134px;
+    height: 48px;
+  }
+  .duck-word-board {
+    min-width: 68px;
+    padding: 3px 8px 4px;
+    border-width: 2px;
+    border-radius: 10px;
+  }
+  .duck-hanzi {
+    font-size: 17px;
+  }
+  .duck-pinyin {
+    font-size: 10.5px;
+  }
+  .duck-vi {
+    font-size: 10px;
+  }
+  .duck-speak-mini {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+  .duck-body-img {
+    width: 54px;
+    height: 54px;
+  }
+  .duck-stick-img {
+    width: 12px;
+    height: 26px;
+  }
+  .duck-booth-counter {
+    height: auto;
+    padding: 7px 9px;
+  }
+  .duck-rifle-turret {
+    top: -42px;
+    width: 44px;
+    height: 66px;
+  }
+  .duck-voice-dock {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 7px 9px;
+    border-radius: 12px;
+  }
+  .duck-mic-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .duck-manual-form {
+    width: 100%;
+  }
+  .duck-manual-form input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    font-size: 16px;
+    padding: 7px 10px;
+  }
+  .duck-manual-form button {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .duck-status-box strong {
+    font-size: 11.5px;
+  }
+  .duck-status-box small {
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .duck-modal-card {
+    padding: 18px 16px;
+  }
+  .duck-modal-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .duck-curtain-side {
+    display: none;
+  }
+}

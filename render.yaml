@@ -1,0 +1,26 @@
+# Render Blueprint: 1-click Cloud deploy (Free PostgreSQL + Unified Web/API/PWA Docker Service)
+databases:
+  - name: chinese-learning-ai-db
+    plan: free
+    databaseName: chinese_learning_ai
+    user: chinese_learning_ai
+
+services:
+  - type: web
+    name: chinese-learning-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chinese-learning-ai-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANDROID_APK_URL
+        sync: false

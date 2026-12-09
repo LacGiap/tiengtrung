@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { getEffectiveGameVolume, useGameVolume } from "../components/GameVolumeControl";
 
 export type Cue = "shot" | "hit" | "miss";
 
 export function useFlightSound() {
   const context = useRef<AudioContext | null>(null);
-  const [enabled, setEnabled] = useState(() => localStorage.getItem("flight-muted") !== "true");
+  const { enabled, toggleMute } = useGameVolume();
 
   const unlock = useCallback(() => {
     try {
@@ -17,7 +18,8 @@ export function useFlightSound() {
   }, []);
 
   const play = useCallback((cue: Cue) => {
-    if (!enabled) return;
+    const vol = getEffectiveGameVolume();
+    if (vol <= 0) return;
     let audio = context.current;
     try {
       if (!audio) {
@@ -43,7 +45,7 @@ export function useFlightSound() {
       osc.frequency.exponentialRampToValueAtTime(280, now + 0.09);
 
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.002, 0.14 * vol), now + 0.006);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
 
       osc.connect(gain).connect(audio.destination);
@@ -78,7 +80,7 @@ export function useFlightSound() {
       filter.frequency.exponentialRampToValueAtTime(110, now + duration);
 
       const noiseGain = audio.createGain();
-      noiseGain.gain.setValueAtTime(0.32, now);
+      noiseGain.gain.setValueAtTime(Math.max(0.002, 0.36 * vol), now);
       noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
       noise.connect(filter).connect(noiseGain).connect(audio.destination);
@@ -92,7 +94,7 @@ export function useFlightSound() {
       subOsc.frequency.setValueAtTime(165, now);
       subOsc.frequency.exponentialRampToValueAtTime(34, now + 0.36);
 
-      subGain.gain.setValueAtTime(0.36, now);
+      subGain.gain.setValueAtTime(Math.max(0.002, 0.4 * vol), now);
       subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
 
       subOsc.connect(subGain).connect(audio.destination);
@@ -172,8 +174,7 @@ export function useFlightSound() {
 
   function toggle() {
     if (!enabled) unlock();
-    localStorage.setItem("flight-muted", String(enabled));
-    setEnabled(!enabled);
+    toggleMute();
   }
 
   return { enabled, toggle, play, unlock };

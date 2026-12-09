@@ -1,0 +1,99 @@
+"""Mobile PWA download info (auto-detected LAN IP) and local SVG QR code generator."""
+from __future__ import annotations
+
+import io
+import socket
+from pathlib import Path
+
+import segno
+from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import FileResponse, RedirectResponse, Response
+
+from app.core.config import settings
+
+router = APIRouter(prefix="/mobile-app", tags=["Ứng dụng Android"])
+APK_PATH = Path(__file__).resolve().parents[3] / "frontend" / "public" / "downloads" / "chinese-learning-ai.apk"
+
+
+def _detect_lan_ip() -> str:
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.connect(("8.8.8.8", 80))
+        return sock.getsockname()[0]
+    except Exception:
+        try:
+            return socket.gethostbyname(socket.gethostname())
+        except Exception:
+            return "127.0.0.1"
+    finally:
+        sock.close()
+
+
+def _resolve_public_origin(request: Request) -> str:
+    configured = (settings.PUBLIC_BASE_URL or "").strip().rstrip("/")
+    if configured:
+        return configured
+    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme or "http").split(",")[0].strip()
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+    if host and not host.startswith(("localhost", "127.0.0.1")):
+        return f"{proto}://{host}"
+    return ""
+
+
+@router.get("/info")
+def get_mobile_app_info(request: Request, frontend_port: int = Query(default=5173, ge=80, le=65535)):
+    public_origin = _resolve_public_origin(request)
+    external_apk = (settings.ANDROID_APK_URL or "").strip()
+    apk_local = APK_PATH.is_file()
+
+    if public_origin:
+        download_url = external_apk or f"{public_origin}/mobile-app/download.apk"
+        return {
+            "lan_ip": "",
+            "lan_url": f"{public_origin}/dashboard?install=1",
+            "download_url": download_url,
+            "apk_available": bool(external_apk or apk_local),
+            "cloud_mode": True,
+        }
+
+    lan_ip = _detect_lan_ip()
+    return {
+        "lan_ip": lan_ip,
+        "lan_url": f"http://{lan_ip}:{frontend_port}/dashboard?install=1",
+        "download_url": external_apk or f"http://{lan_ip}:8000/mobile-app/download.apk",
+        "apk_available": bool(external_apk or apk_local),
+        "cloud_mode": False,
+    }
+
+
+@router.api_route("/download.apk", methods=["GET", "HEAD"], summary="Tải ứng dụng Android APK")
+def download_mobile_app():
+    external_apk = (settings.ANDROID_APK_URL or "").strip()
+    if external_apk:
+        return RedirectResponse(url=external_apk, status_code=302)
+    if not APK_PATH.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Chưa có APK. Hãy chạy build_android_app.bat (hoặc cấu hình ANDROID_APK_URL) để tạo gói cài đặt.",
+        )
+    return FileResponse(
+        APK_PATH,
+        media_type="application/vnd.android.package-archive",
+        filename="ChineseLearningAI.apk",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@router.get("/qr.svg")
+def get_mobile_app_qr_svg(url: str = Query(min_length=4, max_length=1200)):
+    cleaned = url.strip()
+    if not (cleaned.startswith("http://") or cleaned.startswith("https://")):
+        raise HTTPException(status_code=400, detail="URL mã QR phải bắt đầu bằng http:// hoặc https://")
+    qr = segno.make(cleaned, error="M")
+    buf = io.BytesIO()
+    qr.save(buf, kind="svg", scale=7, border=2, dark="#1c1917", light="#ffffff", xmldecl=False)
+    return Response(
+        content=buf.getvalue(),
+        media_type="image/svg+xml; charset=utf-8",
+        headers={"Cache-Control": "no-store"},
+    )

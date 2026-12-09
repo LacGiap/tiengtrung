@@ -8,6 +8,7 @@ import {
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AITutorWidget from "./components/AITutorWidget";
+import AppErrorBoundary from "./components/AppErrorBoundary";
 
 import SnowfallControl from "./components/SnowfallControl";
 import DashboardPage from "./pages/DashboardPage";
@@ -42,6 +43,9 @@ import TeacherHSK1ReleasePage from "./pages/TeacherHSK1ReleasePage";
 import TeacherStudentAnalyticsPage from "./pages/TeacherStudentAnalyticsPage";
 import StudentGuidedLessonPage from "./pages/StudentGuidedLessonPage";
 import VideoLibraryPage from "./pages/VideoLibraryPage";
+import KoalaShopAndLeaderboardPage from "./pages/KoalaShopAndLeaderboardPage";
+import AdminDashboardPage from "./pages/AdminDashboardPage";
+import SpeakingTutorPage from "./pages/SpeakingTutorPage";
 
 
 function LessonTutorRedirect() {
@@ -51,7 +55,7 @@ function LessonTutorRedirect() {
 
 export default function App() {
   return (
-    <>
+    <AppErrorBoundary>
       <Routes>
 
 <Route
@@ -107,8 +111,11 @@ export default function App() {
         />
 
         <Route path="/games" element={<ProtectedRoute><GamesPage /></ProtectedRoute>} />
+        <Route path="/shop" element={<ProtectedRoute><KoalaShopAndLeaderboardPage /></ProtectedRoute>} />
+        <Route path="/leaderboard" element={<ProtectedRoute><KoalaShopAndLeaderboardPage /></ProtectedRoute>} />
         <Route path="/vocabulary" element={<ProtectedRoute><VocabularyPage /></ProtectedRoute>} />
         <Route path="/videos" element={<ProtectedRoute><VideoLibraryPage /></ProtectedRoute>} />
+        <Route path="/speaking" element={<ProtectedRoute><SpeakingTutorPage /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><KoalaProfilePage /></ProtectedRoute>} />
         <Route path="/roadmap" element={<ProtectedRoute><KoalaRoadmapPage /></ProtectedRoute>} />
         <Route path="/library" element={<ProtectedRoute><CourseLibraryPage /></ProtectedRoute>} />
@@ -143,6 +150,15 @@ export default function App() {
           element={
             <ProtectedRoute>
               <ReviewPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminDashboardPage />
             </ProtectedRoute>
           }
         />
@@ -213,8 +229,12 @@ export default function App() {
 
       </Routes>
 
-      <AITutorWidget />
-      <SnowfallControl />
-    </>
+      <AppErrorBoundary silent>
+        <AITutorWidget />
+      </AppErrorBoundary>
+      <AppErrorBoundary silent>
+        <SnowfallControl />
+      </AppErrorBoundary>
+    </AppErrorBoundary>
   );
 }

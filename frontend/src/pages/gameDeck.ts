@@ -1,5 +1,8 @@
 import spaceship from "../assets/koala/spaceship.jpg";
+import duckshoot from "../assets/koala/duckshoot.jpg";
+import hunter from "../assets/koala/hunter.jpg";
 import celebrate from "../assets/koala/celebrate.webp";
+import milktea from "../assets/koala/milktea.jpg";
 import book from "../assets/koala/book.webp";
 import listen from "../assets/koala/listen.webp";
 import write from "../assets/koala/write.webp";
@@ -7,7 +10,10 @@ import trophy from "../assets/koala/trophy.webp";
 
 export const games = [
   { id: "typing", title: "Phi thuyền không gian", skill: "Phản xạ", unit: "5 từ", image: spaceship, glyph: "拼", props: ["N", "Ǐ"], hint: "Nhìn chữ Hán và gõ cách đọc. Bạn có thể nhập Pinyin có dấu thanh hoặc không dấu." },
-  { id: "spear", title: "Thần Giáo Phá Ấn", skill: "Luyện nói", unit: "Boss chiến", image: celebrate, glyph: "封", props: ["说", "⚡"], hint: "Đọc to khẩu quyết tiếng Trung vào Mic để Chiến Thần Koala phóng Thần Giáo phá vỡ xiềng xích phong ấn." },
+  { id: "duck", title: "Xạ Thủ Bắn Vịt", skill: "Luyện nói", unit: "12 mục tiêu", image: duckshoot, glyph: "射", props: ["说", "🎯"], hint: "Đọc to chữ Hán trên đầu con vịt đang bơi để khóa tâm ngắm và bắn hạ mục tiêu bằng giọng nói!" },
+  { id: "hunter", title: "Thợ Săn Từ Vựng", skill: "Từ vựng", unit: "10 đợt săn", image: hunter, glyph: "猎", props: ["词", "🐕"], hint: "Mỗi chú vịt trời mang một từ vựng. Ngắm tâm súng bắn hạ đúng chú vịt khớp với nghĩa tiếng Việt để chú chó săn nhặt vịt!" },
+  { id: "spear", title: "Thần Giáo Phá Ấn", skill: "Luyện nói", unit: "Boss chiến", image: celebrate, glyph: "封", props: ["说", "⚡"], hint: "Đọc to khẩu quyết tiếng Trung vào Mic để Chiến Thần Koala phóng Thần Giáo phá vỡ chữ Hán rơi từ bầu trời." },
+  { id: "milktea", title: "Chủ tiệm trà sữa", skill: "Giao tiếp HSK 1", unit: "8 vị khách", image: milktea, glyph: "茶", props: ["茶", "¥"], hint: "Vào vai chủ tiệm trà sữa: nghe khách gọi món bằng tiếng Trung HSK 1, chọn câu đáp chuẩn để nhận tiền boa!" },
   { id: "pairs", title: "Ghép cặp từ", skill: "Trí nhớ", unit: "4 cặp", image: book, glyph: "合", props: ["人", "人"], hint: "Chọn một chữ Hán rồi tìm nghĩa tiếng Việt tương ứng. Ghép đủ bốn cặp để hoàn thành." },
   { id: "tones", title: "Bắt đúng thanh", skill: "Thanh điệu", unit: "5 câu", image: listen, glyph: "声", props: ["ǎ", "à"], hint: "Nhìn chữ Hán và nghĩa gợi ý. Bạn có nhớ từ đó mang thanh điệu nào không?" },
   { id: "order", title: "Xếp câu", skill: "Ngữ pháp", unit: "5 câu", image: write, glyph: "句", props: ["我", "你"], hint: "Đọc nghĩa tiếng Việt rồi chạm vào các mảnh từ để ghép thành câu tiếng Trung." },

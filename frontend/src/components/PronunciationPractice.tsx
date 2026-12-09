@@ -4,6 +4,7 @@ import {
   useState,
 } from "react";
 
+import { speakChineseAudio } from "../utils/chineseTts";
 import "./PronunciationPractice.css";
 
 
@@ -385,47 +386,8 @@ export default function PronunciationPractice({
 
 
   function handleListen() {
-    if (
-      !("speechSynthesis" in window)
-    ) {
-      setSuccess(false);
-
-      setMessage(
-        "Trình duyệt chưa hỗ trợ đọc giọng nói.",
-      );
-
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    const utterance =
-      new SpeechSynthesisUtterance(
-        text,
-      );
-
-    utterance.lang = "zh-CN";
-    utterance.rate = 0.78;
-    utterance.pitch = 1;
-
-    const chineseVoice =
-      window.speechSynthesis
-        .getVoices()
-        .find(
-          (voice) =>
-            voice.lang
-              .toLowerCase()
-              .startsWith("zh"),
-        );
-
-    if (chineseVoice) {
-      utterance.voice =
-        chineseVoice;
-    }
-
-    window.speechSynthesis.speak(
-      utterance,
-    );
+    if (!text.trim()) return;
+    speakChineseAudio(text, { rate: 0.78 });
   }
 
 
@@ -684,7 +646,7 @@ export default function PronunciationPractice({
         setSuccess(false);
 
         setMessage(
-          "Chrome đang chặn micro.",
+          "Thiết bị chưa cấp quyền micro cho ứng dụng. Hãy cho phép rồi thử lại.",
         );
       } else if (
         event.error

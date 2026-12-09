@@ -41,6 +41,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.lesson_content import LessonSection
 from app.schemas.lesson_content import LessonSectionResponse
+from app.services.exercise_grading import grade_exercise_answer
 
 
 
@@ -678,9 +679,11 @@ def submit_lesson_quiz(
             exercise.id
         )
 
-        is_correct = (
-            user_answer
-            == exercise.correct_answer
+        is_correct = grade_exercise_answer(
+            exercise.exercise_type,
+            user_answer,
+            exercise.correct_answer,
+            exercise.options if isinstance(exercise.options, list) else None,
         )
 
         if is_correct:
@@ -769,6 +772,12 @@ def submit_lesson_quiz(
         ))
     # Một transaction lưu cả lịch sử Quiz + trạng thái bài.
     db.commit()
+
+    try:
+        from app.routers.gamification import award_user_coins
+        award_user_coins(db, current_user.id, 60 if passed else 20)
+    except Exception:
+        pass
 
     return QuizResultResponse(
         total_questions=total_questions,

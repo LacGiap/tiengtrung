@@ -537,13 +537,18 @@
 .editorial-warning { border:1px solid #f8d1a3; border-radius:12px; padding:12px 14px; color:#9d5320; background:#fff7ed; font-size:13px; line-height:1.5; }
 .editorial-section { margin-top:12px; border:1px solid #ececf3; border-radius:14px; padding:16px; }
 .editorial-section h3 { margin:0 0 10px; font-size:16px; }
-.editorial-line { padding:10px 4px; border-bottom:1px solid #f0f1f5; line-height:1.6; }
+.editorial-line { padding:12px 6px; border-bottom:1px solid #f0f1f5; line-height:1.6; }
 .editorial-line:last-child { border-bottom:0; }
-.editorial-line strong { color:#28304d; font-size:17px; }
-.editorial-line .pinyin { color:#f05b43; font-size:13px; }
+.editorial-line-view { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.editorial-line-content { flex:1; min-width:0; }
+.editorial-line-meaning { color:#44403c; font-size:14px; margin-top:2px; }
+.editorial-line-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.editorial-line strong { color:#28304d; font-size:16.5px; }
+.editorial-line .pinyin { color:#d94836; font-size:13px; font-weight:600; }
 
 /* V6: inline lesson passage Pinyin review */
-.editorial-edit-line { margin-top:10px; padding:8px 12px; border:1px solid #f4cfc1; border-radius:10px; background:#fff5f0; color:#c45c3c; font-size:12px; font-weight:800; cursor:pointer; }
+.editorial-edit-line { margin-top:0; padding:6px 11px; border:1px solid #f0cfc2; border-radius:9px; background:#fff5f0; color:#c83e31; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; transition:all .15s ease; }
+.editorial-edit-line:hover { background:#ffe8de; border-color:#c83e31; }
 .missing-pinyin { color:#c44e35 !important; font-weight:700; }
 .editorial-line-form { display:grid; gap:10px; margin-top:4px; }
 .editorial-line-form label { display:grid; gap:5px; color:#565b6e; font-size:13px; font-weight:700; }

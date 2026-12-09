@@ -1,7 +1,57 @@
-export const API_URL = (
-  import.meta.env.VITE_API_URL?.trim() ||
-  (import.meta.env.DEV ? "http://127.0.0.1:8000" : "/api")
-).replace(/\/+$/, "");
+import { Capacitor } from "@capacitor/core";
+
+declare const __DEV_LAN_IP__: string;
+
+export const CUSTOM_SERVER_URL_KEY = "clai_server_url_override";
+
+export function getCustomServerUrl(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    return (localStorage.getItem(CUSTOM_SERVER_URL_KEY) || "").trim().replace(/\/+$/, "");
+  } catch {
+    return "";
+  }
+}
+
+export function setCustomServerUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim().replace(/\/+$/, "");
+  let normalized = trimmed;
+  if (normalized && !/^https?:\/\//i.test(normalized)) {
+    normalized = `https://${normalized}`;
+  }
+  try {
+    if (normalized) {
+      localStorage.setItem(CUSTOM_SERVER_URL_KEY, normalized);
+    } else {
+      localStorage.removeItem(CUSTOM_SERVER_URL_KEY);
+    }
+  } catch {
+    /* ignore storage errors */
+  }
+  return normalized;
+}
+
+function resolveDefaultApiUrl(): string {
+  const custom = getCustomServerUrl();
+  if (custom) return custom;
+
+  const envUrl = import.meta.env.VITE_API_URL?.trim();
+  if (envUrl) return envUrl;
+  if (Capacitor.isNativePlatform()) {
+    const lanIp = typeof __DEV_LAN_IP__ === "string" ? __DEV_LAN_IP__.trim() : "";
+    if (lanIp && lanIp !== "127.0.0.1") return `http://${lanIp}:8000`;
+  }
+  if (!import.meta.env.DEV) return "/api";
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      return "http://127.0.0.1:8000";
+    }
+  }
+  return "/api";
+}
+
+export const API_URL = resolveDefaultApiUrl().replace(/\/+$/, "");
 
 
 export class ApiError extends Error {

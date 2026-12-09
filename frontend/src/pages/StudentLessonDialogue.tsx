@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { apiRequest } from "../services/api";
+import { API_URL, apiRequest } from "../services/api";
 import koalaListen from "../assets/koala/listen.webp";
 import { normalizePracticeText, type PracticeFeedback } from "./lessonPracticeFeedback";
+import { speakChineseSequence, stopChineseAudio } from "../utils/chineseTts";
 
 type Line = {id:number;speaker:string|null;hanzi:string;pinyin:string|null;meaning_vi:string|null};
-type Section = {id:number;title:string|null;section_type:string;lines:Line[]};
+type Section = {id:number;title:string|null;section_type:string;image_url?:string|null;lines:Line[]};
 type Feedback = {
   feedback_source:string; is_text_match:boolean; feedback_vi:string;
   issues:string[]; practice_tip_vi:string; disclaimer_vi:string;
@@ -22,13 +23,19 @@ export default function StudentLessonDialogue({lessonId,section,play,onPracticeF
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
   const [practice,setPractice]=useState(false);
+  const [zoomImage,setZoomImage]=useState(false);
+  const resolvedImageUrl = section.image_url
+    ? (section.image_url.startsWith("http://") || section.image_url.startsWith("https://")
+        ? section.image_url
+        : `${API_URL}${section.image_url}`)
+    : null;
   const line=section.lines[turn];
   const isMine=!!line && line.speaker===role;
   const reset=()=>{setTranscript("");setFeedback(null);setError("");};
   useEffect(()=>{setTurn(0);reset();setPractice(false);},[section.id]);
-  useEffect(()=>{return()=>{window.speechSynthesis?.cancel();};},[]);
+  useEffect(()=>{return()=>{stopChineseAudio();};},[]);
   const nextTurn=()=>{if(turn<section.lines.length-1){setTurn(t=>t+1);reset();}else{setPractice(false);setTurn(0);reset();}};
-  const readAll=()=>{const synth=window.speechSynthesis;if(!synth)return;synth.cancel();for(const row of section.lines){const u=new SpeechSynthesisUtterance(row.hanzi);u.lang="zh-CN";u.rate=.82;synth.speak(u);}};
+  const readAll=()=>{speakChineseSequence(section.lines.map(row=>row.hanzi), { rate: 0.86 });};
   const checkSpokenLine = (spoken: string) => {
     if (!line || !normalizePracticeText(spoken)) return;
     onPracticeFeedback(normalizePracticeText(spoken) === normalizePracticeText(line.hanzi) ? null : {
@@ -85,6 +92,36 @@ export default function StudentLessonDialogue({lessonId,section,play,onPracticeF
   };
   return <section className="si-dialogue">
     <div className="si-dialogue-heading"><div><span className="sj-chip">BÀI KHÓA THEO GIÁO TRÌNH</span><h2>{section.title||"Hội thoại"}</h2><p>Nghe, đọc theo và phân vai cùng 小语.</p></div><img src={koalaListen} alt="Koala nghe tiếng Trung"/></div>
+    {resolvedImageUrl && (
+      <figure style={{ margin: "0 0 16px", borderRadius: 16, overflow: "hidden", border: "1px solid #eadfd6", background: "#faf7f4", textAlign: "center" }}>
+        <img
+          src={resolvedImageUrl}
+          alt={section.title || "Minh họa bài khóa"}
+          onClick={() => setZoomImage(true)}
+          style={{ width: "100%", maxHeight: 340, objectFit: "contain", display: "block", margin: "0 auto", cursor: "zoom-in", background: "#fff" }}
+        />
+        <figcaption style={{ fontSize: 12, color: "#78716c", padding: "6px 12px" }}>
+          Ảnh minh họa bối cảnh bài khóa (bấm vào ảnh để phóng to)
+        </figcaption>
+      </figure>
+    )}
+    {zoomImage && resolvedImageUrl && (
+      <div
+        role="dialog"
+        aria-modal="true"
+        onClick={() => setZoomImage(false)}
+        style={{
+          position: "fixed", inset: 0, zIndex: 1200, background: "rgba(15,23,42,0.78)",
+          display: "flex", alignItems: "center", justifyContent: "center", padding: 24, cursor: "zoom-out"
+        }}
+      >
+        <img
+          src={resolvedImageUrl}
+          alt={section.title || "Minh họa bài khóa"}
+          style={{ maxWidth: "92vw", maxHeight: "88vh", borderRadius: 14, boxShadow: "0 20px 50px rgba(0,0,0,0.45)", background: "#fff" }}
+        />
+      </div>
+    )}
     <div className="si-dialogue-list">{section.lines.map((item)=><article key={item.id} className="si-dialogue-row"><div className="si-speaker">{item.speaker||"Nhân vật"}</div><div><strong>{item.hanzi}</strong><p>{item.pinyin}</p><small>{item.meaning_vi}</small></div><button type="button" aria-label="Nghe câu" onClick={()=>play(item.hanzi)}>🔊</button></article>)}</div>
     <div className="si-dialogue-controls"><button type="button" onClick={readAll}>▶ Nghe cả đoạn</button><button type="button" className="si-coral" onClick={()=>{setPractice(p=>!p);setTurn(0);reset();}}>🎭 {practice?"Đóng luyện phân vai":"Luyện phân vai cùng 小语"}</button></div>
     {practice&&<div className="si-roleplay"><h3>🎭 Luyện hội thoại phân vai</h3><div className="si-role-buttons"><span>Bạn đóng vai:</span>{people.map(person=><button key={person} className={role===person?"selected":""} type="button" onClick={()=>{setRole(person);setTurn(0);reset();}}>{person}</button>)}</div>

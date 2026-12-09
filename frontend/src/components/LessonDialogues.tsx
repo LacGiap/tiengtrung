@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { apiRequest } from "../services/api";
+import { speakChineseAudio, stopChineseAudio } from "../utils/chineseTts";
 import "./LessonDialogues.css";
 import "./LessonRoleplayAI.css";
 
@@ -145,10 +146,10 @@ export default function LessonDialogues({ lessonId }: Props) {
   const [aiError, setAIError] = useState("");
   const aiRequestRef = useRef<AbortController | null>(null);
   const [isListening, setIsListening] = useState(false);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const speakingTokenRef = useRef(0);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
-  const audioSupported = typeof window !== "undefined" && "speechSynthesis" in window;
+  const audioSupported = typeof window !== "undefined";
   const speechWindow = typeof window !== "undefined" ? (window as SpeechWindow) : null;
   const Recognition = speechWindow?.SpeechRecognition ?? speechWindow?.webkitSpeechRecognition;
   const micSupported = Boolean(Recognition);
@@ -168,10 +169,10 @@ export default function LessonDialogues({ lessonId }: Props) {
     setAIFeedback(null);
     setAILoading(false);
     setAIError("");
-    utteranceRef.current = null;
+    speakingTokenRef.current += 1;
     recognitionRef.current?.abort();
     recognitionRef.current = null;
-    if (audioSupported) window.speechSynthesis.cancel();
+    stopChineseAudio();
 
     if (!Number.isInteger(lessonId) || lessonId <= 0) {
       setError("Mã bài học không hợp lệ.");
@@ -201,10 +202,10 @@ export default function LessonDialogues({ lessonId }: Props) {
       active = false;
       aiRequestRef.current?.abort();
       aiRequestRef.current = null;
-      utteranceRef.current = null;
+      speakingTokenRef.current += 1;
       recognitionRef.current?.abort();
       recognitionRef.current = null;
-      if (audioSupported) window.speechSynthesis.cancel();
+      stopChineseAudio();
     };
   }, [lessonId, audioSupported]);
 
@@ -253,44 +254,29 @@ export default function LessonDialogues({ lessonId }: Props) {
   }
 
   function stopSpeaking() {
-    utteranceRef.current = null;
-    if (audioSupported) window.speechSynthesis.cancel();
+    speakingTokenRef.current += 1;
+    stopChineseAudio();
     setSpeakingLineId(null);
   }
 
   function speak(line: LessonSectionLine, slow = false) {
     setSpeechError("");
-    if (!audioSupported) {
-      setSpeechError("Trình duyệt chưa hỗ trợ đọc văn bản bằng giọng nói.");
-      return;
-    }
-
-    // Bỏ qua onerror của câu vừa chủ động dừng (canceled/interrupted).
     stopSpeaking();
-    const utterance = new SpeechSynthesisUtterance(line.hanzi);
-    utterance.lang = "zh-CN";
-    utterance.rate = slow ? 0.75 : 0.95;
-    utterance.pitch = 1;
-    const chineseVoice = window.speechSynthesis.getVoices().find((voice) =>
-      voice.lang.toLowerCase().startsWith("zh")
-    );
-    if (chineseVoice) utterance.voice = chineseVoice;
-    utterance.onend = () => {
-      if (utteranceRef.current !== utterance) return;
-      utteranceRef.current = null;
-      setSpeakingLineId(null);
-    };
-    utterance.onerror = (event) => {
-      if (utteranceRef.current !== utterance) return;
-      utteranceRef.current = null;
-      setSpeakingLineId(null);
-      if (event.error !== "canceled" && event.error !== "interrupted") {
-        setSpeechError("Không phát được âm thanh. Hãy kiểm tra giọng tiếng Trung trên trình duyệt.");
-      }
-    };
-    utteranceRef.current = utterance;
+    const token = speakingTokenRef.current;
     setSpeakingLineId(line.id);
-    window.speechSynthesis.speak(utterance);
+    speakChineseAudio(line.hanzi, {
+      rate: slow ? 0.72 : 0.92,
+      onEnd: () => {
+        if (speakingTokenRef.current === token) {
+          setSpeakingLineId(null);
+        }
+      },
+      onError: () => {
+        if (speakingTokenRef.current === token) {
+          setSpeakingLineId(null);
+        }
+      },
+    });
   }
 
   function stopRecognition() {

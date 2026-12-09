@@ -246,13 +246,31 @@ export default function DashboardPage() {
   const skillCards = SKILL_CARDS_I18N[lang];
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [hskCourses, setHskCourses] = useState<Course[]>([]);
+  const [selectedCourseCode, setSelectedCourseCode] = useState<string>(COURSE_CODE);
   const [course, setCourse] = useState<Course | null>(null);
   const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [allProgress, setAllProgress] = useState<LessonProgress[]>([]);
   const [progress, setProgress] = useState<LessonProgress[]>([]);
   const [personalization, setPersonalization] = useState<Personalization | null>(null);
   const [loading, setLoading] = useState(true);
   const [warning, setWarning] = useState("");
   const [notice, setNotice] = useState("");
+
+  const loadCourseLessons = useCallback(async (target: Course, progList: LessonProgress[]) => {
+    setCourse(target);
+    const result = await apiRequest(`/learning/courses/${target.id}/lessons`);
+    const published = (Array.isArray(result) ? result as Lesson[] : [])
+      .filter(l => l.course_id === target.id && l.is_published)
+      .sort((a, b) => a.lesson_number - b.lesson_number);
+    setLessons(published);
+    const ids = new Set(published.map(l => l.id));
+    setProgress(progList.filter(item => ids.has(item.lesson_id)));
+    try {
+      const source = await apiRequest("/personalization/profile") as Personalization;
+      setPersonalization({ lesson_profiles: (source.lesson_profiles || []).filter(l => ids.has(l.lesson_id)) });
+    } catch { setPersonalization(null); }
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -269,32 +287,39 @@ export default function DashboardPage() {
       if (courseRes.status !== "fulfilled") throw courseRes.reason;
 
       const available = Array.isArray(courseRes.value) ? courseRes.value as Course[] : [];
-      const target = available.find(c => c.code === COURSE_CODE && c.is_active);
+      const activeHsk = available.filter(
+        c => c.is_active && c.code.toUpperCase().startsWith("HSK") && !["HSK1", "HSK1_NEW_3_0"].includes(c.code.toUpperCase())
+      );
+      setHskCourses(activeHsk);
+      const progList = progressRes.status === "fulfilled" && Array.isArray(progressRes.value)
+        ? (progressRes.value as LessonProgress[]) : [];
+      setAllProgress(progList);
+
+      const target = activeHsk.find(c => c.code === selectedCourseCode)
+        || activeHsk.find(c => c.code === COURSE_CODE)
+        || activeHsk[0];
       if (!target) {
         setCourse(null); setLessons([]); setProgress([]); setPersonalization(null);
-        setWarning("Khóa HSK 1 (3.0) chưa được kích hoạt hoặc tài khoản chưa có quyền truy cập.");
+        setWarning("Khóa HSK chưa được kích hoạt hoặc tài khoản chưa có quyền truy cập.");
         return;
       }
-      setCourse(target);
-      const result = await apiRequest(`/learning/courses/${target.id}/lessons`);
-      const published = (Array.isArray(result) ? result as Lesson[] : [])
-        .filter(l => l.course_id === target.id && l.is_published)
-        .sort((a, b) => a.lesson_number - b.lesson_number);
-      setLessons(published);
-      const ids = new Set(published.map(l => l.id));
-      const p = progressRes.status === "fulfilled" && Array.isArray(progressRes.value)
-        ? (progressRes.value as LessonProgress[]).filter(item => ids.has(item.lesson_id)) : [];
-      setProgress(p);
-
-      try {
-        const source = await apiRequest("/personalization/profile") as Personalization;
-        setPersonalization({ lesson_profiles: (source.lesson_profiles || []).filter(l => ids.has(l.lesson_id)) });
-      } catch { setPersonalization(null); }
+      if (target.code !== selectedCourseCode) setSelectedCourseCode(target.code);
+      await loadCourseLessons(target, progList);
     } catch (err) {
       setCourse(null); setLessons([]); setProgress([]); setPersonalization(null);
       setWarning(errorText(err));
     } finally { setLoading(false); }
-  }, []);
+  }, [selectedCourseCode, loadCourseLessons]);
+
+  const handleSelectCourse = async (nextCourse: Course) => {
+    if (nextCourse.code === course?.code) return;
+    setSelectedCourseCode(nextCourse.code);
+    try {
+      await loadCourseLessons(nextCourse, allProgress);
+    } catch (err) {
+      setWarning(errorText(err));
+    }
+  };
 
   useEffect(() => { void load(); }, [load]);
   useEffect(() => { if (!notice) return; const onDismiss = () => setNotice(""); window.addEventListener("click", onDismiss, { once: true }); return () => window.removeEventListener("click", onDismiss); }, [notice]);
@@ -419,7 +444,7 @@ export default function DashboardPage() {
                 <div className="cla-ring" style={{ ["--ring-pct" as string]: `${completion}%` }} aria-hidden="true">
                   <div className="cla-ring-inner">
                     <strong>{completion}%</strong>
-                    <small>HSK 1</small>
+                    <small>{course?.code?.startsWith("HSK2") ? "HSK 2" : course?.code?.startsWith("HSK3") ? "HSK 3" : "HSK 1"}</small>
                   </div>
                 </div>
                 <div className="cla-stat-info">
@@ -467,8 +492,47 @@ export default function DashboardPage() {
 
           <TopicSpotlight />
 
-          <section className="cla-section" id="cla-roadmap"><div className="cla-section-heading"><div><span className="cla-eyebrow">{t.roadmapEyebrow}</span><h2>HSK 1 (3.0)</h2><p>{t.roadmapSub}</p></div><div className="cla-pill">{t.roadmapPill(completion)}</div></div>
-            <div className="cla-course-board"><div className="cla-course-board-top"><div><span className="cla-course-marker">壹</span><div><span>{t.courseStage}</span><h3>{t.courseStageTitle}</h3><p>{t.courseStageMeta(plannedCount, publishedCount)}</p></div></div><div className="cla-course-progress" aria-label={`${completion}%`}><span style={{ width: `${completion}%` }} /></div></div>
+          <section className="cla-section" id="cla-roadmap">
+            <div className="cla-section-heading">
+              <div>
+                <span className="cla-eyebrow">{t.roadmapEyebrow}</span>
+                <h2>{course?.title || "HSK 1 (3.0)"}</h2>
+                <p>{t.roadmapSub}</p>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                {hskCourses.length > 1 && hskCourses.map((c) => {
+                  const active = c.code === course?.code;
+                  const shortLabel = c.code.toUpperCase().startsWith("HSK2")
+                    ? "HSK 2"
+                    : c.code.toUpperCase().startsWith("HSK3")
+                    ? "HSK 3"
+                    : c.code.toUpperCase().startsWith("HSK1")
+                    ? "HSK 1"
+                    : c.title;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => void handleSelectCourse(c)}
+                      style={{
+                        padding: "7px 14px",
+                        borderRadius: 999,
+                        border: active ? "1.5px solid #e65d33" : "1px solid #dfd5cb",
+                        background: active ? "#e65d33" : "#fff",
+                        color: active ? "#fff" : "#44403c",
+                        fontWeight: 700,
+                        fontSize: 13,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {shortLabel} ({c.total_lessons} bài)
+                    </button>
+                  );
+                })}
+                <div className="cla-pill">{t.roadmapPill(completion)}</div>
+              </div>
+            </div>
+            <div className="cla-course-board"><div className="cla-course-board-top"><div><span className="cla-course-marker">{course?.code?.startsWith("HSK2") ? "贰" : course?.code?.startsWith("HSK3") ? "叁" : "壹"}</span><div><span>{t.courseStage}</span><h3>{course?.title || t.courseStageTitle}</h3><p>{t.courseStageMeta(plannedCount, publishedCount)}</p></div></div><div className="cla-course-progress" aria-label={`${completion}%`}><span style={{ width: `${completion}%` }} /></div></div>
               <div className="cla-course-lessons">{lessons.length ? lessons.map((lesson, index) => { const done = completed.has(lesson.id); const unlocked = index === 0 || lessons.slice(0, index).every(l => completed.has(l.id)); const percent = cap(progress.find(p => p.lesson_id === lesson.id)?.progress_percent || 0); return <div className="cla-lesson-row" key={lesson.id}><span className="cla-lesson-number">{String(lesson.lesson_number).padStart(2,"0")}</span><div className="cla-lesson-info"><strong>{t.lessonTitle(lesson.lesson_number, lesson.title)}</strong><span>{lesson.objective || t.roadmapSub}</span><small>{t.estMinutes(lesson.estimated_minutes || 15)}</small></div><div className="cla-lesson-side"><span className={cx("cla-status", done ? "cla-done" : unlocked ? "cla-ready" : "cla-locked")}>{done ? t.doneBadge : unlocked ? t.progressBadge(percent) : t.lockedBadge}</span><button type="button" disabled={!unlocked} onClick={() => go(`/learn/${lesson.id}`)}>{done ? t.reviewAction : unlocked ? t.learnAction : t.lockedAction} →</button></div></div>; }) : <p className="cla-empty">{t.noLesson}</p>}
               {Math.max(0,plannedCount-publishedCount) > 0 && <div className="cla-upcoming"><span><strong>{plannedCount-publishedCount}</strong> {lang === "en" ? "upcoming lessons are being reviewed by instructors." : lang === "zh" ? "节后续课程正在由教师审核发布。" : "bài tiếp theo đang được Giảng viên biên soạn và kiểm duyệt."}</span></div>}</div>
             </div>

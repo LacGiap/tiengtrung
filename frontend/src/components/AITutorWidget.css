@@ -4,9 +4,10 @@
 .koala-companion button { font-family: inherit; cursor: pointer; }
 .koala-character { position: relative; display: flex; flex-direction: column; align-items: center; --koala-travel: -14px; transform: translateX(calc(var(--koala-step, 0) * var(--koala-travel))); pointer-events: none; }
 
-.koala-character-button { position: relative; display: grid; place-items: center; height: 96px; width: 92px; border: 0; background: transparent; padding: 0; pointer-events: auto; filter: drop-shadow(0 6px 6px rgba(66,45,43,.16)); }
+.koala-character-button { position: relative; display: grid; place-items: center; height: 108px; width: 102px; border: 0; background: transparent; padding: 0; pointer-events: auto; filter: drop-shadow(0 6px 8px rgba(66,45,43,.2)); }
 .koala-character-button:focus-visible, .koala-companion button:focus-visible { outline: 3px solid #c83e31; outline-offset: 3px; }
 .koala-character-button img { max-width: 100%; height: 100%; width: 100%; object-fit: contain; object-position: center bottom; user-select: none; animation: koala-breathe 4.3s ease-in-out infinite; }
+.koala-character-button img.koala-custom-skin-img.is-talking { animation: koala-jump 0.45s ease-in-out infinite; }
 .koala-character-button:hover img { animation: koala-wiggle .55s ease-out; }
 .koala-mood-greeting img { animation: koala-wave 1.2s ease-in-out 2; }
 .koala-mood-thinking img { animation: koala-think 1.5s ease-in-out infinite; }
@@ -119,7 +120,7 @@
 .koala-in-lesson .koala-chat { right: 14px; bottom: 204px; height: min(590px, calc(100dvh - 218px)); min-height: min(250px, calc(100dvh - 218px)); }
 .koala-in-lesson .koala-settings { bottom: 112px; }
 @media (max-width: 600px) {
- .koala-companion { right: 9px; bottom: 12px; width: 79px; }.koala-character-button { height: 83px; width: 77px; }.koala-name-tag { font-size: 9px; padding: 3px 7px; }
+ .koala-companion { right: 8px; bottom: calc(62px + env(safe-area-inset-bottom)); width: 66px; }.koala-character-button { height: 68px; width: 64px; }.koala-name-tag { display: none; }
  .koala-settings-toggle { width: 24px; height: 24px; right: -1px; }.koala-bubble { position: fixed; bottom: 109px; right: 9px; width: min(280px, calc(100vw - 18px)); }
  .koala-character { --koala-travel: -12px; }
  .koala-chat { right: 8px; left: 8px; bottom: 106px; width: auto; height: min(590px, calc(100dvh - 117px)); min-height: 250px; border-radius: 18px; }
@@ -156,10 +157,11 @@
 .koala-in-lesson .koala-chat { bottom: 205px; }
 .koala-in-lesson .koala-settings { bottom: calc(100% + 8px); }
 @media (max-width: 600px) {
-  .koala-companion { width: 92px; }
-  .koala-character-button { width: 88px; height: 102px; }
+  .koala-companion { right: 8px; bottom: calc(62px + env(safe-area-inset-bottom)); width: 66px; }
+  .koala-character-button { width: 64px; height: 68px; }
+  .koala-name-tag { display: none; }
   .koala-wave-button { width: 28px; height: 28px; left: -6px; bottom: 28px; font-size: 14px; }
-  .koala-bubble { bottom: 122px; right: 9px; }
+  .koala-bubble { bottom: calc(76px + env(safe-area-inset-bottom)); right: 8px; max-height: 34dvh; overflow-y: auto; }
   .koala-chat { bottom: 122px; height: min(560px, calc(100dvh - 135px)); }
   .koala-settings { bottom: 122px; }
   .koala-in-lesson .koala-character-button { width: 78px; height: 90px; }
@@ -193,6 +195,42 @@
 .koala-result-note button:first-of-type {background:#823b29;color:white}
 .koala-in-lesson .koala-result-bubble {position:absolute;right:0;bottom:calc(100% + 9px);max-height:calc(100dvh - 240px);overflow-y:auto}
 .koala-praise-heart {position:absolute;z-index:3;right:12%;top:18%;color:#d73a65;font-size:26px;text-shadow:0 1px 3px white;pointer-events:none;animation:koala-heart-rise 1.6s ease-out forwards}
+.koala-poke-fx {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  z-index: 6;
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+  animation: koala-heart-rise 1.5s ease-out forwards;
+}
+.koala-sleep-mark {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 6;
+  font-size: 21px;
+  line-height: 1;
+  pointer-events: none;
+  animation: koala-sleep-float 2.2s ease-in-out infinite;
+}
+@keyframes koala-sleep-float {
+  0%, 100% { transform: translate(0, 0) scale(0.92); opacity: 0.7; }
+  50% { transform: translate(4px, -10px) scale(1.12); opacity: 1; }
+}
+.koala-mood-ticklish .koala-character-button {
+  animation: koala-tickle-bounce 0.35s ease-in-out 4;
+}
+.koala-mood-dizzy .koala-character-button {
+  animation: koala-angry-tantrum 0.45s ease-in-out 4;
+}
+@keyframes koala-tickle-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-7px) rotate(-4deg); }
+  70% { transform: translateY(-4px) rotate(4deg); }
+}
 @keyframes koala-heart-rise {from {opacity:0;transform:translateY(8px) scale(.65)} 20% {opacity:1} to {opacity:0;transform:translateY(-32px) scale(1.15)}}
 .koala-reduced .koala-praise-heart {animation:none}
 @media (prefers-reduced-motion: reduce) {.koala-praise-heart {animation:none}}

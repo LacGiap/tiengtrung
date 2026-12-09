@@ -85,9 +85,23 @@
 .arc-feedback strong { color: var(--accent); }
 @media (max-width: 600px) {
   .arc-deck { --card: clamp(174px, 54vw, 235px); --step: 33vw; }
-  .arc-lobby { padding-bottom: 118px; }
+  .arc-lobby { padding: 14px 0 112px; }
+  .arc-heading h1 { font-size: 28px; }
   .arc-actions { gap: 10px; }
   .arc-actions .arc-primary { padding: 10px 12px; }
-  .arc-controls p { font-size: 14px; }
+  .arc-controls p { font-size: 13.5px; margin: 12px auto; }
+  .arc-session { padding: 12px 12px 102px; }
+  .arc-table { padding: 16px 14px; border-radius: 20px; }
+  .arc-table header { gap: 12px; padding-bottom: 12px; }
+  .arc-table header img { width: 52px; height: 56px; }
+  .arc-table h1 { font-size: 20px; }
+  .arc-question { font-size: 24px; padding: 12px; }
+  .arc-table input { font-size: 16px; padding: 11px 12px; }
+  .arc-options { grid-template-columns: 1fr; gap: 8px; }
+  .arc-options button, .arc-table .arc-pairs button, .arc-answer button, .arc-pieces button {
+    min-height: 44px;
+    font-size: 14.5px;
+    touch-action: manipulation;
+  }
 }
 @media (prefers-reduced-motion: reduce) { .arc-card { transition: none; } }

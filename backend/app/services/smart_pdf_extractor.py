@@ -218,12 +218,31 @@ def normalize_page(raw: dict, expected_page: int) -> dict:
     return extracted
 
 
+def format_page_spec(pages: list[int]) -> str:
+    """Format sorted unique 1-based page numbers compactly, e.g. [17,19,20,21] -> '17,19-21'."""
+    ordered = sorted({int(p) for p in pages if int(p) > 0})
+    if not ordered:
+        return ""
+    ranges: list[str] = []
+    start = end = ordered[0]
+    for p in ordered[1:]:
+        if p == end + 1:
+            end = p
+        else:
+            ranges.append(f"{start}-{end}" if end > start else str(start))
+            start = end = p
+    ranges.append(f"{start}-{end}" if end > start else str(start))
+    return ",".join(ranges)
+
+
 def group_extracted_pages(selected_pages: list[int], records: dict) -> list[dict]:
-    """Group adjacent pages by verified *main lesson* headings, never by sublesson numbers.
+    """Group extracted pages by verified *main lesson* headings, never by sublesson numbers.
 
     Example: Bài 1 on page 17 and 课文2/课文3 on pages 18/19 stay together.
-    A true Bài 2 heading on page 21 starts a new group. No HSK-specific page
-    numbers are assumed; gaps, frontmatter, and unextracted pages break groups.
+    If the teacher skipped or pruned 1-3 exercise/filler pages between dialogue/vocab
+    pages of the same lesson (e.g. pages 17, 19, 21), those pages stay in the same
+    group as long as no new chapter heading starts and the gap is small (<= 4 pages)
+    or both pages explicitly share the same lesson number.
     """
     groups: list[dict] = []
     current: dict | None = None
@@ -252,9 +271,17 @@ def group_extracted_pages(selected_pages: list[int], records: dict) -> list[dict
                     and chapter_title != current["lesson_title"])
             )
         )
+        same_explicit_lesson = bool(
+            current is not None
+            and chapter_number is not None
+            and current["lesson_number"] is not None
+            and chapter_number == current["lesson_number"]
+        )
+        page_gap = (number - current["pages"][-1]) if current is not None else 0
+        large_gap = bool(current is not None and (page_gap <= 0 or (page_gap > 4 and not same_explicit_lesson)))
         should_break = (
             current is None
-            or number != current["pages"][-1] + 1
+            or large_gap
             or current["is_frontmatter"] != is_frontmatter
             or new_chapter
         )

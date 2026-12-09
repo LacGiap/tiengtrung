@@ -7,13 +7,16 @@
 .flight-catalog,.flight-sources {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
 .flight-catalog article {border-radius:19px;overflow:hidden;background:#2a272c;border:1px solid #504951;box-shadow:0 4px #19171a;display:flex;flex-direction:column}
 .flight-cover {height:150px;background:radial-gradient(at 35% 60%,#9974cb,#282052 72%);position:relative;display:grid;place-items:center;overflow:hidden}
+.cover-duck {background:radial-gradient(at 35% 60%,#38bdf8,#0369a1 72%)}
+.cover-hunter {background:radial-gradient(at 35% 60%,#4ade80,#15803d 72%)}
 .cover-spear {background:radial-gradient(at 35% 60%,#f59e0b,#7f1d1d 72%)}
+.cover-milktea {background:radial-gradient(at 35% 60%,#f59e0b,#92400e 72%)}
 .cover-pairs {background:radial-gradient(at 35% 60%,#66a999,#17474e)}
 .cover-tones {background:radial-gradient(at 35% 60%,#e7aa64,#754431)}
 .cover-order {background:radial-gradient(at 35% 60%,#689dd1,#233958)}
 .cover-meaning {background:radial-gradient(at 35% 60%,#d08399,#60314b)}
 .flight-cover img {height:94%;max-width:100%;object-fit:contain;position:relative}
-.flight-cover.cover-typing img {width:100%;height:100%;object-fit:cover}
+.flight-cover.cover-typing img,.flight-cover.cover-milktea img,.flight-cover.cover-duck img,.flight-cover.cover-hunter img {width:100%;height:150px;object-fit:cover;object-position:center center;display:block}
 .flight-cover b {position:absolute;left:8%;top:8%;font-size:68px;color:#ffffff42;transform:rotate(-12deg)}
 .flight-catalog article section {padding:18px;display:flex;flex:1;flex-direction:column}
 .flight-catalog article h3 {margin:0;color:inherit}
@@ -334,12 +337,234 @@
 @keyframes spark8 { to { transform:translate(0,78px) scale(0); opacity:0; } }
 
 .flight-overlay {
-  position:absolute;inset:25% 6% auto;text-align:center;
+  position:absolute;inset:20% 6% auto;text-align:center;
   background:rgba(15,18,42,.94);border:1.5px solid rgba(56,189,248,.4);
   border-radius:20px;padding:24px 18px;color:white;z-index:5;
   box-shadow:0 20px 50px rgba(0,0,0,.65);
 }
 .flight-overlay h2 {color:inherit;margin:4px 0 10px}
 .flight-overlay-actions {display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.flight-keyboard {position:absolute;bottom:0;left:50%;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px}
-.flight-status-note {font-weight:800;color:#7dd3fc;min-height:24px}
+.flight-mobile-dock {
+  display:flex;align-items:center;gap:8px;margin-top:12px;
+}
+.flight-keyboard {
+  flex:1;min-width:0;
+  padding:11px 16px;border-radius:14px;
+  border:1.5px solid rgba(56,189,248,.42);
+  background:rgba(15,20,46,.92);color:#f8fafc;
+  font-size:16px;font-weight:700;outline:none;
+  box-shadow:0 6px 18px rgba(4,6,20,.35);
+}
+.flight-keyboard::placeholder {color:#94a3b8;font-weight:600}
+.flight-keyboard:focus {
+  border-color:#38bdf8;
+  box-shadow:0 0 0 3px rgba(56,189,248,.22);
+}
+.flight-dock-speak {
+  flex-shrink:0;width:46px;height:46px;border-radius:14px;
+  border:1.5px solid rgba(56,189,248,.42);
+  background:#172554;color:#e0f2fe;font-size:19px;
+  display:grid;place-items:center;cursor:pointer;
+}
+.flight-help-tip {color:#cbd5e1;font-size:13px;margin:8px 0 4px}
+.flight-status-note {font-weight:800;color:#7dd3fc;min-height:24px;margin:4px 0 0}
+
+@media (max-width: 768px) {
+  .flight-lobby,
+  .flight-setup,
+  .flight-play {
+    padding: 12px 12px 98px;
+    min-height: calc(100dvh - 110px);
+  }
+  .flight-lobby h1,
+  .flight-setup h1,
+  .flight-play h1 {
+    font-size: 21px;
+    margin: 6px 0 8px;
+  }
+  .flight-lobby header {
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+  .flight-lobby header > span {
+    padding: 8px 12px;
+    font-size: 24px;
+    border-radius: 12px;
+  }
+  .flight-lobby header p {
+    font-size: 12.5px;
+    margin: 2px 0 0;
+  }
+  .flight-lobby h2 {
+    margin: 18px 0 10px;
+    font-size: 17px;
+  }
+  .flight-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .flight-catalog article {
+    border-radius: 15px;
+  }
+  .flight-cover {
+    height: 98px;
+  }
+  .flight-cover.cover-typing img,
+  .flight-cover.cover-milktea img,
+  .flight-cover.cover-duck img,
+  .flight-cover.cover-hunter img {
+    height: 98px;
+  }
+  .flight-cover b {
+    font-size: 46px;
+  }
+  .flight-catalog article section {
+    padding: 10px;
+  }
+  .flight-catalog article h3 {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .flight-catalog article p {
+    font-size: 11.5px;
+    line-height: 1.35;
+    padding-bottom: 8px;
+    margin: 4px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .flight-catalog button {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    border-radius: 10px;
+  }
+  .flight-tabs {
+    margin: 14px 0 10px;
+  }
+  .flight-back,
+  .flight-tabs button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .flight-sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .flight-sources button {
+    min-height: 64px;
+    padding: 10px 12px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .flight-start {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 15px;
+  }
+
+  /* Compact space battlefield so arena + phone keyboard fit together */
+  .flight-sky {
+    height: clamp(275px, 46dvh, 390px);
+    border-radius: 18px;
+  }
+  .flight-sky::after {
+    width: 44px;
+    height: 44px;
+    right: 6%;
+    top: 15%;
+  }
+  .flight-hud {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .hud-score,
+  .hud-stage,
+  .hud-lives {
+    padding: 4px 9px;
+    gap: 4px;
+  }
+  .hud-score .hud-label {
+    display: none;
+  }
+  .hud-score strong {
+    font-size: 15px;
+  }
+  .hud-stage span {
+    font-size: 11px;
+    max-width: 110px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hud-stage b {
+    font-size: 11.5px;
+  }
+  .hud-heart {
+    font-size: 15px;
+  }
+  .flight-tools {
+    margin: 0 10px;
+    gap: 5px;
+  }
+  .flight-tools button {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  .flight-path {
+    inset: 74px 4% 82px;
+  }
+  .meteor-tail {
+    width: 48px;
+    height: 76px;
+  }
+  .meteor-rock {
+    min-width: 88px;
+    padding: 8px 13px;
+  }
+  .meteor-rock strong {
+    font-size: 26px;
+  }
+  .meteor-pinyin {
+    font-size: 11.5px;
+  }
+  .flight-letters {
+    font-size: 12.5px;
+    padding: 2px 8px;
+  }
+  .flight-ship {
+    width: 86px;
+    height: 72px;
+    bottom: 6px;
+  }
+  .ship-koala-pilot {
+    width: 22px;
+    height: 22px;
+  }
+  .ship-thrusters {
+    width: 62px;
+    height: 22px;
+    bottom: -10px;
+  }
+  .flight-overlay {
+    inset: 14% 4% auto;
+    padding: 16px 14px;
+  }
+  .flight-overlay h2 {
+    font-size: 18px;
+  }
+  .flight-help-tip {
+    display: none;
+  }
+  .flight-status-note {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .flight-catalog {
+    grid-template-columns: 1fr;
+  }
+}

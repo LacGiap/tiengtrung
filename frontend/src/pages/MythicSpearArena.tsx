@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiRequest } from "../services/api";
+import { speakChineseAudio } from "../utils/chineseTts";
 import { plainPinyin, shuffle, words as fallbackWords } from "./gameDeck";
+import GameVolumeControl, { getEffectiveGameVolume } from "../components/GameVolumeControl";
 import koalaFace from "../assets/koala/face.webp";
 import "./MythicSpearArena.css";
 
@@ -72,7 +74,8 @@ function useMythicSound() {
 
   const play = useCallback(
     (type: "spear" | "victory" | "damage") => {
-      if (!enabled) return;
+      const vol = getEffectiveGameVolume();
+      if (!enabled || vol <= 0) return;
       let ctx = ctxRef.current;
       try {
         if (!ctx) {
@@ -311,10 +314,19 @@ export default function MythicSpearArena({ exit }: { exit: () => void }) {
   const fallingWordsRef = useRef<FallingWord[]>([]);
   fallingWordsRef.current = fallingWords;
 
-  // Load HSK1 vocabulary pool
+  const [deckLevel, setDeckLevel] = useState<"hsk1" | "hsk2" | "all">("hsk1");
+
+  // Load HSK1 / HSK2 / All vocabulary pool
   useEffect(() => {
     let live = true;
-    apiRequest("/vocabulary-decks/hsk1")
+    setLoading(true);
+    const endpoint =
+      deckLevel === "hsk2"
+        ? "/vocabulary-decks/hsk2"
+        : deckLevel === "all"
+        ? "/vocabulary-decks/hsk?level=ALL"
+        : "/vocabulary-decks/hsk1";
+    apiRequest(endpoint)
       .then((res) => {
         if (!live) return;
         const arr = Array.isArray(res) ? (res as VocabWord[]) : [];
@@ -336,19 +348,10 @@ export default function MythicSpearArena({ exit }: { exit: () => void }) {
     return () => {
       live = false;
     };
-  }, []);
+  }, [deckLevel]);
 
   const speakSample = useCallback((hanzi: string) => {
-    try {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(hanzi);
-      utter.lang = "zh-CN";
-      utter.rate = 0.9;
-      window.speechSynthesis.speak(utter);
-    } catch {
-      /* ignore */
-    }
+    speakChineseAudio(hanzi, { rate: 0.9 });
   }, []);
 
   // Start a 15-word falling sky session
@@ -706,6 +709,32 @@ export default function MythicSpearArena({ exit }: { exit: () => void }) {
               <span style={{ width: `${Math.min(100, (totalSealedCount / 300) * 100)}%` }} />
             </div>
 
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginBottom: 10 }}>
+              {([
+                { id: "hsk1", label: "HSK 1" },
+                { id: "hsk2", label: "HSK 2" },
+                { id: "all", label: "HSK 1 + 2" },
+              ] as const).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setDeckLevel(opt.id)}
+                  style={{
+                    padding: "6px 14px",
+                    borderRadius: 999,
+                    border: deckLevel === opt.id ? "1.5px solid #f59e0b" : "1px solid rgba(255,255,255,0.22)",
+                    background: deckLevel === opt.id ? "rgba(245,158,11,0.22)" : "rgba(15,23,42,0.5)",
+                    color: deckLevel === opt.id ? "#fde68a" : "#cbd5e1",
+                    fontWeight: 700,
+                    fontSize: 12.5,
+                    cursor: "pointer",
+                  }}
+                >
+                  📚 Bộ thẻ {opt.label}
+                </button>
+              ))}
+            </div>
+
             <div className="mythic-lobby-meta">
               <div>☄️ Chữ rơi từ bầu trời đêm xuống</div>
               <div>🎙️ Đọc to chữ Hán để ném Mũi Giáo phá chữ</div>
@@ -761,9 +790,7 @@ export default function MythicSpearArena({ exit }: { exit: () => void }) {
               </span>
             ))}
           </div>
-          <button type="button" className="mythic-icon-btn" onClick={sound.toggle} title="Bật/Tắt âm thanh">
-            {sound.enabled ? "🔊" : "🔇"}
-          </button>
+          <GameVolumeControl theme="dark" onUnlock={sound.unlock} />
           <button
             type="button"
             className="mythic-icon-btn"

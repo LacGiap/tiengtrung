@@ -8,6 +8,7 @@ Hanzi, Pinyin, and Vietnamese translation.
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -16,10 +17,12 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from fastapi.responses import FileResponse
 from google import genai
 from google.genai import types
+from pydantic import BaseModel, Field
 
 from app.core.auth import get_current_user
 from app.core.config import settings
 from app.models.user import User
+from app.services.ai_usage_tracker import record_ai_error, record_ai_success
 
 
 router = APIRouter(prefix="/videos", tags=["Học qua Video AI"])
@@ -173,106 +176,212 @@ def _get_api_key() -> str:
     )
 
 
+class VideoNoteSchema(BaseModel):
+    word: str
+    pinyin: str = ""
+    meaning_vi: str = ""
+
+
+class VideoSegmentSchema(BaseModel):
+    index: int
+    start_sec: float
+    end_sec: float
+    speaker: str = ""
+    hanzi: str
+    pinyin: str
+    meaning_vi: str
+    highlight: str = ""
+    notes: list[VideoNoteSchema] = Field(default_factory=list)
+
+
+class VideoVocabNoteSchema(BaseModel):
+    word: str
+    pinyin: str = ""
+    meaning_vi: str = ""
+    note: str = ""
+
+
+class VideoAnalysisSchema(BaseModel):
+    title_vi: str
+    summary_vi: str
+    level: str = "HSK 1"
+    topic: str = "Giao tiếp"
+    category: str = "Tình huống"
+    duration_label: str = "1 phút"
+    segments: list[VideoSegmentSchema] = Field(default_factory=list)
+    vocabulary_notes: list[VideoVocabNoteSchema] = Field(default_factory=list)
+
+
 def _get_models() -> list[str]:
     candidates = [
         settings.gemini_extraction_modelnghe.strip(),
-        settings.gemini_model.strip(),
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-3.5-flash",
         "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-2.5-flash",
+        settings.gemini_model.strip(),
+        "gemini-3-flash-preview",
     ]
-    return list(dict.fromkeys(m for m in candidates if m))
+    # Remove retired/404 models like gemini-2.0-flash
+    return list(dict.fromkeys(m for m in candidates if m and "2.0-flash" not in m))
+
+
+def _safe_parse_json(raw: str) -> dict:
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", (raw or "").strip(), flags=re.DOTALL).strip()
+    try:
+        return json.loads(cleaned)
+    except Exception:
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end > start:
+            return json.loads(cleaned[start : end + 1])
+        raise
+
+
+def _upload_video_to_gemini_files(client: genai.Client, file_path: Path, mime_type: str):
+    uploaded = client.files.upload(file=str(file_path), config={"mime_type": mime_type})
+    deadline = time.monotonic() + 75.0
+    while time.monotonic() < deadline:
+        info = client.files.get(name=uploaded.name)
+        state = getattr(getattr(info, "state", None), "name", None) or str(getattr(info, "state", ""))
+        if state.upper() == "ACTIVE":
+            return info
+        if state.upper() == "FAILED":
+            raise RuntimeError("Gemini Files API xử lý tệp video thất bại.")
+        time.sleep(1.5)
+    raise RuntimeError("Quá thời gian chờ Gemini xử lý tệp video.")
 
 
 def _analyze_video_with_gemini(
-    video_bytes: bytes,
+    file_path: Path,
     mime_type: str,
     custom_title: str,
     custom_topic: str,
-) -> dict:
+) -> tuple[dict, str]:
     api_key = _get_api_key()
     if not api_key:
         raise RuntimeError("Chưa cấu hình GEMINI_API_KEY trong backend/.env.")
 
     prompt = """
-Bạn là trợ giảng tiếng Trung 小语 AI. Hãy nghe/xem kỹ video này và trích xuất toàn bộ các câu thoại/câu hát tiếng Trung theo đúng thứ tự thời gian.
+Bạn là chuyên gia phiên âm và biên dịch tiếng Trung - Việt (小语 AI).
+Hãy NGHE KỸ âm thanh tiếng Trung VÀ ĐỌC KỸ phụ đề chữ Hán trên màn hình (nếu có) xuyên suốt toàn bộ video, sau đó trích xuất chính xác toàn bộ các câu thoại/lời dẫn theo đúng trình tự thời gian từ đầu đến cuối video.
 
-QUY TẮC QUAN TRỌNG VỀ TÁCH CÂU:
-- TUYỆT ĐỐI KHÔNG ghép nhiều câu ngắn thành 1 câu dài có dấu phẩy.
-- Video chạy đến câu/vế ngắn nào thì tách riêng câu/vế ngắn đó thành 1 segment độc lập với start_sec và end_sec chính xác của riêng câu ngắn đó (mỗi câu thường chỉ dài 2–5 giây, khoảng 4–12 chữ Hán).
-- Mỗi segment phải có mảng `notes` ghi chú 1–2 từ vựng mới/quan trọng trong câu đó (gồm word, pinyin, meaning_vi).
-- Đồng thời tạo mảng `vocabulary_notes` ở cấp ngoài tổng hợp các từ vựng mới quan trọng trong toàn video kèm giải thích ngắn (`note`).
-
-Trả về DUY NHẤT một JSON object hợp lệ theo đúng cấu trúc sau (không bọc markdown):
-{
-  "title_vi": "Tiêu đề ngắn gọn bằng tiếng Việt mô tả video",
-  "summary_vi": "Mô tả 1 câu ngắn gọn về nội dung trong video",
-  "level": "HSK 1",
-  "topic": "Chủ đề ngắn (ví dụ: Mua sắm, Giao tiếp, Âm nhạc, Đời sống)",
-  "category": "Tình huống",
-  "duration_label": "1 phút",
-  "segments": [
-    {
-      "index": 1,
-      "start_sec": 0.0,
-      "end_sec": 3.2,
-      "speaker": "Tên vai bằng chữ Hán · Tiếng Việt",
-      "hanzi": "Câu ngắn độc lập (không ghép nhiều vế)",
-      "pinyin": "Pinyin có dấu thanh điệu chuẩn",
-      "meaning_vi": "Bản dịch tiếng Việt của riêng câu ngắn này",
-      "highlight": "1 từ khóa chữ Hán trong câu",
-      "notes": [
-        {
-          "word": "Từ mới trong câu",
-          "pinyin": "Pinyin của từ",
-          "meaning_vi": "Nghĩa tiếng Việt ngắn gọn"
-        }
-      ]
-    }
-  ],
-  "vocabulary_notes": [
-    {
-      "word": "Từ vựng mới",
-      "pinyin": "Pinyin",
-      "meaning_vi": "Nghĩa tiếng Việt",
-      "note": "Ghi chú cách dùng hoặc ngữ cảnh trong video"
-    }
-  ]
-}
+QUY TẮC BẮT BUỘC:
+1. BÁM SÁT 100% NỘI DUNG THỰC TẾ TRONG VIDEO: Tuyệt đối KHÔNG bịa câu mẫu không có trong video. Nếu video có phụ đề chữ Hán trên màn hình, đối chiếu cả âm thanh và phụ đề để chép đúng từng chữ Hán (chuyển sang Giản thể chuẩn).
+2. TÁCH CÂU NGẮN GỌN, CHÍNH XÁC THỜI GIAN: Mỗi lượt thoại/câu ngắn tách thành 1 segment độc lập với `start_sec` và `end_sec` (tính bằng giây, chính xác theo mốc thời gian thực tế trong video).
+3. DỊCH TIẾNG VIỆT TỰ NHIÊN, ĐÚNG NGỮ CẢNH: Dịch sát nghĩa, tự nhiên, đúng văn phong (hài hước / đời thường / hội thoại) của nhân vật trong video, KHÔNG dịch máy rời rạc.
+4. PINYIN CHUẨN THANH ĐIỆU: Có đủ dấu thanh điệu (ā á ǎ à...).
+5. GHI CHÚ TỪ MỚI: Mỗi segment chọn 1–2 từ khóa quan trọng vào `notes` và tổng hợp 5–10 từ hữu ích nhất toàn video vào `vocabulary_notes`.
 """.strip()
 
     last_error: Exception | None = None
-    with genai.Client(api_key=api_key) as client:
-        for model_name in _get_models():
-            try:
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=[
-                        types.Part.from_bytes(data=video_bytes, mime_type=mime_type),
-                        prompt,
-                    ],
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=0.2,
-                    ),
-                )
-                raw = (response.text or "").strip()
-                if not raw:
-                    continue
-                cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
-                parsed = json.loads(cleaned)
-                if isinstance(parsed, dict) and isinstance(parsed.get("segments"), list) and parsed["segments"]:
-                    if custom_title.strip():
-                        parsed["title_vi"] = custom_title.strip()
-                    if custom_topic.strip():
-                        parsed["topic"] = custom_topic.strip()
-                    return parsed
-            except Exception as err:
-                last_error = err
-                continue
+    file_size = file_path.stat().st_size if file_path.is_file() else 0
 
-    raise RuntimeError(f"AI chưa bóc tách được video ({type(last_error).__name__ if last_error else 'NoModel'}).")
+    with genai.Client(api_key=api_key) as client:
+        uploaded_file = None
+        media_part = None
+        try:
+            # Always prefer Files API for videos >= 6 MB (inline base64 exceeds 20 MB limit quickly)
+            if file_size >= 6 * 1024 * 1024:
+                uploaded_file = _upload_video_to_gemini_files(client, file_path, mime_type)
+                media_part = uploaded_file
+            else:
+                try:
+                    uploaded_file = _upload_video_to_gemini_files(client, file_path, mime_type)
+                    media_part = uploaded_file
+                except Exception:
+                    media_part = types.Part.from_bytes(data=file_path.read_bytes(), mime_type=mime_type)
+
+            for model_name in _get_models():
+                try:
+                    response = client.models.generate_content(
+                        model=model_name,
+                        contents=[media_part, prompt],
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            response_schema=VideoAnalysisSchema,
+                            temperature=0.2,
+                            max_output_tokens=8192,
+                        ),
+                    )
+                    parsed_obj = getattr(response, "parsed", None)
+                    if parsed_obj is not None:
+                        parsed = parsed_obj.model_dump()
+                    else:
+                        raw = (getattr(response, "text", None) or "").strip()
+                        if not raw:
+                            continue
+                        parsed = _safe_parse_json(raw)
+
+                    if isinstance(parsed, dict) and isinstance(parsed.get("segments"), list) and parsed["segments"]:
+                        record_ai_success("listening", model_name, response)
+                        if custom_title.strip():
+                            parsed["title_vi"] = custom_title.strip()
+                        if custom_topic.strip():
+                            parsed["topic"] = custom_topic.strip()
+                        return parsed, model_name
+                except Exception as err:
+                    record_ai_error("listening", model_name, err)
+                    last_error = err
+                    continue
+        finally:
+            if uploaded_file is not None:
+                try:
+                    client.files.delete(name=uploaded_file.name)
+                except Exception:
+                    pass
+
+    raise RuntimeError(f"AI chưa bóc tách được video ({type(last_error).__name__}: {str(last_error)[:160] if last_error else 'NoModel'}).")
+
+
+def _normalize_analyzed_payload(analyzed: dict) -> tuple[list[dict], list[dict]]:
+    raw_segments = analyzed.get("segments") or []
+    normalized_segments = []
+    cursor = 0.0
+    for idx, seg in enumerate(raw_segments, start=1):
+        start_s = float(seg.get("start_sec", cursor) if seg.get("start_sec") is not None else cursor)
+        end_s = float(seg.get("end_sec", start_s + 4.0) if seg.get("end_sec") is not None else (start_s + 4.0))
+        if end_s <= start_s:
+            end_s = start_s + 4.0
+        cursor = end_s
+        hanzi = str(seg.get("hanzi") or "").strip()
+        if not hanzi:
+            continue
+        raw_notes = seg.get("notes") if isinstance(seg.get("notes"), list) else []
+        seg_notes = [
+            {
+                "word": str(n.get("word") or "").strip(),
+                "pinyin": str(n.get("pinyin") or "").strip(),
+                "meaning_vi": str(n.get("meaning_vi") or "").strip(),
+            }
+            for n in raw_notes
+            if isinstance(n, dict) and str(n.get("word") or "").strip()
+        ]
+        normalized_segments.append(
+            {
+                "index": idx,
+                "start_sec": round(start_s, 1),
+                "end_sec": round(end_s, 1),
+                "speaker": str(seg.get("speaker") or f"Nhân vật {idx}").strip(),
+                "hanzi": hanzi,
+                "pinyin": str(seg.get("pinyin") or "").strip(),
+                "meaning_vi": str(seg.get("meaning_vi") or "").strip(),
+                "highlight": str(seg.get("highlight") or hanzi[:2]).strip(),
+                "notes": seg_notes,
+            }
+        )
+
+    raw_vocab_notes = analyzed.get("vocabulary_notes") if isinstance(analyzed.get("vocabulary_notes"), list) else []
+    vocab_notes = [
+        {
+            "word": str(n.get("word") or "").strip(),
+            "pinyin": str(n.get("pinyin") or "").strip(),
+            "meaning_vi": str(n.get("meaning_vi") or "").strip(),
+            "note": str(n.get("note") or "").strip(),
+        }
+        for n in raw_vocab_notes
+        if isinstance(n, dict) and str(n.get("word") or "").strip()
+    ]
+    return normalized_segments, vocab_notes
 
 
 def _fallback_analysis_from_filename(filename: str, custom_title: str, custom_topic: str) -> dict:
@@ -326,7 +435,7 @@ def list_videos(current_user: User = Depends(get_current_user)):
     return _load_index()
 
 
-@router.get("/{video_id}/stream")
+@router.api_route("/{video_id}/stream", methods=["GET", "HEAD"])
 def stream_video(video_id: str):
     items = _load_index()
     video = next((v for v in items if v.get("id") == video_id), None)
@@ -338,7 +447,14 @@ def stream_video(video_id: str):
         raise HTTPException(status_code=404, detail="Tệp video không còn tồn tại trên máy chủ.")
     ext = path.suffix.lower()
     media_type = MIME_BY_EXT.get(ext, "video/mp4")
-    return FileResponse(path, media_type=media_type)
+    return FileResponse(
+        path,
+        media_type=media_type,
+        headers={
+            "Accept-Ranges": "bytes",
+            "Cache-Control": "public, max-age=3600",
+        },
+    )
 
 
 @router.post("/upload", status_code=status.HTTP_201_CREATED)
@@ -370,59 +486,16 @@ def upload_and_translate_video(
 
     mime_type = MIME_BY_EXT.get(ext, "video/mp4")
     ai_source = "gemini"
+    ai_model = ""
+    ai_error = ""
     try:
-        analyzed = _analyze_video_with_gemini(video_bytes, mime_type, title_vi, topic)
-    except Exception:
+        analyzed, ai_model = _analyze_video_with_gemini(file_path, mime_type, title_vi, topic)
+    except Exception as exc:
         ai_source = "fallback"
+        ai_error = str(exc)
         analyzed = _fallback_analysis_from_filename(original_name, title_vi, topic)
 
-    raw_segments = analyzed.get("segments") or []
-    normalized_segments = []
-    cursor = 0.0
-    for idx, seg in enumerate(raw_segments, start=1):
-        start_s = float(seg.get("start_sec", cursor) or cursor)
-        end_s = float(seg.get("end_sec", start_s + 5.0) or (start_s + 5.0))
-        if end_s <= start_s:
-            end_s = start_s + 5.0
-        cursor = end_s
-        hanzi = str(seg.get("hanzi") or "").strip()
-        if not hanzi:
-            continue
-        raw_notes = seg.get("notes") if isinstance(seg.get("notes"), list) else []
-        seg_notes = [
-            {
-                "word": str(n.get("word") or "").strip(),
-                "pinyin": str(n.get("pinyin") or "").strip(),
-                "meaning_vi": str(n.get("meaning_vi") or "").strip(),
-            }
-            for n in raw_notes
-            if isinstance(n, dict) and str(n.get("word") or "").strip()
-        ]
-        normalized_segments.append(
-            {
-                "index": idx,
-                "start_sec": round(start_s, 1),
-                "end_sec": round(end_s, 1),
-                "speaker": str(seg.get("speaker") or f"Nhân vật {idx}").strip(),
-                "hanzi": hanzi,
-                "pinyin": str(seg.get("pinyin") or "").strip(),
-                "meaning_vi": str(seg.get("meaning_vi") or "").strip(),
-                "highlight": str(seg.get("highlight") or hanzi[:2]).strip(),
-                "notes": seg_notes,
-            }
-        )
-
-    raw_vocab_notes = analyzed.get("vocabulary_notes") if isinstance(analyzed.get("vocabulary_notes"), list) else []
-    vocab_notes = [
-        {
-            "word": str(n.get("word") or "").strip(),
-            "pinyin": str(n.get("pinyin") or "").strip(),
-            "meaning_vi": str(n.get("meaning_vi") or "").strip(),
-            "note": str(n.get("note") or "").strip(),
-        }
-        for n in raw_vocab_notes
-        if isinstance(n, dict) and str(n.get("word") or "").strip()
-    ]
+    normalized_segments, vocab_notes = _normalize_analyzed_payload(analyzed)
 
     new_item = {
         "id": f"vid-{uuid4().hex[:10]}",
@@ -438,6 +511,8 @@ def upload_and_translate_video(
         "stored_filename": stored_filename,
         "original_filename": original_name,
         "ai_source": ai_source,
+        "ai_model": ai_model or None,
+        "ai_error": ai_error or None,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "segments": normalized_segments,
         "vocabulary_notes": vocab_notes,
@@ -449,22 +524,79 @@ def upload_and_translate_video(
     return new_item
 
 
+@router.post("/{video_id}/reanalyze")
+def reanalyze_video(
+    video_id: str,
+    current_user: User = Depends(get_current_user),
+):
+    """Re-run Gemini Files API transcription & Vietnamese translation on an already uploaded video."""
+    items = _load_index()
+    target = next((v for v in items if v.get("id") == video_id), None)
+    if not target or not target.get("stored_filename"):
+        raise HTTPException(status_code=404, detail="Không tìm thấy tệp video đã tải lên để phân tích lại.")
+    file_path = STORAGE_DIR / target["stored_filename"]
+    if not file_path.is_file():
+        raise HTTPException(status_code=404, detail="Tệp video không còn tồn tại trên máy chủ.")
+
+    mime_type = MIME_BY_EXT.get(file_path.suffix.lower(), "video/mp4")
+    try:
+        analyzed, ai_model = _analyze_video_with_gemini(
+            file_path,
+            mime_type,
+            custom_title=str(target.get("title_vi") or ""),
+            custom_topic=str(target.get("topic") or ""),
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    normalized_segments, vocab_notes = _normalize_analyzed_payload(analyzed)
+    if not normalized_segments:
+        raise HTTPException(status_code=502, detail="AI chưa tách được câu thoại nào từ video này.")
+
+    target["summary_vi"] = str(analyzed.get("summary_vi") or target.get("summary_vi") or "").strip()
+    target["level"] = str(analyzed.get("level") or target.get("level") or "HSK 1").strip()
+    target["duration_label"] = str(analyzed.get("duration_label") or target.get("duration_label") or "1 phút").strip()
+    target["segments"] = normalized_segments
+    target["vocabulary_notes"] = vocab_notes
+    target["ai_source"] = "gemini"
+    target["ai_model"] = ai_model
+    target["ai_error"] = None
+    _save_index(items)
+    return target
+
+
 @router.put("/{video_id}/segments")
 def update_video_segments(
     video_id: str,
     payload: dict,
     current_user: User = Depends(get_current_user),
 ):
-    """Allow user to fine-tune AI-translated segments or title if desired."""
+    """Allow user/teacher to fine-tune AI-translated segments, title, or YouTube URL."""
     items = _load_index()
     target = next((v for v in items if v.get("id") == video_id), None)
     if not target:
-        raise HTTPException(status_code=404, detail="Không tìm thấy video.")
+        target = {
+            "id": video_id,
+            "title_vi": str(payload.get("title_vi") or "Video bài học HSK 1").strip(),
+            "summary_vi": str(payload.get("summary_vi") or "").strip(),
+            "level": "HSK 1",
+            "topic": "Giáo trình HSK 1",
+            "category": "15 Bài cố định",
+            "duration_label": "YouTube",
+            "stored_filename": None,
+            "youtube_url": payload.get("youtube_url"),
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "segments": payload.get("segments") or [],
+            "vocabulary_notes": payload.get("vocabulary_notes") or [],
+        }
+        items.append(target)
 
     if isinstance(payload.get("title_vi"), str) and payload["title_vi"].strip():
         target["title_vi"] = payload["title_vi"].strip()
     if isinstance(payload.get("summary_vi"), str):
         target["summary_vi"] = payload["summary_vi"].strip()
+    if isinstance(payload.get("youtube_url"), str):
+        target["youtube_url"] = payload["youtube_url"].strip() or None
     if isinstance(payload.get("segments"), list) and payload["segments"]:
         target["segments"] = payload["segments"]
     if isinstance(payload.get("vocabulary_notes"), list):

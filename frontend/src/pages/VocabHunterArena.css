@@ -1,0 +1,603 @@
+/* Single-screen Classic Duck Hunt: Thợ Săn Từ Vựng */
+.hunter-arena {
+  height: calc(100dvh - 76px);
+  max-height: calc(100dvh - 76px);
+  padding: 10px 18px 14px;
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  color: #1c1917;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1180px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Top HUD */
+.hunter-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 16px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+  flex-shrink: 0;
+}
+
+.hunter-hud-left,
+.hunter-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hunter-btn {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hunter-btn:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.hunter-btn.is-off {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border-style: dashed;
+}
+
+.hunter-title-badge strong {
+  display: block;
+  font-size: 14px;
+  color: #0369a1;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.hunter-title-badge span {
+  display: block;
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.hunter-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  font-size: 12px;
+}
+
+.hunter-pill span {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.hunter-pill strong {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.hunter-pill.is-score {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.hunter-pill.is-score strong {
+  color: #b45309;
+  font-size: 14px;
+}
+
+.hunter-pill.is-hearts .heart-on {
+  color: #e11d48;
+  font-size: 16px;
+}
+
+.hunter-pill.is-hearts .heart-off {
+  color: #cbd5e1;
+  font-size: 16px;
+}
+
+/* Main Duck Hunt 4K Stage with Target Crosshair Cursor */
+.hunter-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 4px solid #15803d;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+  background-image: url("/assets/duck-hunt/duckhunt-bg-4k.png");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  cursor: url("/assets/duck-hunt/target.png") 32 32, crosshair;
+  isolation: isolate;
+}
+
+.hunter-stage.is-wrong-flash {
+  animation: hunterWrongShake 0.36s ease;
+  box-shadow: 0 0 0 5px #ef4444, inset 0 0 70px rgba(239, 68, 68, 0.55);
+}
+
+@keyframes hunterWrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* Top Mission Target Banner */
+.hunter-mission-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2.5px solid #facc15;
+  border-radius: 999px;
+  padding: 8px 20px;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.mission-label {
+  font-size: 12px;
+  font-weight: 900;
+  color: #fde047;
+  letter-spacing: 0.04em;
+}
+
+.mission-meaning {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.mission-audio-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #38bdf8;
+  background: rgba(2, 132, 199, 0.35);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mission-audio-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+/* Flying Duck Button + Vocabulary Tag */
+.hunter-duck-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: url("/assets/duck-hunt/target.png") 32 32, crosshair;
+  z-index: 6;
+  user-select: none;
+}
+
+.hunter-duck-card {
+  background: rgba(255, 251, 235, 0.96);
+  border: 2.5px solid #b45309;
+  border-radius: 14px;
+  padding: 4px 12px 5px;
+  min-width: 82px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+  margin-bottom: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.hunter-duck-btn:hover .hunter-duck-card {
+  border-color: #ef4444;
+  transform: scale(1.07);
+}
+
+.hunter-duck-hanzi {
+  font-size: 22px;
+  font-weight: 900;
+  color: #1c1917;
+  line-height: 1.1;
+}
+
+.hunter-duck-pinyin {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #c2410c;
+  line-height: 1.15;
+}
+
+.hunter-duck-vi {
+  font-size: 11px;
+  font-weight: 700;
+  color: #57534e;
+  line-height: 1.15;
+}
+
+.hunter-duck-gif {
+  width: 96px;
+  height: 93px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.32));
+  transition: filter 0.12s ease;
+}
+
+.hunter-duck-btn:hover .hunter-duck-gif {
+  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.85));
+}
+
+/* Gunshot Muzzle Flash Ring at Click Position */
+.hunter-shot-blast {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 14;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #fde047 36%,
+    rgba(249, 115, 22, 0.8) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px #facc15;
+  animation: hunterBlastPop 0.34s ease-out forwards;
+}
+
+.hunter-shot-blast.is-miss {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #fca5a5 38%,
+    rgba(239, 68, 68, 0.78) 68%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px #ef4444;
+}
+
+@keyframes hunterBlastPop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+/* Falling Shot Duck FX */
+.hunter-falling-fx {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 8;
+  animation: duckFallDown 0.45s ease-in forwards;
+}
+
+@keyframes duckFallDown {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    opacity: 0.2;
+    transform: translate(-50%, 110px) rotate(160deg);
+  }
+}
+
+.hunter-hit-badge {
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid #bbf7d0;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.hunter-duck-falling-img {
+  width: 88px;
+  height: 85px;
+  object-fit: contain;
+}
+
+/* Classic Hunting Dog Celebration Popup */
+.hunter-dog-popup {
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  animation: dogRiseUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dogRiseUp {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.hunter-dog-speech {
+  background: #fffbeb;
+  border: 3px solid #15803d;
+  border-radius: 16px;
+  padding: 8px 18px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  margin-bottom: 8px;
+}
+
+.hunter-dog-speech strong {
+  display: block;
+  font-size: 16px;
+  color: #14532d;
+  font-weight: 900;
+}
+
+.hunter-dog-speech span {
+  display: block;
+  font-size: 13px;
+  color: #166534;
+  font-weight: 800;
+}
+
+.hunter-dog-img {
+  height: 152px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+}
+
+/* Bottom Status Strip */
+.hunter-bottom-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 10px;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 7px 14px;
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* End of Game Overlay */
+.hunter-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  cursor: default;
+}
+
+.hunter-modal-card {
+  background: #ffffff;
+  border: 4px solid #16a34a;
+  border-radius: 24px;
+  padding: 26px 30px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+
+.hunter-modal-dog {
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.hunter-modal-card h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  color: #14532d;
+  font-weight: 900;
+}
+
+.hunter-modal-card p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.hunter-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hunter-primary-btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .hunter-arena {
+    height: auto;
+    max-height: none;
+    min-height: calc(100dvh - 110px);
+    overflow: visible;
+    padding: 8px 10px 96px;
+    gap: 8px;
+  }
+  .hunter-hud {
+    padding: 7px 10px;
+    gap: 6px;
+    border-radius: 13px;
+  }
+  .hunter-title-badge span {
+    display: none;
+  }
+  .hunter-title-badge strong {
+    font-size: 13px;
+  }
+  .hunter-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  .hunter-pill {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .hunter-stage {
+    flex: none;
+    height: clamp(390px, 60dvh, 530px);
+    border-width: 3px;
+    border-radius: 16px;
+    touch-action: manipulation;
+  }
+  .hunter-mission-banner {
+    top: 8px;
+    max-width: calc(100% - 16px);
+    padding: 6px 12px;
+    gap: 6px;
+    border-radius: 16px;
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+  .mission-label {
+    font-size: 10.5px;
+  }
+  .mission-meaning {
+    font-size: 15.5px;
+  }
+  .mission-audio-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .hunter-duck-btn {
+    padding: 6px;
+    touch-action: manipulation;
+  }
+  .hunter-duck-card {
+    min-width: 62px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    border-width: 2px;
+  }
+  .hunter-duck-hanzi {
+    font-size: 17px;
+  }
+  .hunter-duck-pinyin {
+    font-size: 10.5px;
+  }
+  .hunter-duck-vi {
+    font-size: 9.5px;
+  }
+  .hunter-duck-gif {
+    width: 62px;
+    height: 60px;
+  }
+  .hunter-duck-falling-img {
+    width: 58px;
+    height: 56px;
+  }
+  .hunter-dog-popup {
+    bottom: 42px;
+  }
+  .hunter-dog-speech {
+    padding: 6px 12px;
+    border-radius: 12px;
+  }
+  .hunter-dog-speech strong {
+    font-size: 13.5px;
+  }
+  .hunter-dog-speech span {
+    font-size: 11.5px;
+  }
+  .hunter-dog-img {
+    height: 98px;
+  }
+  .hunter-bottom-bar {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  .hunter-modal-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .hunter-modal-dog {
+    height: 82px;
+  }
+  .hunter-modal-card h2 {
+    font-size: 19px;
+  }
+}

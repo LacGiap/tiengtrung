@@ -4,6 +4,7 @@ from pydantic_settings import (
     BaseSettings,
     SettingsConfigDict,
 )
+from sqlalchemy import URL
 
 
 # backend/app/core/config.py
@@ -22,15 +23,21 @@ ENV_FILE = (
 
 class Settings(BaseSettings):
     CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:5174"]
-    DB_HOST: str
+    DATABASE_URL: str = ""
+    DB_HOST: str = "localhost"
     DB_PORT: int = 5432
-    DB_NAME: str
-    DB_USER: str
-    DB_PASSWORD: str
+    DB_NAME: str = "chinese_learning_ai"
+    DB_USER: str = "postgres"
+    DB_PASSWORD: str = ""
 
-    JWT_SECRET_KEY: str
+    JWT_SECRET_KEY: str = "dev-only-change-jwt-secret-in-production"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+
+    PUBLIC_BASE_URL: str = ""
+    ANDROID_APK_URL: str = ""
+    SERVE_FRONTEND: bool = False
+    FRONTEND_DIST_DIR: str = ""
 
     gemini_api_key: str = ""
     gemini_api_keypdf: str = ""
@@ -52,6 +59,23 @@ class Settings(BaseSettings):
         case_sensitive=False,
         extra="ignore",
     )
+
+    def resolved_database_url(self) -> str | URL:
+        raw = (self.DATABASE_URL or "").strip()
+        if raw:
+            if raw.startswith("postgres://"):
+                return "postgresql+psycopg://" + raw[len("postgres://"):]
+            if raw.startswith("postgresql://") and "+psycopg" not in raw.split("://", 1)[0]:
+                return "postgresql+psycopg://" + raw[len("postgresql://"):]
+            return raw
+        return URL.create(
+            drivername="postgresql+psycopg",
+            username=self.DB_USER,
+            password=self.DB_PASSWORD,
+            host=self.DB_HOST,
+            port=self.DB_PORT,
+            database=self.DB_NAME,
+        )
 
 
 settings = Settings()

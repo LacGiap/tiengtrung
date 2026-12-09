@@ -38,7 +38,10 @@ router = APIRouter(prefix="/teacher", tags=["Giáo viên — Dọn giáo trình 
 
 
 def _is_editorial(course: Course | None) -> bool:
-    return bool(course and (course.code == "HSK1_ED_2026" or course.code.startswith("CD_")))
+    if not course or not course.code:
+        return False
+    code = course.code.upper()
+    return code not in {"HSK1", "HSK1_NEW_3_0"}
 
 
 class ConfirmLessonDeletion(BaseModel):

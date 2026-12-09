@@ -1,10 +1,15 @@
 import { useState } from "react";
 import TypingArena from "./TypingArena";
 import MythicSpearArena from "./MythicSpearArena";
+import MilkTeaShopArena from "./MilkTeaShopArena";
+import DuckShootingArena from "./DuckShootingArena";
+import VocabHunterArena from "./VocabHunterArena";
 
 import { useSearchParams } from "react-router-dom";
 import StudentAppLayout from "../components/StudentAppLayout";
+import GameVolumeControl from "../components/GameVolumeControl";
 import { games, makeRounds, plainPinyin, shuffle, words, type Game, type Round } from "./gameDeck";
+import { rewardUserActivity } from "../utils/koalaSkins";
 import "./GamesPage.css";
 
 type Finish = (summary: string) => void;
@@ -86,13 +91,22 @@ export default function GamesPage() {
   const exit = () => setParams({});
   return <StudentAppLayout><main className="arc-room">
     {playing?.id === "typing" ? <TypingArena key={params.get("deck")} initialDeck={params.get("deck")} exit={exit} /> :
+      playing?.id === "duck" ? <DuckShootingArena key={params.get("deck")} initialDeck={params.get("deck")} exit={exit} /> :
+      playing?.id === "hunter" ? <VocabHunterArena key={params.get("deck")} initialDeck={params.get("deck")} exit={exit} /> :
       playing?.id === "spear" ? <MythicSpearArena exit={exit} /> :
+      playing?.id === "milktea" ? <MilkTeaShopArena exit={exit} /> :
       playing ? <GameSession key={playing.id} game={playing} onExit={exit} /> :
       <section className="flight-lobby">
-        <header><span aria-hidden="true">✦</span><div><h1>Trò chơi</h1><p>Chọn một trò để luyện từ vựng cùng 小语.</p></div></header>
+        <header style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+            <span aria-hidden="true" style={{ border: "1px solid #c26671", padding: "12px 20px", borderRadius: "16px", color: "#ff969c", fontSize: "34px" }}>✦</span>
+            <div><h1>Trò chơi</h1><p>Chọn một trò để luyện từ vựng cùng 小语.</p></div>
+          </div>
+          <GameVolumeControl theme="dark" />
+        </header>
         <h2>Trò chơi từ vựng</h2>
         <div className="flight-catalog">{games.map(g => <article key={g.id}>
-          <div className={'flight-cover cover-' + g.id}>{g.id !== "typing" && <b aria-hidden="true">{g.glyph}</b>}<img src={g.image} alt="" /></div>
+          <div className={'flight-cover cover-' + g.id}>{g.id !== "typing" && g.id !== "milktea" && g.id !== "duck" && g.id !== "hunter" && <b aria-hidden="true">{g.glyph}</b>}<img src={g.image} alt="" /></div>
           <section><h3>{g.title}</h3><p>{g.id === "typing" ? "Gõ Pinyin để bắn hạ chữ Hán trước khi chữ chạm đất." : g.hint}</p>
           <button aria-label={'Chơi ' + g.title} onClick={() => setParams({ play: g.id })}>Chơi ngay →</button></section>
         </article>)}</div>
@@ -102,9 +116,15 @@ export default function GamesPage() {
 
 function GameSession({ game, onExit }: { game: Game; onExit: () => void }) {
   const [result, setResult] = useState("");
-  const finish = setResult;
+  const finish = (summary: string) => {
+    setResult(summary);
+    void rewardUserActivity("game", 35, `Hoàn thành trò chơi ${game.title}`);
+  };
   return <section className={`arc-session arc-${game.id}`}>
-    <button className="arc-back" onClick={onExit}>← Phòng trò chơi</button>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
+      <button className="arc-back" onClick={onExit}>← Phòng trò chơi</button>
+      <GameVolumeControl />
+    </div>
     <div className="arc-table"><header><img src={game.image} alt="" /><div><small>{game.skill}</small><h1>{game.title}</h1></div></header>
       {result ? <div className="arc-result" role="status"><h2>Hoàn thành!</h2><p>{result}</p>
         <button className="arc-primary" autoFocus onClick={() => setResult("")}>Chơi lại</button>

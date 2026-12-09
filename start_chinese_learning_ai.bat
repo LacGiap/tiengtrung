@@ -30,7 +30,7 @@ if not exist "%BE%\.venv\Scripts\python.exe" (
 
 echo.
 echo [IMPORTANT] Hay tat cua so backend/frontend cu dang chiem cong 8000/5173.
-start "ChineseLearningAI V5 Backend" /D "%BE%" "%BE%\.venv\Scripts\python.exe" -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-start "ChineseLearningAI V5 Frontend" /D "%FE%" cmd /k npm run dev
+start "ChineseLearningAI V5 Backend" /D "%BE%" "%BE%\.venv\Scripts\python.exe" -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+start "ChineseLearningAI V5 Frontend" /D "%FE%" cmd /k npm run dev -- --host 0.0.0.0
 echo Open: http://localhost:5173/teacher/lessons
 pause

@@ -28,6 +28,7 @@ class LessonSectionResponse(BaseModel):
 
     source_type: str
     source_pdf_page: int | None = None
+    image_url: str | None = None
 
     lines: list[LessonSectionLineResponse]
 

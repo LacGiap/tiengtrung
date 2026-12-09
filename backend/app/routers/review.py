@@ -15,13 +15,16 @@ from sqlalchemy import (
     func,
     select,
 )
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.core.auth import get_current_user
 from app.db.database import get_db
 
+from app.models.course import Course
 from app.models.lesson import Lesson
+from app.models.quiz_history import QuizAttempt
 from app.models.user import User
+from app.models.user_lesson_progress import UserLessonProgress
 from app.models.user_lesson_section_progress import (
     UserLessonSectionProgress,
 )
@@ -53,25 +56,38 @@ def sync_review_words(
     db: Session,
 ) -> None:
     """
-    Tìm tất cả bài mà người dùng đã hoàn thành phần
-    vocabulary, rồi tạo review row cho những từ chưa có.
+    Đồng bộ toàn bộ từ vựng từ các bài mà người dùng đã học hoặc đang học
+    (dựa trên UserLessonProgress, UserLessonSectionProgress và QuizAttempt).
     """
+
+    lesson_ids_from_progress = db.scalars(
+        select(UserLessonProgress.lesson_id).where(
+            UserLessonProgress.user_id == current_user.id,
+            (UserLessonProgress.progress_percent > 0)
+            | (UserLessonProgress.status.in_(["in_progress", "completed"])),
+        )
+    ).all()
+
+    lesson_ids_from_sections = db.scalars(
+        select(UserLessonSectionProgress.lesson_id).where(
+            UserLessonSectionProgress.user_id == current_user.id,
+            UserLessonSectionProgress.completed.is_(True),
+        )
+    ).all()
+
+    lesson_ids_from_quizzes = db.scalars(
+        select(QuizAttempt.lesson_id).where(
+            QuizAttempt.user_id == current_user.id,
+        )
+    ).all()
+
+    studied_lesson_ids = set(lesson_ids_from_progress) | set(lesson_ids_from_sections) | set(lesson_ids_from_quizzes)
+    if not studied_lesson_ids:
+        return
 
     learned_vocabularies = db.scalars(
         select(Vocabulary)
-        .join(
-            UserLessonSectionProgress,
-            UserLessonSectionProgress.lesson_id
-            == Vocabulary.lesson_id,
-        )
-        .where(
-            UserLessonSectionProgress.user_id
-            == current_user.id,
-            UserLessonSectionProgress.section_key
-            == "vocabulary",
-            UserLessonSectionProgress.completed
-            .is_(True),
-        )
+        .where(Vocabulary.lesson_id.in_(studied_lesson_ids))
         .order_by(
             Vocabulary.lesson_id,
             Vocabulary.order_index,
@@ -448,3 +464,109 @@ def get_review_stats(
         due_now=due_now,
         mastered=mastered,
     )
+
+
+# =========================================
+# THƯ VIỆN ÔN TẬP THEO BÀI ĐÃ HỌC CỦA NGƯỜI DÙNG
+# =========================================
+
+@router.get("/library")
+def get_review_library(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """
+    Trả về toàn bộ từ vựng ôn tập lấy từ các bài người dùng đã/đang học,
+    kèm danh sách bài học để lọc và trạng thái SRS của từng từ.
+    """
+    sync_review_words(current_user, db)
+
+    now = datetime.now(timezone.utc)
+
+    rows = db.execute(
+        select(UserVocabularyReview, Vocabulary, Lesson, Course)
+        .join(Vocabulary, Vocabulary.id == UserVocabularyReview.vocabulary_id)
+        .join(Lesson, Lesson.id == Vocabulary.lesson_id)
+        .outerjoin(Course, Course.id == Lesson.course_id)
+        .where(UserVocabularyReview.user_id == current_user.id)
+        .order_by(
+            Lesson.course_id.asc(),
+            Lesson.lesson_number.asc(),
+            Vocabulary.order_index.asc(),
+        )
+    ).all()
+
+    progress_rows = db.scalars(
+        select(UserLessonProgress).where(
+            UserLessonProgress.user_id == current_user.id
+        )
+    ).all()
+    progress_map = {p.lesson_id: p for p in progress_rows}
+
+    lesson_map: dict[int, dict] = {}
+    items = []
+    due_now = 0
+    mastered = 0
+
+    for review, word, lesson, course in rows:
+        next_at = review.next_review_at
+        if next_at and next_at.tzinfo is None:
+            next_at = next_at.replace(tzinfo=timezone.utc)
+        is_due = bool(next_at is None or next_at <= now)
+        if is_due:
+            due_now += 1
+        if review.status == "mastered":
+            mastered += 1
+
+        if lesson.id not in lesson_map:
+            lp = progress_map.get(lesson.id)
+            lesson_map[lesson.id] = {
+                "lesson_id": lesson.id,
+                "lesson_number": lesson.lesson_number,
+                "lesson_title": lesson.title,
+                "course_title": course.title if course else "HSK 1",
+                "progress_percent": lp.progress_percent if lp else 0,
+                "total_words": 0,
+                "due_words": 0,
+                "mastered_words": 0,
+            }
+
+        lesson_map[lesson.id]["total_words"] += 1
+        if is_due:
+            lesson_map[lesson.id]["due_words"] += 1
+        if review.status == "mastered":
+            lesson_map[lesson.id]["mastered_words"] += 1
+
+        items.append({
+            "review_id": review.id,
+            "vocabulary_id": word.id,
+            "lesson_id": lesson.id,
+            "lesson_number": lesson.lesson_number,
+            "lesson_title": lesson.title,
+            "course_title": course.title if course else "HSK 1",
+            "hanzi": word.hanzi,
+            "pinyin": word.pinyin,
+            "meaning_vi": word.meaning_vi,
+            "example_hanzi": word.example_hanzi,
+            "example_pinyin": word.example_pinyin,
+            "example_meaning_vi": word.example_meaning_vi,
+            "status": review.status,
+            "review_count": review.review_count,
+            "correct_streak": review.correct_streak,
+            "interval_days": review.interval_days,
+            "next_review_at": review.next_review_at.isoformat() if review.next_review_at else now.isoformat(),
+            "is_due": is_due,
+        })
+
+    # Prioritize due words first, then learning/weak words
+    items.sort(key=lambda x: (not x["is_due"], x["correct_streak"], x["lesson_number"]))
+
+    return {
+        "stats": {
+            "total_learning": len(items),
+            "due_now": due_now,
+            "mastered": mastered,
+        },
+        "lessons": list(lesson_map.values()),
+        "items": items,
+    }

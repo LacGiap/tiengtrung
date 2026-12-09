@@ -34,6 +34,7 @@ TOPIC_COURSES = {
     'hospitality': 'CD_NHAHANG_26', 'tourism': 'CD_DULICH_26',
 }
 MAIN_HSK = 'HSK1_ED_2026'
+SECOND_HSK = 'HSK2_2026'
 
 
 class Survey(BaseModel):
@@ -71,24 +72,35 @@ def _baseline_survey(profile):
             'deadline': 'flexible', 'topic': 'tourism' if goal == 'travel' else 'hsk'}
 
 
-def _course_codes(answers):
-    """Rule-based, stable ordering; never invent content for unavailable HSK2."""
+def _course_codes(answers, has_hsk2: bool = False):
+    """Rule-based, stable ordering including HSK1 and active HSK2."""
+    hsk_chain = [MAIN_HSK, SECOND_HSK] if has_hsk2 else [MAIN_HSK]
     if not answers:
-        return [MAIN_HSK]
+        return hsk_chain
     topic = answers.get('topic', 'hsk')
     goal = answers.get('goal')
+    level = answers.get('level')
     code = TOPIC_COURSES.get(topic)
     if goal == 'travel' and topic == 'hsk':
         code = TOPIC_COURSES['tourism']
-    # New learners get the foundations first; learners who already know HSK1–2
-    # may start with their selected specialty and review HSK1 when useful.
-    if code and answers.get('level') in {'hsk12', 'hsk3plus'} and goal != 'hsk':
-        return [code, MAIN_HSK]
-    return [MAIN_HSK] + ([code] if code else [])
+    if level in {'hsk12', 'hsk3plus'} and has_hsk2:
+        hsk_chain = [SECOND_HSK, MAIN_HSK]
+    if code and level in {'hsk12', 'hsk3plus'} and goal != 'hsk':
+        return [code] + hsk_chain
+    return hsk_chain + ([code] if code else [])
 
 
 def _snapshot(db, user_id, answers):
-    requested = _course_codes(answers)
+    has_hsk2 = bool(
+        db.scalar(
+            select(func.count())
+            .select_from(Lesson)
+            .join(Course, Lesson.course_id == Course.id)
+            .where(Course.is_active.is_(True), Lesson.is_published.is_(True), Course.code == SECOND_HSK)
+        )
+        or 0
+    )
+    requested = _course_codes(answers, has_hsk2=has_hsk2)
     courses = db.scalars(select(Course).where(Course.code.in_(requested))).all()
     by_code = {c.code: c for c in courses}
     course_ids = [c.id for c in courses if c.is_active]

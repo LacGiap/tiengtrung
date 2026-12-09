@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import { plainPinyin, shuffle } from "./gameDeck";
 import { useFlightSound } from "./flightSound";
+import GameVolumeControl from "../components/GameVolumeControl";
+import { rewardUserActivity } from "../utils/koalaSkins";
+import { speakChineseAudio } from "../utils/chineseTts";
 import koalaFace from "../assets/koala/face.webp";
 import "./TypingArena.css";
 
@@ -102,6 +105,12 @@ function StarFighterShip({ firing, tilting }: { firing: boolean; tilting: number
   );
 }
 
+const BUILTIN_DECKS = [
+  { id: "hsk1", name: "Toàn bộ HSK 1", endpoint: "/vocabulary-decks/hsk1", hint: "Kho từ vựng HSK 1 mới (15 bài)" },
+  { id: "hsk2", name: "Toàn bộ HSK 2", endpoint: "/vocabulary-decks/hsk2", hint: "Kho từ vựng HSK 2 mới (15 bài)" },
+  { id: "hsk_all", name: "Tổng hợp HSK 1 + 2", endpoint: "/vocabulary-decks/hsk?level=ALL", hint: "Tất cả từ vựng HSK 1 & HSK 2" },
+] as const;
+
 export default function TypingArena({ initialDeck, exit }: { initialDeck: string | null; exit: () => void }) {
   const [personal, setPersonal] = useState(Boolean(initialDeck));
   const [choice, setChoice] = useState(initialDeck || "hsk1");
@@ -121,8 +130,9 @@ export default function TypingArena({ initialDeck, exit }: { initialDeck: string
         setDecks(list);
       }
       if (!choice) return;
-      const data = choice === "hsk1"
-        ? { name: "Toàn bộ HSK 1", cards: await apiRequest("/vocabulary-decks/hsk1", options) }
+      const builtin = BUILTIN_DECKS.find(d => d.id === choice);
+      const data = builtin
+        ? { name: builtin.name, cards: await apiRequest(builtin.endpoint, options) }
         : await apiRequest("/vocabulary-decks/" + encodeURIComponent(choice), options);
       if (!controller.signal.aborted) setSource({ name: data.name, cards: data.cards.filter((w: Word) => letters(w.pinyin || "") && w.hanzi?.trim()) });
     }
@@ -135,11 +145,15 @@ export default function TypingArena({ initialDeck, exit }: { initialDeck: string
   }
   if (playing && source) return <Flight source={source} sound={sound} back={() => setPlaying(false)} />;
   return <section className="flight-setup"><button className="flight-back" onClick={exit}>← Trò chơi</button>
-    <h1>Phi thuyền không gian</h1><p>Chọn bộ từ để bắt đầu chuyến bay bắn hạ thiên thạch chữ Hán.</p>
-    <div className="flight-tabs"><button aria-pressed={!personal} onClick={() => choose("hsk1", false)}>Bộ thẻ có sẵn</button>
+    <h1>Phi thuyền không gian</h1><p>Chọn bộ từ HSK 1, HSK 2 hoặc bộ thẻ của bạn để bắt đầu chuyến bay bắn hạ thiên thạch chữ Hán.</p>
+    <div className="flight-tabs"><button aria-pressed={!personal} onClick={() => choose(BUILTIN_DECKS.some(d => d.id === choice) ? choice : "hsk1", false)}>Bộ thẻ có sẵn</button>
       <button aria-pressed={personal} onClick={() => { if (!personal) choose("", true); }}>Bộ thẻ của tôi</button></div>
-    <div className="flight-sources">{!personal ? <button aria-pressed="true" onClick={() => choose("hsk1", false)}>
-      <strong>Toàn bộ HSK 1</strong><small>{source ? source.cards.length + " mục từ" : "Kho từ vựng của ứng dụng"}</small></button> :
+    <div className="flight-sources">{!personal ? BUILTIN_DECKS.map(d => (
+      <button key={d.id} aria-pressed={choice === d.id} onClick={() => choose(d.id, false)}>
+        <strong>{d.name}</strong>
+        <small>{choice === d.id && source ? source.cards.length + " mục từ" : d.hint}</small>
+      </button>
+    )) :
       decks?.map(d => <button key={d.id} aria-pressed={choice === String(d.id)} onClick={() => choose(String(d.id), true)}>
         <strong>{d.name}</strong><small>{d.card_count} thẻ</small></button>)}</div>
     <div role="status">{error ? <>{error} <button onClick={() => { setError(""); setRetry(retry + 1); }}>Thử lại</button></> :
@@ -202,6 +216,7 @@ function FlightRun({ source, back, replay, sound }: FlightProps & { replay: () =
     const prev = lastScore.current;
     if (state.hits > prev.hits) {
       playSound("hit");
+      void rewardUserActivity("game", 10, "Bắn nổ thiên thạch từ vựng");
       const destroyedWord = words[prev.index] || words[0];
       const fxId = Date.now() + Math.random();
       setBlasts(list => [
@@ -372,15 +387,22 @@ function FlightRun({ source, back, replay, sound }: FlightProps & { replay: () =
         ) : (
           <>
             <div className="flight-tools">
+              {word && (
+                <button
+                  type="button"
+                  onClick={() => speakChineseAudio(word.hanzi, { rate: 0.88 })}
+                  title="Nghe phát âm tiếng Trung"
+                >
+                  🔊 Nghe
+                </button>
+              )}
               <button onClick={() => dispatch({ type: "pause", paused: !state.paused })}>
                 {state.paused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}
               </button>
               <button aria-pressed={hint} onClick={() => setHint(!hint)}>
                 {hint ? "👁 Ẩn Pinyin" : "👁 Hiện Pinyin"}
               </button>
-              <button aria-pressed={sound.enabled} onClick={sound.toggle}>
-                {sound.enabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt"}
-              </button>
+              <GameVolumeControl theme="dark" onUnlock={sound.unlock} />
             </div>
 
             {state.paused ? (
@@ -427,25 +449,49 @@ function FlightRun({ source, back, replay, sound }: FlightProps & { replay: () =
               </div>
             )}
 
-            <input
-              ref={input}
-              className="flight-keyboard"
-              aria-label="Gõ Pinyin trực tiếp để bắn"
-              disabled={state.paused}
-              autoCapitalize="none"
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              onCompositionEnd={e => { fire(e.currentTarget.value); e.currentTarget.value = ""; }}
-              onInput={e => { if (!(e.nativeEvent as InputEvent).isComposing) { fire(e.currentTarget.value); e.currentTarget.value = ""; } }}
-            />
-
             {/* Futuristic Koala Space Fighter */}
             <StarFighterShip firing={firing} tilting={shipTilt} />
           </>
         )}
       </div>
-      {!done && <p>Gõ từng chữ cái Pinyin để phi thuyền khóa mục tiêu và bắn nổ thiên thạch chữ Hán trước khi chạm đáy.</p>}
+
+      {!done && (
+        <div className="flight-mobile-dock">
+          <input
+            ref={input}
+            className="flight-keyboard"
+            type="text"
+            inputMode="text"
+            enterKeyHint="send"
+            placeholder="⌨️ Chạm gõ chữ Pinyin để bắn thiên thạch..."
+            aria-label="Gõ Pinyin trực tiếp để bắn"
+            disabled={state.paused}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            onKeyDown={e => {
+              if (e.nativeEvent.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || !letters(e.key)) return;
+              e.preventDefault();
+              if (!e.repeat) fire(e.key);
+            }}
+            onCompositionEnd={e => { fire(e.currentTarget.value); e.currentTarget.value = ""; }}
+            onInput={e => { if (!(e.nativeEvent as InputEvent).isComposing) { fire(e.currentTarget.value); e.currentTarget.value = ""; } }}
+          />
+          {word && (
+            <button
+              type="button"
+              className="flight-dock-speak"
+              onClick={() => speakChineseAudio(word.hanzi, { rate: 0.88 })}
+              aria-label="Nghe phát âm"
+            >
+              🔊
+            </button>
+          )}
+        </div>
+      )}
+
+      {!done && <p className="flight-help-tip">Gõ từng chữ cái Pinyin để phi thuyền khóa mục tiêu và bắn nổ thiên thạch chữ Hán trước khi chạm đáy.</p>}
       <p role="status" className="flight-status-note">{state.note}</p>
     </section>
   );

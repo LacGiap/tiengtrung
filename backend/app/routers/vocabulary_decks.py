@@ -52,13 +52,32 @@ def create_deck(body: DeckInput, db: Session = Depends(get_db), user: User = Dep
 
 
 @router.get("/hsk1")
-def hsk1_words(user: User = Depends(get_current_user)):
-    return list(entries().values())
+def hsk1_words(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return list(entries(db=db, level="HSK1").values())
+
+
+@router.get("/hsk2")
+def hsk2_words(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return list(entries(db=db, level="HSK2").values())
+
+
+@router.get("/hsk")
+def hsk_words(
+    level: str = Query(default="ALL", max_length=20),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    return list(entries(db=db, level=level).values())
 
 
 @router.get("/dictionary")
-def lookup(q: str = Query(min_length=1, max_length=120), user: User = Depends(get_current_user)):
-    return search(q)
+def lookup(
+    q: str = Query(min_length=1, max_length=120),
+    level: str = Query(default="ALL", max_length=20),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    return search(q, db=db, level=level)
 
 
 @router.get("/{deck_id}")

@@ -4,6 +4,7 @@ import {
   useState,
 } from "react";
 
+import { speakChineseAudio } from "../utils/chineseTts";
 import "./ListeningPractice.css";
 
 
@@ -87,42 +88,8 @@ function speakChinese(
   text: string,
   rate: number,
 ) {
-  if (
-    !("speechSynthesis" in window)
-  ) {
-    return false;
-  }
-
-  window.speechSynthesis.cancel();
-
-  const utterance =
-    new SpeechSynthesisUtterance(
-      text,
-    );
-
-  utterance.lang = "zh-CN";
-  utterance.rate = rate;
-  utterance.pitch = 1;
-
-  const chineseVoice =
-    window.speechSynthesis
-      .getVoices()
-      .find(
-        (voice) =>
-          voice.lang
-            .toLowerCase()
-            .startsWith("zh"),
-      );
-
-  if (chineseVoice) {
-    utterance.voice =
-      chineseVoice;
-  }
-
-  window.speechSynthesis.speak(
-    utterance,
-  );
-
+  if (!text.trim()) return false;
+  speakChineseAudio(text, { rate });
   return true;
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_URL, apiRequest } from "../services/api";
 import type { TeacherLessonSummary } from "./TeacherAppLayout";
+import TeacherCreateCourseModal from "./TeacherCreateCourseModal";
 
 type TeacherCourse = {
   id: number;
@@ -59,6 +60,7 @@ export default function TeacherAddLessonModal({
 
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [createCourseOpen, setCreateCourseOpen] = useState(false);
 
   useEffect(() => {
     setMode(initialMode);
@@ -272,7 +274,24 @@ export default function TeacherAddLessonModal({
           <form className="tla-modal-form" onSubmit={handleManualSubmit}>
             <div className="tla-form-row">
               <label className="tla-form-field tla-field-grow">
-                <span>Khóa học nhận bài mới *</span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                  <span>Khóa học / Chủ đề nhận bài mới *</span>
+                  <button
+                    type="button"
+                    onClick={() => setCreateCourseOpen(true)}
+                    style={{
+                      border: 0,
+                      background: "transparent",
+                      color: "#c83e31",
+                      fontSize: 12,
+                      fontWeight: 800,
+                      cursor: "pointer",
+                      padding: 0,
+                    }}
+                  >
+                    + Tạo khóa / chủ đề mới
+                  </button>
+                </span>
                 <select
                   value={courseId ?? ""}
                   disabled={loadingCourses || creating}
@@ -357,7 +376,24 @@ export default function TeacherAddLessonModal({
         ) : (
           <form className="tla-modal-form" onSubmit={handlePdfUpload}>
             <label className="tla-form-field">
-              <span>Chọn khóa học để gắn giáo trình PDF *</span>
+              <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <span>Chọn khóa học / Chủ đề để gắn giáo trình PDF *</span>
+                <button
+                  type="button"
+                  onClick={() => setCreateCourseOpen(true)}
+                  style={{
+                    border: 0,
+                    background: "transparent",
+                    color: "#c83e31",
+                    fontSize: 12,
+                    fontWeight: 800,
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                >
+                  + Tạo khóa / chủ đề mới
+                </button>
+              </span>
               <select
                 value={courseId ?? ""}
                 disabled={loadingCourses || uploadingPdf}
@@ -471,6 +507,16 @@ export default function TeacherAddLessonModal({
           </form>
         )}
       </section>
+
+      <TeacherCreateCourseModal
+        open={createCourseOpen}
+        onClose={() => setCreateCourseOpen(false)}
+        onCreated={(created) => {
+          setCourses((prev) => [...prev, created]);
+          setCourseId(created.id);
+          setSuccessMsg(`Đã tạo khóa học "${created.title}" (${created.code}) và chọn sẵn cho bạn!`);
+        }}
+      />
     </div>
   );
 }
