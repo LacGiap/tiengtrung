@@ -13,14 +13,14 @@ from app.core.config import settings
 
 router = APIRouter(prefix="/mobile-app", tags=["Ứng dụng Android"])
 STORAGE_APK_PATH = Path(__file__).resolve().parents[2] / "storage" / "apk" / "chinese-learning-ai.apk"
+BUNDLED_APK_PATH = Path(__file__).resolve().parents[2] / "apk" / "ChineseLearningAI.apk"
 PUBLIC_APK_PATH = Path(__file__).resolve().parents[3] / "frontend" / "public" / "downloads" / "chinese-learning-ai.apk"
 
 
 def _resolve_local_apk() -> Path | None:
-    if STORAGE_APK_PATH.is_file():
-        return STORAGE_APK_PATH
-    if PUBLIC_APK_PATH.is_file():
-        return PUBLIC_APK_PATH
+    for candidate in (STORAGE_APK_PATH, BUNDLED_APK_PATH, PUBLIC_APK_PATH):
+        if candidate.is_file():
+            return candidate
     return None
 
 
@@ -56,7 +56,7 @@ def get_mobile_app_info(request: Request, frontend_port: int = Query(default=517
     local_apk = _resolve_local_apk()
 
     if public_origin:
-        download_url = external_apk or f"{public_origin}/mobile-app/download.apk"
+        download_url = external_apk or f"{public_origin}/api/mobile-app/download.apk"
         return {
             "lan_ip": "",
             "lan_url": f"{public_origin}/install",
@@ -73,7 +73,7 @@ def get_mobile_app_info(request: Request, frontend_port: int = Query(default=517
         "lan_url": f"http://{lan_ip}:{frontend_port}/install",
         "pwa_url": f"http://{lan_ip}:{frontend_port}/install",
         "install_url": f"http://{lan_ip}:{frontend_port}/install",
-        "download_url": external_apk or f"http://{lan_ip}:8000/mobile-app/download.apk",
+        "download_url": external_apk or f"http://{lan_ip}:{frontend_port}/api/mobile-app/download.apk",
         "apk_available": bool(external_apk or local_apk),
         "cloud_mode": False,
     }

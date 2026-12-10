@@ -4,20 +4,7 @@
 }
 
 .pwa-install-banner {
-  position: fixed;
-  right: 18px;
-  bottom: 20px;
-  z-index: 980;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: min(410px, calc(100vw - 24px));
-  padding: 10px 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid #f2d5c4;
-  box-shadow: 0 14px 36px rgba(28, 25, 23, 0.16);
-  backdrop-filter: blur(12px);
+  display: none;
 }
 
 .pwa-install-icon {
@@ -214,9 +201,20 @@
   }
 
   .pwa-install-banner {
+    position: fixed;
+    top: 64px;
     left: 12px;
     right: 12px;
-    bottom: calc(76px + env(safe-area-inset-bottom));
-    max-width: none;
+    bottom: auto;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #f2d5c4;
+    box-shadow: 0 12px 30px rgba(28, 25, 23, 0.15);
+    backdrop-filter: blur(12px);
   }
 }

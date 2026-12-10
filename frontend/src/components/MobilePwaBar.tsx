@@ -25,6 +25,11 @@ function isStandaloneMode(): boolean {
   return Boolean(mq || iosStandalone);
 }
 
+function isMobileDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+}
+
 function isIosSafari(): boolean {
   if (typeof navigator === "undefined") return false;
   const ua = navigator.userAgent;
@@ -93,7 +98,12 @@ export default function MobilePwaBar() {
     }
   };
 
-  const canShowInstallBanner = !Capacitor.isNativePlatform() && !installed && !dismissed && (Boolean(deferredPrompt) || isIosSafari());
+  const canShowInstallBanner =
+    !Capacitor.isNativePlatform() &&
+    isMobileDevice() &&
+    !installed &&
+    !dismissed &&
+    (Boolean(deferredPrompt) || isIosSafari());
   const path = location.pathname;
 
   const tabs = [

@@ -24,6 +24,7 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements-cloud.txt
 
 COPY backend/app ./app
+COPY backend/apk ./apk
 COPY backend/data ./data
 COPY backend/migrations ./migrations
 COPY backend/alembic.ini ./alembic.ini
