@@ -1,7 +1,5 @@
 import { Capacitor } from "@capacitor/core";
 
-declare const __DEV_LAN_IP__: string;
-
 export const CUSTOM_SERVER_URL_KEY = "clai_server_url_override";
 
 export function getCustomServerUrl(): string {
@@ -31,6 +29,8 @@ export function setCustomServerUrl(rawUrl: string): string {
   return normalized;
 }
 
+const PRODUCTION_CLOUD_URL = "https://koala.chat4all.vn";
+
 function resolveDefaultApiUrl(): string {
   const custom = getCustomServerUrl();
   if (custom) return custom;
@@ -38,8 +38,7 @@ function resolveDefaultApiUrl(): string {
   const envUrl = import.meta.env.VITE_API_URL?.trim();
   if (envUrl) return envUrl;
   if (Capacitor.isNativePlatform()) {
-    const lanIp = typeof __DEV_LAN_IP__ === "string" ? __DEV_LAN_IP__.trim() : "";
-    if (lanIp && lanIp !== "127.0.0.1") return `http://${lanIp}:8000`;
+    return PRODUCTION_CLOUD_URL;
   }
   if (!import.meta.env.DEV) return "/api";
   if (typeof window !== "undefined") {

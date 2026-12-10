@@ -1,6 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
-const isHttpsCloud = (process.env.VITE_API_URL || "").trim().startsWith("https://");
+const rawApiUrl = (process.env.VITE_API_URL || "https://koala.chat4all.vn").trim();
+const isHttpsCloud = rawApiUrl.startsWith("https://");
 
 const config: CapacitorConfig = {
   appId: "com.chineselearningai.mobile",

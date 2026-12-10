@@ -74,6 +74,16 @@
 .cla-auth-switch a{color:var(--a-red);font-weight:800;text-decoration:none;margin-left:3px}
 .cla-auth-switch a:hover{text-decoration:underline}
 .cla-auth-foot{margin:0;font-size:12px;color:#a9b1c3}
+.cla-auth-qr-btn{
+  position:fixed;top:16px;right:18px;z-index:50;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 15px;border-radius:999px;
+  border:1.5px solid #ffd5c8;background:#ffffffeb;backdrop-filter:blur(8px);
+  color:#d93a2c;font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 22px rgba(237,69,60,.14);transition:transform .15s,box-shadow .15s,background .15s;
+}
+.cla-auth-qr-btn:hover{transform:translateY(-1px);background:#fff5f1;box-shadow:0 12px 26px rgba(237,69,60,.22)}
+@media(max-width:560px){.cla-auth-qr-btn{top:12px;right:12px;padding:7px 12px;font-size:12px}}
 
 @keyframes cla-auth-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes cla-auth-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

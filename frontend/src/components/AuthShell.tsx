@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Capacitor } from "@capacitor/core";
 import koalaWave from "../assets/koala/hero.webp";
 import koalaCheer from "../assets/koala/celebrate.webp";
 import koalaFace from "../assets/koala/face.webp";
+import AppDownloadQrModal from "./AppDownloadQrModal";
 import "./AuthShell.css";
 
 /**
@@ -21,8 +23,25 @@ const FEATURES = [
 
 export default function AuthShell({ variant, children }: Props) {
   const isLogin = variant === "login";
+  const [showQrModal, setShowQrModal] = useState(false);
+  const showDownloadBtn =
+    typeof window !== "undefined" &&
+    !Capacitor.isNativePlatform() &&
+    !window.matchMedia?.("(display-mode: standalone)")?.matches;
+
   return (
     <div className="cla-auth">
+      {showDownloadBtn && (
+        <button
+          type="button"
+          className="cla-auth-qr-btn"
+          onClick={() => setShowQrModal(true)}
+          title="Quét mã QR cài ứng dụng lên điện thoại"
+        >
+          <span aria-hidden="true">📲</span>
+          <span>Tải App (QR)</span>
+        </button>
+      )}
       <aside className="cla-auth-side" aria-hidden="false">
         <div className="cla-auth-blob cla-auth-blob-1" aria-hidden="true" />
         <div className="cla-auth-blob cla-auth-blob-2" aria-hidden="true" />
@@ -67,6 +86,7 @@ export default function AuthShell({ variant, children }: Props) {
         </div>
         <p className="cla-auth-foot">© ChineseLearningAI · Học tiếng Trung cùng 小语</p>
       </main>
+      <AppDownloadQrModal open={showQrModal} onClose={() => setShowQrModal(false)} />
     </div>
   );
 }

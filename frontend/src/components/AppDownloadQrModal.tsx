@@ -6,7 +6,8 @@ import "./AppDownloadQrModal.css";
 
 declare const __DEV_LAN_IP__: string;
 
-const CUSTOM_URL_KEY = "clai_android_apk_custom_url_v2";
+const CUSTOM_URL_KEY = "clai_mobile_qr_custom_url_v3";
+const DEFAULT_CLOUD_ORIGIN = "https://koala.chat4all.vn";
 
 type Props = {
   open: boolean;
@@ -14,15 +15,30 @@ type Props = {
 };
 
 export default function AppDownloadQrModal({ open, onClose }: Props) {
-  const [lanUrl, setLanUrl] = useState<string>(() => {
+  const [pwaUrl, setPwaUrl] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const host = window.location.hostname;
+      if (host && host !== "localhost" && host !== "127.0.0.1") {
+        return `${window.location.origin}/install`;
+      }
+    }
     const injectedIp = typeof __DEV_LAN_IP__ === "string" ? __DEV_LAN_IP__.trim() : "";
     if (injectedIp && injectedIp !== "127.0.0.1") {
-      return `http://${injectedIp}:8000/mobile-app/download.apk`;
+      return `http://${injectedIp}:5173/install`;
     }
-    return "";
+    return `${DEFAULT_CLOUD_ORIGIN}/install`;
+  });
+  const [apkUrl, setApkUrl] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const host = window.location.hostname;
+      if (host && host !== "localhost" && host !== "127.0.0.1") {
+        return `${window.location.origin}/mobile-app/download.apk`;
+      }
+    }
+    return `${DEFAULT_CLOUD_ORIGIN}/mobile-app/download.apk`;
   });
   const [apkAvailable, setApkAvailable] = useState(false);
-  const [apkInfoLoaded, setApkInfoLoaded] = useState(false);
+  const [installMode, setInstallMode] = useState<"pwa" | "apk">("pwa");
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [customUrl, setCustomUrl] = useState<string>(() => {
     try {
@@ -41,13 +57,12 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
     if (!open) return;
     setCopied(false);
     setInstallNote("");
-    setApkInfoLoaded(false);
     let active = true;
     const port = window.location.port ? Number(window.location.port) : 5173;
     const candidates = Array.from(
       new Set([
         `${API_URL}/mobile-app/info?frontend_port=${port}`,
-        `http://127.0.0.1:8000/mobile-app/info?frontend_port=${port}`,
+        `/api/mobile-app/info?frontend_port=${port}`,
       ])
     );
     (async () => {
@@ -56,42 +71,41 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
           const resp = await fetch(endpoint);
           if (!active) return;
           if (!resp.ok) continue;
-          const data = (await resp.json()) as { download_url?: string; apk_available?: boolean };
+          const data = (await resp.json()) as {
+            install_url?: string;
+            pwa_url?: string;
+            lan_url?: string;
+            download_url?: string;
+            apk_available?: boolean;
+          };
           if (!active) return;
-          setApkAvailable(Boolean(data?.apk_available));
-          setApkInfoLoaded(true);
-          const host = window.location.hostname;
-          const isLocalhost = host === "localhost" || host === "127.0.0.1";
-          if (isLocalhost && !lanUrl && data?.download_url) {
-            setLanUrl(data.download_url);
-          } else if (!lanUrl && data?.download_url) {
-            setLanUrl(data.download_url);
+          const hasApk = Boolean(data?.apk_available);
+          setApkAvailable(hasApk);
+          if (data?.install_url || data?.pwa_url || data?.lan_url) {
+            setPwaUrl((data.install_url || data.pwa_url || data.lan_url)!);
           }
           if (data?.download_url) {
-            return;
+            setApkUrl(data.download_url);
           }
+          return;
         } catch {
           /* try next candidate */
         }
       }
-      if (active) setApkInfoLoaded(true);
     })();
     return () => {
       active = false;
     };
-  }, [open, lanUrl]);
+  }, [open]);
 
   const effectiveUrl = useMemo(() => {
     if (customUrl.trim()) return customUrl.trim();
-    const host = window.location.hostname;
-    const isLocalhost = host === "localhost" || host === "127.0.0.1";
-    if (isLocalhost) return lanUrl || `${API_URL}/mobile-app/download.apk`;
-    const apiBase = API_URL.startsWith("http") ? API_URL : `${window.location.origin}${API_URL}`;
-    return `${apiBase}/mobile-app/download.apk`;
-  }, [customUrl, lanUrl]);
+    if (installMode === "apk" && apkAvailable) return apkUrl;
+    return pwaUrl;
+  }, [customUrl, installMode, apkAvailable, apkUrl, pwaUrl]);
 
   useEffect(() => {
-    if (!open || !effectiveUrl || (!customUrl.trim() && !apkAvailable)) {
+    if (!open || !effectiveUrl) {
       setQrDataUrl("");
       return;
     }
@@ -111,22 +125,11 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
     return () => {
       alive = false;
     };
-  }, [open, effectiveUrl, customUrl, apkAvailable]);
+  }, [open, effectiveUrl]);
 
   if (!open) return null;
 
-  const isLocalHostFallback =
-    effectiveUrl.includes("://localhost") || effectiveUrl.includes("://127.0.0.1");
-  let isLanHttpUrl = false;
-  try {
-    const parsedUrl = new URL(effectiveUrl);
-    isLanHttpUrl =
-      parsedUrl.protocol === "http:" &&
-      (/^(10|192\.168)\./.test(parsedUrl.hostname) ||
-        /^172\.(1[6-9]|2\d|3[01])\./.test(parsedUrl.hostname));
-  } catch {
-    // The link editor reports invalid input when the user saves it.
-  }
+  const isHttpsPublic = effectiveUrl.startsWith("https://");
 
   const handleCopy = async () => {
     try {
@@ -143,15 +146,11 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
     if (val) {
       try {
         const parsedUrl = new URL(val);
-        if (
-          (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") ||
-          !parsedUrl.hostname ||
-          !parsedUrl.pathname.toLowerCase().endsWith(".apk")
-        ) {
+        if ((parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") || !parsedUrl.hostname) {
           throw new Error("Invalid URL");
         }
       } catch {
-        setInstallNote("Link phải trỏ trực tiếp tới file .apk và bắt đầu bằng http:// hoặc https://");
+        setInstallNote("Link phải bắt đầu bằng https:// hoặc http:// hợp lệ.");
         return;
       }
     }
@@ -167,14 +166,14 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
   };
 
   return (
-    <div className="qr-modal-overlay" role="dialog" aria-modal="true" aria-label="Quét mã QR tải ứng dụng" onMouseDown={onClose}>
+    <div className="qr-modal-overlay" role="dialog" aria-modal="true" aria-label="Quét mã QR mở ứng dụng" onMouseDown={onClose}>
       <div className="qr-modal-card" onMouseDown={(e) => e.stopPropagation()}>
         <header className="qr-modal-head">
           <div className="qr-modal-brand">
             <img src={brandFace} alt="" />
             <div>
-              <span className="qr-modal-eyebrow">ỨNG DỤNG ANDROID · APK</span>
-              <h2>Tải ứng dụng 小语 AI về điện thoại</h2>
+              <span className="qr-modal-eyebrow">ỨNG DỤNG DI ĐỘNG · 4G/5G & MỌI WI-FI</span>
+              <h2>Cài ứng dụng 小语 AI lên điện thoại</h2>
             </div>
           </div>
           <button type="button" className="qr-modal-close" onClick={onClose} aria-label="Đóng">
@@ -184,22 +183,43 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
 
         <div className="qr-modal-body">
           <div className="qr-box-wrap">
+            {apkAvailable && !customUrl && (
+              <div className="qr-os-tabs" style={{ marginBottom: 10 }}>
+                <button
+                  type="button"
+                  className={installMode === "pwa" ? "active" : ""}
+                  onClick={() => setInstallMode("pwa")}
+                >
+                  📱 Cài nhanh (Mọi máy)
+                </button>
+                <button
+                  type="button"
+                  className={installMode === "apk" ? "active" : ""}
+                  onClick={() => setInstallMode("apk")}
+                >
+                  📦 Tải file .APK
+                </button>
+              </div>
+            )}
+
             <div className="qr-frame">
               {qrDataUrl ? (
-                <img src={qrDataUrl} alt="Mã QR tải file cài đặt ứng dụng Android" className="qr-svg-img" />
+                <img src={qrDataUrl} alt="Mã QR mở ứng dụng trên điện thoại" className="qr-svg-img" />
               ) : (
                 <span style={{ fontSize: 13, color: "#78716c", textAlign: "center", padding: 12 }}>
-                  {customUrl.trim() || apkAvailable
-                    ? "Đang tạo mã QR..."
-                    : apkInfoLoaded
-                      ? "Chưa có APK trên máy chủ. Hãy chạy build_android_app.bat để tạo gói cài đặt."
-                      : "Đang kiểm tra gói APK..."}
+                  Đang tạo mã QR...
                 </span>
               )}
-              {qrDataUrl && <div className="qr-center-badge" aria-hidden="true"><img src={brandFace} alt="" /></div>}
+              {qrDataUrl && (
+                <div className="qr-center-badge" aria-hidden="true">
+                  <img src={brandFace} alt="" />
+                </div>
+              )}
             </div>
             <p className="qr-scan-caption">
-              Quét mã QR để tải file <b>APK</b>, mở file vừa tải và cài ứng dụng vào điện thoại.
+              {installMode === "apk" && apkAvailable
+                ? "Quét mã QR để tải trực tiếp gói cài đặt ChineseLearningAI.apk về máy Android."
+                : "Mở Camera hoặc Zalo quét mã QR để mở & cài ứng dụng trực tiếp từ bất kỳ mạng 4G/5G hay Wi-Fi nào."}
             </p>
 
             <div className="qr-url-bar">
@@ -224,7 +244,7 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
                   type="url"
                   value={draftLink}
                   onChange={(e) => setDraftLink(e.target.value)}
-                  placeholder="Dán link tải file .apk hoặc để trống dùng APK trên máy chủ"
+                  placeholder="https://koala.chat4all.vn/login?install=1"
                 />
                 <button type="button" className="primary" onClick={saveCustomLink}>
                   Cập nhật QR
@@ -244,46 +264,44 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
                 )}
               </div>
             )}
-
-            {isLocalHostFallback && (
-              <p className="qr-warn">
-                ⚠️ Đang là link <code>localhost</code>. Bấm <b>✎ Đổi link</b> để nhập IP Wi-Fi hoặc link HTTPS để điện thoại quét được.
-              </p>
-            )}
-            {isLanHttpUrl && (
-              <p className="qr-warn">
-                Điện thoại cần dùng cùng Wi-Fi với máy chạy backend. Nếu tải bị hết thời gian chờ, hãy cho phép Python/Uvicorn qua Windows Firewall trên mạng Riêng.
-              </p>
-            )}
           </div>
 
           <div className="qr-guide-col">
             {installNote && <div className="qr-note">{installNote}</div>}
+
+            <a href="/install" className="qr-direct-install" style={{ textAlign: "center", textDecoration: "none", display: "block", boxSizing: "border-box" }}>
+              📲 Mở trang cài đặt ứng dụng trực tiếp trên thiết bị này
+            </a>
 
             <div className="qr-os-tabs">
               <button type="button" className={osTab === "android" ? "active" : ""} onClick={() => setOsTab("android")}>
                 🤖 Android (Chrome)
               </button>
               <button type="button" className={osTab === "ios" ? "active" : ""} onClick={() => setOsTab("ios")}>
-                🍎 iPhone / iPad
+                🍎 iPhone / iPad (Safari)
               </button>
             </div>
 
             {osTab === "android" ? (
               <ol className="qr-steps">
-                <li>Quét QR để tải file <b>ChineseLearningAI.apk</b>.</li>
-                <li>Mở file đã tải, cho phép cài ứng dụng khi Android hỏi quyền.</li>
-                <li>Mở app sau khi cài. Điện thoại phải cùng Wi-Fi với máy chạy backend để đăng nhập và đồng bộ.</li>
+                <li>Quét mã QR bằng Camera hoặc Zalo rồi mở bằng <b>Chrome</b>.</li>
+                <li>
+                  Bấm nút <b>“Cài ngay”</b> ở thanh phía dưới (hoặc bấm menu <b>⋮ → Cài đặt ứng dụng / Thêm vào màn hình chính</b>).
+                  {apkAvailable ? " Hoặc chuyển sang tab Tải file .APK để cài trực tiếp gói APK." : ""}
+                </li>
+                <li>Mở biểu tượng <b>小语 AI</b> ngoài màn hình chính để học toàn màn hình mọi lúc bằng 4G/5G/Wi-Fi bất kỳ!</li>
               </ol>
             ) : (
               <ol className="qr-steps">
-                <li>Gói tải hiện tại là APK dành cho Android, iPhone không cài được file này.</li>
-                <li>Bản iPhone cần được đóng gói và ký riêng bằng công cụ của Apple.</li>
+                <li>Quét mã QR bằng Camera iPhone để mở trên trình duyệt <b>Safari</b>.</li>
+                <li>Bấm nút <b>Chia sẻ (⬆️)</b> ở thanh dưới cùng → chọn <b>“Thêm vào MH chính”</b>.</li>
+                <li>Bấm <b>Thêm</b> — ứng dụng <b>小语 AI</b> sẽ xuất hiện ngoài màn hình chính như app thật!</li>
               </ol>
             )}
 
             <div className="qr-sync-pill">
-              <strong>✓ App Android cài riêng:</strong> Giao diện được đóng gói trong APK; dữ liệu tài khoản và tiến độ vẫn đồng bộ qua backend trong cùng mạng Wi-Fi.
+              <strong>✓ {isHttpsPublic ? "Kết nối Cloud 24/7 (không cần cùng Wi-Fi):" : "Đồng bộ tự động 2 chiều:"}</strong>{" "}
+              Tài khoản, tiến độ HSK 1–2, Xu, trang phục Koala, từ vựng & mọi bản cập nhật web luôn đồng bộ tức thì trên mọi thiết bị.
             </div>
           </div>
         </div>

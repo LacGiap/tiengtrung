@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: koala-chinese-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-chinese_learning_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-chinese_learning_ai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ChangeThisStrongPassword123!}
+    volumes:
+      - koala_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chinese_learning_ai} -d ${POSTGRES_DB:-chinese_learning_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: koala-chinese-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-8010}:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-chinese_learning_ai}:${POSTGRES_PASSWORD:-ChangeThisStrongPassword123!}@db:5432/${POSTGRES_DB:-chinese_learning_ai}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-ChangeThisLongRandomJwtSecretKey2026!}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://koala.chat4all.vn}
+      SERVE_FRONTEND: "true"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_API_KEYPDF: ${GEMINI_API_KEYPDF:-}
+      GEMINI_API_KEYDOC: ${GEMINI_API_KEYDOC:-}
+      GEMINI_API_KEYVIET: ${GEMINI_API_KEYVIET:-}
+      GEMINI_API_KEYNGHE: ${GEMINI_API_KEYNGHE:-}
+      GEMINI_API_KEYNOI: ${GEMINI_API_KEYNOI:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      ANDROID_APK_URL: ${ANDROID_APK_URL:-}
+    volumes:
+      - ./backend/storage:/app/backend/storage
+
+volumes:
+  koala_pg_data:

@@ -12,7 +12,16 @@ from fastapi.responses import FileResponse, RedirectResponse, Response
 from app.core.config import settings
 
 router = APIRouter(prefix="/mobile-app", tags=["Ứng dụng Android"])
-APK_PATH = Path(__file__).resolve().parents[3] / "frontend" / "public" / "downloads" / "chinese-learning-ai.apk"
+STORAGE_APK_PATH = Path(__file__).resolve().parents[2] / "storage" / "apk" / "chinese-learning-ai.apk"
+PUBLIC_APK_PATH = Path(__file__).resolve().parents[3] / "frontend" / "public" / "downloads" / "chinese-learning-ai.apk"
+
+
+def _resolve_local_apk() -> Path | None:
+    if STORAGE_APK_PATH.is_file():
+        return STORAGE_APK_PATH
+    if PUBLIC_APK_PATH.is_file():
+        return PUBLIC_APK_PATH
+    return None
 
 
 def _detect_lan_ip() -> str:
@@ -44,24 +53,28 @@ def _resolve_public_origin(request: Request) -> str:
 def get_mobile_app_info(request: Request, frontend_port: int = Query(default=5173, ge=80, le=65535)):
     public_origin = _resolve_public_origin(request)
     external_apk = (settings.ANDROID_APK_URL or "").strip()
-    apk_local = APK_PATH.is_file()
+    local_apk = _resolve_local_apk()
 
     if public_origin:
         download_url = external_apk or f"{public_origin}/mobile-app/download.apk"
         return {
             "lan_ip": "",
-            "lan_url": f"{public_origin}/dashboard?install=1",
+            "lan_url": f"{public_origin}/install",
+            "pwa_url": f"{public_origin}/install",
+            "install_url": f"{public_origin}/install",
             "download_url": download_url,
-            "apk_available": bool(external_apk or apk_local),
+            "apk_available": bool(external_apk or local_apk),
             "cloud_mode": True,
         }
 
     lan_ip = _detect_lan_ip()
     return {
         "lan_ip": lan_ip,
-        "lan_url": f"http://{lan_ip}:{frontend_port}/dashboard?install=1",
+        "lan_url": f"http://{lan_ip}:{frontend_port}/install",
+        "pwa_url": f"http://{lan_ip}:{frontend_port}/install",
+        "install_url": f"http://{lan_ip}:{frontend_port}/install",
         "download_url": external_apk or f"http://{lan_ip}:8000/mobile-app/download.apk",
-        "apk_available": bool(external_apk or apk_local),
+        "apk_available": bool(external_apk or local_apk),
         "cloud_mode": False,
     }
 
@@ -71,13 +84,14 @@ def download_mobile_app():
     external_apk = (settings.ANDROID_APK_URL or "").strip()
     if external_apk:
         return RedirectResponse(url=external_apk, status_code=302)
-    if not APK_PATH.is_file():
+    local_apk = _resolve_local_apk()
+    if local_apk is None:
         raise HTTPException(
             status_code=404,
-            detail="Chưa có APK. Hãy chạy build_android_app.bat (hoặc cấu hình ANDROID_APK_URL) để tạo gói cài đặt.",
+            detail="Chưa có APK trên máy chủ. Hãy dùng chế độ Cài nhanh Web App (PWA) hoặc tải APK lên backend/storage/apk/.",
         )
     return FileResponse(
-        APK_PATH,
+        local_apk,
         media_type="application/vnd.android.package-archive",
         filename="ChineseLearningAI.apk",
         headers={"Cache-Control": "no-store"},

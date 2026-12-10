@@ -53,6 +53,7 @@ _cors_origins = list(
     dict.fromkeys(
         [
             *settings.CORS_ORIGINS,
+            "https://koala.chat4all.vn",
             "http://localhost",
             "https://localhost",
             "capacitor://localhost",

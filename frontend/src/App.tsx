@@ -46,6 +46,7 @@ import VideoLibraryPage from "./pages/VideoLibraryPage";
 import KoalaShopAndLeaderboardPage from "./pages/KoalaShopAndLeaderboardPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import SpeakingTutorPage from "./pages/SpeakingTutorPage";
+import MobileInstallPage from "./pages/MobileInstallPage";
 
 
 function LessonTutorRedirect() {
@@ -80,6 +81,11 @@ export default function App() {
               replace
             />
           }
+        />
+
+        <Route
+          path="/install"
+          element={<MobileInstallPage />}
         />
 
         <Route
