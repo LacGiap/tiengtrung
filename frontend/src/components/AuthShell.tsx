@@ -47,7 +47,7 @@ export default function AuthShell({ variant, children }: Props) {
         <div className="cla-auth-blob cla-auth-blob-2" aria-hidden="true" />
         <div className="cla-auth-brand">
           <img src={koalaFace} alt="" />
-          <strong>ChineseLearning<span>AI</span></strong>
+          <strong>Koala Chinese <span>AI</span></strong>
         </div>
 
         <div className="cla-auth-hero">
@@ -80,11 +80,11 @@ export default function AuthShell({ variant, children }: Props) {
         <div className="cla-auth-card">
           <div className="cla-auth-mobile-brand">
             <img src={koalaFace} alt="" />
-            <strong>ChineseLearning<span>AI</span></strong>
+            <strong>Koala Chinese <span>AI</span></strong>
           </div>
           {children}
         </div>
-        <p className="cla-auth-foot">© ChineseLearningAI · Học tiếng Trung cùng 小语</p>
+        <p className="cla-auth-foot">© Koala Chinese AI · Học tiếng Trung cùng 小语</p>
       </main>
       <AppDownloadQrModal open={showQrModal} onClose={() => setShowQrModal(false)} />
     </div>

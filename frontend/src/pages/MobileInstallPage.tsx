@@ -33,17 +33,17 @@ export default function MobileInstallPage() {
     <div className="mi-overlay">
       <div className="mi-dialog" role="dialog" aria-modal="true" aria-labelledby="mi-dialog-title">
         <div className="mi-icon-badge">
-          <img src={brandFace} alt="小语 AI" />
+          <img src={brandFace} alt="Koala Chinese AI" />
         </div>
 
         <h1 id="mi-dialog-title">
-          {isIos ? "Cài đặt ứng dụng 小语 AI?" : "Tải ứng dụng 小语 AI?"}
+          {isIos ? "Cài đặt ứng dụng Koala Chinese AI?" : "Tải ứng dụng Koala Chinese AI?"}
         </h1>
 
         {isIos ? (
           <>
             <p className="mi-desc">
-              Để cài ứng dụng <b>小语 AI</b> ra màn hình chính iPhone/iPad: bấm nút{" "}
+              Để cài ứng dụng <b>Koala Chinese AI</b> ra màn hình chính iPhone/iPad: bấm nút{" "}
               <b>Chia sẻ (⬆️)</b> ở thanh dưới trình duyệt <b>Safari</b> → chọn{" "}
               <b>“Thêm vào MH chính”</b>.
             </p>
@@ -57,7 +57,7 @@ export default function MobileInstallPage() {
           <>
             <p className="mi-desc">
               Bạn có muốn tải xuống và cài đặt ứng dụng học tiếng Trung{" "}
-              <b>小语 AI (ChineseLearningAI.apk)</b> về điện thoại không?
+              <b>Koala Chinese AI (KoalaChineseAI.apk)</b> về điện thoại không?
             </p>
 
             {inAppName && (
@@ -69,14 +69,14 @@ export default function MobileInstallPage() {
 
             {downloading && (
               <div className="mi-downloading-note" role="status">
-                ⏳ Đang tải <b>ChineseLearningAI.apk</b>... Tải xong bạn bấm <b>Mở</b> trên thanh thông báo để cài đặt nhé!
+                ⏳ Đang tải <b>KoalaChineseAI.apk</b>... Tải xong bạn bấm <b>Mở</b> trên thanh thông báo để cài đặt nhé!
               </div>
             )}
 
             <div className="mi-actions">
               <a
                 href={apkDownloadHref}
-                download="ChineseLearningAI.apk"
+                download="KoalaChineseAI.apk"
                 className="mi-btn-primary"
                 onClick={() => setDownloading(true)}
               >

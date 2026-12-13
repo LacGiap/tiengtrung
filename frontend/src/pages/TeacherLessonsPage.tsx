@@ -271,7 +271,7 @@ export default function TeacherLessonsPage() {
       const detail = await apiRequest(`/teacher/lessons/${selectedLesson.id}`);
       const blob = new Blob([JSON.stringify({
         exported_at: new Date().toISOString(),
-        source: "ChineseLearningAI Teacher Center — dữ liệu hiện có, chưa chứng nhận chính thức",
+        source: "Koala Chinese AI Teacher Center — dữ liệu hiện có, chưa chứng nhận chính thức",
         data: detail,
       }, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);

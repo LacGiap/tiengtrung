@@ -317,9 +317,9 @@ export default function AdminDashboardPage() {
       {/* Top Navigation Bar */}
       <header className="adm-topbar">
         <div className="adm-brand">
-          <img src={brandFace} alt="ChineseLearningAI" className="adm-brand-logo" />
+          <img src={brandFace} alt="Koala Chinese AI" className="adm-brand-logo" />
           <div>
-            <strong>ChineseLearningAI</strong>
+            <strong>Koala Chinese AI</strong>
             <span>CỔNG QUẢN TRỊ HỆ THỐNG · ADMIN</span>
           </div>
         </div>
@@ -356,7 +356,7 @@ export default function AdminDashboardPage() {
             <span className="adm-eyebrow">QUẢN TRỊ NỀN TẢNG · TỔNG QUAN QUY MÔ</span>
             <h1>Bảng điều khiển Quản trị viên</h1>
             <p>
-              Theo dõi quy mô nền tảng ChineseLearningAI qua các chỉ số tổng hợp theo thời gian thực.
+              Theo dõi quy mô nền tảng Koala Chinese AI qua các chỉ số tổng hợp theo thời gian thực.
               Mọi truy vấn đều được kiểm tra quyền <code>admin</code> từ máy chủ trước khi trả về số liệu.
             </p>
           </div>

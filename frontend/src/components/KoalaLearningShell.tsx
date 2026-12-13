@@ -14,7 +14,7 @@ export default function KoalaLearningShell({children, name="Học viên"}: {chil
     {label:"Hồ sơ của tôi",icon:"♙",path:"/profile"},
   ];
   return <div className="koa-app">
-    <aside className="koa-sidebar"><button className="koa-logo" onClick={()=>go("/dashboard")}> <img src={koalaFace} alt="Koala"/><strong>ChineseLearning<span>AI</span></strong></button>
+    <aside className="koa-sidebar"><button className="koa-logo" onClick={()=>go("/dashboard")}> <img src={koalaFace} alt="Koala"/><strong>Koala Chinese <span>AI</span></strong></button>
       <nav aria-label="Điều hướng học viên">{menus.map(m=><button key={m.path} className={location.pathname===m.path?"koa-nav-current":""} onClick={()=>go(m.path)}><span aria-hidden="true">{m.icon}</span>{m.label}</button>)}</nav>
       <div className="koa-sidebar-note">🌱 Mỗi ngày học một chút, cùng Koa tiến bộ nhé!</div>
     </aside>

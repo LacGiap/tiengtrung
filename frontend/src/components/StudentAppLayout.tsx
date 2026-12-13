@@ -121,7 +121,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navGoals: "Mục tiêu học tập",
     standardCourse: "Giáo trình chuẩn",
     openRoadmap: "Mở lộ trình",
-    credit: "ChineseLearningAI · Đồ án chuyên ngành",
+    credit: "Koala Chinese AI · Đồ án chuyên ngành",
     searchPlaceholder: "Tìm bài học, từ vựng, chủ đề...",
     noSearchMatch: "Chưa tìm thấy bài đã xuất bản phù hợp.",
     lessonWord: "Bài",
@@ -144,7 +144,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navGoals: "Learning Goals",
     standardCourse: "Official Curriculum",
     openRoadmap: "Open Roadmap",
-    credit: "ChineseLearningAI · Capstone Project",
+    credit: "Koala Chinese AI · Capstone Project",
     searchPlaceholder: "Search lessons, vocabulary, topics...",
     noSearchMatch: "No published lessons found.",
     lessonWord: "Lesson",
@@ -167,7 +167,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navGoals: "学习目标",
     standardCourse: "标准教材",
     openRoadmap: "查看路线",
-    credit: "ChineseLearningAI · 毕业设计项目",
+    credit: "Koala Chinese AI · 毕业设计项目",
     searchPlaceholder: "搜索课程、词汇、主题...",
     noSearchMatch: "未找到匹配的已发布课程。",
     lessonWord: "第",
@@ -296,7 +296,7 @@ export default function StudentAppLayout({
       <aside className={`cla-sidebar ${mobileNav ? "cla-sidebar-open" : ""}`} aria-label="Menu học tập">
         <button className="cla-brand" onClick={() => go("/dashboard")} type="button">
           <img className="cla-brand-face" src={brandFace} alt="" />
-          <span><strong>ChineseLearning<span>AI</span></strong><small>{t.brandSub}</small></span>
+          <span><strong>Koala Chinese <span>AI</span></strong><small>{t.brandSub}</small></span>
         </button>
 
         <div className="cla-nav-group">

@@ -12,13 +12,21 @@ from fastapi.responses import FileResponse, RedirectResponse, Response
 from app.core.config import settings
 
 router = APIRouter(prefix="/mobile-app", tags=["Ứng dụng Android"])
+STORAGE_KOALA_APK_PATH = Path(__file__).resolve().parents[2] / "storage" / "apk" / "koala-chinese-ai.apk"
+BUNDLED_KOALA_APK_PATH = Path(__file__).resolve().parents[2] / "apk" / "KoalaChineseAI.apk"
 STORAGE_APK_PATH = Path(__file__).resolve().parents[2] / "storage" / "apk" / "chinese-learning-ai.apk"
 BUNDLED_APK_PATH = Path(__file__).resolve().parents[2] / "apk" / "ChineseLearningAI.apk"
 PUBLIC_APK_PATH = Path(__file__).resolve().parents[3] / "frontend" / "public" / "downloads" / "chinese-learning-ai.apk"
 
 
 def _resolve_local_apk() -> Path | None:
-    for candidate in (STORAGE_APK_PATH, BUNDLED_APK_PATH, PUBLIC_APK_PATH):
+    for candidate in (
+        STORAGE_KOALA_APK_PATH,
+        BUNDLED_KOALA_APK_PATH,
+        STORAGE_APK_PATH,
+        BUNDLED_APK_PATH,
+        PUBLIC_APK_PATH,
+    ):
         if candidate.is_file():
             return candidate
     return None
@@ -93,7 +101,7 @@ def download_mobile_app():
     return FileResponse(
         local_apk,
         media_type="application/vnd.android.package-archive",
-        filename="ChineseLearningAI.apk",
+        filename="KoalaChineseAI.apk",
         headers={"Cache-Control": "no-store"},
     )
 

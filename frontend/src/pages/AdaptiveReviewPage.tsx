@@ -378,7 +378,7 @@ import {
             </span>
   
             <strong>
-              ChineseLearningAI
+              Koala Chinese AI
             </strong>
           </div>
   

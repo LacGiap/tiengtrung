@@ -243,24 +243,24 @@ export default function AppDownloadQrModal({ open, onClose }: Props) {
             {osTab === "android" ? (
               <ol className="qr-steps">
                 <li>Dùng Camera hoặc Zalo quét mã QR bên cạnh.</li>
-                <li>Trên thông báo hiện ra, nhấn <b>“⬇️ Tải xuống ngay”</b> để tải file <b>ChineseLearningAI.apk</b>.</li>
+                <li>Trên thông báo hiện ra, nhấn <b>“⬇️ Tải xuống ngay”</b> để tải file <b>KoalaChineseAI.apk</b>.</li>
                 <li>Mở file vừa tải để cài đặt và đăng nhập học mọi lúc trên 4G/5G/Wi-Fi.</li>
               </ol>
             ) : (
               <ol className="qr-steps">
                 <li>Dùng Camera iPhone quét mã QR để mở bằng trình duyệt <b>Safari</b>.</li>
                 <li>Bấm nút <b>Chia sẻ (⬆️)</b> ở dưới màn hình → chọn <b>“Thêm vào MH chính”</b>.</li>
-                <li>Mở biểu tượng <b>小语 AI</b> ngoài màn hình chính để học toàn màn hình như app thật.</li>
+                <li>Mở biểu tượng <b>Koala Chinese AI</b> ngoài màn hình chính để học toàn màn hình như app thật.</li>
               </ol>
             )}
 
             <a
               href="/api/mobile-app/download.apk"
-              download="ChineseLearningAI.apk"
+              download="KoalaChineseAI.apk"
               className="qr-direct-install"
               style={{ textAlign: "center", textDecoration: "none", display: "block", boxSizing: "border-box" }}
             >
-              ⬇️ Hoặc tải trực tiếp file ChineseLearningAI.apk tại đây
+              ⬇️ Hoặc tải trực tiếp file KoalaChineseAI.apk tại đây
             </a>
 
             <div className="qr-sync-pill">

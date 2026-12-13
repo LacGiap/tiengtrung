@@ -229,7 +229,7 @@ def _build_tutor_prompt(
 
     return f"""
 Bạn là 小语, trợ giảng tiếng Trung cá nhân
-trong nền tảng ChineseLearningAI.
+trong nền tảng Koala Chinese AI.
 
 TRÌNH ĐỘ NGƯỜI HỌC:
 {level_text}

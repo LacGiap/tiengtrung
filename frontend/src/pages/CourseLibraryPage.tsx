@@ -53,7 +53,7 @@ export default function CourseLibraryPage() {
   const topicCount = courses.filter(c => c.category === "topic").length;
   return <StudentAppLayout>
     <main className="cl-v15-main cl-v15-embedded">
-      <div className="cl-v15-eyebrow">CHINESELEARNINGAI / THƯ VIỆN</div>
+      <div className="cl-v15-eyebrow">KOALA CHINESE AI / THƯ VIỆN</div>
       <header className="cl-v15-hero"><div><span className="cl-v15-pill">✦ Khám phá hành trình của bạn</span><h1>Chọn điều bạn muốn <em>chinh phục.</em></h1><p>Giáo trình HSK và những tình huống giao tiếp thực tế. Các bài học được Teacher duyệt mới có thể bắt đầu.</p><div className="cl-v15-hero-stats"><span><b>{topicCount}</b> khóa chủ đề</span><span><b>10</b> bài / chủ đề</span><span><b>8–10</b> từ mới / bài (mục tiêu)</span></div></div><img src={koala} alt="Koala đồng hành học tiếng Trung" /></header>
       <section className="cl-v15-filter" aria-label="Tìm và lọc khóa học"><label className="cl-v15-search">⌕ <input value={keyword} onChange={e => setKeyword(e.target.value)} placeholder="Tìm khóa hoặc kỹ năng bạn muốn học..." aria-label="Tìm khóa học" /></label><div className="cl-v15-filters">{([['all','Tất cả'], ['hsk','Giáo trình HSK'],['topic','Theo chủ đề']] as const).map(([value,label]) => <button key={value} type="button" className={category===value?'active':''} onClick={() => setCategory(value)}>{label}</button>)}</div></section>
       {loading && <div className="cl-v15-message">Đang tải khóa học từ database...</div>}
@@ -66,7 +66,7 @@ export default function CourseLibraryPage() {
           {expanded===course.code && <div className="cl-v15-lessons"><div className="cl-v15-lessons-title">Danh sách bài học</div>{course.lessons.map(l => <div key={l.lesson_number} className="cl-v15-lesson"><span className="cl-v15-lesson-number">{String(l.lesson_number).padStart(2,'0')}</span><span className="cl-v15-lesson-text">{l.title}{l.estimated_minutes!==null && <small>{l.estimated_minutes} phút</small>}</span><button disabled={!l.available||l.id===null} onClick={() => l.id&&navigate(`/learn/${l.id}`, { state: { returnTo: "/library" } })}>{l.available?'Bắt đầu →':'🔒'}</button></div>)}</div>}
         </article>;
         })}</div>{visible.length===0&&<div className="cl-v15-message">Không tìm thấy khóa học phù hợp.</div>}</>}
-      <footer className="cl-v15-footer">Khóa học và bài học chưa được duyệt chỉ hiển thị trạng thái. ChineseLearningAI không tự công bố học liệu nháp.</footer>
+      <footer className="cl-v15-footer">Khóa học và bài học chưa được duyệt chỉ hiển thị trạng thái. Koala Chinese AI không tự công bố học liệu nháp.</footer>
     </main>
   </StudentAppLayout>;
 }

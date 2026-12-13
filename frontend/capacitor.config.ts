@@ -5,7 +5,7 @@ const isHttpsCloud = rawApiUrl.startsWith("https://");
 
 const config: CapacitorConfig = {
   appId: "com.chineselearningai.mobile",
-  appName: "Chinese Learning AI",
+  appName: "Koala Chinese AI",
   webDir: "dist",
   backgroundColor: "#fff8f2",
   server: {

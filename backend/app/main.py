@@ -44,7 +44,7 @@ from app.routers.teacher_quest_extractor import router as teacher_quest_extracto
 from app.routers.mobile_app import router as mobile_app_router
 
 app = FastAPI(
-    title="Chinese Learning AI API",
+    title="Koala Chinese AI API",
     description="Backend API for AI-powered Chinese learning platform",
     version="0.1.0",
 )
@@ -150,7 +150,7 @@ def home():
     if FRONTEND_DIST is not None:
         return FileResponse(FRONTEND_DIST / "index.html")
     return {
-        "message": "Chinese Learning AI Backend is running"
+        "message": "Koala Chinese AI Backend is running"
     }
 
 

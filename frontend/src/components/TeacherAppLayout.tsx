@@ -281,7 +281,7 @@ export default function TeacherAppLayout({ children, teacherName, lessons: exter
           <span className="tla-brand-seal" aria-hidden="true">师</span>
           <div>
             <strong>
-              ChineseLearning<span>AI</span>
+              Koala Chinese <span>AI</span>
             </strong>
             <small>TRUNG TÂM GIẢNG VIÊN</small>
           </div>
@@ -321,7 +321,7 @@ export default function TeacherAppLayout({ children, teacherName, lessons: exter
           </button>
         </div>
 
-        <p className="tla-side-credit">ChineseLearningAI · Teacher Studio</p>
+        <p className="tla-side-credit">Koala Chinese AI · Teacher Studio</p>
       </aside>
 
       {mobileNav && (

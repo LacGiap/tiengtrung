@@ -219,7 +219,7 @@ const EXACT_PHRASES: Record<string, [string, string]> = {
   "Thuộc làu": ["Easy", "非常熟练"],
 
   // Topic Library (/library)
-  "CHINESELEARNINGAI / THƯ VIỆN": ["CHINESELEARNINGAI / LIBRARY", "CHINESELEARNINGAI / 课程库"],
+  "KOALA CHINESE AI / THƯ VIỆN": ["KOALA CHINESE AI / LIBRARY", "KOALA CHINESE AI / 课程库"],
   "✦ Khám phá hành trình của bạn": ["✦ Explore Your Learning Journey", "✦ 探索您的学习之旅"],
   "Giáo trình HSK và những tình huống giao tiếp thực tế. Các bài học được Teacher duyệt mới có thể bắt đầu.": [
     "Standard HSK textbooks and real-life communication topics. Teacher-approved lessons unlock for study.",
@@ -239,7 +239,7 @@ const EXACT_PHRASES: Record<string, [string, string]> = {
   "Danh sách bài học": ["Lesson List", "课时列表"],
 
   // Profile (/profile)
-  "♕ Học viên ChineseLearningAI": ["♕ ChineseLearningAI Student", "♕ ChineseLearningAI 学员"],
+  "♕ Học viên Koala Chinese AI": ["♕ Koala Chinese AI Student", "♕ Koala Chinese AI 学员"],
   "✎ Chỉnh sửa hồ sơ": ["✎ Edit Profile", "✎ 编辑个人资料"],
   "Đổi ảnh đại diện": ["Change Avatar", "更换头像"],
   "Lưu ảnh": ["Save Photo", "保存头像"],
