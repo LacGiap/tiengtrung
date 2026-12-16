@@ -234,3 +234,104 @@
 @keyframes koala-heart-rise {from {opacity:0;transform:translateY(8px) scale(.65)} 20% {opacity:1} to {opacity:0;transform:translateY(-32px) scale(1.15)}}
 .koala-reduced .koala-praise-heart {animation:none}
 @media (prefers-reduced-motion: reduce) {.koala-praise-heart {animation:none}}
+
+/* Free Drag & Drop (Cách 1 — thả đâu nằm yên đó, tự đảo hướng bong bóng) */
+.koala-character-button {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.koala-dragging,
+.koala-dragging .koala-character-button {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.koala-dragging .koala-character-button {
+  transform: scale(1.05);
+  filter: drop-shadow(0 14px 18px rgba(66, 45, 43, 0.3));
+}
+.koala-dragging .koala-bubble,
+.koala-dragging .koala-settings {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Flip bubbles & settings rightward when Koala is placed on the left half */
+.koala-companion.koala-align-left .koala-bubble,
+.koala-companion.koala-align-left .koala-settings {
+  left: 0;
+  right: auto;
+}
+.koala-companion.koala-align-left .koala-bubble {
+  border-radius: 16px 16px 16px 4px;
+}
+
+/* Flip bubbles & settings downward when Koala is placed near the top */
+.koala-companion.koala-align-top .koala-bubble,
+.koala-companion.koala-align-top .koala-settings {
+  top: calc(100% + 10px);
+  bottom: auto;
+}
+.koala-companion.koala-align-top .koala-bubble {
+  border-radius: 16px 4px 16px 16px;
+}
+.koala-companion.koala-align-top.koala-align-left .koala-bubble {
+  border-radius: 4px 16px 16px 16px;
+}
+
+/* Keep the full chat panel cleanly docked inside viewport regardless of Koala position */
+@media (min-width: 601px) {
+  .koala-companion.koala-custom-pos .koala-chat {
+    bottom: 24px;
+    height: min(600px, calc(100dvh - 48px));
+  }
+  .koala-companion.koala-align-left .koala-chat {
+    left: 20px;
+    right: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .koala-companion.koala-custom-pos .koala-settings,
+  .koala-companion.koala-align-left .koala-settings,
+  .koala-companion.koala-align-top .koala-settings {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    top: auto;
+    width: auto;
+  }
+  .koala-companion.koala-custom-pos .koala-bubble,
+  .koala-companion.koala-align-left .koala-bubble,
+  .koala-companion.koala-align-top .koala-bubble {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    top: auto;
+    width: auto;
+    border-radius: 16px;
+  }
+}
+
+.koala-reset-pos-btn {
+  margin-top: 2px;
+  padding: 7px 10px;
+  border: 1px solid #e7c2b4;
+  border-radius: 10px;
+  background: #fff5ee;
+  color: #8c382b;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.koala-reset-pos-btn:hover:not(:disabled) {
+  background: #ffe7dc;
+}
+.koala-reset-pos-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

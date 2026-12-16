@@ -151,7 +151,16 @@ function StudentCompanion() {
     ["/login", "/register", "/teacher", "/admin"].some(
       (prefix) => path === prefix || path.startsWith(`${prefix}/`)
     );
-  const dockRef = useKoalaDock(path, !suppressed);
+  const {
+    dockRef,
+    hasCustomPosition,
+    isDragging,
+    isOnLeft,
+    isOnTop,
+    onDragPointerDown,
+    wasJustDragged,
+    resetPosition,
+  } = useKoalaDock(path, !suppressed);
   const { memory, failed: memoryFailed } = useStudyMemory(lessonId, !suppressed, open);
   const [reviewId, setReviewId] = useState<number | null>(null);
   const reviewLesson = lessonId ? memory?.current : memory?.review;
@@ -651,6 +660,7 @@ function StudentCompanion() {
   }
 
   function handleKoalaBodyClick(e: React.MouseEvent<HTMLButtonElement>) {
+    if (wasJustDragged()) return;
     if (open) {
       closeChat();
       return;
@@ -744,7 +754,10 @@ function StudentCompanion() {
   if (suppressed) return null;
 
   return (
-    <div ref={dockRef} className={`koala-companion ${inLesson ? "koala-in-lesson" : ""} ${reducedMotion ? "koala-reduced" : ""} ${focus ? "koala-focus" : ""}`}>
+    <div
+      ref={dockRef}
+      className={`koala-companion ${inLesson ? "koala-in-lesson" : ""} ${reducedMotion ? "koala-reduced" : ""} ${focus ? "koala-focus" : ""} ${isDragging ? "koala-dragging" : ""} ${hasCustomPosition ? "koala-custom-pos" : ""} ${isOnLeft ? "koala-align-left" : ""} ${isOnTop ? "koala-align-top" : ""}`}
+    >
       {visibleResult && <aside className="koala-bubble koala-result-bubble" aria-label="Lời nhắc kết quả của Koala">
         <div role="status"><strong>{visibleResult.title}</strong><p>{visibleResult.text}</p></div>
         <div className="koala-bubble-actions"><button onClick={visibleResult.review}>{visibleResult.primary}</button>
@@ -783,8 +796,18 @@ function StudentCompanion() {
             <span>📚 {memory?.current ? `Bài ${memory.current.number} · ${memory.current.title}` : "Tiếng Trung · HSK & chủ đề"}</span>
             <span>{focus || inLesson ? "Tập trung" : "Sẵn sàng giúp cậu"}</span>
           </div>
-          {settingsOpen && <Settings reminders={reminders} reducedMotion={reducedMotion} focus={focus}
-            setReminders={setReminders} setReducedMotion={setReducedMotion} setFocus={setFocus} />}
+          {settingsOpen && (
+            <Settings
+              reminders={reminders}
+              reducedMotion={reducedMotion}
+              focus={focus}
+              setReminders={setReminders}
+              setReducedMotion={setReducedMotion}
+              setFocus={setFocus}
+              hasCustomPosition={hasCustomPosition}
+              onResetPosition={resetPosition}
+            />
+          )}
           <div className="koala-chat-messages" aria-live="polite" aria-relevant="additions text">
             {memoryFailed && <small role="status">Chưa tải được tiến độ học tập.</small>}
             {!lessonId && memory?.resume && <div className="koala-study-note"><strong>Đang học dở · Bài {memory.resume.number}</strong>
@@ -880,18 +903,31 @@ function StudentCompanion() {
         </div>
       )}
 
-      {!open && settingsOpen && <Settings reminders={reminders} reducedMotion={reducedMotion} focus={focus}
-        setReminders={setReminders} setReducedMotion={setReducedMotion} setFocus={setFocus} />}
+      {!open && settingsOpen && (
+        <Settings
+          reminders={reminders}
+          reducedMotion={reducedMotion}
+          focus={focus}
+          setReminders={setReminders}
+          setReducedMotion={setReducedMotion}
+          setFocus={setFocus}
+          hasCustomPosition={hasCustomPosition}
+          onResetPosition={resetPosition}
+        />
+      )}
       <div className={`koala-character ${bubble && !open && !focus ? "koala-character-approach" : ""} koala-mood-${mood}`}>
         <button
           type="button"
           className="koala-character-button"
+          onPointerDown={onDragPointerDown}
           onPointerEnter={reactToHover}
           onFocus={reactToHover}
           onClick={handleKoalaBodyClick}
-          onDoubleClick={openChat}
-          aria-label={hasDot ? "Xem lời nhắc của Koala" : open ? "Thu nhỏ Koala" : "Chạm vào Đầu, Tai hoặc Bụng để tương tác với Koala 小语"}
-          title="Chạm Đầu / Tai / Bụng để tương tác • Nhấn nút 💬 để mở Chat"
+          onDoubleClick={() => {
+            if (!wasJustDragged()) openChat();
+          }}
+          aria-label={hasDot ? "Xem lời nhắc của Koala" : open ? "Thu nhỏ Koala" : "Kéo để di chuyển hoặc chạm vào Koala 小语 để tương tác"}
+          title="Kéo để di chuyển Koala • Chạm Đầu / Tai / Bụng để tương tác • Nhấn 💬 để mở Chat"
           aria-expanded={open}
         >
           {hasDot && <span className="koala-reminder-dot" aria-hidden="true" />}
@@ -933,11 +969,24 @@ function StudentCompanion() {
   );
 }
 
-function Settings({ reminders, reducedMotion, focus, setReminders, setReducedMotion, setFocus }: {
-  reminders: boolean; reducedMotion: boolean; focus: boolean;
+function Settings({
+  reminders,
+  reducedMotion,
+  focus,
+  setReminders,
+  setReducedMotion,
+  setFocus,
+  hasCustomPosition,
+  onResetPosition,
+}: {
+  reminders: boolean;
+  reducedMotion: boolean;
+  focus: boolean;
   setReminders: (value: boolean) => void;
   setReducedMotion: (value: boolean) => void;
   setFocus: (value: boolean) => void;
+  hasCustomPosition: boolean;
+  onResetPosition: () => void;
 }) {
   const [snow, setSnow] = useState(getSnowPreference);
   useEffect(() => {
@@ -954,6 +1003,14 @@ function Settings({ reminders, reducedMotion, focus, setReminders, setReducedMot
     <label><input type="checkbox" checked={reducedMotion} onChange={(event) => update(KEYS.reducedMotion, event.target.checked, setReducedMotion)} /> Giảm chuyển động</label>
     <label><input type="checkbox" checked={focus} onChange={(event) => update(KEYS.focus, event.target.checked, setFocus)} /> Chế độ tập trung</label>
     <label><input type="checkbox" checked={snow} onChange={() => setSnow(toggleSnowPreference())} /> Hiệu ứng tuyết rơi</label>
-    <small>Tắt nhắc nhở không làm mất chức năng trò chuyện.</small>
+    <button
+      type="button"
+      className="koala-reset-pos-btn"
+      onClick={onResetPosition}
+      disabled={!hasCustomPosition}
+    >
+      📍 Đưa Koala về góc mặc định
+    </button>
+    <small>Mẹo: Giữ chuột hoặc chạm kéo Koala đi bất kỳ đâu trên màn hình.</small>
   </div>;
 }
