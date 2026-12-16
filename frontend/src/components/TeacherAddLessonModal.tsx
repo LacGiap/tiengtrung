@@ -135,6 +135,7 @@ export default function TeacherAddLessonModal({
       })) as { message: string; lesson: TeacherLessonSummary };
 
       setSuccessMsg(res.message);
+      window.dispatchEvent(new Event("clai:notifications-refresh"));
       onCreated?.(res.lesson);
       setTitle("");
       setObjective("");

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -28,6 +29,11 @@ from app.services.smart_pdf_extractor import (
 )
 
 router = APIRouter(prefix="/teacher/materials", tags=["Giáo viên - Trích xuất PDF thông minh"])
+
+# Process-wide in-flight claim registry preventing concurrent requests from calling
+# Gemini twice for the exact same (job_id, page) before the DB row is updated.
+_IN_FLIGHT_LOCK = threading.Lock()
+_IN_FLIGHT_PAGES: set[tuple[int, int]] = set()
 
 
 class NewJob(BaseModel):
@@ -114,37 +120,91 @@ def get_smart_job(material_id: int, job_id: int, user: User = Depends(require_te
     return _serialize(_job(db, material_id, job_id))
 
 
+def _claim_page_slot(job_id: int, page: int) -> bool:
+    with _IN_FLIGHT_LOCK:
+        key = (job_id, page)
+        if key in _IN_FLIGHT_PAGES:
+            return False
+        _IN_FLIGHT_PAGES.add(key)
+        return True
+
+
+def _release_page_slot(job_id: int, page: int) -> None:
+    with _IN_FLIGHT_LOCK:
+        _IN_FLIGHT_PAGES.discard((job_id, page))
+
+
+def _claim_next_pending_page(db: Session, material_id: int, job_id: int) -> tuple[SmartPdfDraft, int | None]:
+    """Atomically read fresh job state under row lock and claim the first non-in-flight pending page."""
+    locked = db.scalar(
+        select(SmartPdfDraft)
+        .where(SmartPdfDraft.id == job_id, SmartPdfDraft.material_id == material_id)
+        .with_for_update()
+    )
+    if not locked:
+        raise HTTPException(404, "Không tìm thấy bản nháp trích xuất PDF.")
+
+    results = locked.page_results or {}
+    pending = [p for p in (locked.selected_pages or []) if str(p) not in results]
+    if not pending:
+        db.commit()
+        return locked, None
+
+    chosen: int | None = None
+    with _IN_FLIGHT_LOCK:
+        for candidate in pending:
+            key = (job_id, candidate)
+            if key not in _IN_FLIGHT_PAGES:
+                _IN_FLIGHT_PAGES.add(key)
+                chosen = candidate
+                break
+
+    # Release DB row lock before running the multi-second Gemini vision call.
+    db.commit()
+
+    if chosen is None:
+        raise HTTPException(
+            409,
+            "Các trang còn lại đang được AI trích xuất bởi một yêu cầu khác, vui lòng chờ vài giây rồi thử lại.",
+        )
+    return locked, chosen
+
+
 def _extract_single_page(db: Session, material: TextbookMaterial, job_id: int, page: int) -> SmartPdfDraft:
     try:
-        model, content = extract_smart_page(_material_file(material), page)
-    except ValueError as exc:
-        raise HTTPException(422, str(exc)) from exc
-    except SmartExtractionError as exc:
+        try:
+            model, content = extract_smart_page(_material_file(material), page)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        except SmartExtractionError as exc:
+            locked = db.scalar(select(SmartPdfDraft).where(SmartPdfDraft.id == job_id).with_for_update())
+            if locked:
+                locked.last_error = str(exc)
+                db.commit()
+            raise HTTPException(exc.status_code, f"Trang {page}: {exc}") from exc
+        # Lock and read fresh state to avoid lost updates from concurrent Teacher requests.
+        db.expire_all()
         locked = db.scalar(select(SmartPdfDraft).where(SmartPdfDraft.id == job_id).with_for_update())
-        locked.last_error = str(exc)
+        records = dict(locked.page_results or {})
+        if str(page) not in records:
+            records[str(page)] = {"data": content, "model": model, "reviewed": False}
+            locked.page_results = records
+        locked.last_error = None
         db.commit()
-        raise HTTPException(exc.status_code, f"Trang {page}: {exc}") from exc
-    # Lock and read fresh state to avoid lost updates from concurrent Teacher requests.
-    db.expire_all()
-    locked = db.scalar(select(SmartPdfDraft).where(SmartPdfDraft.id == job_id).with_for_update())
-    records = dict(locked.page_results or {})
-    if str(page) not in records:
-        records[str(page)] = {"data": content, "model": model, "reviewed": False}
-        locked.page_results = records
-    locked.last_error = None
-    db.commit(); db.refresh(locked)
-    return locked
+        db.refresh(locked)
+        return locked
+    finally:
+        _release_page_slot(job_id, page)
 
 
 @router.post("/{material_id}/smart-jobs/{job_id}/extract-next")
 def extract_next_page(material_id: int, job_id: int, user: User = Depends(require_textbook_teacher), db: Session = Depends(get_db)):
-    """Process one page and COMMIT IT before another request. No batch rollback on Gemini outage."""
+    """Claim one unclaimed pending page before calling Gemini, then commit immediately."""
     material = _material(db, material_id)
-    job = _job(db, material_id, job_id)
-    pending = [p for p in job.selected_pages if str(p) not in (job.page_results or {})]
-    if not pending:
+    job, chosen_page = _claim_next_pending_page(db, material_id, job_id)
+    if chosen_page is None:
         return _serialize(job)
-    locked = _extract_single_page(db, material, job_id, pending[0])
+    locked = _extract_single_page(db, material, job_id, chosen_page)
     return _serialize(locked)
 
 
@@ -152,13 +212,25 @@ def extract_next_page(material_id: int, job_id: int, user: User = Depends(requir
 def extract_specific_page(material_id: int, job_id: int, page: int, user: User = Depends(require_textbook_teacher), db: Session = Depends(get_db)):
     """Extract only one specific page in the draft (so teachers can skip exercise/filler pages)."""
     material = _material(db, material_id)
-    job = _job(db, material_id, job_id)
-    if page not in (job.selected_pages or []):
+    locked = db.scalar(
+        select(SmartPdfDraft)
+        .where(SmartPdfDraft.id == job_id, SmartPdfDraft.material_id == material_id)
+        .with_for_update()
+    )
+    if not locked:
+        raise HTTPException(404, "Không tìm thấy bản nháp trích xuất PDF.")
+    if page not in (locked.selected_pages or []):
+        db.commit()
         raise HTTPException(404, f"Trang {page} không nằm trong bản nháp này.")
-    if str(page) in (job.page_results or {}):
-        return _serialize(job)
-    locked = _extract_single_page(db, material, job_id, page)
-    return _serialize(locked)
+    if str(page) in (locked.page_results or {}):
+        db.commit()
+        return _serialize(locked)
+    if not _claim_page_slot(job_id, page):
+        db.commit()
+        raise HTTPException(409, f"Trang {page} đang được AI trích xuất, vui lòng không gửi trùng yêu cầu.")
+    db.commit()
+    updated = _extract_single_page(db, material, job_id, page)
+    return _serialize(updated)
 
 
 @router.delete("/{material_id}/smart-jobs/{job_id}/pages/{page}")

@@ -5,6 +5,7 @@ import { useAppLanguage, type AppLanguage } from "../services/i18n";
 import HomeCarousel from "../components/HomeCarousel";
 import TopicSpotlight from "../components/TopicSpotlight";
 import StudentAppLayout from "../components/StudentAppLayout";
+import { resolveCourseCover } from "../utils/courseCovers";
 import welcomeBanner from "../assets/home-banners/welcome.webp";
 import koalaFace from "../assets/koala/face.webp";
 import loadingDance from "../assets/koala/loading-dance.png";
@@ -532,7 +533,7 @@ export default function DashboardPage() {
                 <div className="cla-pill">{t.roadmapPill(completion)}</div>
               </div>
             </div>
-            <div className="cla-course-board"><div className="cla-course-board-top"><div><span className="cla-course-marker">{course?.code?.startsWith("HSK2") ? "贰" : course?.code?.startsWith("HSK3") ? "叁" : "壹"}</span><div><span>{t.courseStage}</span><h3>{course?.title || t.courseStageTitle}</h3><p>{t.courseStageMeta(plannedCount, publishedCount)}</p></div></div><div className="cla-course-progress" aria-label={`${completion}%`}><span style={{ width: `${completion}%` }} /></div></div>
+            <div className="cla-course-board"><div className="cla-course-board-top"><div>{resolveCourseCover(course) ? <img className="cla-course-cover-thumb" src={resolveCourseCover(course)} alt={course?.title || "Giáo trình HSK"} loading="lazy" /> : <span className="cla-course-marker">{course?.code?.startsWith("HSK2") ? "贰" : course?.code?.startsWith("HSK3") ? "叁" : "壹"}</span>}<div><span>{t.courseStage}</span><h3>{course?.title || t.courseStageTitle}</h3><p>{t.courseStageMeta(plannedCount, publishedCount)}</p></div></div><div className="cla-course-progress" aria-label={`${completion}%`}><span style={{ width: `${completion}%` }} /></div></div>
               <div className="cla-course-lessons">{lessons.length ? lessons.map((lesson, index) => { const done = completed.has(lesson.id); const unlocked = index === 0 || lessons.slice(0, index).every(l => completed.has(l.id)); const percent = cap(progress.find(p => p.lesson_id === lesson.id)?.progress_percent || 0); return <div className="cla-lesson-row" key={lesson.id}><span className="cla-lesson-number">{String(lesson.lesson_number).padStart(2,"0")}</span><div className="cla-lesson-info"><strong>{t.lessonTitle(lesson.lesson_number, lesson.title)}</strong><span>{lesson.objective || t.roadmapSub}</span><small>{t.estMinutes(lesson.estimated_minutes || 15)}</small></div><div className="cla-lesson-side"><span className={cx("cla-status", done ? "cla-done" : unlocked ? "cla-ready" : "cla-locked")}>{done ? t.doneBadge : unlocked ? t.progressBadge(percent) : t.lockedBadge}</span><button type="button" disabled={!unlocked} onClick={() => go(`/learn/${lesson.id}`)}>{done ? t.reviewAction : unlocked ? t.learnAction : t.lockedAction} →</button></div></div>; }) : <p className="cla-empty">{t.noLesson}</p>}
               {Math.max(0,plannedCount-publishedCount) > 0 && <div className="cla-upcoming"><span><strong>{plannedCount-publishedCount}</strong> {lang === "en" ? "upcoming lessons are being reviewed by instructors." : lang === "zh" ? "节后续课程正在由教师审核发布。" : "bài tiếp theo đang được Giảng viên biên soạn và kiểm duyệt."}</span></div>}</div>
             </div>

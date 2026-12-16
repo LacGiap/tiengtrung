@@ -367,7 +367,6 @@ const EXACT_PHRASES: Record<string, [string, string]> = {
   ],
   "Học bài ngay →": ["Study Now →", "去上课 →"],
   "Chơi game kiếm Xu →": ["Play Games for Coins →", "玩游戏赚金币 →"],
-  "🪙 +500 Xu thử đồ": ["🪙 +500 Test Coins", "🪙 +500 试衣金币"],
   "Đang mặc cho Bot": ["Equipped on Bot", "当前穿戴"],
   "Đang mặc": ["Equipped", "穿戴中"],
   "Đang mặc ✓": ["Equipped ✓", "穿戴中 ✓"],

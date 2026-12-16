@@ -94,16 +94,6 @@ def catalog(db: Session = Depends(get_db)):
             }
         )
 
-    topic_order = list(TOPIC_META)
-    out.sort(
-        key=lambda x: (
-            0 if x["category"] == "hsk" else 1,
-            topic_order.index(x["code"])
-            if x["code"] in TOPIC_META
-            else (999 + (x["id"] or 0)),
-        )
-    )
-
     if not any(c["code"].upper().startswith("HSK2") for c in out):
         out.append(
             {
@@ -121,6 +111,46 @@ def catalog(db: Session = Depends(get_db)):
                 "lessons": [],
             }
         )
+
+    if not any(c["code"].upper().startswith("HSK3") for c in out):
+        out.append(
+            {
+                "id": None,
+                "code": "HSK3_PLANNED",
+                "title": "HSK 3 — Đang chuẩn bị",
+                "description": "Học liệu HSK 3 được Teacher bổ sung và duyệt sau.",
+                "category": "hsk",
+                "icon": "📗",
+                "planned_lessons": 0,
+                "published_lessons": 0,
+                "total_created": 0,
+                "is_active": False,
+                "status": "preparing",
+                "lessons": [],
+            }
+        )
+
+    def _hsk_order(item: dict) -> int:
+        code_up = (item.get("code") or "").upper()
+        title_up = (item.get("title") or "").upper()
+        for lvl in range(1, 10):
+            if code_up.startswith(f"HSK{lvl}") or f"HSK {lvl}" in title_up:
+                return lvl
+        return 99
+
+    topic_order = list(TOPIC_META)
+    out.sort(
+        key=lambda x: (
+            0 if x["category"] == "hsk" else 1,
+            _hsk_order(x)
+            if x["category"] == "hsk"
+            else (
+                topic_order.index(x["code"])
+                if x["code"] in TOPIC_META
+                else (999 + (x["id"] or 0))
+            ),
+        )
+    )
 
     return {
         "courses": out,

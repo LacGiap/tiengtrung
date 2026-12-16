@@ -35,6 +35,7 @@ class UserLogin(BaseModel):
         min_length=1,
         max_length=128,
     )
+    remember_me: bool = True
 
 
 class TokenResponse(BaseModel):

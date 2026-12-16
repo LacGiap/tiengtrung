@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { apiRequest } from "../services/api";
@@ -23,6 +23,16 @@ type TeacherDashboardData = {
 };
 
 
+type TeacherAnnouncementItem = {
+  id: number;
+  author_name: string;
+  title: string;
+  message: string;
+  action_url: string | null;
+  action_label: string | null;
+  created_at: string;
+};
+
 export default function TeacherDashboardPage() {
   const navigate = useNavigate();
 
@@ -34,6 +44,14 @@ export default function TeacherDashboardPage() {
     useState<number | null>(null);
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [addModalMode, setAddModalMode] = useState<"manual" | "pdf">("manual");
+
+  // Teacher classroom broadcast state
+  const [announcements, setAnnouncements] = useState<TeacherAnnouncementItem[]>([]);
+  const [annTitle, setAnnTitle] = useState("");
+  const [annMessage, setAnnMessage] = useState("");
+  const [annTargetType, setAnnTargetType] = useState<"dashboard" | "picked_lesson" | "videos" | "review" | "roadmap">("picked_lesson");
+  const [sendingAnn, setSendingAnn] = useState(false);
+  const [annNotice, setAnnNotice] = useState("");
 
   const [loading, setLoading] =
     useState(true);
@@ -48,15 +66,17 @@ export default function TeacherDashboardPage() {
         setLoading(true);
         setError("");
 
-        const [result, lessonsResult] = await Promise.all([
+        const [result, lessonsResult, annResult] = await Promise.all([
           apiRequest("/teacher/dashboard") as Promise<TeacherDashboardData>,
           apiRequest("/teacher/lessons").catch(() => []) as Promise<TeacherLessonSummary[]>,
+          apiRequest("/notifications/announcements").catch(() => []) as Promise<TeacherAnnouncementItem[]>,
         ]);
 
         setData(result);
         const list = Array.isArray(lessonsResult) ? lessonsResult : [];
         setLessons(list);
         if (list[0]) setPickedLessonId(list[0].id);
+        setAnnouncements(Array.isArray(annResult) ? annResult : []);
       } catch (err) {
         const message =
           err instanceof Error
@@ -112,6 +132,60 @@ export default function TeacherDashboardPage() {
   const publishedCount = lessons.filter((l) => l.is_published).length;
   const draftCount = Math.max(0, lessons.length - publishedCount);
   const pickedLesson = lessons.find((l) => l.id === pickedLessonId) ?? lessons[0] ?? null;
+
+  const handleSendAnnouncement = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!annTitle.trim() || !annMessage.trim() || sendingAnn) return;
+    setSendingAnn(true);
+    setAnnNotice("");
+
+    let actionUrl = "/dashboard";
+    let actionLabel = "Xem ngay →";
+    if (annTargetType === "picked_lesson" && pickedLesson) {
+      actionUrl = `/learn/${pickedLesson.id}`;
+      actionLabel = `Mở Bài ${pickedLesson.lesson_number} →`;
+    } else if (annTargetType === "videos") {
+      actionUrl = "/videos";
+      actionLabel = "Xem Video →";
+    } else if (annTargetType === "review") {
+      actionUrl = "/review";
+      actionLabel = "Ôn từ vựng →";
+    } else if (annTargetType === "roadmap") {
+      actionUrl = "/roadmap";
+      actionLabel = "Mở lộ trình →";
+    }
+
+    try {
+      const created = (await apiRequest("/notifications/announcements", {
+        method: "POST",
+        body: JSON.stringify({
+          title: annTitle.trim(),
+          message: annMessage.trim(),
+          action_url: actionUrl,
+          action_label: actionLabel,
+        }),
+      })) as TeacherAnnouncementItem;
+      setAnnouncements((prev) => [created, ...prev]);
+      setAnnTitle("");
+      setAnnMessage("");
+      setAnnNotice("✓ Đã phát thông báo tới chuông 🔔 của toàn bộ học viên!");
+      window.dispatchEvent(new Event("clai:notifications-refresh"));
+    } catch (err) {
+      setAnnNotice(err instanceof Error ? err.message : "Không gửi được thông báo.");
+    } finally {
+      setSendingAnn(false);
+    }
+  };
+
+  const handleDeleteAnnouncement = async (id: number) => {
+    try {
+      await apiRequest(`/notifications/announcements/${id}`, { method: "DELETE" });
+      setAnnouncements((prev) => prev.filter((item) => item.id !== id));
+      window.dispatchEvent(new Event("clai:notifications-refresh"));
+    } catch {
+      /* ignore */
+    }
+  };
 
   return (
     <TeacherAppLayout teacherName={teacherName} lessons={lessons}>
@@ -314,6 +388,81 @@ export default function TeacherDashboardPage() {
               </button>
             </div>
           </article>
+        </section>
+
+        <section className="teacher-panel teacher-broadcast-panel">
+          <div className="teacher-panel-heading">
+            <div>
+              <p className="teacher-eyebrow">THÔNG BÁO LỚP HỌC · CHUÔNG HỌC VIÊN 🔔</p>
+              <h2>Gửi thông báo trực tiếp tới học viên</h2>
+            </div>
+          </div>
+
+          <form className="teacher-broadcast-form" onSubmit={(e) => void handleSendAnnouncement(e)}>
+            <div className="teacher-broadcast-row">
+              <input
+                type="text"
+                value={annTitle}
+                onChange={(e) => setAnnTitle(e.target.value)}
+                placeholder="Tiêu đề thông báo (VD: Nhắc hoàn thành Bài 4 HSK 1 trước thứ Sáu)"
+                maxLength={200}
+                required
+              />
+              <select
+                value={annTargetType}
+                onChange={(e) => setAnnTargetType(e.target.value as typeof annTargetType)}
+                aria-label="Đích đến khi học viên bấm vào thông báo"
+              >
+                <option value="picked_lesson">
+                  {pickedLesson ? `🔗 Gắn tới Bài ${pickedLesson.lesson_number}: ${pickedLesson.title}` : "🔗 Gắn tới bài học đang chọn"}
+                </option>
+                <option value="roadmap">🗺️ Gắn tới Lộ trình HSK</option>
+                <option value="videos">🎬 Gắn tới Video tình huống</option>
+                <option value="review">🧠 Gắn tới Ôn tập từ vựng SRS</option>
+                <option value="dashboard">🏠 Gắn tới Bảng học tập</option>
+              </select>
+            </div>
+
+            <textarea
+              rows={2}
+              value={annMessage}
+              onChange={(e) => setAnnMessage(e.target.value)}
+              placeholder="Nội dung chi tiết gửi đến học viên..."
+              maxLength={1200}
+              required
+            />
+
+            <div className="teacher-broadcast-foot">
+              {annNotice && <span className="teacher-broadcast-notice">{annNotice}</span>}
+              <button type="submit" className="teacher-primary-button" disabled={sendingAnn}>
+                {sendingAnn ? "Đang gửi..." : "📢 Phát thông báo tới học viên"}
+              </button>
+            </div>
+          </form>
+
+          {announcements.length > 0 && (
+            <div className="teacher-ann-history">
+              <strong className="teacher-ann-history-title">Thông báo đã gửi gần đây ({announcements.length})</strong>
+              <div className="teacher-ann-list">
+                {announcements.slice(0, 5).map((ann) => (
+                  <div key={ann.id} className="teacher-ann-item">
+                    <div>
+                      <strong>{ann.title}</strong>
+                      <p>{ann.message}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="teacher-ann-del"
+                      onClick={() => void handleDeleteAnnouncement(ann.id)}
+                      title="Thu hồi thông báo này"
+                    >
+                      🗑️ Xóa
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <TeacherAddLessonModal

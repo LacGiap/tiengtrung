@@ -1,6 +1,7 @@
 from sqlalchemy import (
     Column,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     String,
@@ -74,6 +75,13 @@ class UserVocabularyReview(Base):
         nullable=False,
         default=1,
         server_default="1",
+    )
+
+    ease_factor = Column(
+        Float,
+        nullable=False,
+        default=2.5,
+        server_default="2.5",
     )
 
     next_review_at = Column(

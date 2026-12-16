@@ -16,6 +16,7 @@ import {
 import brandFace from "../assets/koala/brand-face.png";
 import MobilePwaBar from "./MobilePwaBar";
 import AppDownloadQrModal from "./AppDownloadQrModal";
+import NotificationBell from "./NotificationBell";
 import "../pages/DashboardRedesign.css";
 import "../pages/DashboardKoala.css";
 
@@ -40,7 +41,7 @@ type CatalogResult = {
   courses: Array<{ lessons: Array<{ id: number | null; lesson_number: number; title: string; available: boolean }> }>;
 };
 
-type IconName = "learn" | "roadmap" | "review" | "library" | "profile" | "games" | "shop" | "goals" | "search" | "menu" | "video" | "speaking";
+type IconName = "learn" | "roadmap" | "review" | "library" | "exams" | "profile" | "games" | "shop" | "goals" | "search" | "menu" | "video" | "speaking";
 
 function NavIcon({ name }: { name: IconName }) {
   const common = {
@@ -63,6 +64,8 @@ function NavIcon({ name }: { name: IconName }) {
       return <svg {...common}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>;
     case "library":
       return <svg {...common}><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>;
+    case "exams":
+      return <svg {...common}><rect width="14" height="18" x="5" y="3" rx="2"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="m9 15 2 2 4-4"/></svg>;
     case "profile":
       return <svg {...common}><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>;
     case "video":
@@ -91,6 +94,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
   navSpeaking: string;
   navReview: string;
   navLibrary: string;
+  navExams: string;
   navProfile: string;
   groupMore: string;
   navMyVocab: string;
@@ -114,6 +118,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navSpeaking: "Luyện nói AI",
     navReview: "Ôn tập từ vựng",
     navLibrary: "Thư viện chủ đề",
+    navExams: "Phòng thi HSK",
     navProfile: "Hồ sơ của tôi",
     groupMore: "MỞ RỘNG",
     navMyVocab: "Từ vựng của tôi",
@@ -137,6 +142,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navSpeaking: "AI Speaking Tutor",
     navReview: "Vocab Review",
     navLibrary: "Topic Library",
+    navExams: "HSK Mock Exams",
     navProfile: "My Profile",
     groupMore: "EXPLORE",
     navMyVocab: "My Vocabulary",
@@ -160,6 +166,7 @@ const LAYOUT_TEXT: Record<AppLanguage, {
     navSpeaking: "AI 口语陪练",
     navReview: "词汇复习",
     navLibrary: "主题课程库",
+    navExams: "HSK 模拟考试",
     navProfile: "个人档案",
     groupMore: "拓展练习",
     navMyVocab: "我的词汇本",
@@ -276,6 +283,7 @@ export default function StudentAppLayout({
   const home = location.pathname === "/dashboard";
   const isCurrent = (path: string) => location.pathname === path ? "cla-nav-active" : undefined;
   const isReview = location.pathname === "/review" || location.pathname === "/adaptive-review" ? "cla-nav-active" : undefined;
+  const isExams = location.pathname === "/exams" || location.pathname.startsWith("/exams/") ? "cla-nav-active" : undefined;
 
   const currentLangOption = LANGUAGE_OPTIONS.find((item) => item.code === lang) || LANGUAGE_OPTIONS[0];
   const courseProgressLine =
@@ -319,6 +327,9 @@ export default function StudentAppLayout({
             </button>
             <button className={isCurrent("/library")} type="button" onClick={() => go("/library")}>
               <span className="cla-nav-icon"><NavIcon name="library" /></span> {t.navLibrary}
+            </button>
+            <button className={isExams} type="button" onClick={() => go("/exams")}>
+              <span className="cla-nav-icon"><NavIcon name="exams" /></span> {t.navExams}
             </button>
             <button className={isCurrent("/profile")} type="button" onClick={() => go("/profile")}>
               <span className="cla-nav-icon"><NavIcon name="profile" /></span> {t.navProfile}
@@ -429,6 +440,8 @@ export default function StudentAppLayout({
                 </div>
               )}
             </div>
+
+            <NotificationBell />
 
             <button
               type="button"

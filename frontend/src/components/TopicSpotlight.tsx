@@ -4,12 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
-import topicOffice from "../assets/topics/topic-office.jpg"; // 1. Chủ đề — Văn phòng
-import topicFactory from "../assets/topics/topic-factory.jpg"; // 2. Chủ đề — Nhà máy & sản xuất
-import topicLogistics from "../assets/topics/topic-logistics.jpg"; // 3. Chủ đề — Kho vận & Logistics
-import topicBusiness from "../assets/topics/topic-business.jpg"; // 4. Chủ đề — Kinh doanh
-import topicRestaurant from "../assets/topics/topic-restaurant.jpg"; // 5. Chủ đề — Nhà hàng & dịch vụ
-import topicTravel from "../assets/topics/topic-travel.jpg"; // 6. Chủ đề — Du lịch
+import { ORDERED_TOPIC_PHOTOS, resolveCourseCover } from "../utils/courseCovers";
 import "./TopicSpotlight.css";
 
 type CatalogLesson = {
@@ -33,23 +28,6 @@ type TopicCourse = {
 };
 type CatalogResponse = { courses: TopicCourse[] };
 
-const OrderedTopicPhotos = [
-  topicOffice,
-  topicFactory,
-  topicLogistics,
-  topicBusiness,
-  topicRestaurant,
-  topicTravel,
-];
-
-const art: Record<string, string> = {
-  CD_VANPHONG_26: topicOffice,
-  CD_NHAMAY_26: topicFactory,
-  CD_KHOVAN_26: topicLogistics,
-  CD_KINHDOANH_26: topicBusiness,
-  CD_NHAHANG_26: topicRestaurant,
-  CD_DULICH_26: topicTravel,
-};
 const icons: Record<string, string> = {
   CD_VANPHONG_26: "💼",
   CD_NHAMAY_26: "🏭",
@@ -114,7 +92,7 @@ export default function TopicSpotlight() {
           const openCount = course.published_lessons;
           const planned = course.planned_lessons || course.lessons.length;
           const available = course.is_active && openCount > 0;
-          const coverImg = art[course.code] || OrderedTopicPhotos[idx % OrderedTopicPhotos.length];
+          const coverImg = resolveCourseCover(course) || ORDERED_TOPIC_PHOTOS[idx % ORDERED_TOPIC_PHOTOS.length];
           return <article key={course.code} className={`cla-topic-real-card ${isOpen ? "cla-topic-real-expanded" : ""}`}>
             <div className="cla-topic-real-cover">
               <div className="cla-topic-real-copy">

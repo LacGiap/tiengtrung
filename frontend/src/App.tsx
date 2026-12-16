@@ -47,6 +47,10 @@ import KoalaShopAndLeaderboardPage from "./pages/KoalaShopAndLeaderboardPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import SpeakingTutorPage from "./pages/SpeakingTutorPage";
 import MobileInstallPage from "./pages/MobileInstallPage";
+import ExamLibraryPage from "./pages/exams/ExamLibraryPage";
+import ExamRoomPage from "./pages/exams/ExamRoomPage";
+import ExamResultPage from "./pages/exams/ExamResultPage";
+import TeacherExamsPage from "./pages/TeacherExamsPage";
 
 
 function LessonTutorRedirect() {
@@ -125,6 +129,10 @@ export default function App() {
         <Route path="/profile" element={<ProtectedRoute><KoalaProfilePage /></ProtectedRoute>} />
         <Route path="/roadmap" element={<ProtectedRoute><KoalaRoadmapPage /></ProtectedRoute>} />
         <Route path="/library" element={<ProtectedRoute><CourseLibraryPage /></ProtectedRoute>} />
+        <Route path="/exams" element={<ProtectedRoute><ExamLibraryPage /></ProtectedRoute>} />
+        <Route path="/exams/result/:attemptId" element={<ProtectedRoute><ExamResultPage /></ProtectedRoute>} />
+        <Route path="/exams/:examId" element={<ProtectedRoute><ExamRoomPage /></ProtectedRoute>} />
+        <Route path="/teacher/exams" element={<ProtectedRoute><TeacherExamsPage /></ProtectedRoute>} />
         <Route path="/teacher/analytics" element={<ProtectedRoute><TeacherStudentAnalyticsPage /></ProtectedRoute>} />
         <Route path="/teacher/topic-v15" element={<ProtectedRoute><TeacherTopicV15Page /></ProtectedRoute>} />
         <Route path="/teacher/topic-batch" element={<ProtectedRoute><TeacherBatchPublishPage /></ProtectedRoute>} />

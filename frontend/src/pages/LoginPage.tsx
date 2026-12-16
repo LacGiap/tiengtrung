@@ -48,6 +48,9 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] =
     useState(false);
 
+  const [rememberMe, setRememberMe] =
+    useState(true);
+
   const isNativeApp = Capacitor.isNativePlatform();
   const [showServerConfig, setShowServerConfig] = useState(false);
   const [serverDraft, setServerDraft] = useState(() => getCustomServerUrl() || API_URL);
@@ -71,6 +74,7 @@ export default function LoginPage() {
           body: JSON.stringify({
             email,
             password,
+            remember_me: rememberMe,
           }),
         }
       );
@@ -212,6 +216,28 @@ export default function LoginPage() {
             </button>
           </div>
         </div>
+
+        <label
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            fontSize: 13,
+            color: "#57534e",
+            cursor: "pointer",
+            marginTop: -2,
+            marginBottom: 4,
+            userSelect: "none",
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
+            style={{ width: 16, height: 16, accentColor: "#ff584f", cursor: "pointer" }}
+          />
+          <span>Ghi nhớ đăng nhập (30 ngày)</span>
+        </label>
 
         {error && (
           <div className="cla-auth-error" role="alert">

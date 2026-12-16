@@ -42,3 +42,25 @@ class UserGamification(Base):
         onupdate=func.now(),
         nullable=False,
     )
+
+
+class GamificationRewardLog(Base):
+    """Server-side ledger enforcing daily coin caps and anti-farming cooldowns."""
+
+    __tablename__ = "gamification_reward_logs"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    source: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    amount: Mapped[int] = mapped_column(Integer, nullable=False)
+    day_key: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+        index=True,
+    )

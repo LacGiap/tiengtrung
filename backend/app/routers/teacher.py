@@ -14,6 +14,7 @@ from app.models.grammar_point import GrammarPoint
 from app.models.lesson import Lesson
 from app.services.hsk1_title_display_v1581 import canonical_teacher_title
 from app.models.lesson_publication_audit import LessonPublicationAudit
+from app.models.notification import TeacherAnnouncement
 from app.models.quiz_history import QuizAttempt
 from app.models.listening import UserListeningResult
 from app.models.textbook_draft_import import TextbookDraftImport
@@ -989,6 +990,7 @@ def toggle_teacher_lesson_publish(
     db: Session = Depends(get_db),
 ):
     lesson = get_lesson_or_404(lesson_id, db)
+    was_published = bool(lesson.is_published)
     if data is not None and data.is_published is not None:
         lesson.is_published = bool(data.is_published)
     else:
@@ -997,6 +999,27 @@ def toggle_teacher_lesson_publish(
     course = db.get(Course, lesson.course_id)
     if course and lesson.is_published and not course.is_active:
         course.is_active = True
+
+    # Automatically broadcast a new-lesson notification to all students when newly published
+    if lesson.is_published and not was_published:
+        target_url = f"/learn/{lesson.id}"
+        already_announced = db.scalar(
+            select(TeacherAnnouncement.id).where(TeacherAnnouncement.action_url == target_url).limit(1)
+        )
+        if not already_announced:
+            course_label = f"{course.level} · " if course else ""
+            author_name = (current_user.full_name or "").strip() or "Giảng viên"
+            db.add(
+                TeacherAnnouncement(
+                    author_id=current_user.id,
+                    author_name=author_name,
+                    title=f"📘 Bài học mới xuất bản: {course_label}Bài {lesson.lesson_number} — {lesson.title}",
+                    message=lesson.objective
+                    or f"Giảng viên vừa xuất bản Bài {lesson.lesson_number} ({lesson.title}). Nhấn vào để bắt đầu học ngay!",
+                    action_url=target_url,
+                    action_label=f"Học Bài {lesson.lesson_number} →",
+                )
+            )
 
     db.commit()
     db.refresh(lesson)

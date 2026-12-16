@@ -48,3 +48,6 @@
 .koa-avatar-editor .koa-avatar-large {overflow:hidden}
 .koa-avatar-editor .koa-avatar-large img {width:100%;height:100%;object-fit:cover}
 .koa-avatar-editor small:empty {display:none}
+.koa-course-cover-thumb {width:58px;height:58px;object-fit:cover;border-radius:14px;border:2px solid #fff;box-shadow:0 6px 16px rgba(42,24,18,.16);flex:none;background:#162036}
+.koa-course-cover-thumb.is-book {width:56px;height:78px;border-radius:10px}
+@media(max-width:540px){.koa-course-cover-thumb{width:46px;height:46px}.koa-course-cover-thumb.is-book{width:46px;height:64px}}

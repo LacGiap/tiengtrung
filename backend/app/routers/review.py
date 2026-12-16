@@ -14,11 +14,12 @@ from fastapi import (
 from sqlalchemy import (
     func,
     select,
+    text,
 )
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.auth import get_current_user
-from app.db.database import get_db
+from app.db.database import engine, get_db
 
 from app.models.course import Course
 from app.models.lesson import Lesson
@@ -45,6 +46,17 @@ router = APIRouter(
     prefix="/review",
     tags=["Ôn tập"],
 )
+
+try:
+    with engine.begin() as _conn:
+        _conn.execute(
+            text(
+                "ALTER TABLE user_vocabulary_reviews "
+                "ADD COLUMN IF NOT EXISTS ease_factor DOUBLE PRECISION NOT NULL DEFAULT 2.5"
+            )
+        )
+except Exception:
+    pass
 
 
 # =========================================
@@ -153,76 +165,60 @@ def calculate_next_review(
     quality: int,
 ):
     """
+    SM-2 Spaced Repetition with Ease Factor (EF in [1.3, 3.2]).
     quality:
-    0 = Quên
-    1 = Khó
-    2 = Nhớ
-    3 = Rất dễ
+      0 = Quên (Again): reset streak -> 0, interval -> 1 ngày, giảm EF mạnh (-0.30)
+      1 = Khó (Hard): tách biệt hoàn toàn với Quên — giữ chuỗi tối thiểu, tăng chậm 1.2x, giảm EF nhẹ (-0.15)
+      2 = Nhớ (Good): nhân theo Ease Factor SM-2 chuẩn (2 -> 4 -> round(interval * EF))
+      3 = Rất dễ (Easy): tăng mạnh khoảng cách (round(interval * EF * 1.3)), tăng EF (+0.15)
     """
+    current_ef = float(getattr(review, "ease_factor", None) or 2.5)
+    current_ef = max(1.3, min(3.2, current_ef))
+    current_interval = max(1, int(review.interval_days or 1))
+    current_streak = max(0, int(review.correct_streak or 0))
+    review_count = max(0, int(review.review_count or 0))
 
     if quality == 0:
         next_streak = 0
         next_interval = 1
+        next_ef = round(max(1.3, current_ef - 0.30), 2)
         next_status = "learning"
 
     elif quality == 1:
-        next_streak = 0
-        next_interval = 1
-        next_status = "learning"
+        next_streak = max(1, current_streak) if current_streak > 0 else 0
+        next_interval = (
+            1 if review_count == 0 else max(2, round(current_interval * 1.2))
+        )
+        next_ef = round(max(1.3, current_ef - 0.15), 2)
+        next_status = "reviewing" if next_interval >= 2 else "learning"
 
     elif quality == 2:
-        next_streak = (
-            review.correct_streak
-            + 1
-        )
-
-        if review.review_count == 0:
+        next_streak = current_streak + 1
+        if review_count == 0:
             next_interval = 2
-        elif review.interval_days <= 1:
-            next_interval = 3
+        elif current_interval <= 2:
+            next_interval = 4
         else:
-            next_interval = max(
-                3,
-                round(
-                    review.interval_days
-                    * 2
-                ),
-            )
-
+            next_interval = max(4, round(current_interval * current_ef))
+        next_ef = round(min(3.2, max(1.3, current_ef)), 2)
         next_status = (
             "mastered"
-            if (
-                next_streak >= 4
-                and next_interval >= 14
-            )
+            if (next_streak >= 4 and next_interval >= 14)
             else "reviewing"
         )
 
     else:
-        next_streak = (
-            review.correct_streak
-            + 1
-        )
-
-        if review.review_count == 0:
+        next_streak = current_streak + 1
+        next_ef = round(min(3.2, current_ef + 0.15), 2)
+        if review_count == 0:
             next_interval = 4
-        elif review.interval_days <= 1:
-            next_interval = 4
+        elif current_interval <= 2:
+            next_interval = 6
         else:
-            next_interval = max(
-                4,
-                round(
-                    review.interval_days
-                    * 2.5
-                ),
-            )
-
+            next_interval = max(6, round(current_interval * next_ef * 1.3))
         next_status = (
             "mastered"
-            if (
-                next_streak >= 3
-                and next_interval >= 14
-            )
+            if (next_streak >= 3 and next_interval >= 14)
             else "reviewing"
         )
 
@@ -230,6 +226,7 @@ def calculate_next_review(
         next_streak,
         next_interval,
         next_status,
+        next_ef,
     )
 
 
@@ -348,6 +345,7 @@ def answer_vocabulary_review(
             UserVocabularyReview.vocabulary_id
             == vocabulary_id,
         )
+        .with_for_update()
     )
 
     if not review:
@@ -363,6 +361,7 @@ def answer_vocabulary_review(
         next_streak,
         next_interval,
         next_status,
+        next_ef,
     ) = calculate_next_review(
         review,
         data.quality,
@@ -379,6 +378,7 @@ def answer_vocabulary_review(
     review.interval_days = (
         next_interval
     )
+    review.ease_factor = next_ef
     review.status = (
         next_status
     )

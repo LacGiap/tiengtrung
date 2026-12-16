@@ -92,6 +92,7 @@ export default function TeacherLessonsPage() {
         )
       );
       setNotice(res.message);
+      window.dispatchEvent(new Event("clai:notifications-refresh"));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể cập nhật trạng thái xuất bản.");
     } finally {

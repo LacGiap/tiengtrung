@@ -4,6 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.auth import get_current_user
+from app.core.config import settings
 from app.core.security import (
     create_access_token,
     hash_password,
@@ -106,8 +107,14 @@ def login_user(
             detail="Tài khoản của bạn đã bị khóa",
         )
 
+    expire_minutes = (
+        settings.REMEMBER_ME_EXPIRE_MINUTES
+        if data.remember_me
+        else settings.SHORT_SESSION_EXPIRE_MINUTES
+    )
     access_token = create_access_token(
-        user_id=user.id
+        user_id=user.id,
+        expires_minutes=expire_minutes,
     )
 
     return {

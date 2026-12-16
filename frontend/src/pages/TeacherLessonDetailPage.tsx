@@ -933,6 +933,7 @@ export default function TeacherLessonDetailPage() {
                     : prev
                 );
                 setSaveMessage(res.message);
+                window.dispatchEvent(new Event("clai:notifications-refresh"));
               } catch (err) {
                 setSaveMessage(
                   err instanceof Error ? err.message : "Không thể đổi trạng thái xuất bản."

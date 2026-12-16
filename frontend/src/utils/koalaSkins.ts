@@ -418,7 +418,7 @@ export async function fetchGamificationState(): Promise<GamificationState> {
 }
 
 /**
- * Buy or equip any of the 13 Koala skins (never fails even if backend hasn't reloaded!).
+ * Buy or equip any of the 13 Koala skins using server-authoritative balance & row locking.
  */
 export async function buyOrEquipKoalaSkin(skinId: string): Promise<{
   state: GamificationState;
@@ -429,16 +429,18 @@ export async function buyOrEquipKoalaSkin(skinId: string): Promise<{
   const isOwned = current.unlocked_skins.includes(skin.id) || skin.price === 0;
 
   if (isOwned) {
-    const next = writeLocalGamificationState({
-      ...current,
-      equipped_skin: skin.id,
-      unlocked_skins: Array.from(new Set([...current.unlocked_skins, skin.id])),
-    });
-    // Sync to backend in background if available
-    void apiRequest("/gamification/skins/equip", {
+    const res = await apiRequest("/gamification/skins/equip", {
       method: "POST",
       body: JSON.stringify({ skin_id: skin.id }),
-    }).catch(() => {});
+    });
+    const next = writeLocalGamificationState({
+      ...current,
+      ...(res || {}),
+      equipped_skin: res?.equipped_skin || skin.id,
+      unlocked_skins: Array.isArray(res?.unlocked_skins)
+        ? res.unlocked_skins
+        : Array.from(new Set([...current.unlocked_skins, skin.id])),
+    });
     return { state: next, action: "equipped" };
   }
 
@@ -448,24 +450,27 @@ export async function buyOrEquipKoalaSkin(skinId: string): Promise<{
     );
   }
 
-  const next = writeLocalGamificationState({
-    ...current,
-    coins: current.coins - skin.price,
-    equipped_skin: skin.id,
-    unlocked_skins: Array.from(new Set([...current.unlocked_skins, skin.id])),
-  });
-
-  // Sync purchase to backend in background if available
-  void apiRequest("/gamification/skins/buy", {
+  const res = await apiRequest("/gamification/skins/buy", {
     method: "POST",
     body: JSON.stringify({ skin_id: skin.id }),
-  }).catch(() => {});
+  });
+
+  const next = writeLocalGamificationState({
+    ...current,
+    ...(res || {}),
+    coins: typeof res?.coins === "number" ? res.coins : current.coins - skin.price,
+    equipped_skin: res?.equipped_skin || skin.id,
+    unlocked_skins: Array.isArray(res?.unlocked_skins)
+      ? res.unlocked_skins
+      : Array.from(new Set([...current.unlocked_skins, skin.id])),
+  });
 
   return { state: next, action: "bought" };
 }
 
 /**
- * Call when a user finishes a game, vocabulary review, or lesson to award Koala Coins!
+ * Call when a user finishes a game, vocabulary review, or lesson to award Koala Coins.
+ * Strictly trusts the server's anti-farming response (source cap, cooldown & daily ceiling).
  */
 export async function rewardUserActivity(
   source: "game" | "lesson" | "review",
@@ -473,16 +478,24 @@ export async function rewardUserActivity(
   reason = "Hoàn thành trò chơi"
 ): Promise<{ awarded: number; coins: number }> {
   const current = readLocalGamificationState();
-  const next = writeLocalGamificationState({
-    ...current,
-    coins: current.coins + amount,
-    weekly_coins: current.weekly_coins + amount,
-  });
-
-  void apiRequest("/gamification/reward", {
-    method: "POST",
-    body: JSON.stringify({ source, amount, reason }),
-  }).catch(() => {});
-
-  return { awarded: amount, coins: next.coins };
+  try {
+    const res = await apiRequest("/gamification/reward", {
+      method: "POST",
+      body: JSON.stringify({ source, amount, reason }),
+    });
+    const awarded = typeof res?.awarded === "number" ? res.awarded : 0;
+    const next = writeLocalGamificationState({
+      ...current,
+      ...(res || {}),
+      coins: typeof res?.coins === "number" ? res.coins : current.coins,
+      weekly_coins:
+        typeof res?.weekly_coins === "number"
+          ? res.weekly_coins
+          : current.weekly_coins,
+    });
+    return { awarded, coins: next.coins };
+  } catch {
+    // Cooldown (429), daily cap reached, or offline -> never mint fake local coins.
+    return { awarded: 0, coins: current.coins };
+  }
 }

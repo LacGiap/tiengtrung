@@ -24,15 +24,21 @@ def verify_password(
     )
 
 
-def create_access_token(user_id: int) -> str:
+def create_access_token(
+    user_id: int,
+    expires_minutes: int | None = None,
+) -> str:
     now = datetime.now(timezone.utc)
+    ttl_minutes = (
+        int(expires_minutes)
+        if expires_minutes is not None and expires_minutes > 0
+        else settings.ACCESS_TOKEN_EXPIRE_MINUTES
+    )
 
     payload = {
         "sub": str(user_id),
         "iat": now,
-        "exp": now + timedelta(
-            minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
-        ),
+        "exp": now + timedelta(minutes=ttl_minutes),
     }
 
     return jwt.encode(

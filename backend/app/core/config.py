@@ -32,7 +32,9 @@ class Settings(BaseSettings):
 
     JWT_SECRET_KEY: str = "dev-only-change-jwt-secret-in-production"
     JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 43200  # 30 days
+    REMEMBER_ME_EXPIRE_MINUTES: int = 43200   # 30 days when remember_me=True
+    SHORT_SESSION_EXPIRE_MINUTES: int = 1440  # 24 hours when remember_me=False
 
     PUBLIC_BASE_URL: str = ""
     ANDROID_APK_URL: str = ""

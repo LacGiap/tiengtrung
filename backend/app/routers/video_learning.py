@@ -8,6 +8,8 @@ Hanzi, Pinyin, and Vietnamese translation.
 import json
 import os
 import re
+import tempfile
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,6 +31,7 @@ router = APIRouter(prefix="/videos", tags=["Học qua Video AI"])
 
 STORAGE_DIR = Path(__file__).resolve().parents[2] / "storage" / "videos"
 INDEX_FILE = STORAGE_DIR / "videos_index.json"
+_INDEX_LOCK = threading.Lock()
 MAX_VIDEO_BYTES = 60 * 1024 * 1024  # 60 MB
 ALLOWED_EXTENSIONS = {".mp4", ".webm", ".mov", ".m4v"}
 MIME_BY_EXT = {
@@ -145,27 +148,43 @@ DEFAULT_VIDEOS = [
 ]
 
 
-def _load_index() -> list[dict]:
+def _write_index_atomic_unlocked(items: list[dict]) -> None:
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)
-    if not INDEX_FILE.is_file():
-        _save_index(DEFAULT_VIDEOS)
-        return list(DEFAULT_VIDEOS)
+    payload = json.dumps(items, ensure_ascii=False, indent=2)
+    fd, tmp_name = tempfile.mkstemp(prefix="videos_index_", suffix=".tmp", dir=str(STORAGE_DIR))
     try:
-        data = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
-        if isinstance(data, list) and data:
-            return data
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, INDEX_FILE)
     except Exception:
-        pass
-    _save_index(DEFAULT_VIDEOS)
-    return list(DEFAULT_VIDEOS)
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def _load_index() -> list[dict]:
+    with _INDEX_LOCK:
+        STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+        if not INDEX_FILE.is_file():
+            _write_index_atomic_unlocked(DEFAULT_VIDEOS)
+            return list(DEFAULT_VIDEOS)
+        try:
+            data = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, list) and data:
+                return data
+        except Exception:
+            pass
+        _write_index_atomic_unlocked(DEFAULT_VIDEOS)
+        return list(DEFAULT_VIDEOS)
 
 
 def _save_index(items: list[dict]) -> None:
-    STORAGE_DIR.mkdir(parents=True, exist_ok=True)
-    INDEX_FILE.write_text(
-        json.dumps(items, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    with _INDEX_LOCK:
+        _write_index_atomic_unlocked(items)
 
 
 def _get_api_key() -> str:

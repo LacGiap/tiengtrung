@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import { LANGUAGE_OPTIONS, useAppLanguage } from "../services/i18n";
 import koalaFace from "../assets/koala/face.webp";
+import NotificationBell from "./NotificationBell";
 import "./TeacherAppLayout.css";
 
 export type TeacherLessonSummary = {
@@ -22,7 +23,7 @@ type Props = {
   lessons?: TeacherLessonSummary[];
 };
 
-type IconName = "dashboard" | "lessons" | "materials" | "analytics" | "student" | "search" | "chevron" | "menu";
+type IconName = "dashboard" | "lessons" | "materials" | "exams" | "analytics" | "student" | "search" | "chevron" | "menu";
 
 function TeacherIcon({ name }: { name: IconName }) {
   const common = {
@@ -43,6 +44,8 @@ function TeacherIcon({ name }: { name: IconName }) {
       return <svg {...common}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /><path d="M8 7h6" /><path d="M8 11h4" /></svg>;
     case "materials":
       return <svg {...common}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M9 13h6" /><path d="M9 17h4" /></svg>;
+    case "exams":
+      return <svg {...common}><rect width="14" height="18" x="5" y="3" rx="2" /><path d="M9 7h6" /><path d="M9 11h6" /><path d="m9 15 2 2 4-4" /></svg>;
     case "analytics":
       return <svg {...common}><path d="M3 3v18h18" /><path d="M7 16v-5" /><path d="M12 16V8" /><path d="M17 16v-9" /></svg>;
     case "student":
@@ -300,6 +303,9 @@ export default function TeacherAppLayout({ children, teacherName, lessons: exter
             <button type="button" className={isCurrent("/teacher/materials")} onClick={() => go("/teacher/materials")}>
               <span className="tla-nav-icon"><TeacherIcon name="materials" /></span> Học liệu &amp; PDF
             </button>
+            <button type="button" className={isCurrent("/teacher/exams")} onClick={() => go("/teacher/exams")}>
+              <span className="tla-nav-icon"><TeacherIcon name="exams" /></span> Quản lý đề thi HSK
+            </button>
             <button type="button" className={isCurrent("/teacher/analytics")} onClick={() => go("/teacher/analytics")}>
               <span className="tla-nav-icon"><TeacherIcon name="analytics" /></span> Thống kê học viên
             </button>
@@ -482,6 +488,8 @@ export default function TeacherAppLayout({ children, teacherName, lessons: exter
                 </div>
               )}
             </div>
+
+            <NotificationBell />
 
             <div className="tla-profile-chip">
               <img src={koalaFace} alt="" className="tla-avatar-img" />

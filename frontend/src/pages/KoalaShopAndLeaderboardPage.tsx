@@ -8,7 +8,6 @@ import {
   fetchGamificationState,
   getKoalaSkinById,
   readLocalGamificationState,
-  rewardUserActivity,
   type GamificationState,
   type KoalaSkinDef,
   type KoalaSkinTier,
@@ -234,12 +233,6 @@ export default function KoalaShopAndLeaderboardPage() {
     }
   };
 
-  const handleClaimTestCoins = async () => {
-    const res = await rewardUserActivity("game", 500, "Nhận Xu trải nghiệm Tủ đồ Koala");
-    setState(readLocalGamificationState());
-    showToast(`🪙 Đã cộng +${res.awarded} Xu! Bạn hiện có ${res.coins} Xu để mua đồ cho Koala.`);
-  };
-
   const equippedSkinDef = getKoalaSkinById(state.equipped_skin);
 
   const filteredSkins = KOALA_SKINS.filter((s) => {
@@ -298,28 +291,13 @@ export default function KoalaShopAndLeaderboardPage() {
 
             <div className="ksl-streak-tip">
               <span>
-                💡 Điểm danh mỗi ngày nhận +25 Xu · Học xong bài nhận +60 Xu · Thắng
-                game nhận +50 Xu!
+                💡 Điểm danh mỗi ngày nhận +25 Xu · Học xong bài / Đạt đề HSK nhận +60 Xu · Thắng
+                game nhận +40 Xu!
               </span>
               <div className="ksl-quick-earn-links">
                 <Link to="/roadmap">Học bài ngay →</Link>
+                <Link to="/exams">Thi thử HSK kiếm Xu →</Link>
                 <Link to="/games">Chơi game kiếm Xu →</Link>
-                <button
-                  type="button"
-                  onClick={() => void handleClaimTestCoins()}
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: 800,
-                    color: "#b45309",
-                    background: "#fffbeb",
-                    padding: "5px 12px",
-                    borderRadius: "999px",
-                    border: "1px solid #fde68a",
-                    cursor: "pointer",
-                  }}
-                >
-                  🪙 +500 Xu thử đồ
-                </button>
               </div>
             </div>
           </div>

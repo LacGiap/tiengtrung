@@ -42,6 +42,8 @@ from app.routers.gamification import router as gamification_router
 from app.routers.ai_speaking import router as ai_speaking_router
 from app.routers.teacher_quest_extractor import router as teacher_quest_extractor_router
 from app.routers.mobile_app import router as mobile_app_router
+from app.routers.notifications import router as notifications_router
+from app.routers.hsk_exams import student_router as hsk_exams_router, teacher_router as teacher_hsk_exams_router
 
 app = FastAPI(
     title="Koala Chinese AI API",
@@ -128,6 +130,9 @@ app.include_router(gamification_router)
 app.include_router(ai_speaking_router)
 app.include_router(teacher_quest_extractor_router)
 app.include_router(mobile_app_router)
+app.include_router(notifications_router)
+app.include_router(hsk_exams_router)
+app.include_router(teacher_hsk_exams_router)
 def _resolve_frontend_dist() -> Path | None:
     if not settings.SERVE_FRONTEND:
         return None
@@ -182,6 +187,6 @@ if FRONTEND_DIST is not None:
         if candidate.is_file():
             return FileResponse(candidate)
         # Never swallow unknown API-like requests with index.html
-        if full_path.startswith(("auth/", "learning/", "teacher/", "admin/", "videos/", "ai-speaking/", "ai-tutor/", "vocabulary-decks/", "gamification/", "mobile-app/", "review/", "profile/")):
+        if full_path.startswith(("auth/", "learning/", "teacher/", "admin/", "videos/", "ai-speaking/", "ai-tutor/", "vocabulary-decks/", "gamification/", "mobile-app/", "notifications/", "review/", "profile/", "exams/media/")):
             raise HTTPException(status_code=404, detail="Not found")
         return FileResponse(FRONTEND_DIST / "index.html")

@@ -2,23 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import koala from "../assets/koala/book.webp";
-import topicOffice from "../assets/topics/topic-office.jpg";
-import topicFactory from "../assets/topics/topic-factory.jpg";
-import topicLogistics from "../assets/topics/topic-logistics.jpg";
-import topicBusiness from "../assets/topics/topic-business.jpg";
-import topicRestaurant from "../assets/topics/topic-restaurant.jpg";
-import topicTravel from "../assets/topics/topic-travel.jpg";
 import StudentAppLayout from "../components/StudentAppLayout";
+import { isHskCourse, resolveCourseCover } from "../utils/courseCovers";
 import "./CourseLibraryPage.css";
-
-const TOPIC_COVER_MAP: Record<string, string> = {
-  CD_VANPHONG_26: topicOffice,
-  CD_NHAMAY_26: topicFactory,
-  CD_KHOVAN_26: topicLogistics,
-  CD_KINHDOANH_26: topicBusiness,
-  CD_NHAHANG_26: topicRestaurant,
-  CD_DULICH_26: topicTravel,
-};
 
 type LessonInfo = { lesson_number: number; id: number | null; title: string; estimated_minutes: number | null; available: boolean };
 type CourseInfo = {
@@ -59,9 +45,10 @@ export default function CourseLibraryPage() {
       {loading && <div className="cl-v15-message">Đang tải khóa học từ database...</div>}
       {error && <div role="alert" className="cl-v15-error">{error} — Hãy kiểm tra API backend đã khởi động.</div>}
       {!loading && !error && <><div className="cl-v15-section"><div><span>CHƯƠNG TRÌNH HỌC TẬP</span><h2>Khóa học dành cho bạn</h2></div><small>{visible.length} khóa đang hiển thị</small></div><div className="cl-v15-grid">{visible.map((course, index) => {
-          const coverPhoto = TOPIC_COVER_MAP[course.code];
+          const coverPhoto = resolveCourseCover(course);
+          const isBookCover = Boolean(coverPhoto) && isHskCourse(course);
           return <article key={course.code} className="cl-v15-card">
-          <div className={`cl-v15-card-visual color-${index%6}`}>{coverPhoto ? <img src={coverPhoto} alt={course.title} className="cl-v15-card-photo" loading="lazy" /> : <span className="cl-v15-card-emoji" aria-hidden>{course.icon}</span>}<span className="cl-v15-type">{course.category==='hsk'?'GIÁO TRÌNH':'CHỦ ĐỀ THỰC HÀNH'}</span></div>
+          <div className={`cl-v15-card-visual color-${index%6}${isBookCover ? ' is-book-cover' : ''}`}>{coverPhoto ? (isBookCover ? <><img src={coverPhoto} alt="" aria-hidden="true" className="cl-v15-card-photo-backdrop" loading="lazy" /><img src={coverPhoto} alt={course.title} className="cl-v15-card-photo is-book" loading="lazy" /></> : <img src={coverPhoto} alt={course.title} className="cl-v15-card-photo" loading="lazy" />) : <span className="cl-v15-card-emoji" aria-hidden>{course.icon}</span>}<span className="cl-v15-type">{course.category==='hsk'?'GIÁO TRÌNH':'CHỦ ĐỀ THỰC HÀNH'}</span></div>
           <div className="cl-v15-card-content"><h3>{course.title}</h3><p>{course.description || 'Học tiếng Trung theo từng tình huống thực tế.'}</p><div className="cl-v15-metrics"><span>▣ {course.planned_lessons} bài dự kiến</span><span>✓ {course.published_lessons} bài có thể học</span></div><div className="cl-v15-progress"><span style={{width:`${course.planned_lessons?course.published_lessons/course.planned_lessons*100:0}%`}} /></div><div className="cl-v15-actions"><span className={course.published_lessons?'cl-v15-ready':'cl-v15-pending'}>{course.published_lessons?'Có bài đã mở':'Đang hoàn thiện'}</span>{course.id ? <button onClick={() => setExpanded(expanded===course.code?null:course.code)} aria-expanded={expanded===course.code}>{expanded===course.code?'Thu gọn':'Xem các bài'} →</button> : <span className="cl-v15-muted">Sắp ra mắt</span>}</div></div>
           {expanded===course.code && <div className="cl-v15-lessons"><div className="cl-v15-lessons-title">Danh sách bài học</div>{course.lessons.map(l => <div key={l.lesson_number} className="cl-v15-lesson"><span className="cl-v15-lesson-number">{String(l.lesson_number).padStart(2,'0')}</span><span className="cl-v15-lesson-text">{l.title}{l.estimated_minutes!==null && <small>{l.estimated_minutes} phút</small>}</span><button disabled={!l.available||l.id===null} onClick={() => l.id&&navigate(`/learn/${l.id}`, { state: { returnTo: "/library" } })}>{l.available?'Bắt đầu →':'🔒'}</button></div>)}</div>}
         </article>;

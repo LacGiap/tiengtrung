@@ -133,13 +133,14 @@ def admin_update_user(
     current_user: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    target = db.get(User, user_id)
+    target = db.scalar(select(User).where(User.id == user_id).with_for_update())
     if not target:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Không tìm thấy tài khoản.",
         )
 
+    next_role = target.role
     if payload.role is not None:
         normalized_role = payload.role.strip().lower()
         if normalized_role not in {"student", "teacher", "admin"}:
@@ -152,15 +153,34 @@ def admin_update_user(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Không thể tự hạ quyền tài khoản quản trị đang đăng nhập.",
             )
-        target.role = normalized_role
+        next_role = normalized_role
 
-    if payload.is_active is not None:
-        if target.id == current_user.id and not payload.is_active:
+    next_active = target.is_active if payload.is_active is None else payload.is_active
+    if target.id == current_user.id and not next_active:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Không thể tự khóa tài khoản quản trị đang đăng nhập.",
+        )
+
+    # Protect against removing or disabling the last active administrator account.
+    if target.role == "admin" and target.is_active and (next_role != "admin" or not next_active):
+        active_admins = (
+            db.scalar(
+                select(func.count(User.id)).where(
+                    User.role == "admin",
+                    User.is_active.is_(True),
+                )
+            )
+            or 0
+        )
+        if active_admins <= 1:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Không thể tự khóa tài khoản quản trị đang đăng nhập.",
+                detail="Hệ thống phải giữ lại ít nhất một tài khoản quản trị viên đang hoạt động.",
             )
-        target.is_active = payload.is_active
+
+    target.role = next_role
+    target.is_active = next_active
 
     db.commit()
     db.refresh(target)

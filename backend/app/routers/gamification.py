@@ -1,22 +1,46 @@
 import json
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import desc, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.auth import get_current_user
 from app.db.database import Base, engine, get_db
-from app.models.gamification import UserGamification
+from app.models.gamification import GamificationRewardLog, UserGamification
 from app.models.user import User
 
-# Auto-create user_gamification table if it does not exist yet
+# Auto-create gamification tables if they do not exist yet
 try:
-    Base.metadata.create_all(bind=engine, tables=[UserGamification.__table__])
+    Base.metadata.create_all(
+        bind=engine,
+        tables=[UserGamification.__table__, GamificationRewardLog.__table__],
+    )
 except Exception:
     pass
+
+# Server-side anti-farming policy for client-initiated /gamification/reward claims
+REWARD_CAPS_BY_SOURCE: dict[str, int] = {
+    "lesson": 50,
+    "review": 30,
+    "srs": 30,
+    "flashcard": 30,
+    "game": 40,
+    "typing": 40,
+    "duck": 40,
+    "hunter": 40,
+    "spear": 40,
+    "milktea": 40,
+    "speaking": 35,
+    "video": 35,
+    "exam": 60,
+}
+DEFAULT_SOURCE_CAP = 20
+REWARD_COOLDOWN_SECONDS = 10
+MAX_DAILY_ACTIVITY_COINS = 300
 
 router = APIRouter(prefix="/gamification", tags=["Chuỗi ngày, Xu & Skin Koala"])
 
@@ -165,12 +189,18 @@ def get_or_create_gamification(
     db: Session,
     user_id: int,
     auto_checkin: bool = True,
+    for_update: bool = False,
 ) -> tuple[UserGamification, int]:
     """
     Returns (UserGamification row, streak_bonus_awarded_now).
     Automatically performs daily login check-in and weekly coin bucket rollover.
+    When `for_update=True`, acquires a PostgreSQL row-level lock (`SELECT ... FOR UPDATE`)
+    to guarantee atomic balance updates and prevent double-spend races.
     """
-    row = db.scalar(select(UserGamification).where(UserGamification.user_id == user_id))
+    stmt = select(UserGamification).where(UserGamification.user_id == user_id)
+    if for_update:
+        stmt = stmt.with_for_update()
+    row = db.scalar(stmt)
     today = date.today()
     today_str = today.isoformat()
     yesterday_str = (today - timedelta(days=1)).isoformat()
@@ -188,12 +218,20 @@ def get_or_create_gamification(
             last_checkin_date=today_str,
             checkin_history_json=json.dumps([today_str]),
             equipped_skin="student",
-            unlocked_skins_json=json.dumps(["student"]),
+            unlocked_skins_json=json.dumps(["default", "student"]),
         )
         db.add(row)
-        db.commit()
-        db.refresh(row)
-        return row, 30
+        try:
+            db.flush()
+            if not for_update:
+                db.commit()
+                db.refresh(row)
+            return row, 30
+        except IntegrityError:
+            db.rollback()
+            row = db.scalar(stmt)
+            if not row:
+                raise
 
     dirty = False
 
@@ -230,7 +268,7 @@ def get_or_create_gamification(
         row.weekly_coins = (row.weekly_coins or 0) + streak_bonus
         dirty = True
 
-    if dirty:
+    if dirty and not for_update:
         db.commit()
         db.refresh(row)
 
@@ -238,13 +276,14 @@ def get_or_create_gamification(
 
 
 def award_user_coins(db: Session, user_id: int, amount: int) -> UserGamification:
-    safe_amount = max(0, min(amount, 500))
-    row, _ = get_or_create_gamification(db, user_id, auto_checkin=True)
+    """Trusted server-side coin grant using row-level locking."""
+    safe_amount = max(0, min(amount, 200))
+    row, _ = get_or_create_gamification(db, user_id, auto_checkin=True, for_update=True)
     if safe_amount > 0:
         row.coins = (row.coins or 0) + safe_amount
         row.weekly_coins = (row.weekly_coins or 0) + safe_amount
-        db.commit()
-        db.refresh(row)
+    db.commit()
+    db.refresh(row)
     return row
 
 
@@ -311,10 +350,74 @@ def claim_activity_reward(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    row = award_user_coins(db, current_user.id, data.amount)
+    source_key = (data.source or "game").strip().lower()[:40] or "game"
+    source_cap = REWARD_CAPS_BY_SOURCE.get(source_key, DEFAULT_SOURCE_CAP)
+    requested = min(int(data.amount), source_cap)
+
+    # Lock the user's gamification row first to serialize concurrent reward claims.
+    row, _ = get_or_create_gamification(db, current_user.id, auto_checkin=True, for_update=True)
+
+    now_utc = datetime.now(timezone.utc)
+    today_key = date.today().isoformat()
+
+    # 1. Per-source anti-spam cooldown
+    last_claim = db.scalar(
+        select(GamificationRewardLog)
+        .where(
+            GamificationRewardLog.user_id == current_user.id,
+            GamificationRewardLog.source == source_key,
+        )
+        .order_by(desc(GamificationRewardLog.created_at))
+        .limit(1)
+    )
+    if last_claim is not None and last_claim.created_at is not None:
+        last_ts = last_claim.created_at
+        if last_ts.tzinfo is None:
+            last_ts = last_ts.replace(tzinfo=timezone.utc)
+        elapsed = (now_utc - last_ts).total_seconds()
+        if elapsed < REWARD_COOLDOWN_SECONDS:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail=f"Bạn vừa nhận thưởng hoạt động này. Vui lòng đợi {max(1, int(REWARD_COOLDOWN_SECONDS - elapsed))} giây trước khi nhận tiếp.",
+            )
+
+    # 2. Daily activity reward ceiling
+    earned_today = int(
+        db.scalar(
+            select(func.coalesce(func.sum(GamificationRewardLog.amount), 0)).where(
+                GamificationRewardLog.user_id == current_user.id,
+                GamificationRewardLog.day_key == today_key,
+            )
+        )
+        or 0
+    )
+    remaining_today = max(0, MAX_DAILY_ACTIVITY_COINS - earned_today)
+    if remaining_today <= 0:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Bạn đã đạt giới hạn tối đa {MAX_DAILY_ACTIVITY_COINS} Xu thưởng hoạt động hôm nay. Hẹn gặp lại vào ngày mai nhé!",
+        )
+
+    granted = min(requested, remaining_today)
+    row.coins = (row.coins or 0) + granted
+    row.weekly_coins = (row.weekly_coins or 0) + granted
+    db.add(
+        GamificationRewardLog(
+            user_id=current_user.id,
+            source=source_key,
+            amount=granted,
+            day_key=today_key,
+        )
+    )
+    db.commit()
+    db.refresh(row)
+
     payload = _serialize_state(row, 0)
-    payload["awarded"] = data.amount
-    payload["source"] = data.source
+    payload["awarded"] = granted
+    payload["daily_remaining"] = max(0, remaining_today - granted)
+    payload["source"] = source_key
     payload["reason"] = data.reason or "Hoàn thành hoạt động học tập"
     return payload
 
@@ -329,8 +432,9 @@ def buy_koala_skin(
     if not skin:
         raise HTTPException(status_code=404, detail="Không tìm thấy trang phục Koala này.")
 
-    row, _ = get_or_create_gamification(db, current_user.id, auto_checkin=True)
-    unlocked = _parse_json_list(row.unlocked_skins_json, ["student"])
+    # Row-level SELECT ... FOR UPDATE prevents concurrent double-spend races.
+    row, _ = get_or_create_gamification(db, current_user.id, auto_checkin=True, for_update=True)
+    unlocked = _parse_json_list(row.unlocked_skins_json, ["default", "student"])
 
     if data.skin_id in unlocked:
         row.equipped_skin = data.skin_id
@@ -340,6 +444,7 @@ def buy_koala_skin(
 
     price = int(skin["price"])
     if (row.coins or 0) < price:
+        db.rollback()
         raise HTTPException(
             status_code=400,
             detail=f"Bạn chưa đủ Xu (cần {price} Xu, hiện có {row.coins} Xu). Hãy học bài hoặc chơi game để kiếm thêm Xu nhé!",
@@ -363,9 +468,10 @@ def equip_koala_skin(
     if data.skin_id not in SKIN_MAP:
         raise HTTPException(status_code=404, detail="Không tìm thấy trang phục Koala này.")
 
-    row, _ = get_or_create_gamification(db, current_user.id, auto_checkin=True)
-    unlocked = _parse_json_list(row.unlocked_skins_json, ["student"])
+    row, _ = get_or_create_gamification(db, current_user.id, auto_checkin=True, for_update=True)
+    unlocked = _parse_json_list(row.unlocked_skins_json, ["default", "student"])
     if data.skin_id not in unlocked:
+        db.rollback()
         raise HTTPException(status_code=400, detail="Bạn chưa mở khóa trang phục này.")
 
     row.equipped_skin = data.skin_id

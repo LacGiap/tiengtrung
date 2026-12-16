@@ -5,7 +5,10 @@ __pycache__/
 # Virtual environment
 .venv/
 backend/.venv/
-backend/storage/
+backend/storage/*
+!backend/storage/exams/
+backend/storage/exams/*
+!backend/storage/exams/H10000/
 
 # Environment variables
 .env
@@ -22,6 +25,9 @@ backend/storage/
 *.bak
 *.bak_*
 /Bao_Cao*.docx
+/*.docx
+/*.pptx
+~$*
 
 # Node
 node_modules/
