@@ -1,5 +1,5 @@
 /* V4 — interactive, single-page guided lesson; legacy UI classes kept for API feature parity. */
-.si-screen{min-height:100vh!important;background:#f6f8fc!important;color:#1d273e!important;padding-bottom:100px;font-family:Inter,system-ui,Arial,sans-serif}
+.si-screen{min-height:100vh!important;background:#f6f8fc!important;color:#1d273e!important;padding-bottom:100px;font-family:var(--font-ui)}
 .si-screen *{box-sizing:border-box}
 .si-screen button{cursor:pointer}
 .si-screen button:disabled{opacity:.53;cursor:not-allowed}

@@ -19,13 +19,13 @@ const studyTips: Record<LessonStageKind, string[]> = {
   finish: ["Cậu còn nhớ từ nào nhất trong bài vừa học?", "Thử nói một câu dùng từ mới trước khi nghỉ nhé."],
 };
 const pageTips: Record<string, string[]> = {
-  "/dashboard": ["你好！Cậu muốn học tiếp hay ôn một chút cùng 小语?", "Trước khi vào bài, cậu nhớ được từ nào của buổi trước?", "Hôm nay mình thử dùng một từ mới để đặt câu nhé."],
-  "/vocabulary": ["Cậu muốn lưu từ nào vào bộ thẻ hôm nay?", "Thử nhìn chữ Hán rồi tự đọc Pinyin trước khi xem nghĩa nhé."],
-  "/games": ["加油！Cùng luyện lại từ vựng qua một ván nhé.", "Thử nhớ cả nghĩa của chữ Hán khi chơi nhé."],
-  "/roadmap": ["Cậu muốn quay lại bài đang học hay xem bài tiếp theo?", "Chọn một bài rồi cùng 小语 luyện từng phần nhé."],
+  "/dashboard": ["Koala ở đây, đồng hành cùng bạn 🐾", "Bạn muốn Koala giúp gì cho bạn nè?", "你好！Cậu muốn học tiếp hay ôn một chút cùng 小语?"],
+  "/vocabulary": ["Koala ở đây, đồng hành cùng bạn 🐾", "Cậu muốn lưu từ nào vào sổ tay hôm nay?", "Thử nhìn chữ Hán rồi tự đọc Pinyin trước khi xem nghĩa nhé."],
+  "/games": ["Koala ở đây, đồng hành cùng bạn 🐾", "加油！Cùng luyện lại từ vựng qua một ván nhé."],
+  "/roadmap": ["Koala ở đây, đồng hành cùng bạn 🐾", "Bạn muốn Koala giúp gì cho bạn nè?", "Chọn một bài rồi cùng 小语 luyện từng phần nhé."],
 };
 export function koalaStudyTips(stage: KoalaLessonStage | null, path: string) {
-  return stage ? studyTips[stage.kind] : pageTips[path] ?? ["你好！Hôm nay mình luyện tiếng Trung cùng nhau nhé.", "Cậu còn nhớ từ tiếng Trung nào ở buổi trước?", "Thử nói một câu tiếng Trung về ngày hôm nay nhé."];
+  return stage ? studyTips[stage.kind] : pageTips[path] ?? ["Koala ở đây, đồng hành cùng bạn 🐾", "Bạn muốn Koala giúp gì cho bạn nè?"];
 }
 
 export function lessonSuggestion({ kind, label }: KoalaLessonStage) {

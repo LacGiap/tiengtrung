@@ -80,11 +80,7 @@
   }
   
   .vocab-modal-hanzi {
-    font-family:
-      "Microsoft YaHei",
-      "PingFang SC",
-      "Noto Sans SC",
-      sans-serif;
+    font-family: var(--font-zh);
     font-size: 64px;
     font-weight: 800;
     line-height: 1.1;
@@ -156,11 +152,7 @@
   
   .vocab-modal-example strong {
     display: block;
-    font-family:
-      "Microsoft YaHei",
-      "PingFang SC",
-      "Noto Sans SC",
-      sans-serif;
+    font-family: var(--font-zh);
     font-size: 22px;
     line-height: 1.55;
   }

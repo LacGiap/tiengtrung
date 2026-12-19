@@ -11,7 +11,7 @@
   display: flex;
   background: var(--tla-bg);
   color: var(--tla-ink);
-  font-family: Inter, "Segoe UI", Arial, "Noto Sans", sans-serif;
+  font-family: var(--font-ui);
 }
 
 .tla-app *,

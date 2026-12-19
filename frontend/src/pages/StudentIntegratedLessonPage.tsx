@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { lessonStageEvent, reactToPractice, type KoalaLessonStage, type LessonStageKind } from "../components/koalaLesson";
 import { getHsk1VideoByLessonNumber, getYouTubeEmbedUrl } from "../utils/hsk1VideoLessons";
+import { isHskCourse } from "../utils/courseCovers";
 import koalaBook from "../assets/koala/book.webp";
 import koalaWin from "../assets/koala/celebrate.webp";
 import StudentLessonDialogue from "./StudentLessonDialogue";
@@ -11,6 +12,7 @@ import LessonTutor from "./StudentLessonTutorPage";
 import KoalaResultReview from "../components/KoalaResultReview";
 import { assessReading, normalizePracticeText, type PracticeFeedback } from "./lessonPracticeFeedback";
 import StudentWritingPractice from "./StudentWritingPractice";
+import LessonSkillTestPanel from "../components/LessonSkillTestPanel";
 import "./StudentJourney.css";
 import "./StudentIntegratedLesson.css";
 import "./StudentVocabularyHimi.css";
@@ -192,11 +194,12 @@ export default function StudentIntegratedLessonPage() {
 
   const [lessonCourse, setLessonCourse] = useState<CourseSummary | null>(null);
   const isHsk1 = lessonCourse?.code === "HSK1_ED_2026";
+  const isHsk = isHskCourse(lessonCourse);
   const returnState = location.state as { returnTo?: unknown } | null;
   const safeReturnTo = returnState?.returnTo === "/dashboard#cla-topics" || returnState?.returnTo === "/library"
     ? returnState.returnTo : null;
-  const backTo = safeReturnTo ?? (isHsk1 ? "/roadmap" : "/library");
-  const backLabel = backTo.startsWith("/dashboard") ? "Về chủ đề" : isHsk1 ? "Về lộ trình" : "Về thư viện";
+  const backTo = safeReturnTo ?? (isHsk ? "/roadmap" : "/library");
+  const backLabel = backTo.startsWith("/dashboard") ? "Về chủ đề" : isHsk ? "Về lộ trình" : "Về thư viện";
 
   const [vocabularies, setVocabularies] =
     useState<Vocabulary[]>([]);
@@ -970,6 +973,9 @@ export default function StudentIntegratedLessonPage() {
   }, [selectedWord]);
 
 
+  const [showLegacyQuiz, setShowLegacyQuiz] = useState(false);
+
+  const hasSkillTest = vocabularies.length > 0 || exercises.length > 0 || textbookSections.length > 0;
   const stages: GuidedStage[] = [
     {kind:"intro",label:"Bắt đầu",index:0},
     ...vocabularies.map((word,index) => ({kind:"vocab" as const,label:word.hanzi,index})),
@@ -977,7 +983,7 @@ export default function StudentIntegratedLessonPage() {
     ...textbookSections.map((section,index) => ({kind:"dialogue" as const,label:section.title||`Bài khóa ${index+1}`,index})),
     ...grammarPoints.map((point,index) => ({kind:"grammar" as const,label:point.title,index})),
     ...(vocabularies.some((word) => /\p{Script=Han}/u.test(word.hanzi)) ? [{kind:"writing" as const,label:"Luyện viết",index:0}] : []),
-    ...(exercises.length ? [{kind:"quiz" as const,label:"Kiểm tra cuối bài",index:0}] : []),
+    ...(hasSkillTest ? [{kind:"quiz" as const,label:"Kiểm tra 3 kỹ năng",index:0}] : []),
     {kind:"finish",label:"Kết thúc",index:0},
   ];
   function stageKey(s: GuidedStage) {
@@ -1029,7 +1035,7 @@ export default function StudentIntegratedLessonPage() {
   async function continueLesson() {
     if (!lesson || savingProgress) return;
     const nextIndex = currentIndex + 1;
-    const maxBeforeQuizPass = exercises.length ? 99 : 100;
+    const maxBeforeQuizPass = hasSkillTest ? 99 : 100;
     const nextProgress = Math.min(maxBeforeQuizPass, Math.round(nextIndex / (stages.length - 1) * 100));
     if (nextProgress <= progress) {
       gotoStep(nextIndex);
@@ -1061,7 +1067,7 @@ export default function StudentIntegratedLessonPage() {
     {kind:"listening",label:"Luyện nghe"}, {kind:"dialogue",label:"Bài khóa"},
     {kind:"grammar",label:"Ngữ pháp"},
     {kind:"writing",label:"Luyện viết"},
-    {kind:"quiz",label:"Kiểm tra"},
+    {kind:"quiz",label:"🎯 Kiểm tra 3 kỹ năng"},
   ];
 
   if (loading) {
@@ -1113,7 +1119,7 @@ export default function StudentIntegratedLessonPage() {
             {tab.label}
           </button>;
         })}
-        {lesson.lesson_number >= 1 && lesson.lesson_number <= 15 && (
+        {isHsk1 && lesson.lesson_number >= 1 && lesson.lesson_number <= 15 && (
           <button
             type="button"
             onClick={() => navigate(`/videos?lesson=${lesson.lesson_number}`)}
@@ -1130,13 +1136,18 @@ export default function StudentIntegratedLessonPage() {
       <main className="lesson-container si-content">
 
         {stage.kind === "intro" && (() => {
-          const fixedVideo = getHsk1VideoByLessonNumber(lesson.lesson_number);
+          const fixedVideo = isHsk1 ? getHsk1VideoByLessonNumber(lesson.lesson_number) : null;
           const ytEmbed = getYouTubeEmbedUrl(fixedVideo?.youtube_url);
           return (
           <>
           <section className="si-intro">
             <div>
-              <span className="sj-chip">{isHsk1 ? "GIÁO TRÌNH HSK 1 (3.0)" : "HỌC TIẾNG TRUNG THEO CHỦ ĐỀ"} · CÙNG 小语</span>
+              <span className="sj-chip">
+                {isHsk
+                  ? `GIÁO TRÌNH ${(lessonCourse?.title || "HSK").toUpperCase()}`
+                  : "HỌC TIẾNG TRUNG THEO CHỦ ĐỀ"}{" "}
+                · CÙNG 小语
+              </span>
               <h1>Bài {lesson.lesson_number}:<br/>{lesson.title}</h1>
               <p>{lesson.objective || "Học tiếng Trung từng bước cùng 小语 nhé!"}</p>
               <div className="si-intro-stats">
@@ -1248,8 +1259,12 @@ export default function StudentIntegratedLessonPage() {
         )}
 
         {stage.kind === "dialogue" && (
-          <StudentLessonDialogue lessonId={lesson.id} section={textbookSections[stage.index]}
-            play={speakChinese} onPracticeFeedback={setPracticeFeedback}/>
+          <StudentLessonDialogue
+            lessonId={lesson.id}
+            section={textbookSections[stage.index]}
+            play={speakChinese}
+            onPracticeFeedback={setPracticeFeedback}
+          />
         )}
 
         {stage.kind === "listening" && (
@@ -1712,8 +1727,45 @@ export default function StudentIntegratedLessonPage() {
 
         {stage.kind === "quiz" && (
           <div className="si-feature si-feature-quiz">
-            
+            <LessonSkillTestPanel
+              lessonId={lesson.id}
+              onPassed={() => {
+                if (!lessonCompleted) {
+                  window.dispatchEvent(new CustomEvent("clai:koala:celebrate"));
+                }
+                setLessonCompleted(true);
+                setProgress(100);
+                setTutorRevision((revision) => revision + 1);
+              }}
+              onOpenNextLesson={(nextId) => navigate(`/learn/${nextId}`)}
+              onBackRoadmap={() => navigate(backTo)}
+            />
 
+            {exercises.length > 0 && (
+              <div style={{ marginTop: 18 }}>
+                <button
+                  type="button"
+                  onClick={() => setShowLegacyQuiz((v) => !v)}
+                  style={{
+                    padding: "9px 14px",
+                    borderRadius: 12,
+                    border: "1px solid #e5dad2",
+                    background: "#fff",
+                    color: "#57534e",
+                    fontSize: 13,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {showLegacyQuiz
+                    ? "Ẩn bộ bài tập trắc nghiệm bổ sung ▲"
+                    : `Làm thêm bộ ${exercises.length} bài tập trắc nghiệm giáo trình ▼`}
+                </button>
+              </div>
+            )}
+
+        {showLegacyQuiz && exercises.length > 0 && (
+        <>
         {lessonCompleted && !showQuiz ? (
 
           <section className="lesson-completed-card">
@@ -1943,6 +1995,8 @@ export default function StudentIntegratedLessonPage() {
 
         </section>
 
+        )}
+        </>
         )}
 
 

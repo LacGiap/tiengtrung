@@ -29,8 +29,8 @@ body,
   }
 
   /* Leave breathing room for the fixed mobile bottom tab bar */
-  .cla-shell .cla-main,
-  .cla-shell .cla-container {
+  .cla-app .cla-main,
+  .cla-app .cla-container {
     padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
   }
 

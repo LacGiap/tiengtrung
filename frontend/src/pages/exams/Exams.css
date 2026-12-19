@@ -12,7 +12,7 @@
   --hx-green-soft: #eaf9f2;
   --hx-amber: #d97706;
   --hx-amber-soft: #fff7e6;
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-ui);
   color: var(--hx-ink);
 }
 .hx-page *, .hx-room *, .hx-room-shell * { box-sizing: border-box; }

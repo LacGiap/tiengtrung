@@ -5,7 +5,10 @@
   font-family:
     Inter,
     "Segoe UI",
-    "Microsoft YaHei",
+    "SimSun",
+    "宋体",
+    "Songti SC",
+    "Noto Serif SC",
     Arial,
     sans-serif;
 }
@@ -845,7 +848,10 @@
   color: #20243a;
 
   font-family:
-    "Microsoft YaHei",
+    "SimSun",
+    "宋体",
+    "Songti SC",
+    "Noto Serif SC",
     "Segoe UI",
     Arial,
     sans-serif;
@@ -1025,7 +1031,10 @@
   color: #1f2437 !important;
 
   font-family:
-    "Microsoft YaHei",
+    "SimSun",
+    "宋体",
+    "Songti SC",
+    "Noto Serif SC",
     "Segoe UI",
     Arial,
     sans-serif !important;

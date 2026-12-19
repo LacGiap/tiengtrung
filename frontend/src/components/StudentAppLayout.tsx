@@ -87,19 +87,21 @@ function NavIcon({ name }: { name: IconName }) {
 
 const LAYOUT_TEXT: Record<AppLanguage, {
   brandSub: string;
-  groupLearn: string;
+  groupCurriculum: string;
+  groupPractice: string;
+  groupPersonal: string;
   navDashboard: string;
   navRoadmap: string;
-  navVideos: string;
-  navSpeaking: string;
-  navReview: string;
   navLibrary: string;
   navExams: string;
-  navProfile: string;
-  groupMore: string;
+  navSpeaking: string;
+  navVideos: string;
+  navReview: string;
   navMyVocab: string;
   navGames: string;
   navGoals: string;
+  navProfile: string;
+  navShop: string;
   standardCourse: string;
   openRoadmap: string;
   credit: string;
@@ -111,19 +113,21 @@ const LAYOUT_TEXT: Record<AppLanguage, {
 }> = {
   vi: {
     brandSub: "HỌC TIẾNG TRUNG CÙNG 小语",
-    groupLearn: "HỌC TẬP",
-    navDashboard: "Bảng học tập",
-    navRoadmap: "Lộ trình HSK 1",
-    navVideos: "Video tình huống",
-    navSpeaking: "Luyện nói AI",
-    navReview: "Ôn tập từ vựng",
-    navLibrary: "Thư viện chủ đề",
-    navExams: "Phòng thi HSK",
-    navProfile: "Hồ sơ của tôi",
-    groupMore: "MỞ RỘNG",
-    navMyVocab: "Từ vựng của tôi",
-    navGames: "Trò chơi",
-    navGoals: "Mục tiêu học tập",
+    groupCurriculum: "CHƯƠNG TRÌNH HỌC",
+    groupPractice: "LUYỆN TẬP & THỰC HÀNH",
+    groupPersonal: "CÁ NHÂN",
+    navDashboard: "Tổng quan",
+    navRoadmap: "Lộ trình học tập",
+    navLibrary: "Kho khóa học",
+    navExams: "Thi thử HSK",
+    navSpeaking: "Luyện giao tiếp AI",
+    navVideos: "Học qua Video",
+    navReview: "Ôn tập ngắt quãng",
+    navMyVocab: "Sổ tay từ vựng",
+    navGames: "Trò chơi từ vựng",
+    navGoals: "Mục tiêu & Cá nhân hóa",
+    navProfile: "Hồ sơ học tập",
+    navShop: "Cửa hàng & Xếp hạng",
     standardCourse: "Giáo trình chuẩn",
     openRoadmap: "Mở lộ trình",
     credit: "Koala Chinese AI · Đồ án chuyên ngành",
@@ -135,19 +139,21 @@ const LAYOUT_TEXT: Record<AppLanguage, {
   },
   en: {
     brandSub: "LEARN CHINESE WITH 小语",
-    groupLearn: "LEARNING",
-    navDashboard: "Dashboard",
-    navRoadmap: "HSK 1 Roadmap",
-    navVideos: "Situational Videos",
-    navSpeaking: "AI Speaking Tutor",
-    navReview: "Vocab Review",
-    navLibrary: "Topic Library",
+    groupCurriculum: "CURRICULUM",
+    groupPractice: "PRACTICE & SKILLS",
+    groupPersonal: "PERSONAL",
+    navDashboard: "Overview",
+    navRoadmap: "Learning Roadmap",
+    navLibrary: "Course Library",
     navExams: "HSK Mock Exams",
-    navProfile: "My Profile",
-    groupMore: "EXPLORE",
-    navMyVocab: "My Vocabulary",
-    navGames: "Games",
-    navGoals: "Learning Goals",
+    navSpeaking: "AI Speaking Practice",
+    navVideos: "Video Learning",
+    navReview: "Spaced Review (SRS)",
+    navMyVocab: "Vocabulary Notebook",
+    navGames: "Vocabulary Games",
+    navGoals: "Goals & Personalization",
+    navProfile: "Learning Profile",
+    navShop: "Shop & Leaderboard",
     standardCourse: "Official Curriculum",
     openRoadmap: "Open Roadmap",
     credit: "Koala Chinese AI · Capstone Project",
@@ -159,19 +165,21 @@ const LAYOUT_TEXT: Record<AppLanguage, {
   },
   zh: {
     brandSub: "与小语一起学中文",
-    groupLearn: "学习中心",
-    navDashboard: "学习面板",
-    navRoadmap: "HSK 1 路线",
-    navVideos: "情景视频",
-    navSpeaking: "AI 口语陪练",
-    navReview: "词汇复习",
-    navLibrary: "主题课程库",
+    groupCurriculum: "核心课程",
+    groupPractice: "技能训练",
+    groupPersonal: "个人中心",
+    navDashboard: "学习总览",
+    navRoadmap: "学习路线",
+    navLibrary: "课程资料库",
     navExams: "HSK 模拟考试",
-    navProfile: "个人档案",
-    groupMore: "拓展练习",
-    navMyVocab: "我的词汇本",
-    navGames: "拼音游戏",
-    navGoals: "学习目标",
+    navSpeaking: "AI 口语对话",
+    navVideos: "情景视频课",
+    navReview: "间隔复习",
+    navMyVocab: "我的生词本",
+    navGames: "词汇小游戏",
+    navGoals: "学习目标与定制",
+    navProfile: "学习档案",
+    navShop: "装扮与排行榜",
     standardCourse: "标准教材",
     openRoadmap: "查看路线",
     credit: "Koala Chinese AI · 毕业设计项目",
@@ -308,22 +316,13 @@ export default function StudentAppLayout({
         </button>
 
         <div className="cla-nav-group">
-          <span className="cla-nav-caption">{t.groupLearn}</span>
-          <nav className="cla-nav" aria-label="Điều hướng chính">
+          <span className="cla-nav-caption">{t.groupCurriculum}</span>
+          <nav className="cla-nav" aria-label="Chương trình học">
             <button className={isCurrent("/dashboard")} type="button" onClick={() => home ? scroll("cla-top") : go("/dashboard")}>
               <span className="cla-nav-icon"><NavIcon name="learn" /></span> {t.navDashboard}
             </button>
             <button className={isCurrent("/roadmap")} type="button" onClick={() => go("/roadmap")}>
               <span className="cla-nav-icon"><NavIcon name="roadmap" /></span> {t.navRoadmap}
-            </button>
-            <button className={isCurrent("/videos")} type="button" onClick={() => go("/videos")}>
-              <span className="cla-nav-icon"><NavIcon name="video" /></span> {t.navVideos}
-            </button>
-            <button className={isCurrent("/speaking")} type="button" onClick={() => go("/speaking")}>
-              <span className="cla-nav-icon"><NavIcon name="speaking" /></span> {t.navSpeaking}
-            </button>
-            <button className={isReview} type="button" onClick={() => go("/review")}>
-              <span className="cla-nav-icon"><NavIcon name="review" /></span> {t.navReview}
             </button>
             <button className={isCurrent("/library")} type="button" onClick={() => go("/library")}>
               <span className="cla-nav-icon"><NavIcon name="library" /></span> {t.navLibrary}
@@ -331,31 +330,45 @@ export default function StudentAppLayout({
             <button className={isExams} type="button" onClick={() => go("/exams")}>
               <span className="cla-nav-icon"><NavIcon name="exams" /></span> {t.navExams}
             </button>
-            <button className={isCurrent("/profile")} type="button" onClick={() => go("/profile")}>
-              <span className="cla-nav-icon"><NavIcon name="profile" /></span> {t.navProfile}
-            </button>
           </nav>
         </div>
 
         <div className="cla-nav-group">
-          <span className="cla-nav-caption">{t.groupMore}</span>
-          <nav className="cla-nav cla-nav-secondary" aria-label="Khám phá thêm">
+          <span className="cla-nav-caption">{t.groupPractice}</span>
+          <nav className="cla-nav cla-nav-secondary" aria-label="Luyện tập và thực hành">
+            <button className={isCurrent("/speaking")} type="button" onClick={() => go("/speaking")}>
+              <span className="cla-nav-icon"><NavIcon name="speaking" /></span> {t.navSpeaking}
+            </button>
+            <button className={isCurrent("/videos")} type="button" onClick={() => go("/videos")}>
+              <span className="cla-nav-icon"><NavIcon name="video" /></span> {t.navVideos}
+            </button>
+            <button className={isReview} type="button" onClick={() => go("/review")}>
+              <span className="cla-nav-icon"><NavIcon name="review" /></span> {t.navReview}
+            </button>
             <button type="button" className={isCurrent("/vocabulary")} aria-current={location.pathname === "/vocabulary" ? "page" : undefined} onClick={() => go("/vocabulary")}>
               <span className="cla-nav-icon"><NavIcon name="library" /></span> {t.navMyVocab}
             </button>
             <button type="button" className={isCurrent("/games")} aria-current={location.pathname === "/games" ? "page" : undefined} onClick={() => go("/games")}>
               <span className="cla-nav-icon"><NavIcon name="games" /></span> {t.navGames}
             </button>
+          </nav>
+        </div>
+
+        <div className="cla-nav-group">
+          <span className="cla-nav-caption">{t.groupPersonal}</span>
+          <nav className="cla-nav cla-nav-secondary" aria-label="Cá nhân">
+            <button type="button" className={isCurrent("/onboarding")} onClick={() => go("/onboarding")}>
+              <span className="cla-nav-icon"><NavIcon name="goals" /></span> {t.navGoals}
+            </button>
+            <button className={isCurrent("/profile")} type="button" onClick={() => go("/profile")}>
+              <span className="cla-nav-icon"><NavIcon name="profile" /></span> {t.navProfile}
+            </button>
             <button
               type="button"
               className={location.pathname === "/shop" || location.pathname === "/leaderboard" ? "cla-nav-active" : undefined}
               onClick={() => go("/shop")}
             >
-              <span className="cla-nav-icon"><NavIcon name="shop" /></span>{" "}
-              {lang === "en" ? "Koala Shop & Rank" : lang === "zh" ? "考拉衣橱与排行榜" : "Tủ đồ & Xếp hạng"}
-            </button>
-            <button type="button" className={isCurrent("/onboarding")} onClick={() => go("/onboarding")}>
-              <span className="cla-nav-icon"><NavIcon name="goals" /></span> {t.navGoals}
+              <span className="cla-nav-icon"><NavIcon name="shop" /></span> {t.navShop}
             </button>
           </nav>
         </div>

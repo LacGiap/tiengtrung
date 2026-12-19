@@ -3,7 +3,7 @@
   --a-coral:#ff5348; --a-red:#ed453c; --a-orange:#ff9655; --a-ink:#20243c; --a-muted:#7e889e;
   --a-border:#f1e3de; --a-bg:#fffcfa; --a-soft:#fff2ed; --a-bad:#d93a2c;
   min-height:100vh; display:grid; grid-template-columns:minmax(380px,1.05fr) minmax(420px,1fr);
-  background:var(--a-bg); color:var(--a-ink); font-family:Inter,"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+  background:var(--a-bg); color:var(--a-ink); font-family:var(--font-ui);
 }
 .cla-auth *{box-sizing:border-box}
 

@@ -3,6 +3,7 @@ import { API_URL, apiRequest } from "../services/api";
 import koalaListen from "../assets/koala/listen.webp";
 import { normalizePracticeText, type PracticeFeedback } from "./lessonPracticeFeedback";
 import { speakChineseSequence, stopChineseAudio } from "../utils/chineseTts";
+import LessonAiDialoguePanel from "../components/LessonAiDialoguePanel";
 
 type Line = {id:number;speaker:string|null;hanzi:string;pinyin:string|null;meaning_vi:string|null};
 type Section = {id:number;title:string|null;section_type:string;image_url?:string|null;lines:Line[]};
@@ -133,5 +134,6 @@ export default function StudentLessonDialogue({lessonId,section,play,onPracticeF
           {error&&<p className="si-warning" role="alert">{error}</p>}
           <button type="button" className="si-turn-next" onClick={nextTurn}>{turn<section.lines.length-1?"Câu tiếp theo →":"Luyện lại từ đầu ↻"}</button></div>}
     </div>}
+    <LessonAiDialoguePanel lessonId={lessonId} play={play} />
   </section>;
 }

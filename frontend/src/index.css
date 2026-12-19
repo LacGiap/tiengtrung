@@ -5,6 +5,11 @@
    GLOBAL
 ===================================== */
 
+:root {
+  --font-zh: "SimSun", "宋体", "NSimSun", "Songti SC", "STSong", "Noto Serif SC", serif;
+  --font-ui: "Segoe UI", -apple-system, BlinkMacSystemFont, "SimSun", "宋体", "NSimSun", "Songti SC", "STSong", "Noto Serif SC", Arial, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -18,11 +23,7 @@ body,
 body {
   margin: 0;
 
-  font-family:
-    "Segoe UI",
-    "Microsoft YaHei",
-    Arial,
-    sans-serif;
+  font-family: var(--font-ui);
 
   color: #172033;
 
@@ -42,11 +43,27 @@ button,
 input,
 select,
 textarea {
-  font-family:
-    "Segoe UI",
-    "Microsoft YaHei",
-    Arial,
-    sans-serif;
+  font-family: var(--font-ui);
+}
+
+/* Chuẩn hóa chữ Hán theo phông 宋体 (Songti) sắc nét chuẩn giáo trình HSK */
+[lang^="zh"],
+.zh-songti,
+.hanzi,
+.cla-srs-hanzi,
+.cla-top-banner-hanzi,
+.cla-typing-word,
+.cla-hero-hanzi,
+.hsk-dialogues-hanzi,
+.hsk-roleplay-target,
+.si-himi-big-hanzi,
+.vl-seg-hanzi,
+.vl-caption-hanzi,
+.hx-q-hanzi,
+.hx-opt-text,
+.sp-msg-hanzi,
+.sp-bubble-hanzi {
+  font-family: var(--font-zh);
 }
 
 
@@ -298,11 +315,7 @@ textarea {
 
 /* FONT CHO TOÀN BỘ TRANG ONBOARDING */
 .onboarding-page-new {
-  font-family:
-    "Segoe UI",
-    "Microsoft YaHei",
-    Arial,
-    sans-serif;
+  font-family: var(--font-ui);
 
   font-size: 16px;
   line-height: 1.6;
@@ -337,21 +350,13 @@ textarea {
 .onboarding-page-new input,
 .onboarding-page-new select,
 .onboarding-page-new textarea {
-  font-family:
-    "Segoe UI",
-    "Microsoft YaHei",
-    Arial,
-    sans-serif;
+  font-family: var(--font-ui);
 }
 
 .onboarding-page-new h1,
 .onboarding-page-new h2,
 .onboarding-page-new h3 {
-  font-family:
-    "Segoe UI",
-    "Microsoft YaHei",
-    Arial,
-    sans-serif;
+  font-family: var(--font-ui);
 
   font-weight: 700;
   letter-spacing: -0.4px;

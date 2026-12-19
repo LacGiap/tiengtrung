@@ -226,11 +226,7 @@
   .listening-transcript h4 {
     margin: 0;
   
-    font-family:
-      "Microsoft YaHei",
-      "PingFang SC",
-      "Noto Sans SC",
-      sans-serif;
+    font-family: var(--font-zh);
   
     font-size: 20px;
     line-height: 1.5;

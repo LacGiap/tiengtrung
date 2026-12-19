@@ -1,5 +1,5 @@
 /* ChineseLearningAI – Student Homepage V1. Namespaced; does not alter Teacher pages. */
-.cla-app{--cla-coral:#fa5b4d;--cla-red:#e9473c;--cla-orange:#ff9949;--cla-ink:#19233d;--cla-muted:#7d879b;--cla-border:#f0e6e2;--cla-bg:#fdfaf7;--cla-soft:#fff1eb;color:var(--cla-ink);background:var(--cla-bg);min-height:100vh;display:flex;font-family:Inter,"Segoe UI",Arial,"Noto Sans",sans-serif;line-height:1.5}
+.cla-app{--cla-coral:#fa5b4d;--cla-red:#e9473c;--cla-orange:#ff9949;--cla-ink:#19233d;--cla-muted:#7d879b;--cla-border:#f0e6e2;--cla-bg:#fdfaf7;--cla-soft:#fff1eb;color:var(--cla-ink);background:var(--cla-bg);min-height:100vh;display:flex;font-family:var(--font-ui);line-height:1.5}
 .cla-app *, .cla-app *::before,.cla-app *::after{box-sizing:border-box}
 .cla-app button,.cla-app input{font:inherit}
 .cla-app button{cursor:pointer}

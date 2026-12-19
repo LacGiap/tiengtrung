@@ -77,7 +77,7 @@
     font-weight: 700;
   }
   .hsk-dialogues-hanzi {
-    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-family: var(--font-zh);
     font-size: clamp(22px, 3vw, 28px);
     font-weight: 650;
     margin: 0 0 5px;
@@ -135,7 +135,7 @@
   .hsk-roleplay-progress { justify-content: space-between; margin-bottom: 14px; color: #556b83; font-size: 13px; }
   .hsk-roleplay-chip { display: inline-flex; border-radius: 999px; background: #e9effa; color: #305781; padding: 5px 9px; font-size: 11px; font-weight: 750; }
   .hsk-roleplay-chip-user { background: #e6f6ee; color: #15724c; }
-  .hsk-roleplay-target { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; font-size: clamp(22px, 3vw, 28px); font-weight: 700; margin: 13px 0 4px; }
+  .hsk-roleplay-target { font-family: var(--font-zh); font-size: clamp(22px, 3vw, 28px); font-weight: 700; margin: 13px 0 4px; }
   .hsk-roleplay-translation { color: #627186; margin: 0 0 14px; line-height: 1.55; }
   .hsk-roleplay-turn input { width: 100%; box-sizing: border-box; margin: 6px 0 8px; }
   .hsk-roleplay-input-label { display: block; margin-top: 16px; }

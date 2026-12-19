@@ -11,7 +11,7 @@
 .si-himi-hanzi-card,.si-himi-meaning-card,.si-himi-example-card{background:#fff;border:1px solid #e0e7f3;border-radius:23px;box-shadow:0 5px 0 #e6e8ed,0 12px 24px #1721370b}
 .si-himi-hanzi-card{padding:25px;min-height:345px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .si-himi-overline{font-size:11px;font-weight:900;color:#b0a2a1;letter-spacing:.11em}
-.si-himi-big-hanzi{font-family:'Noto Sans SC','Microsoft Yahei','PingFang SC',Inter,system-ui,sans-serif;font-weight:900;color:#1a2440;font-size:clamp(58px,9vw,119px);line-height:1.45;text-shadow:4px 4px #f1ded5;overflow-wrap:anywhere;max-width:100%}
+.si-himi-big-hanzi{font-family:var(--font-zh);font-weight:700;color:#1a2440;font-size:clamp(58px,9vw,119px);line-height:1.45;text-shadow:4px 4px #f1ded5;overflow-wrap:anywhere;max-width:100%}
 .si-himi-pinyin{font-weight:900;color:#f24c3f;font-size:24px;margin:-4px 0 16px}
 .si-himi-audio-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
 .si-himi-circle-audio{background:linear-gradient(135deg,#ff927c,#fc4f45);color:#fff;border:0;border-radius:50%;width:57px;height:57px;box-shadow:0 5px 0 #d34138;font-size:23px}

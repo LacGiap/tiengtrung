@@ -1,5 +1,5 @@
 /* ChineseLearningAI V16.3 - Koala Companion. Scoped styles, no globals. */
-.koala-companion { --koala-coral: #c83e31; --koala-ink: #1c1917; position: fixed; right: 16px; bottom: 14px; z-index: 1200; width: 108px; pointer-events: none; font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif; }
+.koala-companion { --koala-coral: #c83e31; --koala-ink: #1c1917; position: fixed; right: 16px; bottom: 14px; z-index: 1200; width: 108px; pointer-events: none; font-family: var(--font-ui); }
 .koala-companion * { box-sizing: border-box; }
 .koala-companion button { font-family: inherit; cursor: pointer; }
 .koala-character { position: relative; display: flex; flex-direction: column; align-items: center; --koala-travel: -14px; transform: translateX(calc(var(--koala-step, 0) * var(--koala-travel))); pointer-events: none; }

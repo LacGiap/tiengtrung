@@ -772,7 +772,7 @@
 }
 
 .vl-card-hanzi {
-  font-family: "Noto Serif SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-family: var(--font-zh);
   font-size: clamp(26px, 3vw, 36px);
   font-weight: 900;
   color: #1e293b;
@@ -923,7 +923,7 @@
 }
 
 .vl-live-hanzi {
-  font-family: "Noto Serif SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-zh);
   font-size: 21px;
   font-weight: 900;
   color: #1c1917;
@@ -1354,7 +1354,7 @@
 }
 
 .vl-transcript-hanzi {
-  font-family: "Noto Serif SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-zh);
   font-size: 22px;
   font-weight: 900;
   color: #1c1917;
@@ -1493,7 +1493,7 @@
 }
 
 .vl-note-card-top strong {
-  font-family: "Noto Serif SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-zh);
   font-size: 19px;
   font-weight: 900;
   color: #1c1917;

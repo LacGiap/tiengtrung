@@ -40,6 +40,10 @@ const KEYS = {
   reducedMotion: "clai-koala-reduced-motion-v163",
   focus: "clai-koala-focus-v163",
 };
+const REMINDER_INITIAL_DELAY_MS = 15_000;
+const REMINDER_COOLDOWN_MS = 5 * 60 * 1000;
+const STUDY_TIP_INTERVAL_MS = 60_000;
+const STUDY_TIP_VISIBLE_MS = 4_500;
 const EMPTY_GREETING: ChatMessage = {
   role: "assistant",
   content: "你好！Nǐ hǎo! 🐨 Tớ là Koala 小语 nè. Cậu muốn học từ vựng, ngữ pháp hay luyện tiếng Trung cùng tớ?",
@@ -72,7 +76,11 @@ function reduceMotionDefault() {
 export default function AITutorWidget() {
   const location = useLocation();
   if (!hasAuthToken()) return null;
-  if (location.pathname.startsWith("/admin") || location.pathname.startsWith("/speaking")) {
+  if (
+    location.pathname.startsWith("/admin") ||
+    location.pathname.startsWith("/speaking") ||
+    /^\/exams\/\d+(?:\/|$)/.test(location.pathname)
+  ) {
     return null;
   }
   return <StudentCompanion key={window.localStorage.getItem("access_token")} />;
@@ -212,6 +220,7 @@ function StudentCompanion() {
     catch { return null; }
   }, []);
   const storageKey = savedAccount ? "koala-last-reminder/" + savedAccount : "";
+  const cooldownKey = savedAccount ? "koala-reminder-cooldown/" + savedAccount : "koala-reminder-cooldown";
   const lastHover = useRef(0);
 
   const [talking, setTalking] = useState(false);
@@ -433,12 +442,35 @@ function StudentCompanion() {
     let timer: ReturnType<typeof setTimeout>;
     const key = reminderKey;
     const prompt = candidate;
+    function readCooldownRemaining(): number {
+      try {
+        const lastAt = Number(sessionStorage.getItem(cooldownKey) || 0);
+        if (!Number.isFinite(lastAt) || lastAt <= 0) return 0;
+        return Math.max(0, REMINDER_COOLDOWN_MS - (Date.now() - lastAt));
+      } catch {
+        return 0;
+      }
+    }
+    function markReminderShown() {
+      try {
+        sessionStorage.setItem(cooldownKey, String(Date.now()));
+      } catch {
+        /* Session storage may be unavailable; continue with in-memory state. */
+      }
+    }
     function show() {
       if (document.hidden || document.activeElement?.matches("input, textarea, [contenteditable=true], [role=textbox]") ||
           Array.from(document.querySelectorAll<HTMLMediaElement>("audio, video")).some(el => !el.paused) || window.speechSynthesis?.speaking) {
-        timer = setTimeout(show, 1500); return;
+        timer = setTimeout(show, 5000); return;
       }
       if (handled.current.has(key)) return;
+      const remaining = readCooldownRemaining();
+      if (remaining > 0) {
+        // Still inside 5-minute quiet window: keep a subtle red dot and recheck after cooldown.
+        setPending(prompt);
+        timer = setTimeout(show, remaining + 500);
+        return;
+      }
       seen.current.add(key);
       if (window.matchMedia("(max-width: 600px)").matches) {
         // Keep the learning screen clear on phones. The reminder stays on the
@@ -446,11 +478,13 @@ function StudentCompanion() {
         setPending(prompt);
         return;
       }
+      markReminderShown();
       setBubble(prompt); setGreetingId(id => id + 1); setMood("greeting");
     }
-    timer = setTimeout(show, pending ? 10000 : 1200);
+    const waitMs = Math.max(REMINDER_INITIAL_DELAY_MS, readCooldownRemaining());
+    timer = setTimeout(show, waitMs);
     return () => clearTimeout(timer);
-  }, [candidate, reminderKey, reminders, focus, open, settingsOpen, suppressed, bubble, pending, mood, path]);
+  }, [candidate, reminderKey, reminders, focus, open, settingsOpen, suppressed, bubble, pending, mood, path, cooldownKey]);
 
   useEffect(() => {
     const celebrate = () => { setMood("celebrating"); };
@@ -591,8 +625,8 @@ function StudentCompanion() {
           Array.from(document.querySelectorAll<HTMLMediaElement>("audio, video")).some(el => !el.paused)) return;
       const lines = koalaStudyTips(lessonStage, path);
       setStudyTip(lines[tipIndex.current++ % lines.length]);
-      hide = setTimeout(clearTip, 3400);
-    }, 4000);
+      hide = setTimeout(clearTip, STUDY_TIP_VISIBLE_MS);
+    }, STUDY_TIP_INTERVAL_MS);
     document.addEventListener("visibilitychange", clearTip);
     document.addEventListener("focusin", clearTip);
     document.addEventListener("input", typing);
@@ -622,12 +656,12 @@ function StudentCompanion() {
       }, 50000);
     };
     resetIdleSleep();
-    window.addEventListener("pointerDown", resetIdleSleep, { passive: true });
+    window.addEventListener("pointerdown", resetIdleSleep, { passive: true });
     window.addEventListener("keydown", resetIdleSleep, { passive: true });
     window.addEventListener("mousemove", resetIdleSleep, { passive: true });
     return () => {
       clearTimeout(sleepTimer);
-      window.removeEventListener("pointerDown", resetIdleSleep);
+      window.removeEventListener("pointerdown", resetIdleSleep);
       window.removeEventListener("keydown", resetIdleSleep);
       window.removeEventListener("mousemove", resetIdleSleep);
     };

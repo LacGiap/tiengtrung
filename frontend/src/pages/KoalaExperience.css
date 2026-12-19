@@ -1,5 +1,5 @@
 /* ChineseLearningAI V16 Koala learning path/profile: scoped classes only. */
-.koa-onboard,.koa-app{--koa-coral:#ff554b;--koa-deep:#b63a27;--koa-ink:#282322;--koa-muted:#827c7a;--koa-line:#f1ddd4;--koa-peach:#fff0e8;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;color:var(--koa-ink)}
+.koa-onboard,.koa-app{--koa-coral:#ff554b;--koa-deep:#b63a27;--koa-ink:#282322;--koa-muted:#827c7a;--koa-line:#f1ddd4;--koa-peach:#fff0e8;font-family:var(--font-ui);color:var(--koa-ink)}
 .koa-onboard *, .koa-app *{box-sizing:border-box}
 .koa-onboard button,.koa-app button{font:inherit;cursor:pointer}
 .koa-onboard button:disabled,.koa-app button:disabled{opacity:.5;cursor:not-allowed}
@@ -38,7 +38,7 @@
 .koa-roadmap-embedded {
   --koa-coral:#ff554b;--koa-deep:#b63a27;--koa-ink:#282322;
   --koa-muted:#827c7a;--koa-line:#f1ddd4;--koa-peach:#fff0e8;
-  color:var(--koa-ink);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+  color:var(--koa-ink);font-family:var(--font-ui);
 }
 .koa-roadmap-embedded * { box-sizing:border-box; }
 .koa-roadmap-embedded button { font:inherit;cursor:pointer; }

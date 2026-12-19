@@ -7,7 +7,7 @@
   margin: 0 auto;
   padding: 26px 32px 60px;
   color: var(--tex-ink);
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-ui);
 }
 .tex-page * { box-sizing: border-box; }
 .tex-page button { font: inherit; cursor: pointer; }

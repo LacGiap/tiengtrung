@@ -65,3 +65,5 @@ from app.models.hsk1_book_release import Hsk1BookRelease, Hsk1BookReleaseAudit
 from app.models.topic_course_activation_audit import TopicCourseActivationAudit
 from app.models.gamification import UserGamification
 from app.models.notification import TeacherAnnouncement, UserNotificationRead
+from app.models.lesson_skill_test import LessonSkillTestAttempt
+from app.models.lesson_ai_dialogue import LessonAiDialogue

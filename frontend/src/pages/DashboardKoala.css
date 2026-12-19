@@ -4,7 +4,7 @@
   --cla-coral:#c83e31; --cla-red:#b23125; --cla-orange:#d97706;
   --cla-ink:#1c1917; --cla-muted:#78716c; --cla-border:#e7e0d6;
   --cla-bg:#faf7f2; --cla-soft:#f5efe6;
-  background:var(--cla-bg); color:var(--cla-ink); font-family:Inter,"Segoe UI",Arial,"Noto Sans",sans-serif;
+  background:var(--cla-bg); color:var(--cla-ink); font-family:var(--font-ui);
 }
 .cla-app .cla-sidebar{
   width:244px;min-width:244px;padding:24px 16px 16px;
@@ -17,16 +17,16 @@
 .cla-app .cla-brand strong{font-size:15px;letter-spacing:-.5px;color:#1c1917;line-height:1.15}
 .cla-app .cla-brand strong span{color:#c83e31}
 .cla-app .cla-brand small{font-size:8.5px;letter-spacing:.6px;margin-top:4px;color:#8a817c}
-.cla-app .cla-nav-group{margin-bottom:16px}
-.cla-app .cla-nav-caption{display:block;font-size:10px;letter-spacing:1.4px;font-weight:800;color:#9c928b;padding:4px 12px 6px}
-.cla-app .cla-nav{gap:4px}
-.cla-app .cla-nav button{padding:10px 12px;border-radius:10px;font-weight:700;font-size:13px;color:#44403c;gap:11px}
+.cla-app .cla-nav-group{margin-bottom:12px}
+.cla-app .cla-nav-caption{display:block;font-size:10px;letter-spacing:1.3px;font-weight:800;color:#9c928b;padding:4px 12px 5px}
+.cla-app .cla-nav{gap:3px}
+.cla-app .cla-nav button{padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px;color:#44403c;gap:11px}
 .cla-app .cla-nav button .cla-nav-icon{display:grid;place-items:center;width:22px;height:22px;color:inherit;flex-shrink:0}
 .cla-app .cla-nav button:hover:not(.cla-nav-active){background:#f5ece4;color:#c83e31}
 .cla-app .cla-nav button.cla-nav-active{background:#c83e31;color:#fff;box-shadow:0 2px 8px #c83e3133}
 .cla-app .cla-side-course{padding:15px 14px;background:#faf5ee;border:1px solid #e6d8c9;border-radius:14px;text-align:left}
 .cla-app .cla-side-course-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.cla-app .cla-side-seal{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#c83e31;color:#fff;font-family:"Noto Serif SC",serif;font-size:18px;font-weight:900;flex-shrink:0}
+.cla-app .cla-side-seal{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#c83e31;color:#fff;font-family:var(--font-zh);font-size:18px;font-weight:900;flex-shrink:0}
 .cla-app .cla-side-course h3{margin:0;font-size:15px;font-weight:900;letter-spacing:-.3px;color:#1c1917}
 .cla-app .cla-side-course h3 em{font-size:11px;color:#c83e31}
 .cla-app .cla-side-course small{font-size:10px;color:#78716c}

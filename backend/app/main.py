@@ -44,6 +44,8 @@ from app.routers.teacher_quest_extractor import router as teacher_quest_extracto
 from app.routers.mobile_app import router as mobile_app_router
 from app.routers.notifications import router as notifications_router
 from app.routers.hsk_exams import student_router as hsk_exams_router, teacher_router as teacher_hsk_exams_router
+from app.routers.lesson_skill_test import router as lesson_skill_test_router
+from app.routers.lesson_ai_dialogue import router as lesson_ai_dialogue_router
 
 app = FastAPI(
     title="Koala Chinese AI API",
@@ -133,6 +135,8 @@ app.include_router(mobile_app_router)
 app.include_router(notifications_router)
 app.include_router(hsk_exams_router)
 app.include_router(teacher_hsk_exams_router)
+app.include_router(lesson_skill_test_router)
+app.include_router(lesson_ai_dialogue_router)
 def _resolve_frontend_dist() -> Path | None:
     if not settings.SERVE_FRONTEND:
         return None
